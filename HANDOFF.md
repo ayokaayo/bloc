@@ -26,7 +26,7 @@ Each phase maps to a deliverable in [docs/brief.md](docs/brief.md).
 
 Newest first. One line per merged PR or decision, with a link.
 
-- **2026-12-04** · Rules of the game in [docs/rules.md](docs/rules.md): every scheduling rule in five enforcement tiers (law, agreement, policy, fairness, preferences), each with an ID, source and verified or assumed status. Checked against the BOE and the agreement text. Fixed CONTEXT.md and assumptions: Sundays are an agreement right, birth leave is 19 weeks, vacation is 30 or 34 days. In [Bloc PR 3](https://github.com/ayokaayo/bloc/pull/3).
+- **2026-12-04** · Rules of the game in [docs/rules.md](docs/rules.md): every scheduling rule in five enforcement tiers (law, agreement, policy, fairness, preferences), each with an ID, source and verified or assumed status. Checked against the BOE and the agreement text. Fixed CONTEXT.md and assumptions: Sundays are an agreement right, birth leave is 19 weeks, vacation is 30 or 34 days. Sick leave rules gathered in one place. In [Bloc PR 3](https://github.com/ayokaayo/bloc/pull/3).
 - **2026-12-04** · Nurses page, canvas home, theme switch and ward data, merged in [Bloc PR 1](https://github.com/ayokaayo/bloc/pull/1) and live:
   - The canvas at `/` is driven by one config, `graph.ts`. `/index` lists the same nodes for phones.
   - `/nurses` has 7 columns, a ward and pool filter, and a details panel per person.
