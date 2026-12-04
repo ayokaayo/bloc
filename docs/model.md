@@ -1,6 +1,6 @@
 # Re-planning model
 
-The decisions the workflow, the canvas and the prototype are built on. **Status: proposed, for the owner to confirm.** It settles the contradictions the review found between [incidents.md](incidents.md), [journey.md](journey.md), [cover-ranking.md](cover-ranking.md) and the canvas. Where this page and an older one disagree, this page wins.
+The decisions the workflow, the canvas and the prototype are built on. **Status: confirmed by the owner on 4 December 2026, except the names in section 5.** It settles the contradictions the review found between [incidents.md](incidents.md), [journey.md](journey.md), [cover-ranking.md](cover-ranking.md) and the canvas. Where this page and an older one disagree, this page wins.
 
 Gaps and urgency are code: `packages/domain/src/gaps.ts`, with tests. The rest is specification for the prototype.
 
@@ -94,8 +94,8 @@ The first option is shown as **Suggested to ask first**, with a panel titled **E
 
 Nights, weekends and holidays run the same flow, owned by the duty supervisor. Every gap and request shows its owner. In the morning, the ward supervisor sees a short handover: what happened, what is still open, who is waiting for an answer.
 
-## Open for the owner
+## Decisions
 
-- Confirm a margin gap is optional to restore (section 1).
-- Confirm Sundays and vacation stay blocked until the hospital says nurses can waive them (section 3).
-- The names: "Suggested to ask first" and "Effect on the rest of the month" (section 5).
+- **Confirmed:** a margin gap is optional to restore; the supervisor restores or monitors it (section 1).
+- **Confirmed:** Sundays and vacation are blocked until the hospital says nurses can waive them (section 3).
+- **Open:** the names of the suggestion and its panel (section 5). Working names until then: "Suggested to ask first" and "Effect on the rest of the month".

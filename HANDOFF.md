@@ -18,7 +18,7 @@ Each phase maps to a deliverable in [docs/brief.md](docs/brief.md).
 
 ## Next up
 
-1. **Confirm the model** in [docs/model.md](docs/model.md): margin gaps optional to restore, Sundays and vacation blocked until the hospital says nurses can waive them, and the names of the suggestion and its panel.
+1. **Name the suggestion and its panel** ([docs/model.md](docs/model.md), section 5). The rest of the model is confirmed: margin gaps are optional to restore, Sundays and vacation stay blocked.
 2. **Canvas (phase 3):** update `apps/prototype/src/canvas/graph.ts` to match [docs/workflow.md](docs/workflow.md): the gap decision, margin, request and re-check states. Coordinate with the uncommitted canvas edits on `codex/canvas-light-themes`.
 3. **Alternatives before the main design hardens:** the workspace with a side panel is the lead direction, not final. One alternative is a guided incident worklist that starts from the suggested next action; sketch both against the same February scenario.
 4. **Prototype (phase 4):** the three moments in [docs/journey.md](docs/journey.md). Port only the engine functions the scenario needs; the draft is a rewrite, not a restore (see Deferred).
