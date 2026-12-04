@@ -19,13 +19,14 @@ Each phase maps to a deliverable in [docs/brief.md](docs/brief.md).
 ## Next up
 
 1. **Navigation, decided:** a workspace with the roster always visible, incidents handled in a side panel beside it, and a slim left rail for Roster, Staff and Incidents. Keep the supervisor in the month while they re-plan. Full CRM-style pages, one per object, become one of the two alternative directions.
-2. **Research (phase 3), one track at a time:** the rules are done in [docs/rules.md](docs/rules.md). Next, the incident taxonomy (types, frequency, notice, how supervisors react), then a competitor scan, then cover ranking, then the supervisor journey. Each feeds the workflow.
+2. **Research (phase 3), one track at a time:** the rules are done in [docs/rules.md](docs/rules.md) and the incident taxonomy in [docs/incidents.md](docs/incidents.md). Next, a competitor scan, then cover ranking, then the supervisor journey. Each feeds the workflow.
 3. **Workflow (phase 3):** write `docs/workflow.md` and update the canvas nodes in `apps/prototype/src/canvas/graph.ts` to match.
 
 ## Last done
 
 Newest first. One line per merged PR or decision, with a link.
 
+- **2026-12-04** · Incident taxonomy in [docs/incidents.md](docs/incidents.md): 15 incident types sorted by effect on the plan (loss, demand, mix, change) and by notice (in shift, same day, short, planned), with frequencies, today's handling and the rules each triggers. Priority comes from the gap and the clock, not the type. PR link to add on merge.
 - **2026-12-04** · Rules of the game in [docs/rules.md](docs/rules.md): every scheduling rule in five enforcement tiers (law, agreement, policy, fairness, preferences), each with an ID, source and verified or assumed status. Checked against the BOE and the agreement text. Fixed CONTEXT.md and assumptions: Sundays are an agreement right, birth leave is 19 weeks, vacation is 30 or 34 days. Sick leave rules gathered in one place. In [Bloc PR 3](https://github.com/ayokaayo/bloc/pull/3).
 - **2026-12-04** · Nurses page, canvas home, theme switch and ward data, merged in [Bloc PR 1](https://github.com/ayokaayo/bloc/pull/1) and live:
   - The canvas at `/` is driven by one config, `graph.ts`. `/index` lists the same nodes for phones.
@@ -41,6 +42,7 @@ Newest first. One line per merged PR or decision, with a link.
 - Will the XIII Catalan private health agreement change annual hours or vacation for 2027? The 2025 figures are verified and assumed to carry over; see [docs/rules.md](docs/rules.md).
 - Does the hospital set its own minimums, cover order and agency approval? All tier 3 rules in [docs/rules.md](docs/rules.md) are assumed.
 - How does a supervisor decide between asking a ward nurse for an extra shift, borrowing from the float pool and booking an agency? This decides the cover ranking.
+- Who handles incidents at night and at weekends: the ward supervisor or a hospital duty supervisor? See [docs/incidents.md](docs/incidents.md).
 - What does "impact on the monthly plan" mean to a supervisor: gaps, hours, fairness, cost, or something else?
 
 ## Deferred
