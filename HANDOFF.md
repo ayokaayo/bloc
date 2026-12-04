@@ -29,7 +29,7 @@ Use `pnpm test:routes` against Wrangler or a deployment when checking navigation
 
 Newest first. One line per merged PR or decision, with a link.
 
-- **2026-12-04** · Fixed the production overview link: Cloudflare’s default HTML handling redirected `/index` to `/` before the app router ran. Disabled HTML canonicalisation while keeping the SPA fallback. Added `pnpm test:routes [base URL]` for Wrangler or deployment smoke checks; reproduced the 307 before the fix and verified direct routes return app HTML afterwards.
+- **2026-12-04** · Fixed the production overview link: Cloudflare’s default HTML handling redirected `/index` to `/` before the app router ran. Disabled HTML canonicalisation while keeping the SPA fallback. Added `pnpm test:routes [base URL]` for Wrangler or deployment smoke checks; reproduced the 307 before the fix and verified direct routes return app HTML afterwards. In [Bloc PR 13](https://github.com/ayokaayo/bloc/pull/13).
 
 - **2026-12-04** · Owner approved the UI release in [Bloc PR 12](https://github.com/ayokaayo/bloc/pull/12): light canvas, four themes, fixed cards and clear routes, project overview, document readers and illustrated Staff Sheet. DNA dependency merged in [DNA PR 40](https://github.com/ayokaayo/dna/pull/40); source links now target main. Preserved the newer research notes from main. Final typecheck, 10 domain tests and production build pass; existing bundle-size warning remains. Added the required empty `previews` configuration after Cloudflare built successfully but rejected its preview deploy command.
 
