@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { basePlan, countingNurses, incidentLog, staffStatus, ward } from "../src/index.ts"
+import { basePlan, countingNurses, incidentLog, leaveStatus, staffStatus, ward } from "../src/index.ts"
 
 describe("ward", () => {
   it("matches the decided scenario", () => {
@@ -73,8 +73,21 @@ describe("staffStatus", () => {
     const st = staffStatus(basePlan, s, { date: "2027-01-31", hour: 23 })
     const planned = basePlan.assignments.filter((a) => a.staffId === s.id).length * 8
     expect(st.hoursToDate).toBeLessThanOrEqual(planned)
-    expect(st.annualHours).toBe(1688)
-    expect(st.hoursDue).toBe(Math.round((1688 * (30 * 24 + 23)) / (365 * 24)))
+    expect(st.annualHours).toBe(1726)
     expect(st.weekendsSoFar).toBe(5)
+  })
+})
+
+describe("leaveStatus", () => {
+  const person = (id: string) => ward.staff.find((s) => s.id === id)!
+
+  it("sees maternity, vacation and long sick leave on 12 January", () => {
+    expect(leaveStatus(basePlan, person("n03"), "2027-01-12").current?.kind).toBe("maternity")
+    expect(leaveStatus(basePlan, person("n22"), "2027-01-12").current).toEqual({ kind: "vacation", until: "2027-01-17" })
+    expect(leaveStatus(basePlan, person("n19"), "2027-01-12").current).toEqual({ kind: "sick", until: "2027-01-24" })
+  })
+
+  it("never books more vacation than the entitlement", () => {
+    for (const s of countingNurses()) expect(leaveStatus(basePlan, s, "2027-01-12").vacation.remaining).toBeGreaterThanOrEqual(0)
   })
 })

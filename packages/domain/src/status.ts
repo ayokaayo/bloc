@@ -20,11 +20,11 @@ export type RestStatus =
 
 export interface StaffStatus {
   rest: RestStatus
-  /** Hours worked this year up to the moment. The plan starts on 1 January, so this is this month's. */
+  /** Hours worked this month up to the moment. The plan is January, so this is also the year's. */
   hoursToDate: number
   /** The contract's annual hours, where tracked. */
   annualHours?: number
-  /** The share of annual hours due by the moment, at an even pace. */
+  /** Hours expected by the moment this month: the monthly share of annual hours, paced evenly, less days on leave. */
   hoursDue?: number
   /** Shifts added as cover this month. */
   extraShifts: number
@@ -60,6 +60,8 @@ export function staffStatus(plan: Plan, person: StaffMember, at: Moment): StaffS
         : { state: "available", ...(next ? { next: { date: next.a.date, shift: next.a.shift } } : {}) }
 
   const annualHours = CONTRACTS[person.contract].annualHours
+  // Leave of any kind (vacation, maternity, sickness) does not count against the hours expected.
+  const leaveHours = plan.absences.filter((x) => x.staffId === person.id && plan.days.indexOf(x.date) * 24 < now).length * 24
   const allWeekends = weekendsOf(plan.days)
   const weekends = allWeekends.filter(([sat]) => sat * 24 < now)
   const worked = new Set(mine.filter((m) => m.start < now && isWeekend(m.a.date)).map((m) => m.a.date))
@@ -67,7 +69,7 @@ export function staffStatus(plan: Plan, person: StaffMember, at: Moment): StaffS
   return {
     rest,
     hoursToDate: mine.reduce((h, m) => h + Math.max(0, Math.min(m.end, now) - m.start), 0),
-    ...(annualHours ? { annualHours, hoursDue: Math.round((annualHours * now) / (365 * 24)) } : {}),
+    ...(annualHours ? { annualHours, hoursDue: Math.round(((annualHours / 12) * Math.max(0, now - leaveHours)) / (plan.days.length * 24)) } : {}),
     extraShifts: mine.filter((m) => m.a.source === "cover").length,
     weekendsWorked: weekends.filter(([sat, sun]) => worked.has(plan.days[sat] ?? "") || worked.has(plan.days[sun] ?? "")).length,
     weekendsSoFar: weekends.length,

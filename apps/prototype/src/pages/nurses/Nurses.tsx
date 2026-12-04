@@ -2,7 +2,9 @@ import {
   basePlan,
   CONTRACTS,
   LANGUAGES,
+  leaveStatus,
   staffStatus,
+  type LeaveStatus,
   ward,
   weekday,
   type Moment,
@@ -24,11 +26,11 @@ const when = (m: Moment) => `${DAY[weekday(m.date)]} ${Number(m.date.slice(8))},
  * To add one: a column here and its cell in cellsOf. DNA's Table holds 8 at most.
  */
 const COLUMNS = [
-  { id: "nurse", header: "Nurse", icon: "user", kind: "person", isRowHeader: true, allowsSorting: true, width: "fill" },
+  { id: "nurse", header: "Nurse", icon: "user", kind: "person", isRowHeader: true, allowsSorting: true },
   { id: "role", header: "Role", icon: "graduation-cap", kind: "badge" },
   { id: "availability", header: "Availability", icon: "sun", kind: "badge" },
   { id: "rest", header: "Rest", icon: "hourglass", kind: "badge" },
-  { id: "hours", header: "Annual hours", icon: "clock", kind: "badge", isSecondary: true },
+  { id: "hours", header: "Hours (Jan)", icon: "clock", kind: "badge", isSecondary: true },
   { id: "extra", header: "Extra shifts", icon: "plus", kind: "badge", isSecondary: true },
   { id: "weekends", header: "Weekends (Jan)", icon: "calendar", isSecondary: true },
 ] satisfies Columns
@@ -49,7 +51,18 @@ function role(s: StaffMember): Cell {
  * Which shifts someone can take, in one badge: the pattern's icon and word, then the one constraint that
  * narrows it. Warning tone marks a hard limit on cover; a new graduate's limit is in their role.
  */
-function availability(s: StaffMember): Cell {
+const LEAVE = {
+  sick: { word: "sick", icon: "alert-circle" },
+  maternity: { word: "maternity", icon: "baby" },
+  vacation: { word: "vacation", icon: "map-pin" },
+} as const
+const dayMonth = (d: string) => `${Number(d.slice(8))} ${["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][Number(d.slice(5, 7)) - 1]}`
+
+function availability(s: StaffMember, leave?: LeaveStatus): Cell {
+  if (leave?.current) {
+    const l = LEAVE[leave.current.kind]
+    return { label: `On leave, ${l.word} to ${dayMonth(leave.current.until)}`, icon: l.icon, tone: "warning" }
+  }
   const p = CONTRACTS[s.contract].pattern
   const nights = p.length === 1 && p[0] === "N"
   const base = nights ? "Nights" : p.includes("N") ? "Any shift" : "Days"
@@ -62,7 +75,7 @@ function availability(s: StaffMember): Cell {
 function rest(s: StaffMember, st: StaffStatus, date: string): Cell {
   const r = st.rest
   if (r.state !== "on-shift" && (ward.floatUnavailable[s.id] ?? []).includes(date)) return { label: "In another ward" }
-  if (r.state === "absent") return { label: "Absent", tone: "danger" }
+  if (r.state === "absent") return "—"
   if (r.state === "on-shift") return { label: `On shift ${r.shift}`, tone: "accent" }
   if (r.state === "resting") return { label: `Resting until ${when(r.until)}`, tone: "warning" }
   return { label: r.next ? `Free, next ${DAY[weekday(r.next.date)]} ${Number(r.next.date.slice(8))} ${r.next.shift}` : "Free", tone: "success" }
@@ -87,18 +100,18 @@ function weekends(st: StaffStatus): string {
   return `${past}${past && coming ? "│" : ""}${coming}  ${working} of ${st.weekends.length}`
 }
 
-function cellsOf(s: StaffMember, st: StaffStatus, date: string): Record<string, Cell> {
+function cellsOf(s: StaffMember, st: StaffStatus, date: string, leave: LeaveStatus): Record<string, Cell> {
   const cells: Record<string, Cell> = {
     nurse: { kind: "person", label: s.name, description: subtitle(s) },
     role: role(s),
-    availability: availability(s),
+    availability: availability(s, leave),
     rest: rest(s, st, date),
     extra: extra(st),
   }
   // The weekend rotation is the ward's: it means nothing for pool nurses or students.
   if (s.role === "nurse") cells.weekends = weekends(st)
   if (st.annualHours !== undefined && st.hoursDue !== undefined)
-    cells.hours = { label: `${st.hoursToDate} of ${st.hoursDue} h`, tone: st.hoursToDate > st.hoursDue + 8 ? "warning" : "neutral" }
+    cells.hours = { label: `${st.hoursToDate} of ${st.hoursDue} h`, tone: st.hoursToDate > st.hoursDue + 8 && !leave.current ? "warning" : "neutral" }
   return cells
 }
 
@@ -119,7 +132,7 @@ export function Nurses() {
   const everyone = useMemo(() => [...ward.staff, ...ward.floatPool], [])
   const people = useMemo(() => everyone.filter((s) => group === "all" || (group === "pool") === (s.role === "float")), [everyone, group])
   const rows = useMemo(
-    () => people.map((s) => ({ id: s.id, cells: cellsOf(s, staffStatus(basePlan, s, { date, hour }), date) })),
+    () => people.map((s) => ({ id: s.id, cells: cellsOf(s, staffStatus(basePlan, s, { date, hour }), date, leaveStatus(basePlan, s, date)) })),
     [people, date, hour],
   )
   const selected = everyone.find((s) => s.id === open)
@@ -136,7 +149,7 @@ export function Nurses() {
         <Link label="Back to the canvas" href="/" />
       </Stack>
       <Tabs label="Show" tabs={GROUPS} defaultValue={group} onChange={(id) => setGroup(id as Group)} />
-      <Table label="Nurses" columns={COLUMNS} rows={rows} density="compact" defaultSort={{ column: "nurse" }} onRowAction={setOpen} />
+      <Table label="Nurses" columns={COLUMNS} rows={rows} density="regular" defaultSort={{ column: "nurse" }} onRowAction={setOpen} />
       {selected && <Details person={selected} at={{ date, hour }} onClose={() => setOpen(null)} />}
     </Stack>
   )
@@ -150,7 +163,8 @@ const textOf = (c: Cell | undefined): string => (c === undefined ? "" : typeof c
  */
 function Details({ person, at, onClose }: { person: StaffMember; at: Moment; onClose: () => void }) {
   const st = staffStatus(basePlan, person, at)
-  const cells = cellsOf(person, st, at.date)
+  const leave = leaveStatus(basePlan, person, at.date)
+  const cells = cellsOf(person, st, at.date, leave)
   const isNurse = person.role === "nurse"
   const nights = CONTRACTS[person.contract].pattern.join("") === "N"
   return (
@@ -158,12 +172,13 @@ function Details({ person, at, onClose }: { person: StaffMember; at: Moment; onC
       <Stack gap="lg">
         <Section title={`Now: ${when(at)}`} level={3}>
           <List label="Now" boxed={false}>
-            <ListItem icon="hourglass" title={textOf(cells.rest)} description="Rest: 12 h must pass between two shifts." />
+            {leave.current && <ListItem icon={LEAVE[leave.current.kind].icon} title={textOf(cells.availability)} description="Leave: away from the ward, so not available for cover." />}
+            {!leave.current && <ListItem icon="hourglass" title={textOf(cells.rest)} description="Rest: 12 h must pass between two shifts." />}
             {st.hoursDue !== undefined && (
               <ListItem
                 icon="clock"
                 title={`${st.hoursToDate} of ${st.hoursDue} h`}
-                description={`Annual hours: worked so far vs an even share of ${st.annualHours?.toLocaleString("en")} h a year.`}
+                description="Hours (Jan): worked so far this month vs expected by now, less leave."
               />
             )}
             <ListItem
@@ -180,10 +195,33 @@ function Details({ person, at, onClose }: { person: StaffMember; at: Moment; onC
             )}
           </List>
         </Section>
+        {isNurse && (
+          <Section title="2027" level={3}>
+            <List label="2027" boxed={false}>
+              {st.annualHours !== undefined && (
+                <ListItem
+                  icon="clock"
+                  title={`${st.hoursToDate} of ${st.annualHours.toLocaleString("en")} h, ${(st.annualHours - st.hoursToDate).toLocaleString("en")} h to go`}
+                  description="Annual hours: the year's contract hours, set by the collective agreement."
+                />
+              )}
+              <ListItem
+                icon="map-pin"
+                title={`${leave.vacation.remaining} of ${leave.vacation.entitlement} vacation days left to book`}
+                description={`Vacation: ${leave.vacation.taken} taken, ${leave.vacation.booked} booked ahead.`}
+              />
+              <ListItem
+                icon="alert-circle"
+                title={leave.sickDays === 0 ? "No sick days this year" : `${leave.sickDays} sick day${leave.sickDays === 1 ? "" : "s"} this year`}
+                description="Sick leave: days off sick so far in 2027."
+              />
+            </List>
+          </Section>
+        )}
         <Section title="Role and availability" level={3}>
           <List label="Role and availability" boxed={false}>
             <ListItem icon="graduation-cap" title={textOf(cells.role)} description="Role: who counts, and who needs a senior on shift." />
-            <ListItem icon={nights ? "moon" : "sun"} title={textOf(cells.availability)} description="Availability: shifts they can cover, and hard limits." />
+            <ListItem icon={nights ? "moon" : "sun"} title={textOf(availability(person))} description="Availability: shifts they can cover, and hard limits." />
             <ListItem
               icon="home"
               title={person.role === "float" ? `${person.profile.specialty} unit, through the float pool` : ward.name}

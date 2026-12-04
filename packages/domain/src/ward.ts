@@ -87,7 +87,7 @@ export const ward: Ward = {
   floatPool: float.map(person("float", "float")),
   floatUnavailable,
   minimums: { M: 5, T: 4, N: 3 },
-  targets: { M: 6, T: 5, N: 3 },
+  targets: { M: 6, T: 5, N: 4 },
 }
 
 /** An agency nurse, made on demand: the agency always has someone, at a cost. */

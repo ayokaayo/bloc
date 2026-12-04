@@ -79,7 +79,7 @@ export interface Assignment {
   source: "plan" | "cover"
 }
 
-export type AbsenceReason = "sick-leave" | "absence" | "training" | "annual-leave"
+export type AbsenceReason = "sick-leave" | "absence" | "training" | "annual-leave" | "maternity"
 
 export interface Absence {
   staffId: string
