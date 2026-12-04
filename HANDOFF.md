@@ -9,7 +9,7 @@ Each phase maps to a deliverable in [docs/brief.md](docs/brief.md).
 | # | Phase | Deliverable | Status |
 | --- | --- | --- | --- |
 | 1 | Context: brief, domain, scenario | [CONTEXT.md](CONTEXT.md), [docs/brief.md](docs/brief.md) | Done |
-| 2 | Tooling: repo, deploy, DNA components, canvas, mock ward | This repo, [bloc.miguelangelo.tech](https://bloc.miguelangelo.tech) | Done; project overview, canvas, references and Staff Sheet ready for review |
+| 2 | Tooling: repo, deploy, DNA components, canvas, mock ward | This repo, [bloc.miguelangelo.tech](https://bloc.miguelangelo.tech) | Done; UI release approved in PR 12 |
 | 3 | Research and flow design: the rules of the game, how supervisors handle incidents today, then the re-planning flow with its branches and states | [docs/rules.md](docs/rules.md), [docs/workflow.md](docs/workflow.md), the canvas | In progress |
 | 4 | Prototype of three key moments: report an incident, choose cover, review and apply | `apps/prototype/src/screens` | To do |
 | 5 | Two alternative directions, low fidelity | [docs/alternatives.md](docs/alternatives.md) | To do |
@@ -28,6 +28,8 @@ Review `/index`, now a compact project overview with two destinations (Staff She
 ## Last done
 
 Newest first. One line per merged PR or decision, with a link.
+
+- **2026-12-04** · Owner approved the UI release in [Bloc PR 12](https://github.com/ayokaayo/bloc/pull/12): light canvas, four themes, fixed cards and clear routes, project overview, document readers and illustrated Staff Sheet. DNA dependency merged in [DNA PR 40](https://github.com/ayokaayo/dna/pull/40); source links now target main. Preserved the newer research notes from main. Final typecheck, 10 domain tests and production build pass; existing bundle-size warning remains.
 
 - **2026-12-04** · Separated the ward and external-cover routes into distinct lanes and preview entry points, labelled external cover, and hid editing handles so arrowheads stay visible. Reviewed all 11 flow descriptions; every decision now explains both Yes and No. Browser-checked the whole diagram and close-up routing; typecheck and production build pass. Not released.
 
