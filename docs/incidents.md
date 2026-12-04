@@ -28,12 +28,12 @@ Priority comes from the gap and the clock, not from the incident's type. A sick 
 
 | Priority | When | Example |
 | --- | --- | --- |
-| **P1 · Critical** | A shift is below its minimum (H-MIN-STAFF), or breaks a tier 1 or H-SENIOR-NEWGRAD rule, within 12 h | Tonight's night shift drops to 2 nurses |
-| **P2 · Urgent** | Below minimum within 72 h, or below target (H-TARGET-STAFF) within 12 h | Saturday morning drops to 4 |
-| **P3 · Planned** | Below minimum after 72 h, or below target after 12 h | A long sick leave leaves gaps in week 4 |
-| **P4 · Info** | No gap: the margin absorbs it, or it is a swap or a surplus | A sick nurse on a morning staffed at 6 |
+| **P1 · Now** | Below its minimum (H-MIN-STAFF) or a new graduate without a senior (H-SENIOR-NEWGRAD), starting within 12 h | Tonight's night shift drops to 2 nurses |
+| **P2 · Today** | The same within 72 h, or the spare nurse lost (below target, H-TARGET-STAFF) within 12 h | This afternoon drops from 5 to 4 |
+| **P3 · This week** | Below minimum later than 72 h, or the spare lost within 72 h | A long sick leave leaves gaps next week |
+| **P4 · Monitor** | The spare lost later than 72 h, or no gap at all | A sick nurse on a morning staffed above target |
 
-Because the base plan staffs one above the minimum (H-TARGET-STAFF), most single losses land in P3 or P4 at first and only become P1 or P2 when a second loss hits the same shift.
+The full rule, with the three kinds of gap (deficit, mix, margin), is in [model.md](model.md) and in code in `packages/domain/src/gaps.ts`. Because the plan staffs one above the minimum where it can, most single losses are margin gaps at first and only become deficits when a second loss hits the same shift.
 
 ## Incident types
 

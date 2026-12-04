@@ -14,6 +14,8 @@ This is the input for the incident taxonomy, the cover ranking and the rules eng
 | **4 · Fairness** | Equity between nurses | Could | Ranks options. Never blocks. | Not needed. |
 | **5 · Preferences** | What each nurse asked for | Nice to have | Ranks options, below fairness. | Not needed. |
 
+The tier says where a rule comes from and how strong it usually is. What Bloc actually does with each rule (block it, ask the nurse, ask for a reason or an approval, or rank by it) is set per rule in [model.md](model.md), section 3: a source does not decide it, because a nurse cannot sign away a legal or agreement right just by saying yes (ET art. 3.5).
+
 When two rules collide, the higher tier wins. Inside a tier, the rule that protects the nurse more wins: the agreement can improve on the law but never go below it ([ET art. 3](https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430#a3)).
 
 **Status:** *Verified* means checked against the official text linked. *Assumed* means a reasonable guess for the prototype, to confirm with stakeholders.

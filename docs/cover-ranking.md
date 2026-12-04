@@ -12,7 +12,7 @@ Ranking alone is not enough. Under 5 days' notice nobody can be ordered in (L-NO
 
 ## 1 · Candidate sources
 
-Options are generated from five sources, in the order H-COVER-ORDER sets. The order is a cost and disruption band: an option from a lower band only outranks one from a higher band if the higher one is blocked or breaks a rule.
+Options are generated from five sources, in the order H-COVER-ORDER sets. The bands are a cost order, not a hard rule: an outside option comes first when every ward option does more damage to the rest of the month ([model.md](model.md), section 4).
 
 | Band | Source | What happens | Typical cost |
 | --- | --- | --- | --- |
@@ -22,49 +22,23 @@ Options are generated from five sources, in the order H-COVER-ORDER sets. The or
 | **D · External** | An agency nurse or an external pool. A hand-off: Bloc posts the need and tracks the answer. Needs approval (H-AGENCY-APPROVAL). | Fast, dearest, cannot supervise a new graduate. | €€€ |
 | **E · Leave it** | Run the shift as it is: below target is fine; below minimum needs a reason and notifies management (H-MIN-STAFF). | Always shown, last, so leaving the gap is a decision, not an accident. | Risk, not money |
 
-## 2 · Filters
+## 2 · Filters and 3 · Order
 
-Every candidate is placed into the plan and the whole month is re-checked. The result sorts it into one of three groups.
-
-| Group | When | What the supervisor sees |
-| --- | --- | --- |
-| **Blocked** | Breaks any tier 1 rule | Hidden, with a count ("6 nurses can't: rest or leave"). |
-| **Needs consent** | Breaks a tier 2 rule, or the shift is inside the 5-day notice window | Shown, marked "asks [name] to agree", with the compensation owed. |
-| **Needs a reason** | Breaks a tier 3 rule | Shown, marked with the rule; the supervisor gives a reason to send it. |
-
-The checks that matter most for cover:
+Replaced by [model.md](model.md): what each rule does to an option (blocked, ask the nurse, supervisor's reason, management approval, rank) is in section 3, and the order options are compared in, without weights, is in section 4. The checks that catch most options:
 
 | Check | Rule IDs | Typical catch |
 | --- | --- | --- |
-| On leave or unavailable | L-UNAVAILABLE, L-SICK-CERT, L-LEAVE-PAID, C-LEAVE-CONFIRMED | Nurse on vacation or sick |
+| On leave or unavailable | L-UNAVAILABLE, L-LEAVE-PAID, C-LEAVE-CONFIRMED | Nurse on vacation or sick |
 | Rest before and after | L-REST-12H, L-WEEKLY-REST, H-NO-DOUBLE | An afternoon nurse asked for the next morning |
 | Night limits | L-NIGHT-NO-OT, L-NIGHT-8H, L-PREGNANCY | A night-only nurse asked for an extra night as overtime |
 | Hours | L-OT-80H, L-WEEK-48H, C-HOURS-YEAR, C-FLEX-BAG | Overtime cap reached |
-| Notice | L-NOTICE-5D | Any gap under 5 days away: consent needed |
-| Sundays | C-SUNDAYS | Covering a Sunday breaks 2 off in 4 |
-| Mix | H-SENIOR-NEWGRAD | Agency nurse on a shift with a new graduate and no other senior |
+| Notice | L-NOTICE-5D | Any gap under 5 days away: the nurse can say no |
+| Sundays | C-SUNDAYS | A third Sunday in four |
+| Pattern | H-PATTERN | A night-only nurse asked for a morning |
+| Mix | H-SENIOR-NEWGRAD | Agency nurse as the only senior beside a new graduate |
 | Streak | H-MAX-STREAK | A seventh day in a row |
 
-## 3 · Scoring
-
-Inside each band, options are scored on six factors, each from 0 to 1. The score is a weighted sum, but it is never shown as a number: the supervisor sees the reasons.
-
-| Factor | Weight | What raises it | Inputs and rules |
-| --- | --- | --- | --- |
-| **Likely yes** | 30 % | Opted in to the call list, behind on hours, not asked recently, the shift sits next to a day they already work, more notice | P-CALL-LIST, hours due, last ask, the nurse's past answers when there is data |
-| **Fairness** | 25 % | Fewest extra shifts, weekends, holidays and disruptions so far this year | F-EXTRA-SPREAD, F-WEEKENDS, F-HOLIDAYS, F-DISRUPTION, F-HOURS-BALANCE |
-| **Month impact** | 20 % | Adds no new warnings later in the month, spends no other shift's margin, keeps Sundays free | Diff of the month's checks before and after, C-SUNDAYS, H-TARGET-STAFF |
-| **Rest margin** | 10 % | More than the minimum rest either side, so a later change does not break it | Hours to the nearest L-REST-12H and L-WEEKLY-REST boundary |
-| **Continuity** | 10 % | Knows the ward and its patients; the same nurse can cover the next days of the same absence | Ward nurse or float who worked here recently; consecutive gaps from one incident |
-| **Preference** | 5 % | Prefers this shift type, did not ask for this day off | P-SHIFT, P-DAYS-OFF |
-
-**Cost** sets the band and, inside band B, puts hours still due ahead of flexibility hours, ahead of overtime.
-
 **Never used:** sick leave history (F-NO-SICK-PENALTY), pregnancy, age, gender, or any attendance score.
-
-**Ties** break in this order: fewer warnings, lower cost, further behind on hours, asked least recently. For a shift change two nurses both asked for, seniority decides (C-SHIFT-SENIORITY).
-
-**Priority changes the weights.** For a P1 gap (under 12 h), likely yes rises to 50 % and fairness drops to 15 %: speed matters most, and the fairness debt is recorded to be paid back later. For P3, fairness rises to 35 %.
 
 ## 4 · Explaining each option
 
@@ -89,7 +63,7 @@ Blocked nurses are summarised, not listed: "8 can't: 5 on leave, 2 resting after
 
 Once the supervisor picks an option, Bloc asks the nurse and tracks the answer.
 
-**States:** Draft, Sent, Waiting, then Accepted, Declined or Timed out. An acceptance is re-checked against the plan as it stands at that moment, then applied. A decline or timeout moves to the next option.
+**States:** Draft, Sent, then Accepted, Declined, Expired or Withdrawn; an acceptance is re-checked against the plan as it stands, then applied and notified. The gap closes only when the change is applied. Deadlines, two yeses at once and late answers are in [model.md](model.md), section 6.
 
 **How many to ask at once** depends on priority:
 
@@ -114,18 +88,9 @@ Once the supervisor picks an option, Bloc asks the nurse and tracks the answer.
 
 A sick leave of weeks makes many gaps from one incident. Bloc ranks the first gap as usual, then offers to extend the chosen cover to the next days if the same nurse stays valid (continuity), and marks shifts past the estimated end as at risk (H-SICK-HORIZON). Each extension is its own request: one yes does not commit a nurse to a week.
 
-## Planned: the recommendation and its prognosis
+## The suggestion and its effect on the month
 
-A parked idea, not yet designed in detail. The top-ranked option is shown as **Recommended**, with a **Prognosis** panel beside it. Other names considered: Triage pick, Rx, Best fit.
-
-- **Not a guess.** It is the first option from the ranking above, with the month impact factor promoted to the headline. No model predicts anything; the same inputs always give the same pick.
-- **Lead with what it prevents later.** For example (names from the mock ward, facts illustrative): "Choosing Jordi keeps Pau under the hours cap on the 28th, protects Ainhoa's Sunday off and keeps a spare nurse on nights next week."
-- **Show what the runner-up would cost.** "Neus would reach 7 days in a row."
-- **A few high-level figures**, such as shifts with no spare left, Sundays at risk and overtime hours this month, before and after the choice.
-- **Outside cover can be the pick.** When every internal option damages the month, the float pool or an external pool is recommended, with the reason shown.
-- **Worded as "if nothing else changes"**, never as a probability.
-
-The goal is to cover today while protecting the rest of the month, so each decision makes the next one easier. It is the "Create" column of the ERRC grid in [competitors.md](competitors.md) and belongs to the "choose cover" moment in [journey.md](journey.md).
+The parked "recommended pick with a prognosis" idea is now part of the model: the first option is shown as **Suggested to ask first**, with an **Effect on the rest of the month** panel that compares the plan's figures with and without it, and with the next option. See [model.md](model.md), section 5, for what it shows and what it never claims.
 
 ## What the parked engine draft can reuse
 

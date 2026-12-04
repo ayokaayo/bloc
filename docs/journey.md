@@ -45,17 +45,17 @@ Who handles incidents on the ward, and what their day looks like when one hits. 
 
 These are the branches the workflow diagram must show:
 
-1. **Is there a gap?** If the margin absorbs the loss, log it and show the shift as having no margin left (P4). Otherwise continue.
+1. **Is there a gap?** At or above target: no gap, log it. Below target but not the minimum: a margin gap, which the supervisor restores or monitors. Below the minimum, or a new graduate without a senior: cover is needed. See [model.md](model.md), section 1.
 2. **How urgent?** Priority from the gap and the clock (P1 to P4) sets the request mode and timeout.
 3. **Which option?** The supervisor picks from the ranked list, or leaves the gap.
 4. **Wait or move on?** On a decline or timeout, take the next option, or escalate.
-5. **Accept the warnings?** A tier 2 break needs the nurse's consent; a tier 3 break needs the supervisor's reason. Tier 1 is never offered.
+5. **Accept the warnings?** Each rule has its own enforcement ([model.md](model.md), section 3): blocked options are never offered; some need the nurse's yes, some the supervisor's reason, some management's approval.
 6. **Escalate or leave the gap?** When options run out: the duty supervisor, an external pool, or a gap left with a logged reason.
 7. **Is the end date certain?** If not, shifts past the estimate are marked at risk and revisited when the leave is confirmed or ends.
 
 ## System states
 
-`Plan published` → `Incident reported` → `Impact assessed` → either `No gap (margin used)` or `Options ranked` → `Request pending` → `Accepted`, `Declined` or `Timed out` → `Re-checked` → `Applied` (with consent or a reason where needed) → `Resolved`, or `At risk` while an end date is uncertain. Off the main path: `Escalated` and `Gap accepted`.
+`Plan published` → `Incident reported` → `Impact assessed` → either `No gap`, `Margin monitored` or `Options ranked` → `Request sent` → `Accepted`, `Declined`, `Expired` or `Withdrawn` → `Re-checked` → `Applied` (with the nurse's yes, a reason or an approval where needed) → `Notified` → `Resolved`, or `At risk` while an end date is uncertain. Off the main path: `Escalated` and `Gap left with a reason`, both with an owner and a time to look again. Full table in [model.md](model.md), section 6.
 
 ## The three moments to prototype
 

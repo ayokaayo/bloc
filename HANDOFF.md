@@ -18,15 +18,16 @@ Each phase maps to a deliverable in [docs/brief.md](docs/brief.md).
 
 ## Next up
 
-1. **Decide the model:** what counts as a gap (minimum or target), one urgency rule used by the canvas, taxonomy and journey, a rule matrix that separates where a rule comes from and how it is enforced, and cover ranking as a fixed order instead of weights. Resolve the conflicts the review found in the recommended pick and its prognosis (see Parked ideas).
-2. **Workflow (phase 3):** write `docs/workflow.md` from the decided model and [docs/journey.md](docs/journey.md), and update `apps/prototype/src/canvas/graph.ts` to match.
-3. **Alternatives before the main design hardens:** the workspace with a side panel is the lead direction, not final. Sketch two alternatives that differ in how much the tool decides, against the same scenario.
+1. **Confirm the model** in [docs/model.md](docs/model.md): margin gaps optional to restore, Sundays and vacation blocked until the hospital says nurses can waive them, and the names of the suggestion and its panel.
+2. **Workflow (phase 3):** write `docs/workflow.md` from [docs/model.md](docs/model.md) and [docs/journey.md](docs/journey.md), and update `apps/prototype/src/canvas/graph.ts` to match. The canvas still says "Any shift below minimum?"; coordinate with the uncommitted canvas edits on `codex/canvas-light-themes`.
+3. **Alternatives before the main design hardens:** the workspace with a side panel is the lead direction, not final. One alternative is a guided incident worklist that starts from the suggested next action; sketch both against the same February scenario.
 4. **Prototype (phase 4):** the three moments in [docs/journey.md](docs/journey.md). Port only the engine functions the scenario needs; the draft is a rewrite, not a restore (see Deferred).
 
 ## Last done
 
 Newest first. One line per merged PR or decision, with a link.
 
+- **2026-12-04** · Re-planning model proposed in [docs/model.md](docs/model.md): three kinds of gap (deficit, mix, margin) measured against the published plan, urgency from the gap and the clock, enforcement set per rule instead of per tier, cover compared in a fixed order instead of weights, the suggestion and its effect on the month, and a request lifecycle in which the gap closes only when a change is applied. Gaps and urgency are code (`gaps.ts`) with tests. Incidents, journey, cover ranking and rules now point to it. In [Bloc PR 11](https://github.com/ayokaayo/bloc/pull/11).
 - **2026-12-04** · Schedule rebuilt for February 2027, with January 2027 as worked history (14 incidents, cover spread across volunteers and the float pool). Built by `packages/domain/scripts/generate.ts`; a whole-plan check (`check.ts`) finds no rule broken across both months, and the tests prove each check catches its rule. Added the plan's headline figures (`figures.ts`) for before-and-after comparisons, a frozen published plan, year-to-date hours, and hours paced per day of the year. The three pregnant nurses carry a mornings-only restriction instead of a pregnancy flag; incident notes and the sick-day count are gone. Tight spots: 5 shifts at their minimum, all on Sundays, one of them the night of 21 February while Biel is on vacation. In [Bloc PR 10](https://github.com/ayokaayo/bloc/pull/10).
 - **2026-12-04** · Adversarial review of the research by two independent reviewers, then reconciled. Fixed in this PR: birth leave is 20 weeks and bereavement 10 working days (RDL 42/2026, checked in the BOE), night-worker overtime exceptions (RD 1561/1995 art. 32), two wrong BOE links, overstated rules (daily maximum, vacation uplift, sick pay, holiday rate, sick certificates, notice), the absence figures (7.6 % and 5.95 %), the employer row no longer scored, and two name clashes (Carmen is now Neus, Xavier is now Biel). Decided: schedule moves to February 2027, data breaks get repaired. In [Bloc PR 9](https://github.com/ayokaayo/bloc/pull/9).
 - **2026-12-04** · Engine draft pushed to GitHub as `claude/domain-engine-draft`, unmerged, so work can continue from any machine. Pausing for an adversarial review of the research before the workflow diagram.
@@ -56,7 +57,7 @@ Newest first. One line per merged PR or decision, with a link.
 
 ## Parked ideas
 
-- **Recommended pick with a prognosis** (owner's idea): the top-ranked cover option shown as Recommended, with a panel that leads with what the choice prevents later in the month, what the runner-up would cost, and a few before-and-after figures. Deterministic, worded "if nothing else changes", never a probability. Outside cover can be the pick when every internal option damages the month. For the "choose cover" moment. See [docs/cover-ranking.md](docs/cover-ranking.md).
+- None. The recommended pick with a prognosis became the suggestion and its effect on the month, in [docs/model.md](docs/model.md), section 5.
 
 ## Deferred
 
