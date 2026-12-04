@@ -32,6 +32,8 @@ export type LanguageCode = "ca" | "es" | "eu" | "en" | "tl" | "fr" | "it" | "ro"
 
 /** Background facts about a person. */
 export interface StaffProfile {
+  /** The nurse's home specialty, such as Surgical or ICU. For the float pool, where they come from. */
+  specialty: string
   /** Years working as a nurse. */
   yearsExperience: number
   languages: LanguageCode[]

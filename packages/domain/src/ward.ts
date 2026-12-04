@@ -2,15 +2,18 @@ import type { ContractId, IsoDate, LanguageCode, Role, StaffFlags, StaffMember, 
 
 type Row = [id: string, name: string, years: number, languages: LanguageCode[], open: boolean, flags?: StaffFlags, daysOff?: IsoDate[]]
 
-const person = (role: Role, contract: ContractId) => ([id, name, yearsExperience, languages, openToExtraShifts, flags = {}, daysOff = []]: Row): StaffMember => ({
+const person = (role: Role, contract: ContractId, specialty = "Surgical") => ([id, name, yearsExperience, languages, openToExtraShifts, flags = {}, daysOff = []]: Row): StaffMember => ({
   id,
   name,
   role,
   contract,
   flags,
-  profile: { yearsExperience, languages },
+  profile: { specialty: specialties[id] ?? specialty, yearsExperience, languages },
   preferences: { daysOff, openToExtraShifts },
 })
+
+/** Float nurses come from other units; ward nurses are surgical. */
+const specialties: Record<string, string> = { f1: "ICU", f2: "Medical", f3: "Emergency", f4: "Cardiology", f5: "Medical", f6: "Oncology" }
 
 /** 20 full-time nurses on the rotating morning and afternoon pattern. The first 3 are pregnant. */
 const rotating: Row[] = [
@@ -89,7 +92,7 @@ export const ward: Ward = {
 
 /** An agency nurse, made on demand: the agency always has someone, at a cost. */
 export function agencyNurse(n: number): StaffMember {
-  return { id: `agency-${n}`, name: `Agency nurse ${n}`, role: "agency", contract: "agency", flags: {}, profile: { yearsExperience: 0, languages: [] }, preferences: { daysOff: [], openToExtraShifts: true } }
+  return { id: `agency-${n}`, name: `Agency nurse ${n}`, role: "agency", contract: "agency", flags: {}, profile: { specialty: "Agency", yearsExperience: 0, languages: [] }, preferences: { daysOff: [], openToExtraShifts: true } }
 }
 
 export const LANGUAGES: Record<LanguageCode, string> = {

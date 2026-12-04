@@ -9,7 +9,7 @@ import {
   type StaffMember,
   type StaffStatus,
 } from "@bloc/domain"
-import { DatePicker, Drawer, Link, List, ListItem, PageHeader, Select, Stack, Table, type TableProps } from "@dna/web"
+import { DatePicker, Drawer, Link, List, ListItem, PageHeader, Select, Stack, Table, Tabs, type TableProps } from "@dna/web"
 import { useMemo, useState } from "react"
 
 type Columns = TableProps["columns"]
@@ -26,29 +26,37 @@ const when = (m: Moment) => `${DAY[weekday(m.date)]} ${Number(m.date.slice(8))},
 const COLUMNS = [
   { id: "nurse", header: "Nurse", icon: "user", kind: "person", isRowHeader: true, allowsSorting: true, width: "fill" },
   { id: "role", header: "Role", icon: "graduation-cap", kind: "badge" },
-  { id: "pattern", header: "Shifts", icon: "sun", kind: "badge" },
-  { id: "restrictions", header: "Restrictions", icon: "shield", kind: "badge", isSecondary: true },
+  { id: "availability", header: "Availability", icon: "sun", kind: "badge" },
   { id: "rest", header: "Rest", icon: "hourglass", kind: "badge" },
   { id: "hours", header: "Annual hours", icon: "clock", kind: "badge", isSecondary: true },
   { id: "extra", header: "Extra shifts", icon: "plus", kind: "number", allowsSorting: true, isSecondary: true },
   { id: "weekends", header: "Weekends", icon: "calendar", isSecondary: true },
 ] satisfies Columns
 
-const homeUnit = (s: StaffMember) => (s.role === "float" ? "Float pool" : "This ward")
+/** The line under the name: ward staff by their specialty, pool nurses by theirs plus "Pool", so the two never blur. */
+const subtitle = (s: StaffMember) =>
+  s.role === "float" ? `${s.profile.specialty} Nurse • Pool` : s.role === "student" ? "Nursing Student" : `${s.profile.specialty} Nurse`
 
-/** The role badge carries the home unit as its icon: a house for this ward, people for the float pool. */
+/** Pool nurses' badge is accent-toned with the pool's globe, so they stand apart even in the All view. */
 function role(s: StaffMember): Cell {
-  if (s.role === "float") return { label: "Float pool", tone: "accent", icon: "users" }
-  if (s.role === "student") return { label: "Student", icon: "home" }
-  if (s.flags.newGrad) return { label: "New graduate", tone: "info", icon: "home" }
-  return { label: "Senior", icon: "home" }
+  if (s.role === "float") return { label: "Pool, senior", tone: "accent", icon: "globe" }
+  if (s.role === "student") return { label: "Student, not counted" }
+  if (s.flags.newGrad) return { label: "New graduate", tone: "info" }
+  return { label: "Senior" }
 }
 
-function pattern(s: StaffMember): Cell {
+/**
+ * Which shifts someone can take, in one badge: the pattern's icon and word, then the one constraint that
+ * narrows it. Warning tone marks a hard limit on cover; a new graduate's limit is in their role.
+ */
+function availability(s: StaffMember): Cell {
   const p = CONTRACTS[s.contract].pattern
-  if (p.length === 1 && p[0] === "N") return { label: "Nights", icon: "moon" }
-  if (p.includes("N")) return { label: "Any shift", icon: "clock" }
-  return { label: "Mornings, afternoons", icon: "sun" }
+  const nights = p.length === 1 && p[0] === "N"
+  const base = nights ? "Nights" : p.includes("N") ? "Any shift" : "Days"
+  const icon = nights ? "moon" : p.includes("N") ? "clock" : "sun"
+  if (s.flags.pregnant) return { label: `${base}, never nights`, icon: "baby", tone: "warning" }
+  if (s.flags.weekendVolunteer) return { label: `${base}, extra weekends`, icon: "heart" }
+  return { label: base, icon }
 }
 
 function rest(s: StaffMember, st: StaffStatus, date: string): Cell {
@@ -62,15 +70,14 @@ function rest(s: StaffMember, st: StaffStatus, date: string): Cell {
 
 function cellsOf(s: StaffMember, st: StaffStatus, date: string): Record<string, Cell> {
   const cells: Record<string, Cell> = {
-    nurse: { kind: "person", label: s.name, description: homeUnit(s) },
+    nurse: { kind: "person", label: s.name, description: subtitle(s) },
     role: role(s),
-    pattern: pattern(s),
+    availability: availability(s),
     rest: rest(s, st, date),
     extra: st.extraShifts,
-    weekends: `${st.weekendsWorked} of ${st.weekendsSoFar}`,
   }
-  if (s.flags.pregnant) cells.restrictions = { label: "No nights", tone: "warning", icon: "baby" }
-  else if (s.flags.weekendVolunteer) cells.restrictions = { label: "Extra weekends", icon: "heart" }
+  // The weekend rotation is the ward's: it means nothing for pool nurses or students.
+  if (s.role === "nurse") cells.weekends = `${st.weekendsWorked} of ${st.weekendsSoFar}`
   if (st.annualHours !== undefined && st.hoursDue !== undefined)
     cells.hours = { label: `${st.hoursToDate} of ${st.hoursDue} h due`, tone: st.hoursToDate > st.hoursDue + 8 ? "warning" : "neutral" }
   return cells
@@ -78,16 +85,25 @@ function cellsOf(s: StaffMember, st: StaffStatus, date: string): Record<string, 
 
 const HOURS = [8, 16, 23]
 
+type Group = "all" | "ward" | "pool"
+const GROUPS: { id: Group; label: string; icon: "users" | "home" | "globe"; count: number }[] = [
+  { id: "all", label: "All", icon: "users", count: ward.staff.length + ward.floatPool.length },
+  { id: "ward", label: "Ward", icon: "home", count: ward.staff.length },
+  { id: "pool", label: "Pool", icon: "globe", count: ward.floatPool.length },
+]
+
 export function Nurses() {
   const [date, setDate] = useState("2027-01-12")
   const [hour, setHour] = useState(8)
   const [open, setOpen] = useState<string | null>(null)
-  const people = useMemo(() => [...ward.staff, ...ward.floatPool], [])
+  const [group, setGroup] = useState<Group>("all")
+  const everyone = useMemo(() => [...ward.staff, ...ward.floatPool], [])
+  const people = useMemo(() => everyone.filter((s) => group === "all" || (group === "pool") === (s.role === "float")), [everyone, group])
   const rows = useMemo(
     () => people.map((s) => ({ id: s.id, cells: cellsOf(s, staffStatus(basePlan, s, { date, hour }), date) })),
     [people, date, hour],
   )
-  const selected = people.find((s) => s.id === open)
+  const selected = everyone.find((s) => s.id === open)
 
   return (
     <Stack padding="lg" gap="lg">
@@ -100,14 +116,15 @@ export function Nurses() {
         <Select label="Time" options={HOURS.map((h) => ({ value: String(h), label: hh(h) }))} defaultValue={String(hour)} onChange={(v) => setHour(Number(v))} />
         <Link label="Back to the canvas" href="/" />
       </Stack>
+      <Tabs label="Show" tabs={GROUPS} defaultValue={group} onChange={(id) => setGroup(id as Group)} />
       <Table label="Nurses" columns={COLUMNS} rows={rows} density="compact" defaultSort={{ column: "nurse" }} onRowAction={setOpen} />
       {selected && (
-        <Drawer mode="overlay" isOpen title={selected.name} description={[role(selected), pattern(selected)].map((c) => (c && typeof c === "object" && "label" in c ? c.label : "")).join(", ")} onClose={() => setOpen(null)}>
+        <Drawer mode="overlay" isOpen title={selected.name} description={[role(selected), availability(selected)].map((c) => (c && typeof c === "object" && "label" in c ? c.label : "")).join(", ")} onClose={() => setOpen(null)}>
           <List label="Profile" boxed={false}>
             <ListItem icon="briefcase" title="Experience" meta={selected.profile.yearsExperience === 0 ? "Under a year" : `${selected.profile.yearsExperience} years`} />
             <ListItem icon="globe" title="Languages" description={selected.profile.languages.map((l) => LANGUAGES[l]).join(", ")} />
             <ListItem icon="hand" title="Open to extra shifts" meta={selected.preferences.openToExtraShifts ? "Yes" : "No"} />
-            <ListItem icon="home" title="Home unit" meta={selected.role === "float" ? "Float pool" : ward.name.split(",")[0] ?? ward.name} />
+            <ListItem icon="home" title="Home unit" meta={selected.role === "float" ? `${selected.profile.specialty}, via the float pool` : ward.name.split(",")[0] ?? ward.name} />
           </List>
         </Drawer>
       )}
