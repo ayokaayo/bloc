@@ -31,6 +31,8 @@ export interface StaffStatus {
   /** Weekends with at least one shift, up to the moment, out of the weekends so far. */
   weekendsWorked: number
   weekendsSoFar: number
+  /** Every weekend of the month, in order: whether the plan has them working, and whether it is already past. */
+  weekends: { saturday: IsoDate; working: boolean; past: boolean }[]
 }
 
 /**
@@ -58,8 +60,10 @@ export function staffStatus(plan: Plan, person: StaffMember, at: Moment): StaffS
         : { state: "available", ...(next ? { next: { date: next.a.date, shift: next.a.shift } } : {}) }
 
   const annualHours = CONTRACTS[person.contract].annualHours
-  const weekends = weekendsOf(plan.days).filter(([sat]) => sat * 24 < now)
+  const allWeekends = weekendsOf(plan.days)
+  const weekends = allWeekends.filter(([sat]) => sat * 24 < now)
   const worked = new Set(mine.filter((m) => m.start < now && isWeekend(m.a.date)).map((m) => m.a.date))
+  const planned = new Set(mine.filter((m) => isWeekend(m.a.date)).map((m) => m.a.date))
   return {
     rest,
     hoursToDate: mine.reduce((h, m) => h + Math.max(0, Math.min(m.end, now) - m.start), 0),
@@ -67,5 +71,10 @@ export function staffStatus(plan: Plan, person: StaffMember, at: Moment): StaffS
     extraShifts: mine.filter((m) => m.a.source === "cover").length,
     weekendsWorked: weekends.filter(([sat, sun]) => worked.has(plan.days[sat] ?? "") || worked.has(plan.days[sun] ?? "")).length,
     weekendsSoFar: weekends.length,
+    weekends: allWeekends.map(([sat, sun]) => ({
+      saturday: plan.days[sat] ?? "",
+      working: planned.has(plan.days[sat] ?? "") || planned.has(plan.days[sun] ?? ""),
+      past: (sun + 1) * 24 <= now,
+    })),
   }
 }

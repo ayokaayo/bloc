@@ -9,7 +9,7 @@ import {
   type StaffMember,
   type StaffStatus,
 } from "@bloc/domain"
-import { DatePicker, Drawer, Link, List, ListItem, PageHeader, Select, Stack, Table, Tabs, type TableProps } from "@dna/web"
+import { DatePicker, Drawer, Link, List, ListItem, PageHeader, Section, Select, Stack, Table, Tabs, type TableProps } from "@dna/web"
 import { useMemo, useState } from "react"
 
 type Columns = TableProps["columns"]
@@ -29,8 +29,8 @@ const COLUMNS = [
   { id: "availability", header: "Availability", icon: "sun", kind: "badge" },
   { id: "rest", header: "Rest", icon: "hourglass", kind: "badge" },
   { id: "hours", header: "Annual hours", icon: "clock", kind: "badge", isSecondary: true },
-  { id: "extra", header: "Extra shifts", icon: "plus", kind: "number", allowsSorting: true, isSecondary: true },
-  { id: "weekends", header: "Weekends", icon: "calendar", isSecondary: true },
+  { id: "extra", header: "Extra this month", icon: "plus", kind: "badge", isSecondary: true },
+  { id: "weekends", header: "Weekends (Jan)", icon: "calendar", isSecondary: true },
 ] satisfies Columns
 
 /** The line under the name: ward staff by their specialty, pool nurses by theirs plus "Pool", so the two never blur. */
@@ -68,16 +68,35 @@ function rest(s: StaffMember, st: StaffStatus, date: string): Cell {
   return { label: r.next ? `Free, next ${DAY[weekday(r.next.date)]} ${Number(r.next.date.slice(8))} ${r.next.shift}` : "Free", tone: "success" }
 }
 
+/** Shifts beyond the published plan, taken to cover incidents. Three or more in a month is a lot. */
+const EXTRA_WARNING = 3
+function extra(st: StaffStatus): Cell {
+  if (st.extraShifts === 0) return "None"
+  return { label: `+${st.extraShifts} shift${st.extraShifts === 1 ? "" : "s"}`, tone: st.extraShifts >= EXTRA_WARNING ? "warning" : "neutral" }
+}
+
+/**
+ * One marker per weekend of the month: ● working, ○ off. The bar splits weekends already past from those
+ * still to come. Then how many the plan has them working.
+ */
+function weekends(st: StaffStatus): string {
+  const mark = (w: StaffStatus["weekends"][number]) => (w.working ? "●" : "○")
+  const past = st.weekends.filter((w) => w.past).map(mark).join("")
+  const coming = st.weekends.filter((w) => !w.past).map(mark).join("")
+  const working = st.weekends.filter((w) => w.working).length
+  return `${past}${past && coming ? "│" : ""}${coming}  ${working} of ${st.weekends.length}`
+}
+
 function cellsOf(s: StaffMember, st: StaffStatus, date: string): Record<string, Cell> {
   const cells: Record<string, Cell> = {
     nurse: { kind: "person", label: s.name, description: subtitle(s) },
     role: role(s),
     availability: availability(s),
     rest: rest(s, st, date),
-    extra: st.extraShifts,
+    extra: extra(st),
   }
   // The weekend rotation is the ward's: it means nothing for pool nurses or students.
-  if (s.role === "nurse") cells.weekends = `${st.weekendsWorked} of ${st.weekendsSoFar}`
+  if (s.role === "nurse") cells.weekends = weekends(st)
   if (st.annualHours !== undefined && st.hoursDue !== undefined)
     cells.hours = { label: `${st.hoursToDate} of ${st.hoursDue} h due`, tone: st.hoursToDate > st.hoursDue + 8 ? "warning" : "neutral" }
   return cells
@@ -118,16 +137,72 @@ export function Nurses() {
       </Stack>
       <Tabs label="Show" tabs={GROUPS} defaultValue={group} onChange={(id) => setGroup(id as Group)} />
       <Table label="Nurses" columns={COLUMNS} rows={rows} density="compact" defaultSort={{ column: "nurse" }} onRowAction={setOpen} />
-      {selected && (
-        <Drawer mode="overlay" isOpen title={selected.name} description={[role(selected), availability(selected)].map((c) => (c && typeof c === "object" && "label" in c ? c.label : "")).join(", ")} onClose={() => setOpen(null)}>
-          <List label="Profile" boxed={false}>
-            <ListItem icon="briefcase" title="Experience" meta={selected.profile.yearsExperience === 0 ? "Under a year" : `${selected.profile.yearsExperience} years`} />
-            <ListItem icon="globe" title="Languages" description={selected.profile.languages.map((l) => LANGUAGES[l]).join(", ")} />
-            <ListItem icon="hand" title="Open to extra shifts" meta={selected.preferences.openToExtraShifts ? "Yes" : "No"} />
-            <ListItem icon="home" title="Home unit" meta={selected.role === "float" ? `${selected.profile.specialty}, via the float pool` : ward.name.split(",")[0] ?? ward.name} />
-          </List>
-        </Drawer>
-      )}
+      {selected && <Details person={selected} at={{ date, hour }} onClose={() => setOpen(null)} />}
     </Stack>
+  )
+}
+
+const textOf = (c: Cell | undefined): string => (c === undefined ? "" : typeof c === "object" ? c.label : String(c))
+
+/**
+ * Everything about one person in one place: the table's columns first, each with a line on what it means,
+ * then their profile.
+ */
+function Details({ person, at, onClose }: { person: StaffMember; at: Moment; onClose: () => void }) {
+  const st = staffStatus(basePlan, person, at)
+  const cells = cellsOf(person, st, at.date)
+  const isNurse = person.role === "nurse"
+  const nights = CONTRACTS[person.contract].pattern.join("") === "N"
+  return (
+    <Drawer mode="overlay" size="lg" isOpen title={person.name} description={subtitle(person)} onClose={onClose}>
+      <Stack gap="lg">
+        <Section title={`Now: ${when(at)}`} level={3}>
+          <List label="Now" boxed={false}>
+            <ListItem icon="hourglass" title={textOf(cells.rest)} description="Rest: 12 h must pass between two shifts." />
+            {st.hoursDue !== undefined && (
+              <ListItem
+                icon="clock"
+                title={`${st.hoursToDate} h worked, ${st.hoursDue} h due by now`}
+                description={`Annual hours: worked vs an even share of ${st.annualHours?.toLocaleString("en")} h a year.`}
+              />
+            )}
+            <ListItem
+              icon="plus"
+              title={st.extraShifts === 0 ? "No extra shifts this month" : textOf(cells.extra)}
+              description="Extra: cover shifts beyond the plan. 3 or more stands out."
+            />
+            {isNurse && (
+              <ListItem
+                icon="calendar"
+                title={`${textOf(cells.weekends).split("  ")[0]}  Working ${st.weekends.filter((w) => w.working).length} of ${st.weekends.length} weekends`}
+                description="Weekends: ● working, ○ off, │ marks today. Aim: 1 in 2 off."
+              />
+            )}
+          </List>
+        </Section>
+        <Section title="Role and availability" level={3}>
+          <List label="Role and availability" boxed={false}>
+            <ListItem icon="graduation-cap" title={textOf(cells.role)} description="Role: who counts, and who needs a senior on shift." />
+            <ListItem icon={nights ? "moon" : "sun"} title={textOf(cells.availability)} description="Availability: shifts they can cover, and hard limits." />
+            <ListItem
+              icon="home"
+              title={person.role === "float" ? `${person.profile.specialty} unit, through the float pool` : ward.name}
+              description="Home unit: this ward, or borrowed from another unit."
+            />
+          </List>
+        </Section>
+        <Section title="Profile" level={3}>
+          <List label="Profile" boxed={false}>
+            <ListItem icon="briefcase" title={person.profile.yearsExperience === 0 ? "Under a year" : `${person.profile.yearsExperience} years`} description="Experience as a nurse." />
+            <ListItem icon="globe" title={person.profile.languages.map((l) => LANGUAGES[l]).join(", ")} description="Languages, for patients and families." />
+            <ListItem
+              icon="hand"
+              title={person.preferences.openToExtraShifts ? "Open to extra shifts" : "Prefers not to take extra shifts"}
+              description="Whether they are happy to be called on a day off."
+            />
+          </List>
+        </Section>
+      </Stack>
+    </Drawer>
   )
 }
