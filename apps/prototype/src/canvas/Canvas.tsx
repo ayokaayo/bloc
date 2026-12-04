@@ -15,7 +15,7 @@ import {
 } from "@xyflow/react"
 import { edges as graphEdges, linksOf, nodes as graphNodes, phases, REPO_URL, type GraphNode, type GraphEdge, type Side } from "./graph.ts"
 
-type DnaNodeData = { node: GraphNode; sources: Side[]; targets: Side[] }
+type DnaNodeData = { node: GraphNode; sources: Side[]; targets: Side[]; compact?: boolean }
 type DnaFlowNode = Node<DnaNodeData, "dna">
 type PhaseFlowNode = Node<{ title: string; prototype: GraphNode }, "phase">
 type LabelledEdgeData = { labelTone: "neutral" | "danger"; route: GraphEdge["route"] }
@@ -30,7 +30,16 @@ function DnaNode({ data, selected }: NodeProps<DnaFlowNode>) {
       {data.targets.map((side) => (
         <Handle key={`t-${side}`} id={`t-${side}`} type="target" position={POSITION[side]} className={canvasClass.handle} />
       ))}
-      <CanvasNode
+      {data.compact ? (
+        <div style={{ width: "var(--dna-size-dialog-sm)", height: "calc(var(--dna-space-3xl) * 1.5)", display: "grid" }}>
+          <Surface border padding="sm" background={node.kind === "state" ? "sunken" : "surface"}>
+            <Stack gap="xs">
+              <Text style="label.sm" color="muted">{node.eyebrow ?? (node.kind === "decision" ? "Decision" : node.kind === "state" ? "State" : "Step")}</Text>
+              <Text style="heading.md" level={3}>{node.title}</Text>
+            </Stack>
+          </Surface>
+        </div>
+      ) : <CanvasNode
         kind={node.kind}
         title={node.title}
         links={linksOf(node)}
@@ -40,7 +49,7 @@ function DnaNode({ data, selected }: NodeProps<DnaFlowNode>) {
         {...(node.eyebrow ? { eyebrow: node.eyebrow } : {})}
         {...(node.description ? { description: node.description } : {})}
         {...(node.status ? { status: node.status } : {})}
-      />
+      />}
       {data.sources.map((side) => (
         <Handle key={`s-${side}`} id={`s-${side}`} type="source" position={POSITION[side]} className={canvasClass.handle} />
       ))}
@@ -72,6 +81,13 @@ function LabelledEdge(props: EdgeProps<DnaFlowEdge>) {
     x = (laneX + props.targetX) / 2
     path = `M ${props.sourceX} ${props.sourceY} H ${laneX} V ${y} H ${props.targetX} V ${props.targetY}`
   }
+  if (props.data?.route === "feedback-right" || props.data?.route === "feedback-left") {
+    x = props.data.route === "feedback-right" ? Math.max(props.sourceX, props.targetX) + 576 : Math.min(props.sourceX, props.targetX) - 128
+    y = (props.sourceY + props.targetY) / 2
+    path = props.data.route === "feedback-right"
+      ? `M ${props.sourceX} ${props.sourceY} H ${x} V ${props.targetY - 112} H ${props.targetX + 64} V ${props.targetY} H ${props.targetX}`
+      : `M ${props.sourceX} ${props.sourceY} H ${x} V ${props.targetY} H ${props.targetX}`
+  }
   return (
     <>
       <BaseEdge path={path} {...(props.markerEnd ? { markerEnd: props.markerEnd } : {})} {...(props.style ? { style: props.style } : {})} />
@@ -90,14 +106,14 @@ const EDGE_CLASS = { main: canvasClass.edgeStrong, alternative: canvasClass.edge
 // Locked, non-selectable nodes otherwise let pointer events fall through to the pan surface.
 const fixedNodeStyle = { pointerEvents: "all" } as const
 
-function buildGraph(): { nodes: (DnaFlowNode | PhaseFlowNode)[]; edges: DnaFlowEdge[] } {
+function buildGraph(inputNodes = graphNodes, inputEdges = graphEdges, headings = phases, compact = false): { nodes: (DnaFlowNode | PhaseFlowNode)[]; edges: DnaFlowEdge[] } {
   const sides = new Map<string, { sources: Set<Side>; targets: Set<Side> }>()
   const sidesOf = (id: string) => {
     let s = sides.get(id)
     if (!s) sides.set(id, (s = { sources: new Set(), targets: new Set() }))
     return s
   }
-  const edges: DnaFlowEdge[] = graphEdges.map((e) => {
+  const edges: DnaFlowEdge[] = inputEdges.map((e) => {
     const from = e.from ?? "right"
     const to = e.to ?? "left"
     sidesOf(e.source).sources.add(from)
@@ -115,15 +131,15 @@ function buildGraph(): { nodes: (DnaFlowNode | PhaseFlowNode)[]; edges: DnaFlowE
       ...(e.label ? { label: e.label } : {}),
     }
   })
-  const nodes: (DnaFlowNode | PhaseFlowNode)[] = graphNodes.filter((node) => node.group === "flow").map((node) => ({
+  const nodes: (DnaFlowNode | PhaseFlowNode)[] = inputNodes.filter((node) => node.group === "flow").map((node) => ({
     id: node.id,
     type: "dna",
     className: "nopan",
     style: fixedNodeStyle,
     position: node.position,
-    data: { node, sources: [...(sides.get(node.id)?.sources ?? [])], targets: [...(sides.get(node.id)?.targets ?? [])] },
+    data: { node, compact, sources: [...(sides.get(node.id)?.sources ?? [])], targets: [...(sides.get(node.id)?.targets ?? [])] },
   }))
-  for (const phase of phases) {
+  for (const phase of headings) {
     const prototype = graphNodes.find((node) => node.id === phase.prototype)
     if (!prototype) throw new Error(`Missing prototype for phase ${phase.id}`)
     nodes.push({
@@ -139,7 +155,7 @@ function buildGraph(): { nodes: (DnaFlowNode | PhaseFlowNode)[]; edges: DnaFlowE
 }
 
 const graph = buildGraph()
-const nodeTypes = { dna: DnaNode, phase: PhaseNode }
+const nodeTypes = { dna: DnaNode, phase: PhaseNode, bounds: () => null }
 const edgeTypes = { labelled: LabelledEdge }
 const fitViewOptions = { padding: 0.2 }
 
@@ -153,7 +169,7 @@ export function Canvas() {
             <Text style="body.sm">Re-planning flow · Fixed layout · Drag the background to pan, scroll to zoom</Text>
           </Stack>
           <Stack direction="row" gap="md" wrap>
-            <Link label="Compare proposals" href="/compare" style="label.sm" />
+            <Link label="Compare flows" href="/compare" style="label.sm" />
             <Link label="All items" href="/index" style="label.sm" />
             <Link label="Reference library" href="/index#doc" style="label.sm" />
             <Link label="Repository" href={REPO_URL} external style="label.sm" />
@@ -180,6 +196,27 @@ export function Canvas() {
           <Controls showInteractive={false} fitViewOptions={fitViewOptions} />
         </ReactFlow>
       </div>
+    </div>
+  )
+}
+
+/** The comparison reuses the home canvas renderer, with compact cards and a fixed layout. */
+export function FlowDiagram({ nodes, edges }: { nodes: GraphNode[]; edges: GraphEdge[] }) {
+  const diagram = buildGraph(nodes, edges, [], true)
+  return (
+    <div className={canvasClass.pane} style={{ height: "calc(var(--dna-space-3xl) * 16)", border: "1px solid var(--dna-color-border-default)" }}>
+      <ReactFlow
+        nodes={[...diagram.nodes,
+          { id: "bounds-start", type: "bounds", position: { x: -224, y: 0 }, data: {}, style: { width: 1, height: 1 } },
+          { id: "bounds-end", type: "bounds", position: { x: 1040, y: 1376 }, data: {}, style: { width: 1, height: 1 } },
+        ]} edges={diagram.edges} nodeTypes={nodeTypes} edgeTypes={edgeTypes}
+        nodesDraggable={false} nodesConnectable={false} nodesFocusable={false}
+        edgesFocusable={false} edgesReconnectable={false} elementsSelectable={false}
+        panOnScroll={false} zoomOnScroll={false} preventScrolling={false}
+        minZoom={0.2} maxZoom={1.5} fitView fitViewOptions={{ padding: 0.08 }}
+      >
+        <Controls showInteractive={false} fitViewOptions={{ padding: 0.08 }} />
+      </ReactFlow>
     </div>
   )
 }

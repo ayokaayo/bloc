@@ -58,7 +58,7 @@ export function Compare() {
     <main style={{ paddingBottom: "calc(var(--dna-space-3xl) * 2)" }}>
       <Stack padding="lg" gap="lg">
         <Stack direction="row" align="center" justify="between" gap="md" wrap>
-          <Link label="Back to the canvas" href="/" iconStart="arrow-left" style="label.md" />
+          <Link label="Back to the flow comparison" href="/compare" iconStart="arrow-left" style="label.md" />
           <Badge label="Design comparison · Proposal" tone="neutral" />
         </Stack>
 

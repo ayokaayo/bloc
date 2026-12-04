@@ -10,7 +10,7 @@ Each phase maps to a deliverable in [docs/brief.md](docs/brief.md).
 | --- | --- | --- | --- |
 | 1 | Context: brief, domain, scenario | [CONTEXT.md](CONTEXT.md), [docs/brief.md](docs/brief.md) | Done |
 | 2 | Tooling: repo, deploy, DNA components, canvas, mock ward | This repo, [bloc.miguelangelo.tech](https://bloc.miguelangelo.tech) | Done; compact fixed canvas and theme comparison ready for review |
-| 3 | Research and flow design: the rules of the game, how supervisors handle incidents today, then the re-planning flow with its branches and states | [docs/rules.md](docs/rules.md), [docs/workflow.md](docs/workflow.md), the canvas | In progress; independent process proposals compared at `/compare` |
+| 3 | Research and flow design: the rules of the game, how supervisors handle incidents today, then the re-planning flow with its branches and states | [docs/rules.md](docs/rules.md), [docs/workflow.md](docs/workflow.md), the canvas | In progress; current and simplified flows compared at `/compare` |
 | 4 | Prototype of three key moments: report an incident, choose cover, review and apply | `apps/prototype/src/screens` | To do |
 | 5 | Two alternative directions, low fidelity | [docs/alternatives.md](docs/alternatives.md) | To do |
 | 6 | Assumptions and stakeholder questions, 3 to 5 | [docs/assumptions.md](docs/assumptions.md) | Started |
@@ -18,7 +18,7 @@ Each phase maps to a deliverable in [docs/brief.md](docs/brief.md).
 
 ## Next up
 
-Review `/compare` (Compare proposals in the canvas toolbar): Codex, Claude and the recommended synthesis, aligned by four events, with acceptance, changed-roster and decline scenarios. The recommendation combines two system loops with three human moments and an explicit Apply for v1; it is a proposal, not an approved workflow. Agree the approval boundary before rewriting the workflow and canvas. The changes are on `codex/canvas-light-themes`; merge the DNA dependency into `prototype/milestone-1` before releasing Bloc. Production release still needs the owner's OK.
+Review `/compare` (Compare flows in the canvas toolbar): the existing 11-node flow beside the proposed three-moment flow, including agreements, decline loops and unresolved needs. Codex/Claude reasoning remains at `/compare/proposals`. Agree the proposed flow before rewriting the workflow and main canvas. The changes are on `codex/canvas-light-themes`; merge the DNA dependency into `prototype/milestone-1` before releasing Bloc. Production release still needs the owner's OK.
 
 1. **Navigation, decided:** a workspace with the roster always visible, incidents handled in a side panel beside it, and a slim left rail for Roster, Staff and Incidents. Keep the supervisor in the month while they re-plan. Full CRM-style pages, one per object, become one of the two alternative directions.
 2. **Research (phase 3), done:** the rules ([docs/rules.md](docs/rules.md)), incident taxonomy ([docs/incidents.md](docs/incidents.md)), competitor scan ([docs/competitors.md](docs/competitors.md)), cover ranking ([docs/cover-ranking.md](docs/cover-ranking.md)) and supervisor journey ([docs/journey.md](docs/journey.md)). Validate with a real supervisor if one becomes available.
@@ -28,6 +28,8 @@ Review `/compare` (Compare proposals in the canvas toolbar): Codex, Claude and t
 ## Last done
 
 Newest first. One line per merged PR or decision, with a link.
+
+- **2026-12-04** · Corrected the comparison to show actual flows: the current 11 nodes and all connections beside the simplified three moments, explicit waiting and unresolved states, and labelled return paths. Both diagrams use the shared canvas renderer and graph config. The earlier analysis moved to `/compare/proposals`. Main canvas and domain behavior remain unchanged. Not released.
 
 - **2026-12-04** · Added `/compare`: side-by-side Codex and independent Claude proposals plus the recommended synthesis, marked approval points, trade-offs, shared safeguards and an interactive three-scenario comparison. Uses DNA components and tokens; linked from the canvas and index. Browser-verified all scenarios; typecheck and production build pass. No workflow or domain behavior changed. Not released.
 - **2026-12-04** · Compact presentation layout on `codex/canvas-light-themes`: 11 uniform DNA cards on an aligned grid, three labelled phases, orthogonal connectors and an outside re-rank loop. Cards cannot be dragged, selected or connected; background pan, zoom and prototype links remain available. Documents and alternatives stay in the shared index. Theme changes refit the diagram. DNA revision `134378a`. Browser-checked Zero and Punch, card drag lock and prototype navigation; DNA contract tests and CanvasNode conformance checks pass. Not released.
