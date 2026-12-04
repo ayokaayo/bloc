@@ -37,3 +37,7 @@ Node 22+, pnpm 10.28.0.
 - English only in the UI and docs.
 - Pin dependency versions exactly.
 - Commit small, with clear messages. Do not push to `main` without the owner's OK.
+
+## Deploy
+
+Every push to `main` deploys to https://bloc.miguelangelo.tech through a Cloudflare Worker (`bloc`, static assets, config in `wrangler.jsonc`). Branches get preview subdomains.

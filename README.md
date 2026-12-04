@@ -19,7 +19,7 @@ Node 22+ and pnpm 10.28.0.
 ## Deliverables
 
 - [Workflow](docs/workflow.md)
-- Prototype: `apps/prototype`
+- Prototype: [bloc.miguelangelo.tech](https://bloc.miguelangelo.tech) (`apps/prototype`)
 - [Alternative directions](docs/alternatives.md)
 - [Assumptions and questions](docs/assumptions.md)
 - [Walkthrough](docs/walkthrough.md)
