@@ -18,7 +18,7 @@ export function Documents({ document }: { document: Document }) {
           <Badge label={document.status} tone={document.status === "Reference" ? "neutral" : "warning"} />
           <Stack direction="row" gap="md" wrap>
             <Link label="Canvas" href="/" style="label.sm" />
-            <Link label="Source on GitHub" href={`${REPO_URL}/blob/codex/canvas-light-themes/${document.source}`} external style="label.sm" />
+            <Link label="Source on GitHub" href={`${REPO_URL}/blob/main/${document.source}`} external style="label.sm" />
           </Stack>
         </Stack>
         <nav aria-label="Project documents">
