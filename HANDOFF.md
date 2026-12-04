@@ -19,13 +19,14 @@ Each phase maps to a deliverable in [docs/brief.md](docs/brief.md).
 ## Next up
 
 1. **Navigation, decided:** a workspace with the roster always visible, incidents handled in a side panel beside it, and a slim left rail for Roster, Staff and Incidents. Keep the supervisor in the month while they re-plan. Full CRM-style pages, one per object, become one of the two alternative directions.
-2. **Research (phase 3), one track at a time:** the rules are done in [docs/rules.md](docs/rules.md) and the incident taxonomy in [docs/incidents.md](docs/incidents.md). Next, a competitor scan, then cover ranking, then the supervisor journey. Each feeds the workflow.
+2. **Research (phase 3), one track at a time:** the rules are done in [docs/rules.md](docs/rules.md) the incident taxonomy in [docs/incidents.md](docs/incidents.md) and the competitor scan in [docs/competitors.md](docs/competitors.md). Next, cover ranking, then the supervisor journey. Each feeds the workflow.
 3. **Workflow (phase 3):** write `docs/workflow.md` and update the canvas nodes in `apps/prototype/src/canvas/graph.ts` to match.
 
 ## Last done
 
 Newest first. One line per merged PR or decision, with a link.
 
+- **2026-12-04** · Competitor scan in [docs/competitors.md](docs/competitors.md): 10 tools scored on the supervisor's six job steps, a strategy canvas, an ERRC grid and Kano tags. Gaps Bloc can own: month impact before applying, the margin, consent-aware ranking, rules that explain themselves, uncertain sick leave. In [Bloc PR 5](https://github.com/ayokaayo/bloc/pull/5).
 - **2026-12-04** · Incident taxonomy in [docs/incidents.md](docs/incidents.md): 15 incident types sorted by effect on the plan (loss, demand, mix, change) and by notice (in shift, same day, short, planned), with frequencies, today's handling and the rules each triggers. Priority comes from the gap and the clock, not the type. In [Bloc PR 4](https://github.com/ayokaayo/bloc/pull/4).
 - **2026-12-04** · Rules of the game in [docs/rules.md](docs/rules.md): every scheduling rule in five enforcement tiers (law, agreement, policy, fairness, preferences), each with an ID, source and verified or assumed status. Checked against the BOE and the agreement text. Fixed CONTEXT.md and assumptions: Sundays are an agreement right, birth leave is 19 weeks, vacation is 30 or 34 days. Sick leave rules gathered in one place. In [Bloc PR 3](https://github.com/ayokaayo/bloc/pull/3).
 - **2026-12-04** · Nurses page, canvas home, theme switch and ward data, merged in [Bloc PR 1](https://github.com/ayokaayo/bloc/pull/1) and live:
