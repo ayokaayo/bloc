@@ -1,0 +1,9 @@
+packages:
+  - "apps/*"
+  # DNA design system (git submodule). Only the web stack; native stays out.
+  - "vendor/dna/packages/tokens"
+  - "vendor/dna/packages/contracts"
+  - "vendor/dna/packages/web"
+onlyBuiltDependencies:
+  - esbuild
+  - "@parcel/watcher"

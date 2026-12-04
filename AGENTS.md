@@ -1,0 +1,39 @@
+# AGENTS.md
+
+The single source of instructions for any coding agent working in this repo. Read `CONTEXT.md` for the domain before touching screens or data.
+
+## What this is
+
+Bloc is a prototype of a workforce re-planning tool for hospital nurse supervisors. It is a hiring exercise: the repo is public and shared with reviewers, so keep it lean and organised. Never use the name of the company the exercise is for anywhere in the repo.
+
+## Layout
+
+- `apps/prototype`: Vite + React 19 + TypeScript. Mock data only, no backend.
+  - `src/data`: mock ward, nurses, roster and incidents.
+  - `src/screens`: one folder per key moment of the flow.
+- `vendor/dna`: the DNA design system, a git submodule on branch `prototype/milestone-1`. Read-only from Bloc.
+- `docs`: delivery material (brief, workflow, alternatives, assumptions, walkthrough).
+
+## Commands
+
+```sh
+git submodule update --init   # first clone
+pnpm install
+pnpm dna:build                # build DNA tokens and web CSS (needed before dev)
+pnpm dev                      # http://localhost:5173
+pnpm typecheck
+pnpm build                    # apps/prototype/dist
+```
+
+Node 22+, pnpm 10.28.0.
+
+## Rules
+
+- Build screens in plain React from `@dna/web` components. Do not use DNA JSON specs or `dna validate`.
+- Do not edit `vendor/dna` from Bloc. A missing component (roster grid, date picker, side panel, app nav, charts) is added to DNA as a new contract in the DNA repo, then the submodule is bumped.
+- Styling comes from DNA tokens only. No ad hoc colours, fonts or spacing.
+- TypeScript is strict with `exactOptionalPropertyTypes`: use conditional spreads, not `prop={maybeUndefined}`.
+- Domain rules (shifts, minimums, rest, contracts) live in `CONTEXT.md`. Encode them in data and logic, never only in copy.
+- English only in the UI and docs.
+- Pin dependency versions exactly.
+- Commit small, with clear messages. Do not push to `main` without the owner's OK.

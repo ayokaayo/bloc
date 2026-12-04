@@ -1,0 +1,4 @@
+[submodule "vendor/dna"]
+	path = vendor/dna
+	url = https://github.com/ayokaayo/dna
+	branch = prototype/milestone-1

@@ -1,0 +1,35 @@
+# Bloc
+
+A prototype for hospital nurse supervisors to keep a monthly roster covered when daily incidents disrupt it.
+
+Built as a design exercise: workflow, clickable prototype, alternative directions, assumptions and a walkthrough. Domain context is in [CONTEXT.md](CONTEXT.md).
+
+## Run it
+
+```sh
+git clone --recurse-submodules https://github.com/ayokaayo/bloc
+cd bloc
+pnpm install
+pnpm dna:build
+pnpm dev
+```
+
+Node 22+ and pnpm 10.28.0.
+
+## Deliverables
+
+- [Workflow](docs/workflow.md)
+- Prototype: `apps/prototype`
+- [Alternative directions](docs/alternatives.md)
+- [Assumptions and questions](docs/assumptions.md)
+- [Walkthrough](docs/walkthrough.md)
+- [Brief](docs/brief.md)
+
+## Built with
+
+- [DNA](https://github.com/ayokaayo/dna), my design system, as a git submodule.
+- Vite, React 19, TypeScript.
+
+## License
+
+[MIT](LICENSE)

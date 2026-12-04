@@ -1,0 +1,18 @@
+{
+  "name": "bloc",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.28.0",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dna:build": "pnpm --filter @dna/tokens build && pnpm --filter @dna/web build",
+    "dev": "pnpm --filter @bloc/prototype dev",
+    "build": "pnpm dna:build && pnpm --filter @bloc/prototype build",
+    "typecheck": "pnpm --filter @bloc/prototype typecheck",
+    "preview": "pnpm --filter @bloc/prototype preview"
+  },
+  "devDependencies": {
+    "tsx": "4.23.15",
+    "typescript": "6.0.3"
+  }
+}
