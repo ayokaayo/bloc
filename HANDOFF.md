@@ -9,7 +9,7 @@ Each phase maps to a deliverable in [docs/brief.md](docs/brief.md).
 | # | Phase | Deliverable | Status |
 | --- | --- | --- | --- |
 | 1 | Context: brief, domain, scenario | [CONTEXT.md](CONTEXT.md), [docs/brief.md](docs/brief.md) | Done |
-| 2 | Tooling: repo, deploy, DNA components, canvas, mock ward | This repo, [bloc.miguelangelo.tech](https://bloc.miguelangelo.tech) | Done; compact fixed canvas and theme comparison ready for review |
+| 2 | Tooling: repo, deploy, DNA components, canvas, mock ward | This repo, [bloc.miguelangelo.tech](https://bloc.miguelangelo.tech) | Done; canvas, reference readers and Staff Sheet ready for review |
 | 3 | Research and flow design: the rules of the game, how supervisors handle incidents today, then the re-planning flow with its branches and states | [docs/rules.md](docs/rules.md), [docs/workflow.md](docs/workflow.md), the canvas | In progress |
 | 4 | Prototype of three key moments: report an incident, choose cover, review and apply | `apps/prototype/src/screens` | To do |
 | 5 | Two alternative directions, low fidelity | [docs/alternatives.md](docs/alternatives.md) | To do |
@@ -18,7 +18,7 @@ Each phase maps to a deliverable in [docs/brief.md](docs/brief.md).
 
 ## Next up
 
-Continue the final UI refinements on the existing main canvas. The proposed process redesign was rejected; keep the existing flow. Zero, Harbor, Orbit and Punch remain available from the bottom-right Theme menu. Prototype links sit under the three phase headings; supporting material is in the index, reachable through Reference library. The changes are on `codex/canvas-light-themes`; merge the DNA dependency into `prototype/milestone-1` before releasing Bloc. Production release still needs the owner's OK.
+Review the local reference pages and Staff Sheet: all document cards open in-app, with research available from the readers. The Staff Sheet has generated portraits in rows and larger images in the detail panel. Reference source links point to the working branch; update them if that branch is deleted after release. The proposed process redesign was rejected; keep the existing flow. Zero, Harbor, Orbit and Punch remain available from the bottom-right Theme menu. Prototype links sit under the three phase headings; supporting material is in the index, reachable through Reference library. The changes are on `codex/canvas-light-themes`; merge the DNA dependency into `prototype/milestone-1` before releasing Bloc. Production release still needs the owner's OK.
 
 1. **Navigation, decided:** a workspace with the roster always visible, incidents handled in a side panel beside it, and a slim left rail for Roster, Staff and Incidents. Keep the supervisor in the month while they re-plan. Full CRM-style pages, one per object, become one of the two alternative directions.
 2. **Research (phase 3), done:** the rules ([docs/rules.md](docs/rules.md)), incident taxonomy ([docs/incidents.md](docs/incidents.md)), competitor scan ([docs/competitors.md](docs/competitors.md)), cover ranking ([docs/cover-ranking.md](docs/cover-ranking.md)) and supervisor journey ([docs/journey.md](docs/journey.md)). Validate with a real supervisor if one becomes available.
@@ -28,6 +28,8 @@ Continue the final UI refinements on the existing main canvas. The proposed proc
 ## Last done
 
 Newest first. One line per merged PR or decision, with a link.
+
+- **2026-12-04** · Added DNA-styled readers for all project references and five research documents, including a workflow derived from the existing graph, an assumptions register, a draft walkthrough and a repository guide. Renamed Ward and nurses to Staff Sheet; added 38 individual fictional portraits to table rows and the detail panel. Appearance is illustrative and does not add demographic fields to domain data. Prompt provenance lives alongside the portrait assets. Browser-checked project readers, research, staff photos, group filtering and the larger detail portrait; typecheck, 10 domain tests and production build pass. Not released.
 
 - **2026-12-04** · Removed the rejected process comparison pages, routes, navigation links and comparison-only diagram code. Retained the original main flow and the earlier light-mode, theme and fixed-layout improvements. Do not revive the discarded redesign.
 

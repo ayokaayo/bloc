@@ -1,0 +1,196 @@
+{
+  "generator": "OpenAI built-in image generation",
+  "note": "Fictional portraits for mock staff. Ages and appearances are artistic choices; they are not domain data and are not used in staffing decisions.",
+  "portraits": [
+    {
+      "id": "n01",
+      "file": "n01.jpg",
+      "prompt": "Use case: photorealistic-natural. Asset: square staff directory portrait for a fictional hospital UI prototype. Fictional character Maite, about 33 years old, woman with fair olive skin, brown eyes, dark brown wavy hair tied back. Head and shoulders, looking at camera, face centered, generous space around hair, plain teal hospital scrubs with no badge or text, softly lit neutral warm gray studio background. Authentic editorial staff photography, visible natural skin texture, soft diffused daylight, no beauty retouching, no props, no logos, no text, no watermark. One person only. This is an invented character, not a real person likeness. These are artistic choices, not recorded demographic facts."
+    },
+    {
+      "id": "n02",
+      "file": "n02.jpg",
+      "prompt": "Use case: photorealistic-natural. Asset: square staff directory portrait for a fictional hospital UI prototype. Fictional character Laia, about 30 years old, woman with light skin, hazel eyes, chestnut hair in a neat low ponytail. Head and shoulders, looking at camera, face centered, generous space around hair, plain teal hospital scrubs with no badge or text, softly lit neutral warm gray studio background. Authentic editorial staff photography, visible natural skin texture, soft diffused daylight, no beauty retouching, no props, no logos, no text, no watermark. One person only. This is an invented character, not a real person likeness. These are artistic choices, not recorded demographic facts."
+    },
+    {
+      "id": "n03",
+      "file": "n03.jpg",
+      "prompt": "Use case: photorealistic-natural. Asset: square staff directory portrait for a fictional hospital UI prototype. Fictional character Lucía, about 35 years old, woman with medium olive skin, dark eyes, shoulder-length dark brown hair. Head and shoulders, looking at camera, face centered, generous space around hair, plain teal hospital scrubs with no badge or text, softly lit neutral warm gray studio background. Authentic editorial staff photography, visible natural skin texture, soft diffused daylight, no beauty retouching, no props, no logos, no text, no watermark. One person only. This is an invented character, not a real person likeness. These are artistic choices, not recorded demographic facts."
+    },
+    {
+      "id": "n04",
+      "file": "n04.jpg",
+      "prompt": "Use case: photorealistic-natural. Asset: square staff directory portrait for a fictional hospital UI prototype. Fictional character Jordi, about 47 years old, man with light olive skin, short salt-and-pepper hair and light stubble. Head and shoulders, looking at camera, face centered, generous space around hair, plain teal hospital scrubs with no badge or text, softly lit neutral warm gray studio background. Authentic editorial staff photography, visible natural skin texture, soft diffused daylight, no beauty retouching, no props, no logos, no text, no watermark. One person only. This is an invented character, not a real person likeness. These are artistic choices, not recorded demographic facts."
+    },
+    {
+      "id": "n05",
+      "file": "n05.jpg",
+      "prompt": "Use case: photorealistic-natural. Asset: square staff directory portrait for a fictional hospital UI prototype. Fictional character Maria Cristina, about 41 years old, woman with warm medium skin, dark brown eyes, straight black hair neatly tied back. Head and shoulders, looking at camera, face centered, generous space around hair, plain teal hospital scrubs with no badge or text, softly lit neutral warm gray studio background. Authentic editorial staff photography, visible natural skin texture, soft diffused daylight, no beauty retouching, no props, no logos, no text, no watermark. One person only. This is an invented character, not a real person likeness. These are artistic choices, not recorded demographic facts."
+    },
+    {
+      "id": "n06",
+      "file": "n06.jpg",
+      "prompt": "Use case: photorealistic-natural. Asset: square staff directory portrait for a fictional hospital UI prototype. Fictional character Núria, about 53 years old, woman with light skin, short brown hair with silver strands, warm brown eyes. Head and shoulders, looking at camera, face centered, generous space around hair, plain teal hospital scrubs with no badge or text, softly lit neutral warm gray studio background. Authentic editorial staff photography, visible natural skin texture, soft diffused daylight, no beauty retouching, no props, no logos, no text, no watermark. One person only. This is an invented character, not a real person likeness. These are artistic choices, not recorded demographic facts."
+    },
+    {
+      "id": "n07",
+      "file": "n07.jpg",
+      "prompt": "Use case: photorealistic-natural. Asset: square staff directory portrait for a fictional hospital UI prototype. Fictional character Aitor, about 38 years old, man with fair skin, short dark curls, brown eyes and a trimmed beard. Head and shoulders, looking at camera, face centered, generous space around hair, plain teal hospital scrubs with no badge or text, softly lit neutral warm gray studio background. Authentic editorial staff photography, visible natural skin texture, soft diffused daylight, no beauty retouching, no props, no logos, no text, no watermark. One person only. This is an invented character, not a real person likeness. These are artistic choices, not recorded demographic facts."
+    },
+    {
+      "id": "n08",
+      "file": "n08.jpg",
+      "prompt": "Use case: photorealistic-natural. Asset: square staff directory portrait for a fictional hospital UI prototype. Fictional character Carmen, about 58 years old, woman with light olive skin, short gray-brown bob, expressive brown eyes and natural smile lines. Head and shoulders, looking at camera, face centered, generous space around hair, plain teal hospital scrubs with no badge or text, softly lit neutral warm gray studio background. Authentic editorial staff photography, visible natural skin texture, soft diffused daylight, no beauty retouching, no props, no logos, no text, no watermark. One person only. This is an invented character, not a real person likeness. These are artistic choices, not recorded demographic facts."
+    },
+    {
+      "id": "n09",
+      "file": "n09.jpg",
+      "prompt": "Use case: photorealistic-natural. Asset: square staff directory portrait for a fictional hospital UI prototype. Fictional character Oriol, about 30 years old, man with light skin, hazel eyes, short dark blond hair, clean shaven. Head and shoulders, looking at camera, face centered, generous space around hair, plain teal hospital scrubs with no badge or text, softly lit neutral warm gray studio background. Authentic editorial staff photography, visible natural skin texture, soft diffused daylight, no beauty retouching, no props, no logos, no text, no watermark. One person only. This is an invented character, not a real person likeness. These are artistic choices, not recorded demographic facts."
+    },
+    {
+      "id": "n10",
+      "file": "n10.jpg",
+      "prompt": "Use case: photorealistic-natural. Asset: square staff directory portrait for a fictional hospital UI prototype. Fictional character Amara, about 35 years old, woman with deep brown skin, brown eyes, black natural textured hair in a neat bun. Head and shoulders, looking at camera, face centered, generous space around hair, plain teal hospital scrubs with no badge or text, softly lit neutral warm gray studio background. Authentic editorial staff photography, visible natural skin texture, soft diffused daylight, no beauty retouching, no props, no logos, no text, no watermark. One person only. This is an invented character, not a real person likeness. These are artistic choices, not recorded demographic facts."
+    },
+    {
+      "id": "n11",
+      "file": "n11.jpg",
+      "prompt": "Use case: photorealistic-natural. Asset: square staff directory portrait for a fictional hospital UI prototype. Fictional character Meritxell, about 44 years old, woman with fair skin, green eyes, dark wavy shoulder-length hair and thin oval glasses. Head and shoulders, looking at camera, face centered, generous space around hair, plain teal hospital scrubs with no badge or text, softly lit neutral warm gray studio background. Authentic editorial staff photography, visible natural skin texture, soft diffused daylight, no beauty retouching, no props, no logos, no text, no watermark. One person only. This is an invented character, not a real person likeness. These are artistic choices, not recorded demographic facts."
+    },
+    {
+      "id": "n12",
+      "file": "n12.jpg",
+      "prompt": "Use case: photorealistic-natural. Asset: square staff directory portrait for a fictional hospital UI prototype. Fictional character Javier, about 37 years old, man with medium olive skin, dark eyes, short dark brown hair and neatly trimmed stubble. Head and shoulders, looking at camera, face centered, generous space around hair, plain teal hospital scrubs with no badge or text, softly lit neutral warm gray studio background. Authentic editorial staff photography, visible natural skin texture, soft diffused daylight, no beauty retouching, no props, no logos, no text, no watermark. One person only. This is an invented character, not a real person likeness. These are artistic choices, not recorded demographic facts."
+    },
+    {
+      "id": "n13",
+      "file": "n13.jpg",
+      "prompt": "Use case: photorealistic-natural. Asset: square staff directory portrait for a fictional hospital UI prototype. Fictional character Ainhoa, about 30 years old, woman with fair skin, brown eyes, dark brown hair tied back with a few soft curls. Head and shoulders, looking at camera, face centered, generous space around hair, plain teal hospital scrubs with no badge or text, softly lit neutral warm gray studio background. Authentic editorial staff photography, visible natural skin texture, soft diffused daylight, no beauty retouching, no props, no logos, no text, no watermark. One person only. This is an invented character, not a real person likeness. These are artistic choices, not recorded demographic facts."
+    },
+    {
+      "id": "n14",
+      "file": "n14.jpg",
+      "prompt": "Use case: photorealistic-natural. Asset: square staff directory portrait for a fictional hospital UI prototype. Fictional character Rosa, about 61 years old, woman with warm light skin, short silver hair, brown eyes, natural mature skin texture. Head and shoulders, looking at camera, face centered, generous space around hair, plain teal hospital scrubs with no badge or text, softly lit neutral warm gray studio background. Authentic editorial staff photography, visible natural skin texture, soft diffused daylight, no beauty retouching, no props, no logos, no text, no watermark. One person only. This is an invented character, not a real person likeness. These are artistic choices, not recorded demographic facts."
+    },
+    {
+      "id": "n15",
+      "file": "n15.jpg",
+      "prompt": "Use case: photorealistic-natural. Asset: square staff directory portrait for a fictional hospital UI prototype. Fictional character Joseph, about 39 years old, man with warm medium brown skin, dark eyes, straight black cropped hair and no beard. Head and shoulders, looking at camera, face centered, generous space around hair, plain teal hospital scrubs with no badge or text, softly lit neutral warm gray studio background. Authentic editorial staff photography, visible natural skin texture, soft diffused daylight, no beauty retouching, no props, no logos, no text, no watermark. One person only. This is an invented character, not a real person likeness. These are artistic choices, not recorded demographic facts."
+    },
+    {
+      "id": "n16",
+      "file": "n16.jpg",
+      "prompt": "Use case: photorealistic-natural. Asset: square staff directory portrait for a fictional hospital UI prototype. Fictional character Gemma, about 43 years old, woman with light olive skin, hazel eyes, chestnut chin-length bob. Head and shoulders, looking at camera, face centered, generous space around hair, plain teal hospital scrubs with no badge or text, softly lit neutral warm gray studio background. Authentic editorial staff photography, visible natural skin texture, soft diffused daylight, no beauty retouching, no props, no logos, no text, no watermark. One person only. This is an invented character, not a real person likeness. These are artistic choices, not recorded demographic facts."
+    },
+    {
+      "id": "n17",
+      "file": "n17.jpg",
+      "prompt": "Use case: photorealistic-natural. Asset: square staff directory portrait for a fictional hospital UI prototype. Fictional character Sofia, about 32 years old, woman with fair olive skin, brown eyes, dark loosely curly hair tied back. Head and shoulders, looking at camera, face centered, generous space around hair, plain teal hospital scrubs with no badge or text, softly lit neutral warm gray studio background. Authentic editorial staff photography, visible natural skin texture, soft diffused daylight, no beauty retouching, no props, no logos, no text, no watermark. One person only. This is an invented character, not a real person likeness. These are artistic choices, not recorded demographic facts."
+    },
+    {
+      "id": "n18",
+      "file": "n18.jpg",
+      "prompt": "Use case: photorealistic-natural. Asset: square staff directory portrait for a fictional hospital UI prototype. Fictional character Pau, about 28 years old, man with fair skin, light brown short hair, blue-gray eyes and no beard. Head and shoulders, looking at camera, face centered, generous space around hair, plain teal hospital scrubs with no badge or text, softly lit neutral warm gray studio background. Authentic editorial staff photography, visible natural skin texture, soft diffused daylight, no beauty retouching, no props, no logos, no text, no watermark. One person only. This is an invented character, not a real person likeness. These are artistic choices, not recorded demographic facts."
+    },
+    {
+      "id": "n19",
+      "file": "n19.jpg",
+      "prompt": "Use case: photorealistic-natural. Asset: square staff directory portrait for a fictional hospital UI prototype. Fictional character Elena, about 49 years old, woman with medium olive skin, brown eyes, dark brown hair with a few gray strands tied back. Head and shoulders, looking at camera, face centered, generous space around hair, plain teal hospital scrubs with no badge or text, softly lit neutral warm gray studio background. Authentic editorial staff photography, visible natural skin texture, soft diffused daylight, no beauty retouching, no props, no logos, no text, no watermark. One person only. This is an invented character, not a real person likeness. These are artistic choices, not recorded demographic facts."
+    },
+    {
+      "id": "n20",
+      "file": "n20.jpg",
+      "prompt": "Use case: photorealistic-natural. Asset: square staff directory portrait for a fictional hospital UI prototype. Fictional character Iratxe, about 37 years old, woman with fair skin, dark eyes, black straight chin-length bob and subtle freckles. Head and shoulders, looking at camera, face centered, generous space around hair, plain teal hospital scrubs with no badge or text, softly lit neutral warm gray studio background. Authentic editorial staff photography, visible natural skin texture, soft diffused daylight, no beauty retouching, no props, no logos, no text, no watermark. One person only. This is an invented character, not a real person likeness. These are artistic choices, not recorded demographic facts."
+    },
+    {
+      "id": "n21",
+      "file": "n21.jpg",
+      "prompt": "Use case: photorealistic-natural. Asset: square staff directory portrait for a fictional hospital UI prototype. Fictional character Rowena, about 45 years old, woman with warm medium skin, dark brown eyes, straight black hair tied back, soft smile lines. Head and shoulders, looking at camera, face centered, generous space around hair, plain teal hospital scrubs with no badge or text, softly lit neutral warm gray studio background. Authentic editorial staff photography, visible natural skin texture, soft diffused daylight, no beauty retouching, no props, no logos, no text, no watermark. One person only. This is an invented character, not a real person likeness. These are artistic choices, not recorded demographic facts."
+    },
+    {
+      "id": "n22",
+      "file": "n22.jpg",
+      "prompt": "Use case: photorealistic-natural. Asset: square staff directory portrait for a fictional hospital UI prototype. Fictional character Xavier, about 51 years old, man with light skin, short salt-and-pepper hair, brown eyes and rectangular glasses. Head and shoulders, looking at camera, face centered, generous space around hair, plain teal hospital scrubs with no badge or text, softly lit neutral warm gray studio background. Authentic editorial staff photography, visible natural skin texture, soft diffused daylight, no beauty retouching, no props, no logos, no text, no watermark. One person only. This is an invented character, not a real person likeness. These are artistic choices, not recorded demographic facts."
+    },
+    {
+      "id": "n23",
+      "file": "n23.jpg",
+      "prompt": "Use case: photorealistic-natural. Asset: square staff directory portrait for a fictional hospital UI prototype. Fictional character Raquel, about 40 years old, woman with light olive skin, hazel eyes, dark auburn shoulder-length hair. Head and shoulders, looking at camera, face centered, generous space around hair, plain teal hospital scrubs with no badge or text, softly lit neutral warm gray studio background. Authentic editorial staff photography, visible natural skin texture, soft diffused daylight, no beauty retouching, no props, no logos, no text, no watermark. One person only. This is an invented character, not a real person likeness. These are artistic choices, not recorded demographic facts."
+    },
+    {
+      "id": "n24",
+      "file": "n24.jpg",
+      "prompt": "Use case: photorealistic-natural. Asset: square staff directory portrait for a fictional hospital UI prototype. Fictional character Mikel, about 43 years old, man with fair skin, brown eyes, short dark wavy hair and a short beard. Head and shoulders, looking at camera, face centered, generous space around hair, plain teal hospital scrubs with no badge or text, softly lit neutral warm gray studio background. Authentic editorial staff photography, visible natural skin texture, soft diffused daylight, no beauty retouching, no props, no logos, no text, no watermark. One person only. This is an invented character, not a real person likeness. These are artistic choices, not recorded demographic facts."
+    },
+    {
+      "id": "n25",
+      "file": "n25.jpg",
+      "prompt": "Use case: photorealistic-natural. Asset: square staff directory portrait for a fictional hospital UI prototype. Fictional character Ioana, about 36 years old, woman with fair skin, gray-green eyes, medium brown hair in a low bun. Head and shoulders, looking at camera, face centered, generous space around hair, plain teal hospital scrubs with no badge or text, softly lit neutral warm gray studio background. Authentic editorial staff photography, visible natural skin texture, soft diffused daylight, no beauty retouching, no props, no logos, no text, no watermark. One person only. This is an invented character, not a real person likeness. These are artistic choices, not recorded demographic facts."
+    },
+    {
+      "id": "n26",
+      "file": "n26.jpg",
+      "prompt": "Use case: photorealistic-natural. Asset: square staff directory portrait for a fictional hospital UI prototype. Fictional character Montserrat, about 55 years old, woman with fair skin, short silver-streaked dark hair, brown eyes and round glasses. Head and shoulders, looking at camera, face centered, generous space around hair, plain teal hospital scrubs with no badge or text, softly lit neutral warm gray studio background. Authentic editorial staff photography, visible natural skin texture, soft diffused daylight, no beauty retouching, no props, no logos, no text, no watermark. One person only. This is an invented character, not a real person likeness. These are artistic choices, not recorded demographic facts."
+    },
+    {
+      "id": "n27",
+      "file": "n27.jpg",
+      "prompt": "Use case: photorealistic-natural. Asset: square staff directory portrait for a fictional hospital UI prototype. Fictional character Daniel, about 34 years old, man with medium olive skin, dark eyes and short curly black hair, clean shaven. Head and shoulders, looking at camera, face centered, generous space around hair, plain teal hospital scrubs with no badge or text, softly lit neutral warm gray studio background. Authentic editorial staff photography, visible natural skin texture, soft diffused daylight, no beauty retouching, no props, no logos, no text, no watermark. One person only. This is an invented character, not a real person likeness. These are artistic choices, not recorded demographic facts."
+    },
+    {
+      "id": "n28",
+      "file": "n28.jpg",
+      "prompt": "Use case: photorealistic-natural. Asset: square staff directory portrait for a fictional hospital UI prototype. Fictional character Fatima, about 39 years old, woman with warm medium olive skin, dark eyes and dark curly hair tied neatly back. Head and shoulders, looking at camera, face centered, generous space around hair, plain teal hospital scrubs with no badge or text, softly lit neutral warm gray studio background. Authentic editorial staff photography, visible natural skin texture, soft diffused daylight, no beauty retouching, no props, no logos, no text, no watermark. One person only. This is an invented character, not a real person likeness. These are artistic choices, not recorded demographic facts."
+    },
+    {
+      "id": "n29",
+      "file": "n29.jpg",
+      "prompt": "Use case: photorealistic-natural. Asset: square staff directory portrait for a fictional hospital UI prototype. Fictional character Jasmine, about 23 years old, woman with warm medium skin, brown eyes and straight dark hair in a ponytail. Head and shoulders, looking at camera, face centered, generous space around hair, plain teal hospital scrubs with no badge or text, softly lit neutral warm gray studio background. Authentic editorial staff photography, visible natural skin texture, soft diffused daylight, no beauty retouching, no props, no logos, no text, no watermark. One person only. This is an invented character, not a real person likeness. These are artistic choices, not recorded demographic facts."
+    },
+    {
+      "id": "n30",
+      "file": "n30.jpg",
+      "prompt": "Use case: photorealistic-natural. Asset: square staff directory portrait for a fictional hospital UI prototype. Fictional character Arnau, about 24 years old, man with fair skin, hazel eyes, short chestnut hair and no facial hair. Head and shoulders, looking at camera, face centered, generous space around hair, plain teal hospital scrubs with no badge or text, softly lit neutral warm gray studio background. Authentic editorial staff photography, visible natural skin texture, soft diffused daylight, no beauty retouching, no props, no logos, no text, no watermark. One person only. This is an invented character, not a real person likeness. These are artistic choices, not recorded demographic facts."
+    },
+    {
+      "id": "s1",
+      "file": "s1.jpg",
+      "prompt": "Use case: photorealistic-natural. Asset: square staff directory portrait for a fictional hospital UI prototype. Fictional character Clara, about 22 years old, woman with fair skin, green eyes, light brown hair tied back and subtle freckles. Head and shoulders, looking at camera, face centered, generous space around hair, plain teal hospital scrubs with no badge or text, softly lit neutral warm gray studio background. Authentic editorial staff photography, visible natural skin texture, soft diffused daylight, no beauty retouching, no props, no logos, no text, no watermark. One person only. This is an invented character, not a real person likeness. These are artistic choices, not recorded demographic facts."
+    },
+    {
+      "id": "s2",
+      "file": "s2.jpg",
+      "prompt": "Use case: photorealistic-natural. Asset: square staff directory portrait for a fictional hospital UI prototype. Fictional character Unai, about 23 years old, man with fair olive skin, brown eyes and short dark wavy hair, clean shaven. Head and shoulders, looking at camera, face centered, generous space around hair, plain teal hospital scrubs with no badge or text, softly lit neutral warm gray studio background. Authentic editorial staff photography, visible natural skin texture, soft diffused daylight, no beauty retouching, no props, no logos, no text, no watermark. One person only. This is an invented character, not a real person likeness. These are artistic choices, not recorded demographic facts."
+    },
+    {
+      "id": "f1",
+      "file": "f1.jpg",
+      "prompt": "Use case: photorealistic-natural. Asset: square staff directory portrait for a fictional hospital UI prototype. Fictional character Ángela, about 46 years old, woman with light olive skin, brown eyes, dark short bob with silver strands. Head and shoulders, looking at camera, face centered, generous space around hair, plain teal hospital scrubs with no badge or text, softly lit neutral warm gray studio background. Authentic editorial staff photography, visible natural skin texture, soft diffused daylight, no beauty retouching, no props, no logos, no text, no watermark. One person only. This is an invented character, not a real person likeness. These are artistic choices, not recorded demographic facts."
+    },
+    {
+      "id": "f2",
+      "file": "f2.jpg",
+      "prompt": "Use case: photorealistic-natural. Asset: square staff directory portrait for a fictional hospital UI prototype. Fictional character Marc, about 35 years old, man with fair skin, blue eyes, short brown hair and a neat short beard. Head and shoulders, looking at camera, face centered, generous space around hair, plain teal hospital scrubs with no badge or text, softly lit neutral warm gray studio background. Authentic editorial staff photography, visible natural skin texture, soft diffused daylight, no beauty retouching, no props, no logos, no text, no watermark. One person only. This is an invented character, not a real person likeness. These are artistic choices, not recorded demographic facts."
+    },
+    {
+      "id": "f3",
+      "file": "f3.jpg",
+      "prompt": "Use case: photorealistic-natural. Asset: square staff directory portrait for a fictional hospital UI prototype. Fictional character Leire, about 31 years old, woman with light skin, brown eyes, black hair tied back and subtle freckles. Head and shoulders, looking at camera, face centered, generous space around hair, plain teal hospital scrubs with no badge or text, softly lit neutral warm gray studio background. Authentic editorial staff photography, visible natural skin texture, soft diffused daylight, no beauty retouching, no props, no logos, no text, no watermark. One person only. This is an invented character, not a real person likeness. These are artistic choices, not recorded demographic facts."
+    },
+    {
+      "id": "f4",
+      "file": "f4.jpg",
+      "prompt": "Use case: photorealistic-natural. Asset: square staff directory portrait for a fictional hospital UI prototype. Fictional character Mark Anthony, about 37 years old, man with warm medium skin, brown eyes and short straight black hair, clean shaven. Head and shoulders, looking at camera, face centered, generous space around hair, plain teal hospital scrubs with no badge or text, softly lit neutral warm gray studio background. Authentic editorial staff photography, visible natural skin texture, soft diffused daylight, no beauty retouching, no props, no logos, no text, no watermark. One person only. This is an invented character, not a real person likeness. These are artistic choices, not recorded demographic facts."
+    },
+    {
+      "id": "f5",
+      "file": "f5.jpg",
+      "prompt": "Use case: photorealistic-natural. Asset: square staff directory portrait for a fictional hospital UI prototype. Fictional character Pilar, about 52 years old, woman with medium olive skin, brown eyes, short dark curly hair with gray strands. Head and shoulders, looking at camera, face centered, generous space around hair, plain teal hospital scrubs with no badge or text, softly lit neutral warm gray studio background. Authentic editorial staff photography, visible natural skin texture, soft diffused daylight, no beauty retouching, no props, no logos, no text, no watermark. One person only. This is an invented character, not a real person likeness. These are artistic choices, not recorded demographic facts."
+    },
+    {
+      "id": "f6",
+      "file": "f6.jpg",
+      "prompt": "Use case: photorealistic-natural. Asset: square staff directory portrait for a fictional hospital UI prototype. Fictional character Chiara, about 29 years old, woman with light olive skin, hazel eyes and dark brown wavy hair tied back. Head and shoulders, looking at camera, face centered, generous space around hair, plain teal hospital scrubs with no badge or text, softly lit neutral warm gray studio background. Authentic editorial staff photography, visible natural skin texture, soft diffused daylight, no beauty retouching, no props, no logos, no text, no watermark. One person only. This is an invented character, not a real person likeness. These are artistic choices, not recorded demographic facts."
+    }
+  ]
+}

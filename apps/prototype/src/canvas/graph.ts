@@ -198,7 +198,7 @@ export const nodes: GraphNode[] = [
     id: "nurses",
     kind: "doc",
     group: "doc",
-    title: "Ward and nurses",
+    title: "Staff Sheet",
     description: "The 30 nurses, students and float pool, with rest, hours and weekends at any moment of the January plan.",
     route: "/nurses",
     position: { x: col(2), y: row(3) },
@@ -209,7 +209,7 @@ export const nodes: GraphNode[] = [
     group: "doc",
     title: "Brief and context",
     description: "The exercise brief and the ward we designed for.",
-    links: [{ label: "Brief", href: doc("brief.md") }, { label: "Domain", href: `${REPO_URL}/blob/main/CONTEXT.md` }],
+    route: "/documents/brief",
     position: { x: col(3), y: row(3) },
   },
   {
@@ -218,7 +218,7 @@ export const nodes: GraphNode[] = [
     group: "doc",
     title: "Workflow",
     description: "The re-planning flow on this canvas, written out with its states and branches.",
-    links: [{ label: "Read", href: doc("workflow.md") }],
+    route: "/documents/workflow",
     position: { x: col(4), y: row(3) },
   },
   {
@@ -227,7 +227,7 @@ export const nodes: GraphNode[] = [
     group: "doc",
     title: "Assumptions and questions",
     description: "What we assumed for lack of context, and what we would ask stakeholders.",
-    links: [{ label: "Read", href: doc("assumptions.md") }],
+    route: "/documents/assumptions",
     position: { x: col(5), y: row(3) },
   },
   {
@@ -236,7 +236,7 @@ export const nodes: GraphNode[] = [
     group: "doc",
     title: "Walkthrough",
     description: "Reasoning, what we would do with more time, and what we got wrong.",
-    links: [{ label: "Read", href: doc("walkthrough.md") }],
+    route: "/documents/walkthrough",
     position: { x: col(6), y: row(3) },
   },
   {
@@ -244,8 +244,8 @@ export const nodes: GraphNode[] = [
     kind: "doc",
     group: "doc",
     title: "Repository",
-    description: "Source for this site, the prototype and the rules engine.",
-    links: [{ label: "GitHub", href: REPO_URL }],
+    description: "Project structure, setup, quality checks and links to the source.",
+    route: "/documents/repository",
     position: { x: col(7), y: row(3) },
   },
 ]
