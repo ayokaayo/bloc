@@ -29,7 +29,7 @@ const COLUMNS = [
   { id: "availability", header: "Availability", icon: "sun", kind: "badge" },
   { id: "rest", header: "Rest", icon: "hourglass", kind: "badge" },
   { id: "hours", header: "Annual hours", icon: "clock", kind: "badge", isSecondary: true },
-  { id: "extra", header: "Extra this month", icon: "plus", kind: "badge", isSecondary: true },
+  { id: "extra", header: "Extra shifts", icon: "plus", kind: "badge", isSecondary: true },
   { id: "weekends", header: "Weekends (Jan)", icon: "calendar", isSecondary: true },
 ] satisfies Columns
 
@@ -71,7 +71,7 @@ function rest(s: StaffMember, st: StaffStatus, date: string): Cell {
 /** Shifts beyond the published plan, taken to cover incidents. Three or more in a month is a lot. */
 const EXTRA_WARNING = 3
 function extra(st: StaffStatus): Cell {
-  if (st.extraShifts === 0) return "None"
+  if (st.extraShifts === 0) return "—"
   return { label: `+${st.extraShifts} shift${st.extraShifts === 1 ? "" : "s"}`, tone: st.extraShifts >= EXTRA_WARNING ? "warning" : "neutral" }
 }
 
@@ -98,7 +98,7 @@ function cellsOf(s: StaffMember, st: StaffStatus, date: string): Record<string, 
   // The weekend rotation is the ward's: it means nothing for pool nurses or students.
   if (s.role === "nurse") cells.weekends = weekends(st)
   if (st.annualHours !== undefined && st.hoursDue !== undefined)
-    cells.hours = { label: `${st.hoursToDate} of ${st.hoursDue} h due`, tone: st.hoursToDate > st.hoursDue + 8 ? "warning" : "neutral" }
+    cells.hours = { label: `${st.hoursToDate} of ${st.hoursDue} h`, tone: st.hoursToDate > st.hoursDue + 8 ? "warning" : "neutral" }
   return cells
 }
 
@@ -162,14 +162,14 @@ function Details({ person, at, onClose }: { person: StaffMember; at: Moment; onC
             {st.hoursDue !== undefined && (
               <ListItem
                 icon="clock"
-                title={`${st.hoursToDate} h worked, ${st.hoursDue} h due by now`}
-                description={`Annual hours: worked vs an even share of ${st.annualHours?.toLocaleString("en")} h a year.`}
+                title={`${st.hoursToDate} of ${st.hoursDue} h`}
+                description={`Annual hours: worked so far vs an even share of ${st.annualHours?.toLocaleString("en")} h a year.`}
               />
             )}
             <ListItem
               icon="plus"
               title={st.extraShifts === 0 ? "No extra shifts this month" : textOf(cells.extra)}
-              description="Extra: cover shifts beyond the plan. 3 or more stands out."
+              description="Extra shifts: cover taken beyond the plan this month. 3 or more stands out."
             />
             {isNurse && (
               <ListItem

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { basePlan, countingNurses, staffStatus, ward } from "../src/index.ts"
+import { basePlan, countingNurses, incidentLog, staffStatus, ward } from "../src/index.ts"
 
 describe("ward", () => {
   it("matches the decided scenario", () => {
@@ -28,13 +28,28 @@ describe("base plan", () => {
     expect(basePlan.assignments.every((a) => known.has(a.staffId) && basePlan.days.includes(a.date))).toBe(true)
   })
 
-  it("staffs every shift to its minimum with counting nurses", () => {
+  it("staffs every shift to its minimum with ward, float or agency nurses", () => {
     for (const date of basePlan.days) {
       for (const shift of ["M", "T", "N"] as const) {
-        const n = basePlan.assignments.filter((a) => a.date === date && a.shift === shift && a.staffId.startsWith("n")).length
+        const n = basePlan.assignments.filter((a) => a.date === date && a.shift === shift && !a.staffId.startsWith("s")).length
         expect(n, `${shift} ${date}`).toBeGreaterThanOrEqual(ward.minimums[shift])
       }
     }
+  })
+})
+
+describe("incident history", () => {
+  it("records every absence and never rosters the absent", () => {
+    expect(incidentLog.length).toBeGreaterThan(5)
+    const absent = new Set(basePlan.absences.map((a) => `${a.staffId}|${a.date}`))
+    expect(basePlan.assignments.some((a) => absent.has(`${a.staffId}|${a.date}`))).toBe(false)
+  })
+
+  it("covers incidents with extra shifts, a few nurses more than others", () => {
+    const extra = new Map<string, number>()
+    for (const a of basePlan.assignments) if (a.source === "cover") extra.set(a.staffId, (extra.get(a.staffId) ?? 0) + 1)
+    expect([...extra.values()].some((n) => n >= 3)).toBe(true)
+    expect([...extra.keys()].some((id) => id.startsWith("f"))).toBe(true)
   })
 })
 
@@ -61,6 +76,5 @@ describe("staffStatus", () => {
     expect(st.annualHours).toBe(1688)
     expect(st.hoursDue).toBe(Math.round((1688 * (30 * 24 + 23)) / (365 * 24)))
     expect(st.weekendsSoFar).toBe(5)
-    expect(st.extraShifts).toBe(0)
   })
 })
