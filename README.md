@@ -36,3 +36,5 @@ Desk research behind the design: [rules](docs/rules.md), [incidents](docs/incide
 ## License
 
 [MIT](LICENSE)
+
+To check production routing, run `pnpm build`, then `npx wrangler dev --local` in one terminal and `pnpm test:routes` in another. Pass a deployed base URL to check a preview or production. This check must use Wrangler or Cloudflare, because Vite does not reproduce the host’s HTML redirects.

@@ -1,5 +1,8 @@
 import { EmptyState, IconStyle, Link, Stack } from "@dna/web"
-import type { ReactNode } from "react"
+import type { ThemeName } from "@dna/tokens"
+import { useEffect, type ReactNode } from "react"
+import { Documents } from "./pages/documents/Documents.tsx"
+import { documents } from "./pages/documents/catalog.ts"
 import { Canvas } from "./canvas/Canvas.tsx"
 import { nodes } from "./canvas/graph.ts"
 import { Index } from "./canvas/Index.tsx"
@@ -15,19 +18,27 @@ import { useTheme } from "./theme/theme.ts"
  */
 export function App() {
   const theme = useTheme()
+  // The target does not exist until React mounts on a direct /index#doc visit.
+  useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1))
+    if (id) document.getElementById(id)?.scrollIntoView()
+  }, [])
   return (
     <IconStyle weight={theme.iconWeight}>
-      <Page />
+      <Page themeName={theme.theme} />
       <ThemeSwitch {...theme} />
     </IconStyle>
   )
 }
 
-function Page(): ReactNode {
+function Page({ themeName }: { themeName: ThemeName }): ReactNode {
   const path = window.location.pathname.replace(/\/+$/, "") || "/"
-  if (path === "/") return <Canvas />
+  // Themes change card dimensions. Fit the canvas again using the new measurements.
+  if (path === "/") return <Canvas key={themeName} />
   if (path === "/index") return <Index />
   if (path === "/nurses") return <Nurses />
+  const document = documents.find(d => path === `/documents/${d.slug}`)
+  if (document) return <Documents document={document} />
   const Screen = screens[path]
   if (Screen) return <Screen />
   const node = nodes.find((n) => n.route === path)

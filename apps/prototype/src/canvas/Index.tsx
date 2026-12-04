@@ -1,47 +1,54 @@
-import { Card, Grid, Link, PageHeader, Section, Stack } from "@dna/web"
-import { GROUPS, linksOf, nodes, REPO_URL } from "./graph.ts"
+import { Badge, Card, Grid, Link, List, ListItem, PageHeader, Section, Stack, Text } from "@dna/web"
+import { documents } from "../pages/documents/catalog.ts"
+import { nodes, REPO_URL } from "./graph.ts"
 
-/** The same nodes as the canvas, as a plain list: for phones and quick reviews. */
+const staff = nodes.find(node => node.id === "nurses")!
+const references = documents.filter(doc => doc.category === "Project")
+const research = documents.filter(doc => doc.category === "Research")
+
+/** A project overview: useful destinations first, then the material that supports them. */
 export function Index() {
   return (
-    <Stack padding="lg" gap="xl">
-      <PageHeader
-        title="Bloc"
-        description="Re-planning nurse rosters when incidents hit. Every item on the canvas, as a list."
-        level={1}
-      />
-      <Stack direction="row" gap="md">
-        <Link label="Canvas view" href="/" />
-        <Link label="Repository" href={REPO_URL} external />
-      </Stack>
-      {GROUPS.map((group) => (
-        <Section key={group.id} title={group.title}>
-          <Grid columns={3}>
-            {nodes
-              .filter((n) => n.group === group.id)
-              .map((n) => {
-                const [main, ...rest] = linksOf(n)
-                return (
-                  <Card
-                    key={n.id}
-                    title={n.title}
-                    {...(n.eyebrow ? { eyebrow: n.eyebrow } : {})}
-                    {...(n.description ? { description: n.description } : {})}
-                    {...(main && rest.length === 0 ? { href: main.href } : {})}
-                  >
-                    {rest.length > 0 && (
-                      <Stack direction="row" gap="md" wrap>
-                        {linksOf(n).map((l) => (
-                          <Link key={l.href} label={l.label} href={l.href} style="label.sm" {...(l.href.startsWith("http") ? { external: true } : {})} />
-                        ))}
-                      </Stack>
-                    )}
-                  </Card>
-                )
-              })}
+    <main style={{ maxWidth: "calc(var(--dna-size-dialog-lg) * 2)", marginInline: "auto", paddingBottom: "calc(var(--dna-space-3xl) * 2)" }}>
+      <Stack padding="lg" gap="xl">
+        <PageHeader
+          title="Bloc"
+          eyebrow="Project overview"
+          description="Nurse roster re-planning. Explore the working Staff Sheet, follow the process, or read the supporting material."
+        />
+        <Section title="Explore">
+          <Grid columns={2} gap="lg">
+            <Card
+              title={staff.title} href={staff.route!} eyebrow="38 people · January 2027 demo"
+              description="Browse the ward and float pool. Open a person to see their profile, availability and workload."
+              meta={<Badge label="Interactive" tone="accent" />}
+            />
+            <Card
+              title="Re-planning flow" href="/" eyebrow="Canvas"
+              description="Follow the process from a reported incident to an updated roster, with its decisions and branches."
+              meta={<Badge label="Diagram" />}
+            />
           </Grid>
         </Section>
-      ))}
-    </Stack>
+        <div id="doc">
+          <Grid columns={2} gap="lg">
+            <Section title="Project references" description="The brief, current flow and delivery notes.">
+              <List label="Project references">
+                {references.map(doc => <ListItem key={doc.slug} title={doc.title} href={`/documents/${doc.slug}`} icon="file" {...(doc.status === "Draft" ? { meta: "Draft" } : {})} />)}
+              </List>
+            </Section>
+            <Section title="Research" description="Desk research informing the prototype.">
+              <List label="Research documents">
+                {research.map(doc => <ListItem key={doc.slug} title={doc.title} href={`/documents/${doc.slug}`} icon="file" />)}
+              </List>
+            </Section>
+          </Grid>
+        </div>
+        <Stack direction="row" align="center" justify="between" gap="md" wrap>
+          <Text style="body.sm" color="muted">In progress: incident reporting, cover selection and review screens.</Text>
+          <Link label="Source on GitHub" href={REPO_URL} external style="label.sm" />
+        </Stack>
+      </Stack>
+    </main>
   )
 }
