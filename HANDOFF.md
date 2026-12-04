@@ -10,7 +10,7 @@ Each phase maps to a deliverable in [docs/brief.md](docs/brief.md).
 | --- | --- | --- | --- |
 | 1 | Context: brief, domain, scenario | [CONTEXT.md](CONTEXT.md), [docs/brief.md](docs/brief.md) | Done |
 | 2 | Tooling: repo, deploy, DNA components, canvas, mock ward | This repo, [bloc.miguelangelo.tech](https://bloc.miguelangelo.tech) | Done |
-| 3 | Research and flow design: how supervisors handle incidents today, then the re-planning flow with its branches and states | [docs/workflow.md](docs/workflow.md), the canvas | Next |
+| 3 | Research and flow design: the rules of the game, how supervisors handle incidents today, then the re-planning flow with its branches and states | [docs/rules.md](docs/rules.md), [docs/workflow.md](docs/workflow.md), the canvas | In progress |
 | 4 | Prototype of three key moments: report an incident, choose cover, review and apply | `apps/prototype/src/screens` | To do |
 | 5 | Two alternative directions, low fidelity | [docs/alternatives.md](docs/alternatives.md) | To do |
 | 6 | Assumptions and stakeholder questions, 3 to 5 | [docs/assumptions.md](docs/assumptions.md) | Started |
@@ -19,13 +19,14 @@ Each phase maps to a deliverable in [docs/brief.md](docs/brief.md).
 ## Next up
 
 1. **Navigation, decided:** a workspace with the roster always visible, incidents handled in a side panel beside it, and a slim left rail for Roster, Staff and Incidents. Keep the supervisor in the month while they re-plan. Full CRM-style pages, one per object, become one of the two alternative directions.
-2. **Research (phase 3):** how supervisors find out about an incident, who they call, in what order, and what they check before saying yes. Feed it into the workflow, then decide how incidents are judged and cover is ranked.
+2. **Research (phase 3), one track at a time:** the rules are done in [docs/rules.md](docs/rules.md). Next, the incident taxonomy (types, frequency, notice, how supervisors react), then a competitor scan, then cover ranking, then the supervisor journey. Each feeds the workflow.
 3. **Workflow (phase 3):** write `docs/workflow.md` and update the canvas nodes in `apps/prototype/src/canvas/graph.ts` to match.
 
 ## Last done
 
 Newest first. One line per merged PR or decision, with a link.
 
+- **2026-12-04** · Rules of the game in [docs/rules.md](docs/rules.md): every scheduling rule in five enforcement tiers (law, agreement, policy, fairness, preferences), each with an ID, source and verified or assumed status. Checked against the BOE and the agreement text. Fixed CONTEXT.md and assumptions: Sundays are an agreement right, birth leave is 19 weeks, vacation is 30 or 34 days. Sick leave rules gathered in one place. In [Bloc PR 3](https://github.com/ayokaayo/bloc/pull/3).
 - **2026-12-04** · Nurses page, canvas home, theme switch and ward data, merged in [Bloc PR 1](https://github.com/ayokaayo/bloc/pull/1) and live:
   - The canvas at `/` is driven by one config, `graph.ts`. `/index` lists the same nodes for phones.
   - `/nurses` has 7 columns, a ward and pool filter, and a details panel per person.
@@ -37,7 +38,8 @@ Newest first. One line per merged PR or decision, with a link.
 
 ## Open questions
 
-- Which annual hours and vacation days does the Catalan private health agreement in force in 2027 set? The current figures are assumed; see [docs/assumptions.md](docs/assumptions.md).
+- Will the XIII Catalan private health agreement change annual hours or vacation for 2027? The 2025 figures are verified and assumed to carry over; see [docs/rules.md](docs/rules.md).
+- Does the hospital set its own minimums, cover order and agency approval? All tier 3 rules in [docs/rules.md](docs/rules.md) are assumed.
 - How does a supervisor decide between asking a ward nurse for an extra shift, borrowing from the float pool and booking an agency? This decides the cover ranking.
 - What does "impact on the monthly plan" mean to a supervisor: gaps, hours, fairness, cost, or something else?
 
