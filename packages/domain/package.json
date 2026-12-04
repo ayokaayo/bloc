@@ -1,0 +1,16 @@
+{
+  "name": "@bloc/domain",
+  "private": true,
+  "type": "module",
+  "description": "Bloc's domain: staff, shifts, the month plan, its rules, incidents and cover options. Framework-free.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "vitest": "5.1.2"
+  }
+}

@@ -1,0 +1,109 @@
+/** Shift codes as the ward uses them: Morning (Matí), Afternoon (Tarda), Night (Nit). Each is 8h. */
+export type Shift = "M" | "T" | "N"
+export const SHIFTS: readonly Shift[] = ["M", "T", "N"]
+
+/** An ISO date, such as 2027-01-14. */
+export type IsoDate = string
+
+/** nurse: a ward nurse who counts towards minimums. student: never counts. float and agency cover gaps. */
+export type Role = "nurse" | "student" | "float" | "agency"
+
+export type ContractId = "rotating" | "night-only" | "float" | "agency" | "student"
+
+export interface Contract {
+  id: ContractId
+  label: string
+  /** The shifts of the usual pattern. */
+  pattern: readonly Shift[]
+  /** Annual working hours, where the ward tracks them. */
+  annualHours?: number
+}
+
+export interface StaffFlags {
+  /** No night shifts. */
+  pregnant?: boolean
+  /** Needs a senior nurse on the same shift. */
+  newGrad?: boolean
+  /** Happy to work more weekends than the 1 in 2 rotation. */
+  weekendVolunteer?: boolean
+}
+
+export type LanguageCode = "ca" | "es" | "eu" | "en" | "tl" | "fr" | "it" | "ro" | "ar"
+
+/** Background facts about a person. */
+export interface StaffProfile {
+  /** Years working as a nurse. */
+  yearsExperience: number
+  languages: LanguageCode[]
+}
+
+export interface StaffMember {
+  id: string
+  name: string
+  role: Role
+  contract: ContractId
+  flags: StaffFlags
+  profile: StaffProfile
+  /** Soft wishes the plan tries to honour. */
+  preferences: {
+    daysOff: IsoDate[]
+    preferredShift?: Shift
+    /** Happy to be called for an extra shift on a day off. */
+    openToExtraShifts: boolean
+  }
+}
+
+export interface Ward {
+  id: string
+  name: string
+  beds: number
+  /** Ward nurses and students. */
+  staff: StaffMember[]
+  /** The hospital-wide float pool, shared with other wards. */
+  floatPool: StaffMember[]
+  /** Float nurses' days already booked by other wards. */
+  floatUnavailable: Record<string, IsoDate[]>
+  /** Floor per shift. */
+  minimums: Record<Shift, number>
+  /** What the base plan staffs to when hours allow. */
+  targets: Record<Shift, number>
+}
+
+export interface Assignment {
+  staffId: string
+  date: IsoDate
+  shift: Shift
+  /** plan: the published base plan. cover: added while handling an incident. */
+  source: "plan" | "cover"
+}
+
+export type AbsenceReason = "sick-leave" | "absence" | "training" | "annual-leave"
+
+export interface Absence {
+  staffId: string
+  date: IsoDate
+  reason: AbsenceReason
+}
+
+/** A change to one shift's minimum on one day, such as extra beds opened. */
+export interface DemandOverride {
+  date: IsoDate
+  shift: Shift
+  minimum: number
+}
+
+export interface Plan {
+  /** The planned month, such as 2027-01. */
+  month: string
+  days: IsoDate[]
+  assignments: Assignment[]
+  absences: Absence[]
+  demand: DemandOverride[]
+}
+
+/** Something that disrupts the plan. Only the shape: how incidents are handled waits for research. */
+export type Incident =
+  | { id: string; kind: "sick-leave"; staffId: string; from: IsoDate; to: IsoDate; note?: string }
+  | { id: string; kind: "absence"; staffId: string; date: IsoDate; note?: string }
+  | { id: string; kind: "training"; staffId: string; date: IsoDate; note?: string }
+  | { id: string; kind: "demand-change"; date: IsoDate; shift: Shift; minimum: number; note?: string }
