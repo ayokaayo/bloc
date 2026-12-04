@@ -18,16 +18,16 @@ Each phase maps to a deliverable in [docs/brief.md](docs/brief.md).
 
 ## Next up
 
-1. **Rebuild the schedule for February 2027 (decided).** January becomes completed history, so year-to-date hours and fairness are real and rest windows cross the month boundary. Keep the published baseline frozen and separate from the current plan. Write a whole-plan checker and a function for the plan's headline figures, and test the clean plan with them. Leave a few legal but tight spots (a 5-day streak, exactly 2 Sundays off, a night with no spare nurse) so options can differ later in the month. Repair every rule break in today's data. Open: pregnant nurses' restriction as no work after 22:00 (mornings only).
-2. **Decide the model:** what counts as a gap (minimum or target), one urgency rule used by the canvas, taxonomy and journey, a rule matrix that separates where a rule comes from and how it is enforced, and cover ranking as a fixed order instead of weights. Resolve the conflicts the review found in the recommended pick and its prognosis (see Parked ideas).
-3. **Workflow (phase 3):** write `docs/workflow.md` from the decided model and [docs/journey.md](docs/journey.md), and update `apps/prototype/src/canvas/graph.ts` to match.
-4. **Alternatives before the main design hardens:** the workspace with a side panel is the lead direction, not final. Sketch two alternatives that differ in how much the tool decides, against the same scenario.
-5. **Prototype (phase 4):** the three moments in [docs/journey.md](docs/journey.md). Port only the engine functions the scenario needs; the draft is a rewrite, not a restore (see Deferred).
+1. **Decide the model:** what counts as a gap (minimum or target), one urgency rule used by the canvas, taxonomy and journey, a rule matrix that separates where a rule comes from and how it is enforced, and cover ranking as a fixed order instead of weights. Resolve the conflicts the review found in the recommended pick and its prognosis (see Parked ideas).
+2. **Workflow (phase 3):** write `docs/workflow.md` from the decided model and [docs/journey.md](docs/journey.md), and update `apps/prototype/src/canvas/graph.ts` to match.
+3. **Alternatives before the main design hardens:** the workspace with a side panel is the lead direction, not final. Sketch two alternatives that differ in how much the tool decides, against the same scenario.
+4. **Prototype (phase 4):** the three moments in [docs/journey.md](docs/journey.md). Port only the engine functions the scenario needs; the draft is a rewrite, not a restore (see Deferred).
 
 ## Last done
 
 Newest first. One line per merged PR or decision, with a link.
 
+- **2026-12-04** · Schedule rebuilt for February 2027, with January 2027 as worked history (14 incidents, cover spread across volunteers and the float pool). Built by `packages/domain/scripts/generate.ts`; a whole-plan check (`check.ts`) finds no rule broken across both months, and the tests prove each check catches its rule. Added the plan's headline figures (`figures.ts`) for before-and-after comparisons, a frozen published plan, year-to-date hours, and hours paced per day of the year. The three pregnant nurses carry a mornings-only restriction instead of a pregnancy flag; incident notes and the sick-day count are gone. Tight spots: 5 shifts at their minimum, all on Sundays, one of them the night of 21 February while Biel is on vacation. In [Bloc PR 10](https://github.com/ayokaayo/bloc/pull/10).
 - **2026-12-04** · Adversarial review of the research by two independent reviewers, then reconciled. Fixed in this PR: birth leave is 20 weeks and bereavement 10 working days (RDL 42/2026, checked in the BOE), night-worker overtime exceptions (RD 1561/1995 art. 32), two wrong BOE links, overstated rules (daily maximum, vacation uplift, sick pay, holiday rate, sick certificates, notice), the absence figures (7.6 % and 5.95 %), the employer row no longer scored, and two name clashes (Carmen is now Neus, Xavier is now Biel). Decided: schedule moves to February 2027, data breaks get repaired. In [Bloc PR 9](https://github.com/ayokaayo/bloc/pull/9).
 - **2026-12-04** · Engine draft pushed to GitHub as `claude/domain-engine-draft`, unmerged, so work can continue from any machine. Pausing for an adversarial review of the research before the workflow diagram.
 - **2026-12-04** · Supervisor journey in [docs/journey.md](docs/journey.md): ward and duty supervisor personas, a morning with an incident from the mock data, seven decision points, the system states, and the three moments to prototype. Desk research done; nothing validated with a supervisor yet. In [Bloc PR 7](https://github.com/ayokaayo/bloc/pull/7).
@@ -60,7 +60,7 @@ Newest first. One line per merged PR or decision, with a link.
 
 ## Deferred
 
-- **Rules engine draft:** plan generator, rules checker, incident impact and cover ranking, with tests. It lives on the branch [`claude/domain-engine-draft`](https://github.com/ayokaayo/bloc/tree/claude/domain-engine-draft), pushed but not merged. It produced the January plan data. The review found it is a rewrite, not a restore: old annual hours (1,688 h), no Sunday, streak, consent or margin rules, and its comparison calls an option safe when it makes an existing break worse. Port single functions with tests, after the model is decided.
+- **Rules engine draft:** plan generator, rules checker, incident impact and cover ranking, with tests. It lives on the branch [`claude/domain-engine-draft`](https://github.com/ayokaayo/bloc/tree/claude/domain-engine-draft), pushed but not merged. It produced the first January data, since replaced. The review found it is a rewrite, not a restore: old annual hours (1,688 h), no Sunday, streak, consent or margin rules, and its comparison calls an option safe when it makes an existing break worse. Port single functions with tests, after the model is decided.
 - **DNA follow-ups:** saved themes beyond `zero`, a Popover anchored to a roster cell, a segmented control, a marker cell for Table (the weekend dots are text today), and native parity for the new pieces.
 
 ## How to contribute

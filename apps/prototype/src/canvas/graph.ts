@@ -202,7 +202,7 @@ export const nodes: GraphNode[] = [
     kind: "doc",
     group: "doc",
     title: "Ward and nurses",
-    description: "The 30 nurses, students and float pool, with rest, hours and weekends at any moment of the January plan.",
+    description: "The 30 nurses, students and float pool, with rest, hours and weekends at any moment of the February plan.",
     route: "/nurses",
     position: { x: col(2), y: row(3) },
   },

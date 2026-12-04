@@ -68,7 +68,7 @@ Inside each band, options are scored on six factors, each from 0 to 1. The score
 
 ## 4 · Explaining each option
 
-Each option reads in plain words, with the reasons that ranked it and what it uses up. For example (names from the mock ward, numbers illustrative):
+Each option reads in plain words, with the reasons that ranked it and what it uses up. For example (names from the mock ward, dates from the January draft, numbers illustrative):
 
 > **Gemma Batlle · extra shift · Wed 13, morning**
 > Likely to say yes: on the call list, 16 h behind on hours, not asked this month.

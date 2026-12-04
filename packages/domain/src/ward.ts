@@ -1,3 +1,4 @@
+import { daysOf } from "./calendar.ts"
 import type { ContractId, IsoDate, LanguageCode, Role, StaffFlags, StaffMember, Ward } from "./types.ts"
 
 type Row = [id: string, name: string, years: number, languages: LanguageCode[], open: boolean, flags?: StaffFlags, daysOff?: IsoDate[]]
@@ -15,39 +16,43 @@ const person = (role: Role, contract: ContractId, specialty = "Surgical") => ([i
 /** Float nurses come from other units; ward nurses are surgical. */
 const specialties: Record<string, string> = { f1: "ICU", f2: "Medical", f3: "Emergency", f4: "Cardiology", f5: "Medical", f6: "Oncology" }
 
-/** 20 full-time nurses on the rotating morning and afternoon pattern. The first 3 are pregnant. */
+/**
+ * 20 full-time nurses on the rotating morning and afternoon pattern. The first 3 are pregnant: occupational
+ * health restricts them to mornings (no work after 22:00), an assumption to confirm. Days off are the ones they
+ * asked for when the February plan was made.
+ */
 const rotating: Row[] = [
-  ["n01", "Maite Etxeberria Goñi", 9, ["eu", "es", "ca"], true, { pregnant: true }],
-  ["n02", "Laia Puig Ferrer", 7, ["ca", "es", "en"], true, { pregnant: true }, ["2027-01-15"]],
-  ["n03", "Lucía Navarro Ruiz", 11, ["es", "ca"], false, { pregnant: true }],
+  ["n01", "Maite Etxeberria Goñi", 9, ["eu", "es", "ca"], true, { restriction: "mornings-only" }],
+  ["n02", "Laia Puig Ferrer", 7, ["ca", "es", "en"], true, { restriction: "mornings-only" }, ["2027-02-15"]],
+  ["n03", "Lucía Navarro Ruiz", 11, ["es", "ca"], false, { restriction: "mornings-only" }],
   ["n04", "Jordi Casals Vidal", 22, ["ca", "es"], true, { weekendVolunteer: true }],
-  ["n05", "Maria Cristina Santos Reyes", 16, ["tl", "en", "es"], true, {}, ["2027-01-06"]],
+  ["n05", "Maria Cristina Santos Reyes", 16, ["tl", "en", "es"], true, {}, ["2027-02-06"]],
   ["n06", "Núria Soler Camps", 28, ["ca", "es"], false],
-  ["n07", "Aitor Zubiri Arrieta", 13, ["eu", "es"], true, {}, ["2027-01-22", "2027-01-23"]],
+  ["n07", "Aitor Zubiri Arrieta", 13, ["eu", "es"], true, {}, ["2027-02-22", "2027-02-23"]],
   ["n08", "Neus López Ortega", 33, ["es", "ca"], true],
   ["n09", "Oriol Roca Pujol", 6, ["ca", "es", "en"], false, { weekendVolunteer: true }],
-  ["n10", "Amara Okafor", 10, ["en", "es", "ca"], true, {}, ["2027-01-11"]],
+  ["n10", "Amara Okafor", 10, ["en", "es", "ca"], true, {}, ["2027-02-11"]],
   ["n11", "Meritxell Riera Font", 19, ["ca", "es", "fr"], true],
   ["n12", "Javier Moreno Gil", 12, ["es", "ca"], false],
-  ["n13", "Ainhoa Larrañaga Uriarte", 6, ["eu", "es", "en"], true, {}, ["2027-01-29"]],
+  ["n13", "Ainhoa Larrañaga Uriarte", 6, ["eu", "es", "en"], true, {}, ["2027-02-26"]],
   ["n14", "Rosa Jiménez Prat", 36, ["es", "ca"], true],
-  ["n15", "Joseph Bautista Mendoza", 14, ["tl", "en", "es"], false, {}, ["2027-01-06"]],
+  ["n15", "Joseph Bautista Mendoza", 14, ["tl", "en", "es"], false, {}, ["2027-02-06"]],
   ["n16", "Gemma Batlle Serra", 18, ["ca", "es"], true],
-  ["n17", "Sofia Rossi", 8, ["it", "es", "en", "ca"], true, {}, ["2027-01-18"]],
+  ["n17", "Sofia Rossi", 8, ["it", "es", "en", "ca"], true, {}, ["2027-02-18"]],
   ["n18", "Pau Grau Coll", 4, ["ca", "es", "en"], false],
   ["n19", "Elena Martínez Sala", 24, ["es", "ca"], true],
-  ["n20", "Iratxe Agirre Mendizabal", 12, ["eu", "es", "ca"], true, {}, ["2027-01-25"]],
+  ["n20", "Iratxe Agirre Mendizabal", 12, ["eu", "es", "ca"], true, {}, ["2027-02-25"]],
 ]
 
 /** 8 full-time night nurses. */
 const nights: Row[] = [
   ["n21", "Rowena Villanueva Cruz", 20, ["tl", "en", "es"], false],
-  ["n22", "Biel Bosch Rovira", 26, ["ca", "es"], true, {}, ["2027-01-01"]],
+  ["n22", "Biel Bosch Rovira", 26, ["ca", "es"], true, {}, ["2027-02-01"]],
   ["n23", "Raquel Fernández Mas", 15, ["es", "ca"], true],
-  ["n24", "Mikel Arregi Olano", 18, ["eu", "es"], false, {}, ["2027-01-16"]],
+  ["n24", "Mikel Arregi Olano", 18, ["eu", "es"], false, {}, ["2027-02-16"]],
   ["n25", "Ioana Popescu", 11, ["ro", "es", "en"], true],
   ["n26", "Montserrat Vila Planas", 30, ["ca", "es"], true],
-  ["n27", "Daniel Sánchez Torres", 9, ["es", "ca", "en"], false, {}, ["2027-01-30"]],
+  ["n27", "Daniel Sánchez Torres", 9, ["es", "ca", "en"], false, {}, ["2027-02-27"]],
   ["n28", "Fatima Benali", 14, ["ar", "fr", "es", "ca"], true],
 ]
 
@@ -73,9 +78,9 @@ const float: Row[] = [
   ["f6", "Chiara Bianchi", 5, ["it", "en", "es"], true],
 ]
 
-/** Days each float nurse is already booked by another ward in January 2027. */
+/** Days each float nurse is already booked by another ward in January and February 2027: about 3 days in 5. */
 const floatUnavailable: Record<string, IsoDate[]> = Object.fromEntries(
-  float.map(([id], k) => [id, Array.from({ length: 31 }, (_, d) => d + 1).filter((d) => (d + k * 2) % 5 < 3).map((d) => `2027-01-${String(d).padStart(2, "0")}`)]),
+  float.map(([id], k) => [id, [...daysOf("2027-01"), ...daysOf("2027-02")].filter((_, d) => (d + 1 + k * 2) % 5 < 3)]),
 )
 
 /** The surgical ward the prototype plans for: 32 beds, 30 counting nurses, 2 students, and a float pool of 6. */

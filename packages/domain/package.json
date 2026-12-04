@@ -8,7 +8,8 @@
   },
   "scripts": {
     "typecheck": "tsc -p tsconfig.json",
-    "test": "vitest run"
+    "test": "vitest run",
+    "generate": "node scripts/generate.ts"
   },
   "devDependencies": {
     "vitest": "5.1.2"

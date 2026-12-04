@@ -1,6 +1,6 @@
 # Incident taxonomy
 
-What disrupts the January plan on a 32-bed private surgical ward in Catalonia, how much warning each disruption gives, how a supervisor handles it today, and which rules in [rules.md](rules.md) it triggers. This is research track 1, from desk research: no real supervisors were interviewed, so frequencies are estimates to check.
+What disrupts a month's plan on a 32-bed private surgical ward in Catalonia, how much warning each disruption gives, how a supervisor handles it today, and which rules in [rules.md](rules.md) it triggers. This is research track 1, from desk research: no real supervisors were interviewed, so frequencies are estimates to check.
 
 ## Three axes, not one list
 
@@ -37,7 +37,7 @@ Because the base plan staffs one above the minimum (H-TARGET-STAFF), most single
 
 ## Incident types
 
-Frequencies are per month for this ward, and are hypotheses: a lost-hours rate does not tell how many incidents there are or how much warning they give (30 nurses, about 540 shifts a month). They are anchored on Spain's 2025 absence rate, 7.6 % of agreed hours, of which sick leave is 5.95 % ([Adecco XV report, 2026](https://www.adeccoinstitute.es/wp-content/uploads/2026/07/xv-informe-absentismo-anual-2026.pdf)). That is about 32 shifts a month lost to sick leave on this ward. Health staff sick leave has been rising for years ([Infobae, 2025](https://www.infobae.com/espana/2025/07/07/los-sanitarios-faltan-cada-vez-mas-al-trabajo-la-sobrecarga-y-el-burnout-hacen-aumentar-las-bajas/)). The mock January data matches: in the first 11 days, 7 sick leaves, 5 absences and 2 training days.
+Frequencies are per month for this ward (30 nurses, about 540 shifts a month), and are hypotheses: a lost-hours rate does not tell how many incidents there are or how much warning they give. They are anchored on Spain's 2025 absence rate, 7.6 % of agreed hours, of which sick leave is 5.95 % ([Adecco XV report, 2026](https://www.adeccoinstitute.es/wp-content/uploads/2026/07/xv-informe-absentismo-anual-2026.pdf)). That is about 32 shifts a month lost to sick leave on this ward. Health staff sick leave has been rising for years ([Infobae, 2025](https://www.infobae.com/espana/2025/07/07/los-sanitarios-faltan-cada-vez-mas-al-trabajo-la-sobrecarga-y-el-burnout-hacen-aumentar-las-bajas/)). The mock January history has 6 sick leaves, 6 absences and 2 training days, ahead of the February plan.
 
 ### Loss
 

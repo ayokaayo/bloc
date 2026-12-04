@@ -14,13 +14,14 @@ export interface LeaveBooking {
 const d = (n: number, from: IsoDate) => addDays(from, n)
 
 /**
- * Lucía (n03) is on 19 weeks of birth leave from 1 January (ET art. 48.4, as amended by RDL 9/2025; rule L-BIRTH-19W). Biel (n22) takes a week of vacation
- * from 11 January. Every other ward nurse has a summer block booked, staggered so the ward is never emptied,
- * and some a week at Christmas.
+ * Lucía (n03) is on 20 weeks of birth leave from 1 January, taken as one block (ET art. 48.4, as amended by
+ * RDL 42/2026; rule L-BIRTH-20W). Biel (n22) asked for a week of vacation from 15 February, outside the summer
+ * period by his own choice, so his entitlement stays at 30 days (rule C-VACATION). Every other ward nurse has a
+ * summer block booked, staggered so the ward is never emptied, and some a week at Christmas.
  */
 export const leaveBookings: LeaveBooking[] = [
-  { staffId: "n03", kind: "maternity", from: "2027-01-01", to: d(19 * 7 - 1, "2027-01-01") },
-  { staffId: "n22", kind: "vacation", from: "2027-01-11", to: "2027-01-17" },
+  { staffId: "n03", kind: "maternity", from: "2027-01-01", to: d(20 * 7 - 1, "2027-01-01") },
+  { staffId: "n22", kind: "vacation", from: "2027-02-15", to: "2027-02-21" },
   ...ward.staff
     .filter((s) => s.role === "nurse" && s.id !== "n03")
     .flatMap((s, i): LeaveBooking[] => {
@@ -39,11 +40,12 @@ export interface LeaveStatus {
   /** Leave on the given day, if any, and its last day. */
   current?: { kind: "vacation" | "maternity" | "sick"; until: IsoDate }
   vacation: { entitlement: number; taken: number; booked: number; remaining: number }
-  /** Days off sick this year, up to the given day. */
-  sickDays: number
 }
 
-/** A person's leave on a day of 2027: what they are on now, and their balances for the year. */
+/**
+ * A person's leave on a day of 2027: what they are on now, and their vacation balance. Sick leave shows only as
+ * "on leave": no count of sick days is kept, since it must never weigh on cover or fairness (F-NO-SICK-PENALTY).
+ */
 export function leaveStatus(plan: Plan, person: StaffMember, date: IsoDate): LeaveStatus {
   const mine = leaveBookings.filter((b) => b.staffId === person.id)
   const vacations = mine.filter((b) => b.kind === "vacation")
@@ -61,6 +63,5 @@ export function leaveStatus(plan: Plan, person: StaffMember, date: IsoDate): Lea
   return {
     ...(current ? { current } : {}),
     vacation: { entitlement: VACATION_DAYS, taken, booked: total - taken, remaining: VACATION_DAYS - total },
-    sickDays: sick.filter((s) => s <= date).length,
   }
 }

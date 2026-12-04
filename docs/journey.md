@@ -26,6 +26,8 @@ Who handles incidents on the ward, and what their day looks like when one hits. 
 
 ## A morning with an incident
 
+*Written on the January draft data, which was replaced by a clean February 2027 plan. The scenario will be re-cut on February once it is chosen; until then, read the dates and counts below as illustrative.*
+
 **Tuesday 12 January 2027.** Elena has been on sick leave since the 8th, with an estimated end on the 24th; her shifts to the 11th were covered, the rest are open. At 06:40 Javier texts that his child has a fever and he cannot come in this afternoon.
 
 | Stage | What Carme does | What she thinks | Pain today | Bloc's answer | System state |
