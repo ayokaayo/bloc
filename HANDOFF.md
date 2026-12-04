@@ -50,6 +50,10 @@ Newest first. One line per merged PR or decision, with a link.
 - Who handles incidents at night and at weekends: the ward supervisor or a hospital duty supervisor? See [docs/incidents.md](docs/incidents.md).
 - What does "impact on the monthly plan" mean to a supervisor: gaps, hours, fairness, cost, or something else?
 
+## Parked ideas
+
+- **Recommended pick with a prognosis** (owner's idea): the top-ranked cover option shown as Recommended, with a panel that leads with what the choice prevents later in the month, what the runner-up would cost, and a few before-and-after figures. Deterministic, worded "if nothing else changes", never a probability. Outside cover can be the pick when every internal option damages the month. For the "choose cover" moment. See [docs/cover-ranking.md](docs/cover-ranking.md).
+
 ## Deferred
 
 - **Rules engine draft:** plan generator, rules checker, incident impact and cover ranking, with tests. It lives on the branch [`claude/domain-engine-draft`](https://github.com/ayokaayo/bloc/tree/claude/domain-engine-draft), pushed but not merged. It produced the January plan data. Restore it with the fixes listed in [docs/cover-ranking.md](docs/cover-ranking.md).

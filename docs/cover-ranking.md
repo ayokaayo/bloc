@@ -114,6 +114,19 @@ Once the supervisor picks an option, Bloc asks the nurse and tracks the answer.
 
 A sick leave of weeks makes many gaps from one incident. Bloc ranks the first gap as usual, then offers to extend the chosen cover to the next days if the same nurse stays valid (continuity), and marks shifts past the estimated end as at risk (H-SICK-HORIZON). Each extension is its own request: one yes does not commit a nurse to a week.
 
+## Planned: the recommendation and its prognosis
+
+A parked idea, not yet designed in detail. The top-ranked option is shown as **Recommended**, with a **Prognosis** panel beside it. Other names considered: Triage pick, Rx, Best fit.
+
+- **Not a guess.** It is the first option from the ranking above, with the month impact factor promoted to the headline. No model predicts anything; the same inputs always give the same pick.
+- **Lead with what it prevents later.** For example (names from the mock ward, facts illustrative): "Choosing Jordi keeps Pau under the hours cap on the 28th, protects Ainhoa's Sunday off and keeps a spare nurse on nights next week."
+- **Show what the runner-up would cost.** "Carmen would reach 7 days in a row."
+- **A few high-level figures**, such as shifts with no spare left, Sundays at risk and overtime hours this month, before and after the choice.
+- **Outside cover can be the pick.** When every internal option damages the month, the float pool or an external pool is recommended, with the reason shown.
+- **Worded as "if nothing else changes"**, never as a probability.
+
+The goal is to cover today while protecting the rest of the month, so each decision makes the next one easier. It is the "Create" column of the ERRC grid in [competitors.md](competitors.md) and belongs to the "choose cover" moment in [journey.md](journey.md).
+
 ## What the parked engine draft can reuse
 
 The local branch `claude/domain-engine-draft` already has:
