@@ -103,6 +103,8 @@ export function checkPlan(t: Timeline, w: Ward = defaultWard): Violation[] {
         const r = person.flags.restriction
         if ((r === "mornings-only" && a.shift !== "M") || (r === "no-nights" && a.shift === "N"))
           out.push({ rule: "L-PREGNANCY", date: a.date, staffId: id, shift: a.shift, detail: `Restricted to ${r}` })
+        if (person.agency && !person.agency.nights && a.shift === "N")
+          out.push({ rule: "H-PATTERN", date: a.date, staffId: id, shift: a.shift, detail: "Agency nurse who works days only" })
         if (person.role === "agency" && (w.agencyBooked[id] ?? []).includes(a.date))
           out.push({ rule: "DATA-AGENCY-BOOKED", date: a.date, staffId: id, shift: a.shift, detail: "Booked by another client" })
       }

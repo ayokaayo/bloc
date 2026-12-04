@@ -76,6 +76,7 @@ function eligible(p: StaffMember, d: number, shift: Shift, lim: Limits): boolean
   if (p.role === "student") return false
   if (p.role === "nurse" && !CONTRACTS[p.contract].pattern.includes(shift)) return false
   if (p.role === "agency" && (ward.agencyBooked[p.id] ?? []).includes(date)) return false
+  if (p.agency && !p.agency.nights && shift === "N") return false
   const r = p.flags.restriction
   if ((r === "mornings-only" && shift !== "M") || (r === "no-nights" && shift === "N")) return false
   if (isAbsent(p.id, date)) return false

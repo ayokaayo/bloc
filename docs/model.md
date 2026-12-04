@@ -56,6 +56,7 @@ No weights. Options are compared in this fixed order, and the first difference d
 3. **Effect on the rest of the month.** Fewer new problems later in the month: shortages, margins lost, rules touched, compared with the plan's figures before the choice (`figures.ts`).
 4. **Fewer permissions.** No request beats a nurse's yes, which beats a supervisor's reason, which beats management approval.
 5. **Cost.** A move within the ward, then hours still due, then flexibility hours, then overtime, then an agency nurse.
+    - **Among agency nurses** fairness does not apply. They are compared by how well they know the ward (shifts here in the last 12 months), then how fast they usually confirm, then their rate. A cheaper nurse who has never worked here is not the better fit.
 6. **Fairness**, in this order: fewest extra shifts this year (F-EXTRA-SPREAD), then furthest behind on their hours (F-HOURS-BALANCE), then fewest weekends worked this year (F-WEEKENDS), then fewest changes in the last 30 days (F-DISRUPTION).
 7. **Preference.** Preferred shift type, days not asked off (P-SHIFT, P-DAYS-OFF).
 8. **Ties.** Asked least recently, then a stable order.

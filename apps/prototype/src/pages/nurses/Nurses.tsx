@@ -8,6 +8,7 @@ import {
   type LeaveStatus,
   ward,
   weekday,
+  type AgencyTerms,
   type Moment,
   type StaffMember,
   type StaffStatus,
@@ -40,6 +41,24 @@ const COLUMNS = [
   { id: "weekends", header: `Weekends (${MONTH})`, icon: "calendar", isSecondary: true },
 ] satisfies Columns
 
+/**
+ * The Agency view: the agency's terms in place of hours, extra shifts and weekends, which only mean something
+ * for the ward's own staff.
+ */
+const AGENCY_COLUMNS = [
+  { id: "nurse", header: "Staff member", icon: "user", kind: "person", isRowHeader: true, allowsSorting: true },
+  { id: "rest", header: "On this date", icon: "calendar", kind: "badge" },
+  { id: "availability", header: "Shifts", icon: "sun", kind: "badge" },
+  { id: "ward", header: "Shifts here (12 mo)", icon: "home", kind: "badge" },
+  { id: "confirms", header: "Confirms in", icon: "hourglass", kind: "badge", isSecondary: true },
+  { id: "rate", header: "Rate", icon: "briefcase", kind: "badge", isSecondary: true },
+] satisfies Columns
+
+/** A P1 request waits 15 minutes; someone who usually takes longer is unlikely to answer in time. */
+const P1_MINUTES = 15
+const knowsWard = (n: number): Cell => (n === 0 ? { label: "Never worked here", tone: "warning" } : { label: `${n} shift${n === 1 ? "" : "s"}`, ...(n >= 10 ? { tone: "success" as const } : {}) })
+const confirms = (m: number): Cell => ({ label: `~${m} min`, ...(m > P1_MINUTES ? { tone: "warning" as const } : {}) })
+
 /** Portraits exist for the ward, the students and the first 6 agency nurses (public/portraits/manifest.json); the rest show initials. */
 const PORTRAITS = new Set(manifest.portraits.map((p) => p.id))
 const hasPortrait = (id: string) => PORTRAITS.has(id)
@@ -68,6 +87,7 @@ const LEAVE = {
 const dayMonth = (d: string) => `${Number(d.slice(8))} ${MONTHS[Number(d.slice(5, 7)) - 1]}`
 
 function availability(s: StaffMember, leave?: LeaveStatus): Cell {
+  if (s.agency) return s.agency.nights ? { label: "Any shift", icon: "clock" } : { label: "Days only", icon: "sun", tone: "warning" }
   if (leave?.current) {
     const l = LEAVE[leave.current.kind]
     return { label: `On leave, ${l.word} to ${dayMonth(leave.current.until)}`, icon: l.icon, tone: "warning" }
@@ -86,6 +106,7 @@ function availability(s: StaffMember, leave?: LeaveStatus): Cell {
 function rest(s: StaffMember, st: StaffStatus, date: string): Cell {
   const r = st.rest
   if (r.state !== "on-shift" && (ward.agencyBooked[s.id] ?? []).includes(date)) return { label: "Booked elsewhere" }
+  if (s.agency && r.state !== "on-shift") return { label: "Free", tone: "success" }
   if (r.state === "absent") return "—"
   if (r.state === "on-shift") return { label: `On shift ${r.shift}`, tone: "accent" }
   if (r.state === "resting") return { label: `Resting until ${when(r.until)}`, tone: "warning" }
@@ -117,8 +138,14 @@ function cellsOf(s: StaffMember, st: StaffStatus, date: string, leave: LeaveStat
     role: role(s),
     availability: availability(s, leave),
     rest: rest(s, st, date),
-    extra: extra(st),
   }
+  if (s.agency) {
+    cells.ward = knowsWard(s.agency.shiftsOnWard)
+    cells.confirms = confirms(s.agency.confirmsInMinutes)
+    cells.rate = { label: `€${s.agency.hourlyRate}/h` }
+    return cells
+  }
+  cells.extra = extra(st)
   // The weekend rotation is the ward's: it means nothing for agency nurses or students.
   if (s.role === "nurse") cells.weekends = weekends(st)
   if (st.annualHours !== undefined && st.hoursDue !== undefined)
@@ -142,9 +169,16 @@ export function Nurses() {
   const [group, setGroup] = useState<Group>("all")
   const everyone = useMemo(() => [...ward.staff, ...ward.agency], [])
   const people = useMemo(() => everyone.filter((s) => group === "all" || (group === "agency") === (s.role === "agency")), [everyone, group])
+  const columns = group === "agency" ? AGENCY_COLUMNS : COLUMNS
+  // The Table takes only cells that belong to its columns, so each view keeps its own.
+  const ids = new Set<string>(columns.map((c) => c.id))
   const rows = useMemo(
-    () => people.map((s) => ({ id: s.id, cells: cellsOf(s, staffStatus(basePlan, s, { date, hour }, history), date, leaveStatus(basePlan, s, date)) })),
-    [people, date, hour],
+    () => people.map((s) => ({
+      id: s.id,
+      cells: Object.fromEntries(Object.entries(cellsOf(s, staffStatus(basePlan, s, { date, hour }, history), date, leaveStatus(basePlan, s, date))).filter(([k]) => ids.has(k))),
+    })),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [people, date, hour, group],
   )
   const selected = everyone.find((s) => s.id === open)
 
@@ -178,7 +212,7 @@ export function Nurses() {
           </Stack>
         </Surface>
         <Tabs label="Show" tabs={GROUPS} defaultValue={group} onChange={(id) => setGroup(id as Group)} />
-        <Table label="Staff Sheet" columns={COLUMNS} rows={rows} density="regular" defaultSort={{ column: "nurse" }} onRowAction={setOpen} />
+        <Table key={group} label="Staff Sheet" columns={columns} rows={rows} density="regular" defaultSort={{ column: "nurse" }} onRowAction={setOpen} />
         <Text style="body.sm" color="muted">Mock roster · Portraits are AI-generated illustrations of fictional staff.</Text>
         {selected && <Details person={selected} at={{ date, hour }} onClose={() => setOpen(null)} />}
       </Stack>
@@ -214,7 +248,8 @@ function Details({ person, at, onClose }: { person: StaffMember; at: Moment; onC
             {hasPortrait(person.id) && <Text style="label.sm" color="muted">Fictional portrait</Text>}
           </Stack>
         </Stack>
-        <Section title={`At snapshot: ${dayMonth(at.date)} ${at.date.slice(0, 4)}, ${hh(at.hour)}`} level={3}>
+        {person.agency && <AgencyDetails person={person} terms={person.agency} cells={cells} at={at} />}
+        {!person.agency && <Section title={`At snapshot: ${dayMonth(at.date)} ${at.date.slice(0, 4)}, ${hh(at.hour)}`} level={3}>
           <List label="At selected time" boxed={false}>
             {leave.current && <ListItem icon={LEAVE[leave.current.kind].icon} title={textOf(cells.availability)} description="Leave: away from the ward, so not available for cover." />}
             {!leave.current && <ListItem icon="hourglass" title={textOf(cells.rest)} description="Rest: 12 h must pass between two shifts." />}
@@ -238,7 +273,7 @@ function Details({ person, at, onClose }: { person: StaffMember; at: Moment; onC
               />
             )}
           </List>
-        </Section>
+        </Section>}
         {isNurse && (
           <Section title="2027" level={3}>
             <List label="2027" boxed={false}>
@@ -257,7 +292,7 @@ function Details({ person, at, onClose }: { person: StaffMember; at: Moment; onC
             </List>
           </Section>
         )}
-        <Section title="Role and availability" level={3}>
+        {!person.agency && <Section title="Role and availability" level={3}>
           <List label="Role and availability" boxed={false}>
             <ListItem icon="graduation-cap" title={textOf(cells.role)} description="Role: who counts, and who needs a senior on shift." />
             <ListItem icon={nights ? "moon" : "sun"} title={textOf(availability(person))} description="Availability: shifts they can cover, and hard limits." />
@@ -267,19 +302,49 @@ function Details({ person, at, onClose }: { person: StaffMember; at: Moment; onC
               description="Home unit: this ward, or borrowed from another unit."
             />
           </List>
-        </Section>
+        </Section>}
         <Section title="Profile" level={3}>
           <List label="Profile" boxed={false}>
             <ListItem icon="briefcase" title={person.profile.yearsExperience === 0 ? "Under a year" : `${person.profile.yearsExperience} years`} description="Experience as a nurse." />
             <ListItem icon="globe" title={person.profile.languages.map((l) => LANGUAGES[l]).join(", ")} description="Languages, for patients and families." />
-            <ListItem
-              icon="hand"
-              title={person.preferences.openToExtraShifts ? "Open to extra shifts" : "Prefers not to take extra shifts"}
-              description="Whether they are happy to be called on a day off."
-            />
+            {!person.agency && (
+              <ListItem
+                icon="hand"
+                title={person.preferences.openToExtraShifts ? "Open to extra shifts" : "Prefers not to take extra shifts"}
+                description="Whether they are happy to be called on a day off."
+              />
+            )}
           </List>
         </Section>
       </Stack>
     </Drawer>
+  )
+}
+
+/** An agency nurse: whether they can come, on what terms, and how well they know the ward. */
+function AgencyDetails({ person, terms, cells, at }: { person: StaffMember; terms: AgencyTerms; cells: Record<string, Cell>; at: Moment }) {
+  return (
+    <>
+      <Section title={`On ${dayMonth(at.date)} ${at.date.slice(0, 4)}`} level={3}>
+        <List label="On this date" boxed={false}>
+          <ListItem icon="calendar" title={textOf(cells.rest)} description="Availability: booked by another client, free to ask, or already on a shift here." />
+          <ListItem icon={terms.nights ? "clock" : "sun"} title={textOf(cells.availability)} description="Shifts they take. Days-only agency nurses are never offered for a night." />
+        </List>
+      </Section>
+      <Section title="Terms" level={3}>
+        <List label="Terms" boxed={false}>
+          <ListItem icon="briefcase" title={`€${terms.hourlyRate} an hour, €${terms.hourlyRate * 8} a shift`} description="Rate charged by the agency. Illustrative figures." />
+          <ListItem icon="hourglass" title={`Usually confirms in ~${terms.confirmsInMinutes} min`} description={`A P1 request waits ${P1_MINUTES} min, so slower nurses are less likely to answer in time.`} />
+          <ListItem icon="shield" title="Needs nursing management's approval" description="Every agency request waits for approval before it is sent (H-AGENCY-APPROVAL)." />
+          <ListItem icon="alert-circle" title="Cannot be a new graduate's senior" description="They do not know the ward well enough to supervise (H-SENIOR-NEWGRAD)." />
+        </List>
+      </Section>
+      <Section title="This ward" level={3}>
+        <List label="This ward" boxed={false}>
+          <ListItem icon="home" title={terms.shiftsOnWard === 0 ? "Never worked here" : `${terms.shiftsOnWard} shifts here in the last 12 months`} description="How well they know the ward. Among agency nurses, knowing the ward ranks first." />
+          <ListItem icon="globe" title={`${person.profile.specialty} nurse`} description="Their usual field." />
+        </List>
+      </Section>
+    </>
   )
 }

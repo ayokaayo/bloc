@@ -44,6 +44,21 @@ export interface StaffProfile {
   languages: LanguageCode[]
 }
 
+/**
+ * What the ward needs to know about an agency nurse, in place of the hours, weekends and extra shifts that only
+ * mean something for its own staff. Rates and response times are illustrative, not market data.
+ */
+export interface AgencyTerms {
+  /** What the agency charges per hour, in euros. */
+  hourlyRate: number
+  /** How long they usually take to confirm a request, in minutes. A P1 request waits 15. */
+  confirmsInMinutes: number
+  /** Shifts worked on this ward in the last 12 months: how well they know it. */
+  shiftsOnWard: number
+  /** Whether they take night shifts. Some agency nurses work days only. */
+  nights: boolean
+}
+
 export interface StaffMember {
   id: string
   name: string
@@ -58,6 +73,8 @@ export interface StaffMember {
     /** Happy to be called for an extra shift on a day off. */
     openToExtraShifts: boolean
   }
+  /** Agency nurses only. */
+  agency?: AgencyTerms
 }
 
 export interface Ward {

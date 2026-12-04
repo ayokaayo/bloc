@@ -1,5 +1,5 @@
 import { daysOf } from "./calendar.ts"
-import type { ContractId, IsoDate, LanguageCode, Role, StaffFlags, StaffMember, Ward } from "./types.ts"
+import type { AgencyTerms, ContractId, IsoDate, LanguageCode, Role, StaffFlags, StaffMember, Ward } from "./types.ts"
 
 type Row = [id: string, name: string, years: number, languages: LanguageCode[], open: boolean, flags?: StaffFlags, daysOff?: IsoDate[]]
 
@@ -99,13 +99,30 @@ const agencyBooked: Record<string, IsoDate[]> = Object.fromEntries(
   agency.map(([id]) => [id, [...daysOf("2027-01"), ...daysOf("2027-02")].filter((date) => hash(`${id}|${date}`) % 4 !== 0)]),
 )
 
+/** Each agency nurse's terms. Illustrative figures: rate per hour, minutes to confirm, shifts here in the last 12 months, nights. */
+const t = (hourlyRate: number, confirmsInMinutes: number, shiftsOnWard: number, nights = true): AgencyTerms => ({ hourlyRate, confirmsInMinutes, shiftsOnWard, nights })
+const terms: Record<string, AgencyTerms> = {
+  f1: t(38, 15, 14),
+  f2: t(36, 30, 6),
+  f3: t(37, 10, 3),
+  f4: t(36, 20, 9),
+  f5: t(40, 45, 22, false),
+  f6: t(35, 15, 0),
+  f7: t(39, 30, 18),
+  f8: t(36, 20, 2),
+  f9: t(34, 10, 0),
+  f10: t(39, 60, 11, false),
+  f11: t(35, 15, 4),
+  f12: t(35, 25, 1),
+}
+
 /** The surgical ward the prototype plans for: 32 beds, 30 counting nurses, 2 students, and 12 agency nurses to call on, most of them booked elsewhere on any given day. */
 export const ward: Ward = {
   id: "surgical-3",
   name: "Surgical ward, 3rd floor",
   beds: 32,
   staff: [...rotating.map(person("nurse", "rotating")), ...nights.map(person("nurse", "night-only")), ...newGrads.map(person("nurse", "rotating")), ...students.map(person("student", "student"))],
-  agency: agency.map(person("agency", "agency")),
+  agency: agency.map(person("agency", "agency")).map((s) => ({ ...s, ...(terms[s.id] ? { agency: terms[s.id] } : {}) })),
   agencyBooked,
   minimums: { M: 5, T: 4, N: 3 },
   targets: { M: 6, T: 5, N: 4 },
