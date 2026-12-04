@@ -29,7 +29,7 @@ Review `/index`, now a compact project overview with two destinations (Staff She
 
 Newest first. One line per merged PR or decision, with a link.
 
-- **2026-12-04** · Owner approved the UI release in [Bloc PR 12](https://github.com/ayokaayo/bloc/pull/12): light canvas, four themes, fixed cards and clear routes, project overview, document readers and illustrated Staff Sheet. DNA dependency merged in [DNA PR 40](https://github.com/ayokaayo/dna/pull/40); source links now target main. Preserved the newer research notes from main. Final typecheck, 10 domain tests and production build pass; existing bundle-size warning remains.
+- **2026-12-04** · Owner approved the UI release in [Bloc PR 12](https://github.com/ayokaayo/bloc/pull/12): light canvas, four themes, fixed cards and clear routes, project overview, document readers and illustrated Staff Sheet. DNA dependency merged in [DNA PR 40](https://github.com/ayokaayo/dna/pull/40); source links now target main. Preserved the newer research notes from main. Final typecheck, 10 domain tests and production build pass; existing bundle-size warning remains. Added the required empty `previews` configuration after Cloudflare built successfully but rejected its preview deploy command.
 
 - **2026-12-04** · Separated the ward and external-cover routes into distinct lanes and preview entry points, labelled external cover, and hid editing handles so arrowheads stay visible. Reviewed all 11 flow descriptions; every decision now explains both Yes and No. Browser-checked the whole diagram and close-up routing; typecheck and production build pass. Not released.
 
