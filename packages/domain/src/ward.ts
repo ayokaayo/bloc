@@ -24,7 +24,7 @@ const rotating: Row[] = [
   ["n05", "Maria Cristina Santos Reyes", 16, ["tl", "en", "es"], true, {}, ["2027-01-06"]],
   ["n06", "Núria Soler Camps", 28, ["ca", "es"], false],
   ["n07", "Aitor Zubiri Arrieta", 13, ["eu", "es"], true, {}, ["2027-01-22", "2027-01-23"]],
-  ["n08", "Carmen López Ortega", 33, ["es", "ca"], true],
+  ["n08", "Neus López Ortega", 33, ["es", "ca"], true],
   ["n09", "Oriol Roca Pujol", 6, ["ca", "es", "en"], false, { weekendVolunteer: true }],
   ["n10", "Amara Okafor", 10, ["en", "es", "ca"], true, {}, ["2027-01-11"]],
   ["n11", "Meritxell Riera Font", 19, ["ca", "es", "fr"], true],
@@ -42,7 +42,7 @@ const rotating: Row[] = [
 /** 8 full-time night nurses. */
 const nights: Row[] = [
   ["n21", "Rowena Villanueva Cruz", 20, ["tl", "en", "es"], false],
-  ["n22", "Xavier Bosch Rovira", 26, ["ca", "es"], true, {}, ["2027-01-01"]],
+  ["n22", "Biel Bosch Rovira", 26, ["ca", "es"], true, {}, ["2027-01-01"]],
   ["n23", "Raquel Fernández Mas", 15, ["es", "ca"], true],
   ["n24", "Mikel Arregi Olano", 18, ["eu", "es"], false, {}, ["2027-01-16"]],
   ["n25", "Ioana Popescu", 11, ["ro", "es", "en"], true],

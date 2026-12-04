@@ -18,17 +18,19 @@ Each phase maps to a deliverable in [docs/brief.md](docs/brief.md).
 
 ## Next up
 
-1. **Navigation, decided:** a workspace with the roster always visible, incidents handled in a side panel beside it, and a slim left rail for Roster, Staff and Incidents. Keep the supervisor in the month while they re-plan. Full CRM-style pages, one per object, become one of the two alternative directions.
-2. **Research (phase 3), done:** the rules ([docs/rules.md](docs/rules.md)), incident taxonomy ([docs/incidents.md](docs/incidents.md)), competitor scan ([docs/competitors.md](docs/competitors.md)), cover ranking ([docs/cover-ranking.md](docs/cover-ranking.md)) and supervisor journey ([docs/journey.md](docs/journey.md)). Validate with a real supervisor if one becomes available.
-3. **Workflow (phase 3), next:** write `docs/workflow.md` from the decision points and system states in [docs/journey.md](docs/journey.md), and update the canvas nodes in `apps/prototype/src/canvas/graph.ts` to match.
-4. **Prototype (phase 4):** the three moments named in [docs/journey.md](docs/journey.md): report an incident and see the impact, choose cover, review and apply. Restore the engine draft first, with the fixes listed in [docs/cover-ranking.md](docs/cover-ranking.md).
+1. **Rebuild the schedule for February 2027 (decided).** January becomes completed history, so year-to-date hours and fairness are real and rest windows cross the month boundary. Keep the published baseline frozen and separate from the current plan. Write a whole-plan checker and a function for the plan's headline figures, and test the clean plan with them. Leave a few legal but tight spots (a 5-day streak, exactly 2 Sundays off, a night with no spare nurse) so options can differ later in the month. Repair every rule break in today's data. Open: pregnant nurses' restriction as no work after 22:00 (mornings only).
+2. **Decide the model:** what counts as a gap (minimum or target), one urgency rule used by the canvas, taxonomy and journey, a rule matrix that separates where a rule comes from and how it is enforced, and cover ranking as a fixed order instead of weights. Resolve the conflicts the review found in the recommended pick and its prognosis (see Parked ideas).
+3. **Workflow (phase 3):** write `docs/workflow.md` from the decided model and [docs/journey.md](docs/journey.md), and update `apps/prototype/src/canvas/graph.ts` to match.
+4. **Alternatives before the main design hardens:** the workspace with a side panel is the lead direction, not final. Sketch two alternatives that differ in how much the tool decides, against the same scenario.
+5. **Prototype (phase 4):** the three moments in [docs/journey.md](docs/journey.md). Port only the engine functions the scenario needs; the draft is a rewrite, not a restore (see Deferred).
 
 ## Last done
 
 Newest first. One line per merged PR or decision, with a link.
 
+- **2026-12-04** · Adversarial review of the research by two independent reviewers, then reconciled. Fixed in this PR: birth leave is 20 weeks and bereavement 10 working days (RDL 42/2026, checked in the BOE), night-worker overtime exceptions (RD 1561/1995 art. 32), two wrong BOE links, overstated rules (daily maximum, vacation uplift, sick pay, holiday rate, sick certificates, notice), the absence figures (7.6 % and 5.95 %), the employer row no longer scored, and two name clashes (Carmen is now Neus, Xavier is now Biel). Decided: schedule moves to February 2027, data breaks get repaired. In [Bloc PR 9](https://github.com/ayokaayo/bloc/pull/9).
 - **2026-12-04** · Engine draft pushed to GitHub as `claude/domain-engine-draft`, unmerged, so work can continue from any machine. Pausing for an adversarial review of the research before the workflow diagram.
-- **2026-12-04** · Supervisor journey in [docs/journey.md](docs/journey.md): ward and duty supervisor personas, a morning with an incident from the mock data, seven decision points, the system states, and the three moments to prototype. Research phase done. In [Bloc PR 7](https://github.com/ayokaayo/bloc/pull/7).
+- **2026-12-04** · Supervisor journey in [docs/journey.md](docs/journey.md): ward and duty supervisor personas, a morning with an incident from the mock data, seven decision points, the system states, and the three moments to prototype. Desk research done; nothing validated with a supervisor yet. In [Bloc PR 7](https://github.com/ayokaayo/bloc/pull/7).
 - **2026-12-04** · Cover ranking in [docs/cover-ranking.md](docs/cover-ranking.md): five candidate bands, filters by rule tier, six scoring factors led by likelihood of a yes, plain-language reasons per option, and a request loop whose mode and timeout follow priority. Notes what the parked engine draft can reuse. In [Bloc PR 6](https://github.com/ayokaayo/bloc/pull/6).
 - **2026-12-04** · Competitor scan in [docs/competitors.md](docs/competitors.md): 10 tools scored on the supervisor's six job steps, a strategy canvas, an ERRC grid and Kano tags. Gaps Bloc can own: month impact before applying, the margin, consent-aware ranking, rules that explain themselves, uncertain sick leave. In [Bloc PR 5](https://github.com/ayokaayo/bloc/pull/5).
 - **2026-12-04** · Incident taxonomy in [docs/incidents.md](docs/incidents.md): 15 incident types sorted by effect on the plan (loss, demand, mix, change) and by notice (in shift, same day, short, planned), with frequencies, today's handling and the rules each triggers. Priority comes from the gap and the clock, not the type. In [Bloc PR 4](https://github.com/ayokaayo/bloc/pull/4).
@@ -49,6 +51,8 @@ Newest first. One line per merged PR or decision, with a link.
 - Who do supervisors ask first, and would nurses accept requests by message? The cover ranking weights in [docs/cover-ranking.md](docs/cover-ranking.md) are assumed.
 - Who handles incidents at night and at weekends: the ward supervisor or a hospital duty supervisor? See [docs/incidents.md](docs/incidents.md).
 - What does "impact on the monthly plan" mean to a supervisor: gaps, hours, fairness, cost, or something else?
+- Does RDL 42/2026 survive its vote in Congress, and when can the 20th week of birth leave be taken? See L-BIRTH-20W in [docs/rules.md](docs/rules.md).
+- What occupational health restriction do the pregnant nurses carry: no nights, or no work after 22:00?
 
 ## Parked ideas
 
@@ -56,7 +60,7 @@ Newest first. One line per merged PR or decision, with a link.
 
 ## Deferred
 
-- **Rules engine draft:** plan generator, rules checker, incident impact and cover ranking, with tests. It lives on the branch [`claude/domain-engine-draft`](https://github.com/ayokaayo/bloc/tree/claude/domain-engine-draft), pushed but not merged. It produced the January plan data. Restore it with the fixes listed in [docs/cover-ranking.md](docs/cover-ranking.md).
+- **Rules engine draft:** plan generator, rules checker, incident impact and cover ranking, with tests. It lives on the branch [`claude/domain-engine-draft`](https://github.com/ayokaayo/bloc/tree/claude/domain-engine-draft), pushed but not merged. It produced the January plan data. The review found it is a rewrite, not a restore: old annual hours (1,688 h), no Sunday, streak, consent or margin rules, and its comparison calls an option safe when it makes an existing break worse. Port single functions with tests, after the model is decided.
 - **DNA follow-ups:** saved themes beyond `zero`, a Popover anchored to a roster cell, a segmented control, a marker cell for Table (the weekend dots are text today), and native parity for the new pieces.
 
 ## How to contribute

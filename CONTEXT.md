@@ -42,7 +42,7 @@ Rules come in five tiers:
 4. **Fairness, ranks options:** weekends, extra shifts, hours balance, holidays, nights, recent disruption.
 5. **Preferences, ranks options:** requested days off, preferred shifts, call list opt-in.
 
-There is no binding nurse-to-patient ratio law in Spain. No skills constraint is modelled.
+We found no binding nurse-to-patient ratio that applies to this ward; the minimums are the hospital's own policy. No skills constraint is modelled.
 
 ## Planning cycle
 

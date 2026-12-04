@@ -23,27 +23,27 @@ Three quick frameworks, picked because each answers a different question:
 | Quinyx | EU general | Nordic workforce management with strong rule compliance, used in healthcare. |
 | Factorial | Spain general | Spanish HR suite with an automatic shift planner. |
 | Kenjo | Spain general | Spanish HR suite with basic shift planning. |
-| Employer product | Spain healthcare | A Spanish healthcare platform with an internal-staff module (absences, open shifts, swaps) and a verified external pool. |
+| Employer product | Spain healthcare | A Spanish healthcare platform with an internal-staff module (absences, open shifts, swaps) and a verified external pool. Described, not scored: Bloc is meant to plug into a platform like it, not to compete with it. |
 
 Turnos.app was on the list but no public product information was found, so it is left out.
 
 ## 1 · Job steps
 
-**●●** strong, **●** basic, **○** none or not published.
+**●●** strong, **●** basic, **○** none or not published. A judgement from public material, not a measurement.
 
-| Job step | UKG | RLDatix | Smartlinx | ShiftMed | NurseGrid | Clipboard | Quinyx | Factorial | Kenjo | Employer |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| **1. Detect and log** the incident | ● | ●● | ● | ○ | ○ | ○ | ● | ● | ● | ● |
-| **2. Assess impact** on the shift and the month | ● | ●● day / ● month | ○ | ○ | ○ | ○ | ● | ● | ○ | ○ |
-| **3. Find and rank** cover options | ●● | ● | ● | ●● | ○ | ● | ●● | ● | ○ | ● |
-| **4. Request and confirm**, with a fallback | ●● | ●● | ● | ●● | ● | ●● | ●● | ● | ● | ●● |
-| **5. Apply safely** against labour rules | ●● | ●● | ● | ○ | ○ | ○ | ●● | ● | ○ | ○ |
-| **6. Communicate and log** | ●● | ●● | ● | ● | ● | ● | ● | ● | ● | ● |
+| Job step | UKG | RLDatix | Smartlinx | ShiftMed | NurseGrid | Clipboard | Quinyx | Factorial | Kenjo |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| **1. Detect and log** the incident | ● | ●● | ● | ○ | ○ | ○ | ● | ● | ● |
+| **2. Assess impact** on the shift and the month | ● | ●● day / ● month | ○ | ○ | ○ | ○ | ● | ● | ○ |
+| **3. Find and rank** cover options | ●● | ● | ● | ●● | ○ | ● | ●● | ● | ○ |
+| **4. Request and confirm**, with a fallback | ●● | ●● | ● | ●● | ● | ●● | ●● | ● | ● |
+| **5. Apply safely** against labour rules | ●● | ●● | ● | ○ | ○ | ○ | ●● | ● | ○ |
+| **6. Communicate and log** | ●● | ●● | ● | ● | ● | ● | ● | ● | ● |
 
 What it shows:
 
 - **Steps 3 and 4 are crowded.** Broadcasting an open shift and approving a claim is table stakes; nearly everyone does it.
-- **Step 2 is nearly empty.** Only SafeCare shows the gap live (hours short or over, missing skills), and only for the day. Nobody shows what a cover choice does to the rest of the month.
+- **Step 2 is nearly empty.** Only SafeCare shows the gap live (hours short or over, missing skills), and only for the day. We found no tool that publishes what a cover choice does to the rest of the month.
 - **Step 5 splits the market.** Enterprise and EU tools check rules; gig and nurse apps do not, because they treat each shift alone.
 
 Evidence per tool:
@@ -52,29 +52,29 @@ Evidence per tool:
 - **RLDatix**: SafeCare's live view of hours short or over, missing skills and unfilled duties, with redeployment and bank requests ([SafeCare](https://www.rldatix.com/en-uki/solution/safecare/)); bank staff book shifts themselves ([BankStaff](https://www.rldatix.com/en-uki/solution/bankstaff/)).
 - **Smartlinx**: finds qualified staff who would not go into overtime, alerts by text, email or push, and posts unfilled shifts to a marketplace ([GetApp](https://www.getapp.com/healthcare-pharmaceuticals-software/a/smartlinx/), [ShiftMed partnership](https://www.shiftmed.com/press-releases/shiftmed-and-smartlinx-partner/)).
 - **ShiftMed**: internal staff first, then float pool, then contract labour; float pool participation doubled at one health system ([ShiftMed Flex](https://www.shiftmed.com/products/shiftmed-flex/), [Becker's](https://beckershospitalreview.com/workforce/unc-health-partners-with-shiftmed-to-launch-flex-software-doubling-engagement-of-internal-workforce-resources)).
-- **NurseGrid**: the manager sends open shifts to phones, nurses claim, the manager approves or denies ([help](https://nursegrid.com/ng-support/manager_faq_4_2/)).
+- **NurseGrid**: the manager sends open shifts to phones, nurses claim, the manager approves or denies (help page, since removed).
 - **Clipboard Health**: re-posts last-minute cancellations as urgent shifts; a product document reports 17 % of claimed shifts going unworked ([working-backwards document](https://corporatecareers.clipboardhealth.com/opportunities-in-product/sample-documents/working-backwards-document-how-we-ship-features-overfilling), [facilities](https://clipboardhealth.com/facilities)).
 - **Quinyx**: every action, including mobile swaps, checked against configured labour rules, with warnings and manager override; open shifts go to bidding with suggestions by skills, contract, hours and availability ([compliance for mobile actions](https://quinyx.helpdocs.io/l/en/article/iad0r7a1yv-schedule-compliance-for-mobile-actions), [healthcare](https://www.quinyx.com/healthcare)).
 - **Factorial**: automatic planning by contract, availability, skills and rest, with a preview to catch errors before publishing ([shift management](https://factorial.es/gestion-turnos), [launch](https://factorial.es/product-launches/improved-shifts-experience)).
 - **Kenjo**: rotating and open shifts in its HR suite; little published on swaps or rule checks ([Capterra](https://www.capterra.es/software/165837/kenjo)).
-- **Employer product**: absences and sick leave tracked with traceability, open shifts published to the internal team who apply and the manager approves, a swap pool, a choice of hours bank, overtime or day off per shift, and an external verified pool with a published, requested, approved, completed lifecycle and under 24 h average cover. No published rule checks or month impact.
+- **Employer product**: absences and sick leave tracked with traceability, open shifts published to the internal team who apply and the manager approves, a swap pool, a choice of hours bank, overtime or day off per shift, and an external verified pool with a published, requested, approved, completed lifecycle and under 24 h average cover. Where Bloc would plug in: the month impact and rule checks before an open shift is published, with the external pool as the hand-off when the ward runs out of options.
 
 ## 2 · Strategy canvas
 
-Scores from 0 to 5, from what each tool publishes. **Bloc** is the target profile, not a claim.
+Scores from 0 to 5: my reading of what each tool publishes, not a measurement. **Bloc** is the target profile, not a claim.
 
-| Factor | UKG | RLDatix | Quinyx | ShiftMed | Employer | Factorial | **Bloc** |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| Live gap and priority view | 3 | 5 | 3 | 1 | 2 | 2 | **5** |
-| Impact on the month before applying | 2 | 2 | 2 | 0 | 0 | 2 | **5** |
-| Spare capacity (margin) visibility | 2 | 4 | 2 | 0 | 1 | 1 | **5** |
-| Cover ranking with reasons | 4 | 3 | 4 | 3 | 2 | 2 | **4** |
-| Request, waiting and fallback loop | 4 | 4 | 4 | 4 | 5 | 2 | **4** |
-| Labour rule checks, explained | 4 | 4 | 5 | 1 | 1 | 3 | **5** |
-| Fairness made visible | 2 | 3 | 3 | 1 | 1 | 1 | **4** |
-| External pool on tap | 2 | 4 | 2 | 4 | 5 | 0 | **1** (hand-off) |
-| Spanish and Catalan rules built in | 1 | 0 | 2 | 0 | 3 | 4 | **5** |
-| Ease of adoption | 1 | 1 | 2 | 4 | 4 | 4 | **4** |
+| Factor | UKG | RLDatix | Quinyx | ShiftMed | Factorial | **Bloc** |
+| --- | --- | --- | --- | --- | --- | --- |
+| Live gap and priority view | 3 | 5 | 3 | 1 | 2 | **5** |
+| Impact on the month before applying | 2 | 2 | 2 | 0 | 2 | **5** |
+| Spare capacity (margin) visibility | 2 | 4 | 2 | 0 | 1 | **5** |
+| Cover ranking with reasons | 4 | 3 | 4 | 3 | 2 | **4** |
+| Request, waiting and fallback loop | 4 | 4 | 4 | 4 | 2 | **4** |
+| Labour rule checks, explained | 4 | 4 | 5 | 1 | 3 | **5** |
+| Fairness made visible | 2 | 3 | 3 | 1 | 1 | **4** |
+| External pool on tap | 2 | 4 | 2 | 4 | 0 | **1** (hand-off) |
+| Spanish and Catalan rules built in | 1 | 0 | 2 | 0 | 4 | **5** |
+| Ease of adoption | 1 | 1 | 2 | 4 | 4 | **4** |
 
 The shape: enterprise tools are strong but heavy and blind to the month; gig and pool tools fill shifts fast but ignore rules and fairness. Bloc's line rises where both are low: the month, the margin and explained rules, and stays modest on the external pool, which it hands off to rather than rebuilds.
 
@@ -115,12 +115,12 @@ The shape: enterprise tools are strong but heavy and blind to the month; gig and
 1. **First come, first served.** Fast, but it ignores fairness and the knock-on on the rest of the month.
 2. **Configuration-heavy setup.** Enterprise suites take months to implement and need an admin to encode rules.
 3. **Scores and penalties on staff.** Attendance scores punish sick leave and erode the trust cover depends on.
-4. **Heavy acuity data entry.** Spain has no ratio law and this ward plans by fixed minimums; acuity scoring is out of scope.
+4. **Heavy acuity data entry.** This ward plans by fixed minimums, with no binding ratio found; acuity scoring is out of scope.
 5. **Alert floods.** Broadcasting every open shift to everyone trains nurses to ignore them.
 
 ## Gaps Bloc can own
 
-1. **See the month before you change it.** No tool shows the knock-on of a cover choice on rest, Sundays, hours and fairness later in the month.
+1. **See the month before you change it.** No tool we found publishes the knock-on of a cover choice on rest, Sundays, hours and fairness later in the month.
 2. **The margin.** Few tools show which shifts have already spent their spare nurse.
 3. **Cover that respects the law of notice.** Ranking by legality and likelihood of a yes, under the 5-day notice rule.
 4. **Rules that explain themselves.** Catalan agreement rules built in, each warning naming its tier and source.

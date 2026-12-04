@@ -37,7 +37,7 @@ Because the base plan staffs one above the minimum (H-TARGET-STAFF), most single
 
 ## Incident types
 
-Frequencies are per month for this ward (30 nurses, about 540 shifts a month). They are anchored on Spain's 2025 absence rate, 7.7 % of agreed hours, of which sick leave is 6 % ([Adecco XV report, 2026](https://www.adeccoinstitute.es/wp-content/uploads/2026/07/xv-informe-absentismo-anual-2026.pdf)). That is about 32 shifts a month lost to sick leave on this ward. Health staff sick leave has been rising for years ([Infobae, 2025](https://www.infobae.com/espana/2025/07/07/los-sanitarios-faltan-cada-vez-mas-al-trabajo-la-sobrecarga-y-el-burnout-hacen-aumentar-las-bajas/)). The mock January data matches: in the first 11 days, 7 sick leaves, 5 absences and 2 training days.
+Frequencies are per month for this ward, and are hypotheses: a lost-hours rate does not tell how many incidents there are or how much warning they give (30 nurses, about 540 shifts a month). They are anchored on Spain's 2025 absence rate, 7.6 % of agreed hours, of which sick leave is 5.95 % ([Adecco XV report, 2026](https://www.adeccoinstitute.es/wp-content/uploads/2026/07/xv-informe-absentismo-anual-2026.pdf)). That is about 32 shifts a month lost to sick leave on this ward. Health staff sick leave has been rising for years ([Infobae, 2025](https://www.infobae.com/espana/2025/07/07/los-sanitarios-faltan-cada-vez-mas-al-trabajo-la-sobrecarga-y-el-burnout-hacen-aumentar-las-bajas/)). The mock January data matches: in the first 11 days, 7 sick leaves, 5 absences and 2 training days.
 
 ### Loss
 
@@ -51,7 +51,7 @@ Frequencies are per month for this ward (30 nurses, about 540 shifts a month). T
 | I-LEAVE-PAID | Statutory paid leave: a relative in hospital or deceased, moving house, an exam, public duty | 1 to 2 | N1 to N2 | 1 to 5 days | As sick leave, but the nurse often warns a day or two ahead. | L-LEAVE-PAID |
 | I-PERSONAL-DAY | A personal day or personal hours asked for after the plan was published | 2 to 4 | N2 to N3: at least 5 days by the agreement | One shift | Approve if the margin covers it; personal hours can only be refused for service needs. | C-EXTRA-DAYS |
 | I-TRAINING | Training, a course or a meeting set after the plan was published | 2 to 4 | N3: usually 1 to 4 weeks | One shift | Swap the day with another nurse, or approve against the margin. | H-MIN-STAFF, H-SENIOR-NEWGRAD |
-| I-PREGNANCY | A pregnancy is announced and occupational health restricts nights or shifts; later, risk leave and birth leave | Under 1 | N3: weeks | Months | Re-plan her nights and the months ahead; book long-term cover. | L-PREGNANCY, L-BIRTH-19W, L-BREASTFEED |
+| I-PREGNANCY | A pregnancy is announced and occupational health restricts nights or shifts; later, risk leave and birth leave | Under 1 | N3: weeks | Months | Re-plan her nights and the months ahead; book long-term cover. | L-PREGNANCY, L-BIRTH-20W, L-BREASTFEED |
 | I-STRIKE | A strike day | Rare | N3: at least 10 days for essential services ([RDL 17/1977 art. 4](https://www.boe.es/buscar/act.php?id=BOE-A-1977-6061)) | One day or more | Staff to the minimum services set by the authority. No agency cover for strikers. | L-AGENCY-STRIKE, H-MIN-STAFF |
 
 ### Demand

@@ -15,7 +15,7 @@ Bloc is a prototype of a workforce re-planning tool for hospital nurse superviso
 - `apps/prototype/src/theme`: the light, dark or system switch and the DNA theme picker. Themes come from `@dna/tokens` (`themeTokens`): a new DNA theme shows up without Bloc changes.
 - `apps/prototype/src/pages`: supporting pages that are not moments of the flow, such as `/nurses`.
 - `vendor/dna`: the DNA design system, a git submodule on branch `prototype/milestone-1`. Read-only from Bloc.
-- `docs`: delivery material (brief, workflow, alternatives, assumptions, walkthrough).
+- `docs`: delivery material (brief, workflow, alternatives, assumptions, walkthrough) and the desk research behind it (rules, incidents, competitors, cover ranking, journey).
 
 ## Commands
 
@@ -37,7 +37,7 @@ Node 22+, pnpm 10.28.0.
 - Do not edit `vendor/dna` from Bloc. A missing component (roster grid, date picker, side panel, app nav, charts) is added to DNA as a new contract in the DNA repo, then the submodule is bumped.
 - Styling comes from DNA tokens only. No ad hoc colours, fonts or spacing.
 - TypeScript is strict with `exactOptionalPropertyTypes`: use conditional spreads, not `prop={maybeUndefined}`.
-- Domain rules (shifts, minimums, rest, contracts) live in `CONTEXT.md`. Encode them in data and logic, never only in copy.
+- Domain rules live in `docs/rules.md`, each with an ID, tier, source and status; `CONTEXT.md` is the short version. Encode them in data and logic, never only in copy.
 - English only in the UI and docs.
 - Pin dependency versions exactly.
 - Commit small, with clear messages. Do not push to `main` without the owner's OK.

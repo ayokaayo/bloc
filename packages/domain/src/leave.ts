@@ -14,7 +14,7 @@ export interface LeaveBooking {
 const d = (n: number, from: IsoDate) => addDays(from, n)
 
 /**
- * Lucía (n03) is on 19 weeks of birth leave from 1 January (ET art. 48.4, as amended by RDL 9/2025; rule L-BIRTH-19W). Xavier (n22) takes a week of vacation
+ * Lucía (n03) is on 19 weeks of birth leave from 1 January (ET art. 48.4, as amended by RDL 9/2025; rule L-BIRTH-19W). Biel (n22) takes a week of vacation
  * from 11 January. Every other ward nurse has a summer block booked, staggered so the ward is never emptied,
  * and some a week at Christmas.
  */

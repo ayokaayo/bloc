@@ -25,6 +25,8 @@ Node 22+ and pnpm 10.28.0.
 - [Walkthrough](docs/walkthrough.md)
 - [Brief](docs/brief.md)
 
+Desk research behind the design: [rules](docs/rules.md), [incidents](docs/incidents.md), [competitors](docs/competitors.md), [cover ranking](docs/cover-ranking.md) and [supervisor journey](docs/journey.md).
+
 ## Built with
 
 - [DNA](https://github.com/ayokaayo/dna), my design system, as a git submodule.
