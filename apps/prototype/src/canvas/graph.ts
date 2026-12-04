@@ -198,6 +198,15 @@ export const nodes: GraphNode[] = [
     position: { x: col(1), y: row(3) },
   },
   {
+    id: "nurses",
+    kind: "doc",
+    group: "doc",
+    title: "Ward and nurses",
+    description: "The 30 nurses, students and float pool, with rest, hours and weekends at any moment of the January plan.",
+    route: "/nurses",
+    position: { x: col(2), y: row(3) },
+  },
+  {
     id: "doc-brief",
     kind: "doc",
     group: "doc",

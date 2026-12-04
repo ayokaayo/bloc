@@ -2,6 +2,7 @@ import { EmptyState, Link, Stack } from "@dna/web"
 import { Canvas } from "./canvas/Canvas.tsx"
 import { nodes } from "./canvas/graph.ts"
 import { Index } from "./canvas/Index.tsx"
+import { Nurses } from "./pages/nurses/Nurses.tsx"
 import { screens } from "./screens/index.ts"
 import { Placeholder } from "./screens/Placeholder.tsx"
 
@@ -13,6 +14,7 @@ export function App() {
   const path = window.location.pathname.replace(/\/+$/, "") || "/"
   if (path === "/") return <Canvas />
   if (path === "/index") return <Index />
+  if (path === "/nurses") return <Nurses />
   const Screen = screens[path]
   if (Screen) return <Screen />
   const node = nodes.find((n) => n.route === path)

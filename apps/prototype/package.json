@@ -9,6 +9,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@bloc/domain": "workspace:*",
     "@dna/web": "workspace:*",
     "@xyflow/react": "12.12.1",
     "react": "19.2.3",
