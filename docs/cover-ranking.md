@@ -42,22 +42,21 @@ Replaced by [model.md](model.md): what each rule does to an option (blocked, ask
 
 ## 4 · Explaining each option
 
-Each option reads in plain words, with the reasons that ranked it and what it uses up. For example (names from the mock ward, dates from the January draft, numbers illustrative):
+Each option reads in plain words, with the reasons that ranked it and what it changes. From scenario A in [scenarios.md](scenarios.md), Wednesday 10 February, afternoon, computed from the data:
 
-> **Gemma Batlle · extra shift · Wed 13, morning**
-> Likely to say yes: on the call list, 16 h behind on hours, not asked this month.
-> Fair: 1 extra shift this year, the ward average is 3.
-> Uses: nothing later in the month.
-> Asks Gemma to agree (under 5 days' notice). Paid as hours due, no overtime.
+> **Ainhoa Larrañaga · extra shift · Wed 10, afternoon** · Best fit
+> Furthest behind on her hours (112 h of a 132 h pace this month), 1 extra shift this year.
+> What it changes: the month back to 5 shifts with no spare. Paid as hours still due, no overtime.
+> Asks Ainhoa to agree (under 5 days' notice).
 
-> **Jordi Casals · move from afternoon to morning · Wed 13**
-> No extra hours. Afternoon drops from 5 to 4, its minimum: no margin left.
-> Asks Jordi to agree (under 5 days' notice).
+> **Sofia Rossi · move from this morning to the afternoon · Wed 10**
+> No extra hours. This morning drops from 6 to 5: no spare left. The month keeps 6 shifts with no spare.
+> Asks Sofia to agree (under 5 days' notice).
 
-> **Agency nurse · Wed 13, morning**
-> Needs management approval. Cannot supervise Jasmine (new graduate), who is on this shift: needs a reason.
+> **Float pool · Wed 10, afternoon**
+> Not asked first: four ward nurses on the call list can cover.
 
-Blocked nurses are summarised, not listed: "8 can't: 5 on leave, 2 resting after an afternoon, 1 at the overtime cap." That answers the supervisor's "what about...?" without a long list.
+Blocked nurses are summarised, not listed, such as "9 can't: 4 would break their rest, 4 night nurses outside their pattern, 1 on leave". That answers the supervisor's "what about...?" without a long list.
 
 ## 5 · The request loop
 

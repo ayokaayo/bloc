@@ -1,0 +1,68 @@
+# Scenarios
+
+The two incidents the prototype and the alternatives are built on, chosen by the owner. Every fact below comes from the February 2027 plan in `packages/domain`, run through `checkPlan`, `figures` and `gapsAt`, not written by hand. If the data is rebuilt, check them again.
+
+| | A · Sergi's afternoon | B · Sunday night with no spare |
+| --- | --- | --- |
+| **Used for** | The prototype's three moments, and both alternatives | The stress case for the guided worklist alternative |
+| **Who handles it** | Carme, ward supervisor, office hours | The duty supervisor, out of hours |
+| **Gap** | Margin, P2 | Deficit, P1 |
+| **Shows** | Restore or monitor, Best fit against the intuitive choice, the request loop, review | Every ward option blocked, outside cover as the best fit, several nurses asked at once |
+
+## A · Sergi's afternoon
+
+**Wednesday 10 February 2027, 06:40.** Sergi Moreno (n12) texts that his child is ill and he cannot do the afternoon shift (15:00 to 23:00).
+
+**The gap.** The afternoon drops from 5 counted nurses to 4. The minimum is 4 and the target 5, so it is a **margin gap**: still safe, but the spare nurse is gone. It starts in 8 h, so **P2**. Across February, shifts with no spare go from 5 to 6.
+
+**The choice the supervisor makes first: restore or monitor.** In the prototype, Carme restores it. Monitoring is the other branch: logged, and it rises in priority as the shift nears.
+
+**The options, after the checks.** Ward nurses who are free that afternoon and on the call list, plus the one move the rules allow:
+
+| Option | Allowed? | Hours this month after it (pace: 132 h) | Extra shifts this year | Weekends worked so far | What it changes in the month |
+| --- | --- | --- | --- | --- | --- |
+| **Ainhoa Larrañaga** (n13), extra shift | Ask her (inside 5 days) | 112 h | 1 | 6 | Afternoon back to 5; shifts with no spare back to 5; +1 extra shift, paid as hours still due |
+| Jordi Casals (n04), extra shift | Ask him | 120 h | 1 | 5 | The same |
+| Amara Okafor (n10), extra shift | Ask her | 128 h | 1 | 4 | The same |
+| Gemma Batlle (n16), extra shift | Ask her | 112 h | 2 | 4 | The same |
+| Sofia Rossi (n17), moved from this morning to the afternoon | Ask her | unchanged | | | Afternoon back to 5, but **this morning drops from 6 to 5: no spare.** Shifts with no spare stay at 6 |
+| Nurses not on the call list, the float pool | Not asked first | | | | Reachable later, if the call list runs out |
+
+Blocked, and only counted: 4 rotating nurses who would break their 12 h rest (L-REST-12H), Lucía on birth leave (L-UNAVAILABLE), and the night nurses free that afternoon, who would break both their pattern and their rest (H-PATTERN, L-REST-12H).
+
+**The order** ([model.md](model.md), section 4) decides it:
+
+1. All five options are allowed and reachable.
+2. **Effect on the month:** the move leaves this morning with no spare; every extra shift leaves the month as published. The move drops out, although it looks easiest: Sofia is already in the building and costs no hours. **This is the intuitive choice that loses.**
+3. Permissions and cost are the same for the four volunteers: a request inside 5 days, paid as hours still due, since all are below their pace.
+4. **Fairness:** Gemma has had 2 extra shifts this year, the others 1. Of those, Ainhoa is furthest behind on her hours (112 h against a pace of 132 h).
+
+**Best fit: Ainhoa.** Reason line: "Furthest behind on her hours, 1 extra shift this year." **If Ainhoa says no:** Jordi, with the same effect on the month.
+
+**The three moments in this scenario:**
+
+1. **Report and see the impact** (06:40 to 08:00): Sergi's absence logged in a few taps; the month view shows the afternoon as a margin gap, P2, and the count of shifts with no spare going from 5 to 6.
+2. **Choose cover** (08:15): restore; the options above, Ainhoa marked Best fit, "What it changes" against leaving it and against the move; the request sent with a deadline of 14:00 at the latest; then a decline or a yes.
+3. **Review and apply** (on her yes): re-checked against the plan as it stands, applied as a new version, the gap closed, Ainhoa and the afternoon team told, the extra shift logged as hours still due.
+
+## B · Sunday night with no spare
+
+**Sunday 21 February 2027, 19:00.** Montserrat Vila (n26), a night nurse, calls in sick for tonight (23:00 to 07:00).
+
+**The gap.** The night was published at its minimum of 3, because Biel is on vacation that week. Without Montserrat it has 2: a **deficit**, starting in 4 h, so **P1**. The ward supervisor is off; the **duty supervisor** owns it.
+
+**Every ward option is blocked:**
+
+| Who | Why not |
+| --- | --- |
+| The night nurses off tonight (Rowena, Raquel, Ioana, Daniel) | A third Sunday in four (C-SUNDAYS), which Bloc blocks until the hospital confirms nurses can waive it |
+| Biel | On vacation (L-UNAVAILABLE) |
+| Rotating nurses | Nights are outside their pattern (H-PATTERN), and each would also break the Sunday rule or their rest after today's shift (C-SUNDAYS, L-REST-12H); the restricted nurses cannot work after 22:00 (L-PREGNANCY) |
+
+**What is left:** two float nurses not booked by other wards tonight, Marc Vidal (f2) and Mark Anthony Garcia (f4). Bloc says so before showing them: there is no clean ward option. Both float options restore the night to its minimum of 3.
+
+**Best fit: the float pool**, as a group. P1 asks up to 3 at once, so both are asked together, with a 15-minute deadline, never later than 22:00. The first yes that is applied wins; the other is thanked. If neither answers, the next step is an agency nurse, which needs management's approval, and then the gap left with a reason, an owner and a time to look again.
+
+**In the morning**, Carme sees the handover: the deficit, who covered, what is owed, and that a Sunday rule kept every ward nurse out.
+
+**What it shows that A does not:** the cost of a rule decision (blocking Sundays empties the ward's options on a Sunday), outside cover as the best fit, several nurses asked at once, and a supervisor who does not know the ward's nurses.

@@ -10,7 +10,7 @@ Bloc is a React prototype with mock data and no backend. The main canvas, Staff 
 | `apps/prototype/src/screens` | Entry points for the three prototype moments. Currently placeholders. |
 | `apps/prototype/src/pages` | Staff Sheet and supporting reference pages. |
 | `apps/prototype/src/theme` | Light, dark and system appearance; DNA theme selection. |
-| `packages/domain` | Staff, ward, fixed January 2027 plan and plain status counts. |
+| `packages/domain` | Staff, ward, the February 2027 plan with January as history, the rule check, headline figures, gaps and status counts. |
 | `vendor/dna` | DNA design system, tracked as a read-only git submodule from Bloc. |
 | `docs` | Brief, research, assumptions and delivery material. |
 

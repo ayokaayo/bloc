@@ -20,7 +20,7 @@ Domain context for Bloc. Facts here are working assumptions for the prototype; s
 
 30 nurses count towards minimums:
 
-- 20 full-time on a rotating morning/afternoon pattern. 3 of them are pregnant, flagged by occupational health to do no nights.
+- 20 full-time on a rotating morning/afternoon pattern. 3 of them are pregnant, restricted by occupational health to mornings only.
 - 8 night-only.
 - 2 new graduates, who need a senior nurse on the same shift.
 
@@ -36,7 +36,7 @@ Labour framework: Spanish law (Estatuto de los Trabajadores, RD 1561/1995, LPRL)
 
 Rules come in five tiers:
 
-1. **Law, never broken:** 12h rest between shifts (an afternoon then the next morning is never allowed), 36h weekly rest averaged over 14 days, night-work limits, no overtime for night workers, pregnant nurses off nights when occupational health says so, nobody on leave is scheduled, 5 days' notice for imposed changes.
+1. **Law, never broken:** 12h rest between shifts (an afternoon then the next morning is never allowed), 36h weekly rest averaged over 14 days, night-work limits, no overtime for night workers, work restrictions set by occupational health, nobody on leave is scheduled, 5 days' notice for imposed changes.
 2. **Agreement, broken only with the nurse's consent and compensation:** annual hours (1,726 h days, 1,704 h nights), 2 Sundays off in 4, holiday pay, vacation (30 or 34 days), the 120 h flexibility bag.
 3. **Hospital policy, overridden by the supervisor with a reason:** shift minimums above, a senior with every new graduate, cover order (reshuffle, ward volunteer, float pool, agency), students never count, no doubles.
 4. **Fairness, ranks options:** weekends, extra shifts, hours balance, holidays, nights, recent disruption.
