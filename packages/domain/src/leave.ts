@@ -14,12 +14,12 @@ export interface LeaveBooking {
 const d = (n: number, from: IsoDate) => addDays(from, n)
 
 /**
- * Lucía (n03) is on 16 weeks of maternity leave from 1 January. Xavier (n22) takes a week of vacation
+ * Lucía (n03) is on 19 weeks of birth leave from 1 January (ET art. 48.4, as amended by RDL 9/2025; rule L-BIRTH-19W). Xavier (n22) takes a week of vacation
  * from 11 January. Every other ward nurse has a summer block booked, staggered so the ward is never emptied,
  * and some a week at Christmas.
  */
 export const leaveBookings: LeaveBooking[] = [
-  { staffId: "n03", kind: "maternity", from: "2027-01-01", to: d(16 * 7 - 1, "2027-01-01") },
+  { staffId: "n03", kind: "maternity", from: "2027-01-01", to: d(19 * 7 - 1, "2027-01-01") },
   { staffId: "n22", kind: "vacation", from: "2027-01-11", to: "2027-01-17" },
   ...ward.staff
     .filter((s) => s.role === "nurse" && s.id !== "n03")

@@ -10,17 +10,17 @@ Domain context for Bloc. Facts here are working assumptions for the prototype; s
 
 ## Shifts and minimums
 
-| Shift | Hours | Minimum nurses |
+| Shift | Time (8h) | Minimum nurses |
 | --- | --- | --- |
-| Morning (M) | 8h | 5 |
-| Afternoon (T) | 8h | 4 |
-| Night (N) | 8h | 3 |
+| Morning (M) | 07:00–15:00 | 5 |
+| Afternoon (T) | 15:00–23:00 | 4 |
+| Night (N) | 23:00–07:00 | 3 |
 
 ## Staff
 
 30 nurses count towards minimums:
 
-- 20 full-time on a rotating morning/afternoon pattern. 3 of them are pregnant and do no nights.
+- 20 full-time on a rotating morning/afternoon pattern. 3 of them are pregnant, flagged by occupational health to do no nights.
 - 8 night-only.
 - 2 new graduates, who need a senior nurse on the same shift.
 
@@ -30,21 +30,17 @@ When the ward cannot cover a gap: first the hospital-wide float pool (about 6 nu
 
 ## Rules
 
-Labour framework: the Catalan collective agreement for private health establishments (not SISCAT).
+The full rule set, with sources, IDs and how each is enforced, is in [docs/rules.md](docs/rules.md). In short:
 
-Hard constraints (never broken):
+Labour framework: Spanish law (Estatuto de los Trabajadores, RD 1561/1995, LPRL) and the Catalan collective agreement for private health establishments (not SISCAT), 2023–2025, still in force while the next one is negotiated.
 
-- 12h rest between shifts.
-- 36h uninterrupted weekly rest.
-- Night-work limits.
-- Annual hours per contract.
-- Shift minimums above.
-- New graduates are never the only senior-less nurse on a shift.
+Rules come in five tiers:
 
-Soft constraints (weighed, can be traded):
-
-- Weekends rotate fairly, about 1 in 2 off. Voluntary extra weekends are allowed.
-- Nurse preferences.
+1. **Law, never broken:** 12h rest between shifts (an afternoon then the next morning is never allowed), 36h weekly rest averaged over 14 days, night-work limits, no overtime for night workers, pregnant nurses off nights when occupational health says so, nobody on leave is scheduled, 5 days' notice for imposed changes.
+2. **Agreement, broken only with the nurse's consent and compensation:** annual hours (1,726 h days, 1,704 h nights), 2 Sundays off in 4, holiday pay, vacation (30 or 34 days), the 120 h flexibility bag.
+3. **Hospital policy, overridden by the supervisor with a reason:** shift minimums above, a senior with every new graduate, cover order (reshuffle, ward volunteer, float pool, agency), students never count, no doubles.
+4. **Fairness, ranks options:** weekends, extra shifts, hours balance, holidays, nights, recent disruption.
+5. **Preferences, ranks options:** requested days off, preferred shifts, call list opt-in.
 
 There is no binding nurse-to-patient ratio law in Spain. No skills constraint is modelled.
 
