@@ -26,7 +26,7 @@ The two incidents the prototype and the alternatives are built on, chosen by the
 | Amara Okafor (n10), extra shift | Ask her | 128 h | 1 | 4 | The same |
 | Gemma Batlle (n16), extra shift | Ask her | 112 h | 2 | 4 | The same |
 | Sofia Rossi (n17), moved from this morning to the afternoon | Ask her | unchanged | | | Afternoon back to 5, but **this morning drops from 6 to 5: no spare.** Shifts with no spare stay at 6 |
-| Nurses not on the call list, the float pool | Not asked first | | | | Reachable later, if the call list runs out |
+| Nurses not on the call list, the agency | Not asked first | | | | Reachable later, if the call list runs out |
 
 Blocked, and only counted: 4 rotating nurses who would break their 12 h rest (L-REST-12H), Lucía on birth leave (L-UNAVAILABLE), and the night nurses free that afternoon, who would break both their pattern and their rest (H-PATTERN, L-REST-12H).
 
@@ -59,9 +59,9 @@ Blocked, and only counted: 4 rotating nurses who would break their 12 h rest (L-
 | Biel | On vacation (L-UNAVAILABLE) |
 | Rotating nurses | Nights are outside their pattern (H-PATTERN), and each would also break the Sunday rule or their rest after today's shift (C-SUNDAYS, L-REST-12H); the restricted nurses cannot work after 22:00 (L-PREGNANCY) |
 
-**What is left:** two float nurses not booked by other wards tonight, Marc Vidal (f2) and Mark Anthony Garcia (f4). Bloc says so before showing them: there is no clean ward option. Both float options restore the night to its minimum of 3.
+**What is left:** two agency nurses not booked by other clients tonight, Marc Vidal (f2) and Mark Anthony Garcia (f4). Bloc says so before showing them: there is no clean ward option. Either restores the night to its minimum of 3, and both need management's approval (H-AGENCY-APPROVAL).
 
-**Best fit: the float pool**, as a group. P1 asks up to 3 at once, so both are asked together, with a 15-minute deadline, never later than 22:00. The first yes that is applied wins; the other is thanked. If neither answers, the next step is an agency nurse, which needs management's approval. If no cover is applied by 22:00, the shift **starts short**: management is told and what was tried is logged. This branch, both float nurses declining and the agency not confirming in time, is how the prototype tests outside sourcing and the contingency.
+**Best fit: the agency**, as a group. Management approves the request first. P1 asks up to 3 at once, so both are asked together, with a 15-minute deadline, never later than 22:00. The first yes that is applied wins; the other is thanked. The agency list is finite: if neither says yes by 22:00, the shift **starts short**, management is told and what was tried is logged. That branch is how the prototype tests outside sourcing and the contingency.
 
 **In the morning**, Carme sees the handover: the shortage, who covered, what is owed, and that a Sunday rule kept every ward nurse out.
 

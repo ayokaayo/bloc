@@ -55,14 +55,14 @@ No weights. Options are compared in this fixed order, and the first difference d
 2. **Reachable.** For P1 and P2, nurses on the call list who can be reached now (P-CALL-LIST) come first. This is what the nurse declared, not a prediction of their answer.
 3. **Effect on the rest of the month.** Fewer new problems later in the month: shortages, margins lost, rules touched, compared with the plan's figures before the choice (`figures.ts`).
 4. **Fewer permissions.** No request beats a nurse's yes, which beats a supervisor's reason, which beats management approval.
-5. **Cost.** A move within the ward, then hours still due, then flexibility hours, then overtime, then the float pool, then an agency.
+5. **Cost.** A move within the ward, then hours still due, then flexibility hours, then overtime, then an agency nurse.
 6. **Fairness**, in this order: fewest extra shifts this year (F-EXTRA-SPREAD), then furthest behind on their hours (F-HOURS-BALANCE), then fewest weekends worked this year (F-WEEKENDS), then fewest changes in the last 30 days (F-DISRUPTION).
 7. **Preference.** Preferred shift type, days not asked off (P-SHIFT, P-DAYS-OFF).
 8. **Ties.** Asked least recently, then a stable order.
 
 In scenario A this puts Ainhoa first: the move from the morning loses at step 3, the four volunteers tie on steps 4 and 5, and she is furthest behind on her hours among those with 1 extra shift. Worked through in [scenarios.md](scenarios.md).
 
-Because effect on the month (3) comes before cost (5), a float nurse is suggested over a ward nurse when every ward option damages the month. That is the threshold the review asked for.
+Because effect on the month (3) comes before cost (5), an agency nurse is suggested over a ward nurse when every ward option damages the month. That is the threshold the review asked for.
 
 ## 5 · Best fit, and what it changes
 
@@ -91,7 +91,7 @@ The first option is marked **Best fit**, with a panel titled **What it changes**
 - **A yes after the deadline or after cover is found:** thanked, not applied.
 - **Contact hours:** no requests during a nurse's stated quiet hours, except P1 to nurses who opted in for it.
 - **Unresolved:** a gap with no cover keeps an owner and a time to look again. Escalating is logged, but the gap stays open until it is covered or left with a reason.
-- **Starts short (contingency):** when no cover is applied by 1 h before the shift, the latest deadline, the gap escalates on its own: the float pool, then an agency with management's approval. If the shift starts without cover, it runs short: nursing management is told, and what was tried is logged. What the team does on the floor, such as sharing out patients or closing beds, is clinical and out of scope.
+- **Starts short (contingency):** when no cover is applied by 1 h before the shift, the latest deadline, the gap escalates on its own to the agency, with management's approval. If the shift starts without cover, it runs short: nursing management is told, and what was tried is logged. What the team does on the floor, such as sharing out patients or closing beds, is clinical and out of scope.
 
 ## 7 · Out of hours
 

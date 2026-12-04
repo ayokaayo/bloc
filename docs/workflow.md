@@ -30,7 +30,7 @@ flowchart TD
   NT --> U{End date<br/>uncertain?}
   U -- No --> D([Resolved])
   U -- Yes --> RK([At risk<br/>shifts past the estimate,<br/>looked at again on confirmation])
-  E[Escalated<br/>duty supervisor, float coordinator,<br/>external pool] --> O
+  E[Escalated<br/>to the agency,<br/>with management's approval] --> O
   E --> L
   E -- "No cover 1 h<br/>before the shift" --> SS([Shift starts short<br/>management told, what was tried logged])
 ```
@@ -64,7 +64,7 @@ Priority (P1 to P4) does not add branches: it sets how many nurses are asked at 
 | Applied | The plan has a new version. The gap is closed. | Notified. |
 | Notified | The nurse and the team know; what is owed is logged. | Resolved or at risk. |
 | At risk | Covered up to the estimated end; shifts after it are flagged. | The leave is confirmed, extended or ends. |
-| Escalated | Handed to the duty supervisor, the float coordinator or an external pool, with an owner. | Cover is found, the gap is left with a reason, or the shift starts short. |
+| Escalated | Agency nurses offered, each needing management's approval, with an owner. | Cover is found, the gap is left with a reason, or the shift starts short. |
 | Gap left with a reason | Run short on purpose. Below minimum, nursing management is told. | The shift passes; reviewed at the time set. |
 | Shift starts short | No cover was applied by 1 h before the start, even after escalating. Nursing management is told; what was tried is logged. Clinical measures on the floor are out of scope. | The shift passes. |
 

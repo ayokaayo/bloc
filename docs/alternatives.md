@@ -25,7 +25,7 @@ Three frames:
 
 1. **The worklist:** open gaps as cards, most urgent first: kind, priority, owner, time to start. Scenario A's afternoon is one card, P2.
 2. **The suggested next action:** one card full screen: "Ask Ainhoa, Best fit", the reason line, "What it changes" in three figures, and "If Ainhoa says no: Jordi". Buttons: send, see other options, monitor instead. The roster opens on demand, focused on the dates that change.
-3. **Waiting and recovery:** the card returns to the list as "Waiting for Ainhoa, deadline 10:20". On a decline it comes back to the top with Jordi suggested. For scenario B, the same frame shows "No ward nurse can cover" and the float group asked at once.
+3. **Waiting and recovery:** the card returns to the list as "Waiting for Ainhoa, deadline 10:20". On a decline it comes back to the top with Jordi suggested. For scenario B, the same frame shows "No ward nurse can cover" and the agency group asked at once, after approval.
 
 ## Alternative 2 · Object pages
 

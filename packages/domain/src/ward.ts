@@ -13,7 +13,7 @@ const person = (role: Role, contract: ContractId, specialty = "Surgical") => ([i
   preferences: { daysOff, openToExtraShifts },
 })
 
-/** Float nurses come from other units; ward nurses are surgical. */
+/** Agency nurses' usual fields; ward nurses are surgical. */
 const specialties: Record<string, string> = { f1: "ICU", f2: "Medical", f3: "Emergency", f4: "Cardiology", f5: "Medical", f6: "Oncology" }
 
 /**
@@ -68,8 +68,11 @@ const students: Row[] = [
   ["s2", "Unai Etxebarria Lasa", 0, ["eu", "es"], true],
 ]
 
-/** The hospital-wide float pool. */
-const float: Row[] = [
+/**
+ * The agency nurses the hospital can book. The list is finite on purpose: when they are all booked or say no,
+ * outside cover runs out and the shift can start short. Ids keep their old f prefix so the generated plans stay the same.
+ */
+const agency: Row[] = [
   ["f1", "Ángela Ramos Vega", 21, ["es", "ca"], false],
   ["f2", "Marc Vidal Torrent", 10, ["ca", "es"], true],
   ["f3", "Leire Aranburu Ibarra", 7, ["eu", "es", "en"], true],
@@ -78,26 +81,21 @@ const float: Row[] = [
   ["f6", "Chiara Bianchi", 5, ["it", "en", "es"], true],
 ]
 
-/** Days each float nurse is already booked by another ward in January and February 2027: about 3 days in 5. */
-const floatUnavailable: Record<string, IsoDate[]> = Object.fromEntries(
-  float.map(([id], k) => [id, [...daysOf("2027-01"), ...daysOf("2027-02")].filter((_, d) => (d + 1 + k * 2) % 5 < 3)]),
+/** Days each agency nurse is already booked by another client in January and February 2027: about 3 days in 5. */
+const agencyBooked: Record<string, IsoDate[]> = Object.fromEntries(
+  agency.map(([id], k) => [id, [...daysOf("2027-01"), ...daysOf("2027-02")].filter((_, d) => (d + 1 + k * 2) % 5 < 3)]),
 )
 
-/** The surgical ward the prototype plans for: 32 beds, 30 counting nurses, 2 students, and a float pool of 6. */
+/** The surgical ward the prototype plans for: 32 beds, 30 counting nurses, 2 students, and 6 agency nurses to call on. */
 export const ward: Ward = {
   id: "surgical-3",
   name: "Surgical ward, 3rd floor",
   beds: 32,
   staff: [...rotating.map(person("nurse", "rotating")), ...nights.map(person("nurse", "night-only")), ...newGrads.map(person("nurse", "rotating")), ...students.map(person("student", "student"))],
-  floatPool: float.map(person("float", "float")),
-  floatUnavailable,
+  agency: agency.map(person("agency", "agency")),
+  agencyBooked,
   minimums: { M: 5, T: 4, N: 3 },
   targets: { M: 6, T: 5, N: 4 },
-}
-
-/** An agency nurse, made on demand: the agency always has someone, at a cost. */
-export function agencyNurse(n: number): StaffMember {
-  return { id: `agency-${n}`, name: `Agency nurse ${n}`, role: "agency", contract: "agency", flags: {}, profile: { specialty: "Agency", yearsExperience: 0, languages: [] }, preferences: { daysOff: [], openToExtraShifts: true } }
 }
 
 export const LANGUAGES: Record<LanguageCode, string> = {

@@ -39,13 +39,13 @@ const COLUMNS = [
   { id: "weekends", header: `Weekends (${MONTH})`, icon: "calendar", isSecondary: true },
 ] satisfies Columns
 
-/** The line under the name: ward staff by their specialty, pool nurses by theirs plus "Pool", so the two never blur. */
+/** The line under the name: ward staff by their specialty, agency nurses by theirs plus "Agency", so the two never blur. */
 const subtitle = (s: StaffMember) =>
-  s.role === "float" ? `${s.profile.specialty} Nurse • Pool` : s.role === "student" ? "Nursing Student" : `${s.profile.specialty} Nurse`
+  s.role === "agency" ? `${s.profile.specialty} Nurse • Agency` : s.role === "student" ? "Nursing Student" : `${s.profile.specialty} Nurse`
 
-/** Pool nurses' badge is accent-toned with the pool's globe, so they stand apart even in the All view. */
+/** Agency nurses' badge is accent-toned with a globe, so they stand apart even in the All view. */
 function role(s: StaffMember): Cell {
-  if (s.role === "float") return { label: "Pool, senior", tone: "accent", icon: "globe" }
+  if (s.role === "agency") return { label: "Agency", tone: "accent", icon: "globe" }
   if (s.role === "student") return { label: "Student, not counted" }
   if (s.flags.newGrad) return { label: "New graduate", tone: "info" }
   return { label: "Senior" }
@@ -80,7 +80,7 @@ function availability(s: StaffMember, leave?: LeaveStatus): Cell {
 
 function rest(s: StaffMember, st: StaffStatus, date: string): Cell {
   const r = st.rest
-  if (r.state !== "on-shift" && (ward.floatUnavailable[s.id] ?? []).includes(date)) return { label: "In another ward" }
+  if (r.state !== "on-shift" && (ward.agencyBooked[s.id] ?? []).includes(date)) return { label: "Booked elsewhere" }
   if (r.state === "absent") return "—"
   if (r.state === "on-shift") return { label: `On shift ${r.shift}`, tone: "accent" }
   if (r.state === "resting") return { label: `Resting until ${when(r.until)}`, tone: "warning" }
@@ -114,7 +114,7 @@ function cellsOf(s: StaffMember, st: StaffStatus, date: string, leave: LeaveStat
     rest: rest(s, st, date),
     extra: extra(st),
   }
-  // The weekend rotation is the ward's: it means nothing for pool nurses or students.
+  // The weekend rotation is the ward's: it means nothing for agency nurses or students.
   if (s.role === "nurse") cells.weekends = weekends(st)
   if (st.annualHours !== undefined && st.hoursDue !== undefined)
     cells.hours = { label: `${st.hoursToDate} of ${st.hoursDue} h`, tone: st.hoursToDate > st.hoursDue + 8 && !leave.current ? "warning" : "neutral" }
@@ -123,11 +123,11 @@ function cellsOf(s: StaffMember, st: StaffStatus, date: string, leave: LeaveStat
 
 const HOURS = [8, 16, 23]
 
-type Group = "all" | "ward" | "pool"
+type Group = "all" | "ward" | "agency"
 const GROUPS: { id: Group; label: string; icon: "users" | "home" | "globe"; count: number }[] = [
-  { id: "all", label: "All", icon: "users", count: ward.staff.length + ward.floatPool.length },
+  { id: "all", label: "All", icon: "users", count: ward.staff.length + ward.agency.length },
   { id: "ward", label: "Ward", icon: "home", count: ward.staff.length },
-  { id: "pool", label: "Pool", icon: "globe", count: ward.floatPool.length },
+  { id: "agency", label: "Agency", icon: "globe", count: ward.agency.length },
 ]
 
 export function Nurses() {
@@ -135,8 +135,8 @@ export function Nurses() {
   const [hour, setHour] = useState(8)
   const [open, setOpen] = useState<string | null>(null)
   const [group, setGroup] = useState<Group>("all")
-  const everyone = useMemo(() => [...ward.staff, ...ward.floatPool], [])
-  const people = useMemo(() => everyone.filter((s) => group === "all" || (group === "pool") === (s.role === "float")), [everyone, group])
+  const everyone = useMemo(() => [...ward.staff, ...ward.agency], [])
+  const people = useMemo(() => everyone.filter((s) => group === "all" || (group === "agency") === (s.role === "agency")), [everyone, group])
   const rows = useMemo(
     () => people.map((s) => ({ id: s.id, cells: cellsOf(s, staffStatus(basePlan, s, { date, hour }, history), date, leaveStatus(basePlan, s, date)) })),
     [people, date, hour],
@@ -256,7 +256,7 @@ function Details({ person, at, onClose }: { person: StaffMember; at: Moment; onC
             <ListItem icon={nights ? "moon" : "sun"} title={textOf(availability(person))} description="Availability: shifts they can cover, and hard limits." />
             <ListItem
               icon="home"
-              title={person.role === "float" ? `${person.profile.specialty} unit, through the float pool` : ward.name}
+              title={person.role === "agency" ? `${person.profile.specialty} nurse, through the agency` : ward.name}
               description="Home unit: this ward, or borrowed from another unit."
             />
           </List>

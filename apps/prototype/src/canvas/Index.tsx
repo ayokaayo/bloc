@@ -20,7 +20,7 @@ export function Index() {
           <Grid columns={2} gap="lg">
             <Card
               title={staff.title} href={staff.route!} eyebrow="38 people · February 2027 demo"
-              description="Browse the ward and float pool. Open a person to see their profile, availability and workload."
+              description="Browse the ward and the agency list. Open a person to see their profile, availability and workload."
               meta={<Badge label="Interactive" tone="accent" />}
             />
             <Card

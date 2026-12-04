@@ -9,7 +9,6 @@ import type { Contract, ContractId } from "./types.ts"
 export const CONTRACTS: Record<ContractId, Contract> = {
   rotating: { id: "rotating", label: "Rotating mornings and afternoons", pattern: ["M", "T"], annualHours: 1726 },
   "night-only": { id: "night-only", label: "Nights only", pattern: ["N"], annualHours: 1704 },
-  float: { id: "float", label: "Hospital float pool", pattern: ["M", "T", "N"] },
   agency: { id: "agency", label: "External agency", pattern: ["M", "T", "N"] },
   student: { id: "student", label: "Nursing student", pattern: ["M", "T"] },
 }

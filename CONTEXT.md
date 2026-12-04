@@ -26,7 +26,7 @@ Domain context for Bloc. Facts here are working assumptions for the prototype; s
 
 Plus 2 nursing students, who never count towards minimums.
 
-When the ward cannot cover a gap: first the hospital-wide float pool (about 6 nurses), then an external agency.
+When the ward cannot cover a gap: an external agency, from a short list of 6 nurses who are often booked elsewhere, with management's approval. If none can come, the shift starts short.
 
 ## Rules
 
@@ -38,7 +38,7 @@ Rules come in five tiers:
 
 1. **Law, never broken:** 12h rest between shifts (an afternoon then the next morning is never allowed), 36h weekly rest averaged over 14 days, night-work limits, no overtime for night workers, work restrictions set by occupational health, nobody on leave is scheduled, 5 days' notice for imposed changes.
 2. **Agreement, broken only with the nurse's consent and compensation:** annual hours (1,726 h days, 1,704 h nights), 2 Sundays off in 4, holiday pay, vacation (30 or 34 days), the 120 h flexibility bag.
-3. **Hospital policy, overridden by the supervisor with a reason:** shift minimums above, a senior with every new graduate, cover order (reshuffle, ward volunteer, float pool, agency), students never count, no doubles.
+3. **Hospital policy, overridden by the supervisor with a reason:** shift minimums above, a senior with every new graduate, cover order (reshuffle, ward volunteer, agency), students never count, no doubles.
 4. **Fairness, ranks options:** weekends, extra shifts, hours balance, holidays, nights, recent disruption.
 5. **Preferences, ranks options:** requested days off, preferred shifts, call list opt-in.
 
