@@ -1,4 +1,5 @@
 import { EmptyState, IconStyle, Link, Stack } from "@dna/web"
+import type { ThemeName } from "@dna/tokens"
 import type { ReactNode } from "react"
 import { Canvas } from "./canvas/Canvas.tsx"
 import { nodes } from "./canvas/graph.ts"
@@ -17,15 +18,16 @@ export function App() {
   const theme = useTheme()
   return (
     <IconStyle weight={theme.iconWeight}>
-      <Page />
+      <Page themeName={theme.theme} />
       <ThemeSwitch {...theme} />
     </IconStyle>
   )
 }
 
-function Page(): ReactNode {
+function Page({ themeName }: { themeName: ThemeName }): ReactNode {
   const path = window.location.pathname.replace(/\/+$/, "") || "/"
-  if (path === "/") return <Canvas />
+  // Themes change card dimensions. Fit the canvas again using the new measurements.
+  if (path === "/") return <Canvas key={themeName} />
   if (path === "/index") return <Index />
   if (path === "/nurses") return <Nurses />
   const Screen = screens[path]

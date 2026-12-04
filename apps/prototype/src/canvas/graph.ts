@@ -19,8 +19,7 @@ export interface GraphNode {
   route?: string
   /** More links, such as a doc on GitHub. At most 3 links in all. */
   links?: { label: string; href: string }[]
-  size?: "sm" | "md"
-  /** Top-left corner on the canvas, in pixels. Columns are 400 apart, rows 300. */
+  /** Top-left corner on the canvas. Flow cards share a 480 × 256 layout grid. */
   position: { x: number; y: number }
 }
 
@@ -32,6 +31,8 @@ export interface GraphEdge {
   /** main: the happy path. alternative: dashed, optional or a link to a screen. */
   style?: "main" | "default" | "alternative"
   labelTone?: "neutral" | "danger"
+  /** Use an outside feedback loop or a separate lane for converging cover paths. */
+  route?: "outside" | "merge"
   /** Which side of each node the edge leaves and joins. Defaults to right to left. */
   from?: Side
   to?: Side
@@ -42,20 +43,20 @@ export type Side = "top" | "right" | "bottom" | "left"
 export const REPO_URL = "https://github.com/ayokaayo/bloc"
 const doc = (file: string) => `${REPO_URL}/blob/main/docs/${file}`
 
-const col = (n: number) => n * 400
-const row = (n: number) => n * 300
+const col = (n: number) => n * 480
+const row = (n: number) => n * 256
 
 const draft = { label: "Placeholder", tone: "neutral" } as const
 
 export const nodes: GraphNode[] = [
-  // Main re-planning flow, left to right.
+  // Three phases: report and assess (two columns), find cover, review and apply.
   {
     id: "plan",
     kind: "state",
     group: "flow",
     title: "Monthly plan published",
     description: "Base roster for the month, published by the 20th. Every shift meets its minimum.",
-    position: { x: col(0), y: row(1) },
+    position: { x: col(0), y: row(0) },
   },
   {
     id: "incident",
@@ -63,7 +64,7 @@ export const nodes: GraphNode[] = [
     group: "flow",
     title: "Incident reported",
     description: "Sick leave, absence, demand change, training or a conflict, logged by the supervisor.",
-    position: { x: col(1), y: row(1) },
+    position: { x: col(1), y: row(0) },
   },
   {
     id: "impact",
@@ -71,15 +72,14 @@ export const nodes: GraphNode[] = [
     group: "flow",
     title: "Impact assessed",
     description: "Which shifts fall below minimum, and which rest, hours or night rules are now at risk.",
-    position: { x: col(2), y: row(1) },
+    position: { x: col(1), y: row(1) },
   },
   {
     id: "gap",
     kind: "decision",
     group: "flow",
     title: "Any shift below minimum?",
-    size: "sm",
-    position: { x: col(3), y: row(1) },
+    position: { x: col(1), y: row(2) },
   },
   {
     id: "logged",
@@ -87,8 +87,7 @@ export const nodes: GraphNode[] = [
     group: "flow",
     title: "Plan still valid",
     description: "The incident is recorded. No cover needed.",
-    size: "sm",
-    position: { x: col(3), y: row(2) },
+    position: { x: col(0), y: row(2) },
   },
   {
     id: "options",
@@ -96,15 +95,14 @@ export const nodes: GraphNode[] = [
     group: "flow",
     title: "Cover options ranked",
     description: "Swaps and extra shifts inside the ward first, ranked by rule safety, fairness and cost.",
-    position: { x: col(4), y: row(1) },
+    position: { x: col(2), y: row(0) },
   },
   {
     id: "inWard",
     kind: "decision",
     group: "flow",
     title: "Safe option in the ward?",
-    size: "sm",
-    position: { x: col(5), y: row(1) },
+    position: { x: col(2), y: row(1) },
   },
   {
     id: "escalate",
@@ -112,7 +110,7 @@ export const nodes: GraphNode[] = [
     group: "flow",
     title: "Float pool, then agency",
     description: "Request a hospital float nurse. If none is free, book an agency nurse.",
-    position: { x: col(5), y: row(2) },
+    position: { x: col(2), y: row(2) },
   },
   {
     id: "preview",
@@ -120,15 +118,14 @@ export const nodes: GraphNode[] = [
     group: "flow",
     title: "Change previewed",
     description: "Side by side diff of the month, with every nurse and day the change touches.",
-    position: { x: col(6), y: row(1) },
+    position: { x: col(3), y: row(0) },
   },
   {
     id: "violations",
     kind: "decision",
     group: "flow",
     title: "New violations?",
-    size: "sm",
-    position: { x: col(7), y: row(1) },
+    position: { x: col(3), y: row(1) },
   },
   {
     id: "updated",
@@ -136,10 +133,10 @@ export const nodes: GraphNode[] = [
     group: "flow",
     title: "Plan updated",
     description: "Change applied, affected nurses notified, audit trail kept.",
-    position: { x: col(8), y: row(1) },
+    position: { x: col(3), y: row(2) },
   },
 
-  // Prototype screens, above the step they belong to.
+  // Prototype screens: linked from phase headings, with full descriptions in the index.
   {
     id: "screen-incident",
     kind: "screen",
@@ -174,7 +171,7 @@ export const nodes: GraphNode[] = [
     position: { x: col(6), y: row(0) - 60 },
   },
 
-  // Alternative directions and delivery docs, below the flow.
+  // Alternative directions and reference documents live in the index.
   {
     id: "alt-a",
     kind: "alternative",
@@ -253,24 +250,26 @@ export const nodes: GraphNode[] = [
   },
 ]
 
+/** Phase headings link to the same prototype entries shown in the index. */
+export const phases = [
+  { id: "assess", title: "01 · Report & assess", prototype: "screen-incident", position: { x: col(0), y: -128 } },
+  { id: "cover", title: "02 · Find cover", prototype: "screen-cover", position: { x: col(2), y: -128 } },
+  { id: "apply", title: "03 · Review & apply", prototype: "screen-review", position: { x: col(3), y: -128 } },
+]
+
 export const edges: GraphEdge[] = [
   { id: "plan-incident", source: "plan", target: "incident", style: "main" },
-  { id: "incident-impact", source: "incident", target: "impact", style: "main" },
-  { id: "impact-gap", source: "impact", target: "gap", style: "main" },
+  { id: "incident-impact", source: "incident", target: "impact", style: "main", from: "bottom", to: "top" },
+  { id: "impact-gap", source: "impact", target: "gap", style: "main", from: "bottom", to: "top" },
   { id: "gap-options", source: "gap", target: "options", label: "Yes", style: "main" },
-  { id: "gap-logged", source: "gap", target: "logged", label: "No", from: "bottom", to: "top" },
-  { id: "options-inWard", source: "options", target: "inWard", style: "main" },
+  { id: "gap-logged", source: "gap", target: "logged", label: "No", from: "left", to: "right" },
+  { id: "options-inWard", source: "options", target: "inWard", style: "main", from: "bottom", to: "top" },
   { id: "inWard-preview", source: "inWard", target: "preview", label: "Yes", style: "main" },
   { id: "inWard-escalate", source: "inWard", target: "escalate", label: "No", from: "bottom", to: "top" },
-  { id: "escalate-preview", source: "escalate", target: "preview", to: "bottom" },
-  { id: "preview-violations", source: "preview", target: "violations", style: "main" },
-  { id: "violations-updated", source: "violations", target: "updated", label: "No", style: "main" },
-  { id: "violations-options", source: "violations", target: "options", label: "Yes, re-rank", labelTone: "danger", from: "top", to: "top" },
-
-  // Screens to the step they prototype.
-  { id: "s-incident", source: "screen-incident", target: "incident", style: "alternative", from: "bottom", to: "top" },
-  { id: "s-cover", source: "screen-cover", target: "options", style: "alternative", from: "bottom", to: "top" },
-  { id: "s-review", source: "screen-review", target: "preview", style: "alternative", from: "bottom", to: "top" },
+  { id: "escalate-preview", source: "escalate", target: "preview", route: "merge" },
+  { id: "preview-violations", source: "preview", target: "violations", style: "main", from: "bottom", to: "top" },
+  { id: "violations-updated", source: "violations", target: "updated", label: "No", style: "main", from: "bottom", to: "top" },
+  { id: "violations-options", source: "violations", target: "options", label: "Yes · re-rank", labelTone: "danger", style: "alternative", from: "right", to: "top", route: "outside" },
 ]
 
 export const GROUPS: { id: NodeGroup; title: string }[] = [

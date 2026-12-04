@@ -9,7 +9,7 @@ Each phase maps to a deliverable in [docs/brief.md](docs/brief.md).
 | # | Phase | Deliverable | Status |
 | --- | --- | --- | --- |
 | 1 | Context: brief, domain, scenario | [CONTEXT.md](CONTEXT.md), [docs/brief.md](docs/brief.md) | Done |
-| 2 | Tooling: repo, deploy, DNA components, canvas, mock ward | This repo, [bloc.miguelangelo.tech](https://bloc.miguelangelo.tech) | Done; light canvas and theme comparison ready for review |
+| 2 | Tooling: repo, deploy, DNA components, canvas, mock ward | This repo, [bloc.miguelangelo.tech](https://bloc.miguelangelo.tech) | Done; compact fixed canvas and theme comparison ready for review |
 | 3 | Research and flow design: the rules of the game, how supervisors handle incidents today, then the re-planning flow with its branches and states | [docs/rules.md](docs/rules.md), [docs/workflow.md](docs/workflow.md), the canvas | In progress |
 | 4 | Prototype of three key moments: report an incident, choose cover, review and apply | `apps/prototype/src/screens` | To do |
 | 5 | Two alternative directions, low fidelity | [docs/alternatives.md](docs/alternatives.md) | To do |
@@ -18,7 +18,7 @@ Each phase maps to a deliverable in [docs/brief.md](docs/brief.md).
 
 ## Next up
 
-Review the light canvas and compare Zero, Harbor, Orbit and Punch from the bottom-right Theme menu. The changes are on `codex/canvas-light-themes`; merge the DNA dependency into `prototype/milestone-1` before releasing Bloc. Production release still needs the owner's OK.
+Review the compact, fixed canvas and compare Zero, Harbor, Orbit and Punch from the bottom-right Theme menu. Prototype links sit under the three phase headings; supporting material is in the index, reachable through Reference library. The changes are on `codex/canvas-light-themes`; merge the DNA dependency into `prototype/milestone-1` before releasing Bloc. Production release still needs the owner's OK.
 
 1. **Navigation, decided:** a workspace with the roster always visible, incidents handled in a side panel beside it, and a slim left rail for Roster, Staff and Incidents. Keep the supervisor in the month while they re-plan. Full CRM-style pages, one per object, become one of the two alternative directions.
 2. **Research (phase 3), done:** the rules ([docs/rules.md](docs/rules.md)), incident taxonomy ([docs/incidents.md](docs/incidents.md)), competitor scan ([docs/competitors.md](docs/competitors.md)), cover ranking ([docs/cover-ranking.md](docs/cover-ranking.md)) and supervisor journey ([docs/journey.md](docs/journey.md)). Validate with a real supervisor if one becomes available.
@@ -29,6 +29,7 @@ Review the light canvas and compare Zero, Harbor, Orbit and Punch from the botto
 
 Newest first. One line per merged PR or decision, with a link.
 
+- **2026-12-04** · Compact presentation layout on `codex/canvas-light-themes`: 11 uniform DNA cards on an aligned grid, three labelled phases, orthogonal connectors and an outside re-rank loop. Cards cannot be dragged, selected or connected; background pan, zoom and prototype links remain available. Documents and alternatives stay in the shared index. Theme changes refit the diagram. DNA revision `134378a`. Browser-checked Zero and Punch, card drag lock and prototype navigation; DNA contract tests and CanvasNode conformance checks pass. Not released.
 - **2026-12-04** · Light canvas and theme comparison ready locally on `codex/canvas-light-themes`: Light is the default for new preferences, explicit saved modes still work, DNA supplies a quieter and more widely spaced dot grid, and its Harbor, Orbit and Punch themes join Zero in the picker with their fonts loaded. DNA revision `807fe45`. Verified all four themes in the browser, grid at overview and reading zoom, and saved Light/Zero after reload. Bloc typecheck, 10 domain tests and production build pass; DNA's 39 token tests, theme contrast checks and web typecheck pass. Not released.
 - **2026-12-04** · Supervisor journey in [docs/journey.md](docs/journey.md): ward and duty supervisor personas, a morning with an incident from the mock data, seven decision points, the system states, and the three moments to prototype. Research phase done. In [Bloc PR 7](https://github.com/ayokaayo/bloc/pull/7).
 - **2026-12-04** · Cover ranking in [docs/cover-ranking.md](docs/cover-ranking.md): five candidate bands, filters by rule tier, six scoring factors led by likelihood of a yes, plain-language reasons per option, and a request loop whose mode and timeout follow priority. Notes what the parked engine draft can reuse. In [Bloc PR 6](https://github.com/ayokaayo/bloc/pull/6).
