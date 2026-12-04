@@ -27,6 +27,7 @@ Each phase maps to a deliverable in [docs/brief.md](docs/brief.md).
 
 Newest first. One line per merged PR or decision, with a link.
 
+- **2026-12-04** · Engine draft pushed to GitHub as `claude/domain-engine-draft`, unmerged, so work can continue from any machine. Pausing for an adversarial review of the research before the workflow diagram.
 - **2026-12-04** · Supervisor journey in [docs/journey.md](docs/journey.md): ward and duty supervisor personas, a morning with an incident from the mock data, seven decision points, the system states, and the three moments to prototype. Research phase done. In [Bloc PR 7](https://github.com/ayokaayo/bloc/pull/7).
 - **2026-12-04** · Cover ranking in [docs/cover-ranking.md](docs/cover-ranking.md): five candidate bands, filters by rule tier, six scoring factors led by likelihood of a yes, plain-language reasons per option, and a request loop whose mode and timeout follow priority. Notes what the parked engine draft can reuse. In [Bloc PR 6](https://github.com/ayokaayo/bloc/pull/6).
 - **2026-12-04** · Competitor scan in [docs/competitors.md](docs/competitors.md): 10 tools scored on the supervisor's six job steps, a strategy canvas, an ERRC grid and Kano tags. Gaps Bloc can own: month impact before applying, the margin, consent-aware ranking, rules that explain themselves, uncertain sick leave. In [Bloc PR 5](https://github.com/ayokaayo/bloc/pull/5).
@@ -49,9 +50,13 @@ Newest first. One line per merged PR or decision, with a link.
 - Who handles incidents at night and at weekends: the ward supervisor or a hospital duty supervisor? See [docs/incidents.md](docs/incidents.md).
 - What does "impact on the monthly plan" mean to a supervisor: gaps, hours, fairness, cost, or something else?
 
+## Parked ideas
+
+- **Recommended pick with a prognosis** (owner's idea): the top-ranked cover option shown as Recommended, with a panel that leads with what the choice prevents later in the month, what the runner-up would cost, and a few before-and-after figures. Deterministic, worded "if nothing else changes", never a probability. Outside cover can be the pick when every internal option damages the month. For the "choose cover" moment. See [docs/cover-ranking.md](docs/cover-ranking.md).
+
 ## Deferred
 
-- **Rules engine draft:** plan generator, rules checker, incident impact and cover ranking, with tests. It lives on the local, unpushed branch `claude/domain-engine-draft` on the owner's machine. It produced the January plan data. Restore it once research settles the rules.
+- **Rules engine draft:** plan generator, rules checker, incident impact and cover ranking, with tests. It lives on the branch [`claude/domain-engine-draft`](https://github.com/ayokaayo/bloc/tree/claude/domain-engine-draft), pushed but not merged. It produced the January plan data. Restore it with the fixes listed in [docs/cover-ranking.md](docs/cover-ranking.md).
 - **DNA follow-ups:** saved themes beyond `zero`, a Popover anchored to a roster cell, a segmented control, a marker cell for Table (the weekend dots are text today), and native parity for the new pieces.
 
 ## How to contribute
