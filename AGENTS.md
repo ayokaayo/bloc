@@ -1,6 +1,6 @@
 # AGENTS.md
 
-The single source of instructions for any coding agent working in this repo. Read `CONTEXT.md` for the domain before touching screens or data.
+The single source of instructions for any coding agent working in this repo. Start with `HANDOFF.md`, which says where the work stands and what is next. Read `CONTEXT.md` for the domain before touching screens or data.
 
 ## What this is
 
@@ -9,7 +9,6 @@ Bloc is a prototype of a workforce re-planning tool for hospital nurse superviso
 ## Layout
 
 - `apps/prototype`: Vite + React 19 + TypeScript. Mock data only, no backend.
-  - `src/data`: mock ward, nurses, roster and incidents.
   - `src/canvas`: the home canvas (React Flow) and the `/index` list. `graph.ts` is the one config for every node, edge and route.
   - `src/screens`: one folder per key moment of the flow, registered by route in `screens/index.ts`.
 - `packages/domain`: framework-free TS shared by the screens: types, the mock ward (`ward.ts`), the fixed January 2027 base plan (`data/plan-2027-01.json`) and plain status counts read off it (`status.ts`). No planning or rules engine yet: that waits for research.
@@ -42,6 +41,7 @@ Node 22+, pnpm 10.28.0.
 - English only in the UI and docs.
 - Pin dependency versions exactly.
 - Commit small, with clear messages. Do not push to `main` without the owner's OK.
+- Update `HANDOFF.md` in every PR, before it merges: roadmap status, a dated line in Last done, and a true Next up.
 
 ## Deploy
 

@@ -2,7 +2,7 @@
 
 A prototype for hospital nurse supervisors to keep a monthly roster covered when daily incidents disrupt it.
 
-Built as a design exercise: workflow, clickable prototype, alternative directions, assumptions and a walkthrough. Domain context is in [CONTEXT.md](CONTEXT.md).
+Built as a design exercise: workflow, clickable prototype, alternative directions, assumptions and a walkthrough. Domain context is in [CONTEXT.md](CONTEXT.md); progress and what's next are in [HANDOFF.md](HANDOFF.md).
 
 ## Run it
 
