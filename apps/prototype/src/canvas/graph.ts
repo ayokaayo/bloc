@@ -32,10 +32,12 @@ export interface GraphEdge {
   style?: "main" | "default" | "alternative"
   labelTone?: "neutral" | "danger"
   /** Use an outside feedback loop or a separate lane for converging cover paths. */
-  route?: "outside" | "merge"
+  route?: "outside" | "ward" | "merge"
   /** Which side of each node the edge leaves and joins. Defaults to right to left. */
   from?: Side
   to?: Side
+  /** Target position along the side, in percent. Separate entries keep arrows distinct. */
+  toOffset?: number
 }
 
 export type Side = "top" | "right" | "bottom" | "left"
@@ -55,7 +57,7 @@ export const nodes: GraphNode[] = [
     kind: "state",
     group: "flow",
     title: "Monthly plan published",
-    description: "Base roster for the month, published by the 20th. Every shift meets its minimum.",
+    description: "The monthly roster is shared by the 20th of the previous month. Each shift has enough nurses.",
     position: { x: col(0), y: row(0) },
   },
   {
@@ -63,7 +65,7 @@ export const nodes: GraphNode[] = [
     kind: "flow",
     group: "flow",
     title: "Incident reported",
-    description: "Sick leave, absence, demand change, training or a conflict, logged by the supervisor.",
+    description: "The supervisor records what happened, who is affected and when. For example, a nurse calls in sick.",
     position: { x: col(1), y: row(0) },
   },
   {
@@ -71,7 +73,7 @@ export const nodes: GraphNode[] = [
     kind: "flow",
     group: "flow",
     title: "Impact assessed",
-    description: "Which shifts fall below minimum, and which rest, hours or night rules are now at risk.",
+    description: "Check the affected shifts for missing nurses and risks to rest time, working hours or night shifts.",
     position: { x: col(1), y: row(1) },
   },
   {
@@ -79,6 +81,7 @@ export const nodes: GraphNode[] = [
     kind: "decision",
     group: "flow",
     title: "Any shift below minimum?",
+    description: "Does any shift have too few nurses? Yes: find cover. No: keep the current plan.",
     position: { x: col(1), y: row(2) },
   },
   {
@@ -86,7 +89,7 @@ export const nodes: GraphNode[] = [
     kind: "state",
     group: "flow",
     title: "Plan still valid",
-    description: "The incident is recorded. No cover needed.",
+    description: "Every shift still has enough nurses. Keep the roster and save a record of the incident.",
     position: { x: col(0), y: row(2) },
   },
   {
@@ -94,7 +97,7 @@ export const nodes: GraphNode[] = [
     kind: "flow",
     group: "flow",
     title: "Cover options ranked",
-    description: "Swaps and extra shifts inside the ward first, ranked by rule safety, fairness and cost.",
+    description: "Compare swaps and extra shifts within the ward. Put safe options first, then consider fairness and cost.",
     position: { x: col(2), y: row(0) },
   },
   {
@@ -102,6 +105,7 @@ export const nodes: GraphNode[] = [
     kind: "decision",
     group: "flow",
     title: "Safe option in the ward?",
+    description: "Can a ward nurse cover without breaking the rules? Yes: preview the change. No: look outside the ward.",
     position: { x: col(2), y: row(1) },
   },
   {
@@ -109,7 +113,7 @@ export const nodes: GraphNode[] = [
     kind: "flow",
     group: "flow",
     title: "Float pool, then agency",
-    description: "Request a hospital float nurse. If none is free, book an agency nurse.",
+    description: "Ask the hospital float pool for cover first. If no one is available, request an agency nurse.",
     position: { x: col(2), y: row(2) },
   },
   {
@@ -117,7 +121,7 @@ export const nodes: GraphNode[] = [
     kind: "flow",
     group: "flow",
     title: "Change previewed",
-    description: "Side by side diff of the month, with every nurse and day the change touches.",
+    description: "Compare the current and proposed roster. See every nurse and day affected before applying the change.",
     position: { x: col(3), y: row(0) },
   },
   {
@@ -125,6 +129,7 @@ export const nodes: GraphNode[] = [
     kind: "decision",
     group: "flow",
     title: "New violations?",
+    description: "Does the change break any scheduling rules? Yes: review the cover options again. No: apply the change.",
     position: { x: col(3), y: row(1) },
   },
   {
@@ -132,7 +137,7 @@ export const nodes: GraphNode[] = [
     kind: "state",
     group: "flow",
     title: "Plan updated",
-    description: "Change applied, affected nurses notified, audit trail kept.",
+    description: "Apply the change, notify the affected nurses and save a record of what changed and why.",
     position: { x: col(3), y: row(2) },
   },
 
@@ -264,9 +269,9 @@ export const edges: GraphEdge[] = [
   { id: "gap-options", source: "gap", target: "options", label: "Yes", style: "main" },
   { id: "gap-logged", source: "gap", target: "logged", label: "No", from: "left", to: "right" },
   { id: "options-inWard", source: "options", target: "inWard", style: "main", from: "bottom", to: "top" },
-  { id: "inWard-preview", source: "inWard", target: "preview", label: "Yes", style: "main" },
+  { id: "inWard-preview", source: "inWard", target: "preview", label: "Yes", style: "main", route: "ward", toOffset: 30 },
   { id: "inWard-escalate", source: "inWard", target: "escalate", label: "No", from: "bottom", to: "top" },
-  { id: "escalate-preview", source: "escalate", target: "preview", route: "merge" },
+  { id: "escalate-preview", source: "escalate", target: "preview", label: "Cover found", style: "main", route: "merge", toOffset: 70 },
   { id: "preview-violations", source: "preview", target: "violations", style: "main", from: "bottom", to: "top" },
   { id: "violations-updated", source: "violations", target: "updated", label: "No", style: "main", from: "bottom", to: "top" },
   { id: "violations-options", source: "violations", target: "options", label: "Yes · re-rank", labelTone: "danger", style: "alternative", from: "right", to: "top", route: "outside" },

@@ -15,7 +15,8 @@ import {
 } from "@xyflow/react"
 import { edges as graphEdges, linksOf, nodes as graphNodes, phases, REPO_URL, type GraphNode, type GraphEdge, type Side } from "./graph.ts"
 
-type DnaNodeData = { node: GraphNode; sources: Side[]; targets: Side[] }
+type TargetPort = { side: Side; offset: number }
+type DnaNodeData = { node: GraphNode; sources: Side[]; targets: TargetPort[] }
 type DnaFlowNode = Node<DnaNodeData, "dna">
 type PhaseFlowNode = Node<{ title: string; prototype: GraphNode }, "phase">
 type LabelledEdgeData = { labelTone: "neutral" | "danger"; route: GraphEdge["route"] }
@@ -27,8 +28,9 @@ function DnaNode({ data, selected }: NodeProps<DnaFlowNode>) {
   const { node } = data
   return (
     <>
-      {data.targets.map((side) => (
-        <Handle key={`t-${side}`} id={`t-${side}`} type="target" position={POSITION[side]} className={canvasClass.handle} />
+      {data.targets.map(({ side, offset }) => (
+        <Handle key={`t-${side}-${offset}`} id={`t-${side}-${offset}`} type="target" position={POSITION[side]} className={canvasClass.handle}
+          style={{ opacity: 0, ...(side === "left" || side === "right" ? { top: `${offset}%` } : { left: `${offset}%` }) }} />
       ))}
       <CanvasNode
         kind={node.kind}
@@ -42,7 +44,7 @@ function DnaNode({ data, selected }: NodeProps<DnaFlowNode>) {
         {...(node.status ? { status: node.status } : {})}
       />
       {data.sources.map((side) => (
-        <Handle key={`s-${side}`} id={`s-${side}`} type="source" position={POSITION[side]} className={canvasClass.handle} />
+        <Handle key={`s-${side}`} id={`s-${side}`} type="source" position={POSITION[side]} className={canvasClass.handle} style={{ opacity: 0 }} />
       ))}
     </>
   )
@@ -63,8 +65,14 @@ function LabelledEdge(props: EdgeProps<DnaFlowEdge>) {
   let [path, x, y] = getSmoothStepPath({
     ...props,
     borderRadius: 0,
-    ...(props.data?.route === "merge" ? { centerX: props.sourceX + (props.targetX - props.sourceX) * 0.75 } : {}),
   })
+  if (props.data?.route === "ward" || props.data?.route === "merge") {
+    // Nested lanes and separate entry ports avoid crossings and shared arrowheads.
+    const fraction = props.data.route === "ward" ? 1 / 3 : 2 / 3
+    x = props.sourceX + (props.targetX - props.sourceX) * fraction
+    y = (props.sourceY + props.targetY) / 2
+    path = `M ${props.sourceX} ${props.sourceY} H ${x} V ${props.targetY} H ${props.targetX}`
+  }
   if (props.data?.route === "outside") {
     // Return above the cards, outside the review column; never cut through a step.
     const laneX = props.sourceX + 96
@@ -91,23 +99,25 @@ const EDGE_CLASS = { main: canvasClass.edgeStrong, alternative: canvasClass.edge
 const fixedNodeStyle = { pointerEvents: "all" } as const
 
 function buildGraph(): { nodes: (DnaFlowNode | PhaseFlowNode)[]; edges: DnaFlowEdge[] } {
-  const sides = new Map<string, { sources: Set<Side>; targets: Set<Side> }>()
+  const sides = new Map<string, { sources: Set<Side>; targets: Map<string, TargetPort> }>()
   const sidesOf = (id: string) => {
     let s = sides.get(id)
-    if (!s) sides.set(id, (s = { sources: new Set(), targets: new Set() }))
+    if (!s) sides.set(id, (s = { sources: new Set(), targets: new Map() }))
     return s
   }
   const edges: DnaFlowEdge[] = graphEdges.map((e) => {
     const from = e.from ?? "right"
     const to = e.to ?? "left"
     sidesOf(e.source).sources.add(from)
-    sidesOf(e.target).targets.add(to)
+    const offset = e.toOffset ?? 50
+    const targetHandle = `t-${to}-${offset}`
+    sidesOf(e.target).targets.set(targetHandle, { side: to, offset })
     return {
       id: e.id,
       source: e.source,
       target: e.target,
       sourceHandle: `s-${from}`,
-      targetHandle: `t-${to}`,
+      targetHandle,
       type: "labelled",
       className: EDGE_CLASS[e.style ?? "default"],
       markerEnd: { type: MarkerType.ArrowClosed, color: "currentColor" },
@@ -121,7 +131,7 @@ function buildGraph(): { nodes: (DnaFlowNode | PhaseFlowNode)[]; edges: DnaFlowE
     className: "nopan",
     style: fixedNodeStyle,
     position: node.position,
-    data: { node, sources: [...(sides.get(node.id)?.sources ?? [])], targets: [...(sides.get(node.id)?.targets ?? [])] },
+    data: { node, sources: [...(sides.get(node.id)?.sources ?? [])], targets: [...(sides.get(node.id)?.targets.values() ?? [])] },
   }))
   for (const phase of phases) {
     const prototype = graphNodes.find((node) => node.id === phase.prototype)

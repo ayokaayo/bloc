@@ -18,7 +18,7 @@ Each phase maps to a deliverable in [docs/brief.md](docs/brief.md).
 
 ## Next up
 
-Review `/index`, now a compact project overview with two destinations (Staff Sheet and the flow canvas), then project references and research lists. Flow nodes and unbuilt alternative/screen cards are no longer duplicated as navigation. On the Staff Sheet, the current roster snapshot is explicit; date and time controls live under Change snapshot. The existing main flow remains unchanged. Reference source links point to the working branch; update them if that branch is deleted after release. The changes are on `codex/canvas-light-themes`; merge the DNA dependency into `prototype/milestone-1` before releasing Bloc. Production release still needs the owner's OK.
+Review `/index`, now a compact project overview with two destinations (Staff Sheet and the flow canvas), then project references and research lists. Flow nodes and unbuilt alternative/screen cards are no longer duplicated as navigation. On the Staff Sheet, the current roster snapshot is explicit; date and time controls live under Change snapshot. The flow keeps its existing steps and decisions, with separate entry arrows into the preview and short explanations on all 11 nodes. Reference source links point to the working branch; update them if that branch is deleted after release. The changes are on `codex/canvas-light-themes`; merge the DNA dependency into `prototype/milestone-1` before releasing Bloc. Production release still needs the owner's OK.
 
 1. **Navigation, decided:** a workspace with the roster always visible, incidents handled in a side panel beside it, and a slim left rail for Roster, Staff and Incidents. Keep the supervisor in the month while they re-plan. Full CRM-style pages, one per object, become one of the two alternative directions.
 2. **Research (phase 3), done:** the rules ([docs/rules.md](docs/rules.md)), incident taxonomy ([docs/incidents.md](docs/incidents.md)), competitor scan ([docs/competitors.md](docs/competitors.md)), cover ranking ([docs/cover-ranking.md](docs/cover-ranking.md)) and supervisor journey ([docs/journey.md](docs/journey.md)). Validate with a real supervisor if one becomes available.
@@ -28,6 +28,8 @@ Review `/index`, now a compact project overview with two destinations (Staff She
 ## Last done
 
 Newest first. One line per merged PR or decision, with a link.
+
+- **2026-12-04** · Separated the ward and external-cover routes into distinct lanes and preview entry points, labelled external cover, and hid editing handles so arrowheads stay visible. Reviewed all 11 flow descriptions; every decision now explains both Yes and No. Browser-checked the whole diagram and close-up routing; typecheck and production build pass. Not released.
 
 - **2026-12-04** · Replaced the all-nodes index with a project overview: Staff Sheet and canvas entry points, compact reference/research lists, and one honest note about unfinished screens. Staff snapshot controls are explained and collapsed by default; page navigation is separate. Profile status names the selected snapshot. Browser-verified changing 08:00 to 16:00 updates the table and profile consistently. Not released.
 
