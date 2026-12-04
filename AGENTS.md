@@ -10,7 +10,8 @@ Bloc is a prototype of a workforce re-planning tool for hospital nurse superviso
 
 - `apps/prototype`: Vite + React 19 + TypeScript. Mock data only, no backend.
   - `src/data`: mock ward, nurses, roster and incidents.
-  - `src/screens`: one folder per key moment of the flow.
+  - `src/canvas`: the home canvas (React Flow) and the `/index` list. `graph.ts` is the one config for every node, edge and route.
+  - `src/screens`: one folder per key moment of the flow, registered by route in `screens/index.ts`.
 - `vendor/dna`: the DNA design system, a git submodule on branch `prototype/milestone-1`. Read-only from Bloc.
 - `docs`: delivery material (brief, workflow, alternatives, assumptions, walkthrough).
 

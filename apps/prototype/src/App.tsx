@@ -1,13 +1,26 @@
-import { Button, Stack, Text } from "@dna/web"
+import { EmptyState, Link, Stack } from "@dna/web"
+import { Canvas } from "./canvas/Canvas.tsx"
+import { nodes } from "./canvas/graph.ts"
+import { Index } from "./canvas/Index.tsx"
+import { screens } from "./screens/index.ts"
+import { Placeholder } from "./screens/Placeholder.tsx"
 
+/**
+ * A path router: the app is a handful of pages, opened in new tabs from the canvas, with no in-app navigation.
+ * The Worker serves index.html for every path (single-page-application fallback in wrangler.jsonc).
+ */
 export function App() {
+  const path = window.location.pathname.replace(/\/+$/, "") || "/"
+  if (path === "/") return <Canvas />
+  if (path === "/index") return <Index />
+  const Screen = screens[path]
+  if (Screen) return <Screen />
+  const node = nodes.find((n) => n.route === path)
+  if (node) return <Placeholder node={node} />
   return (
-    <Stack padding="xl" gap="md" maxWidth="md">
-      <Text style="heading.lg" level={1}>Bloc</Text>
-      <Text>Nurse workforce re-planning prototype. Screens land here.</Text>
-      <Stack direction="row">
-        <Button label="Report incident" variant="primary" />
-      </Stack>
+    <Stack padding="xl" gap="lg" align="center">
+      <EmptyState title="Page not found" description={`Nothing lives at ${path}.`} />
+      <Link label="Back to the canvas" href="/" />
     </Stack>
   )
 }
