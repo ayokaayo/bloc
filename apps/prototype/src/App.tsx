@@ -1,16 +1,29 @@
-import { EmptyState, Link, Stack } from "@dna/web"
+import { EmptyState, IconStyle, Link, Stack } from "@dna/web"
+import type { ReactNode } from "react"
 import { Canvas } from "./canvas/Canvas.tsx"
 import { nodes } from "./canvas/graph.ts"
 import { Index } from "./canvas/Index.tsx"
 import { Nurses } from "./pages/nurses/Nurses.tsx"
 import { screens } from "./screens/index.ts"
 import { Placeholder } from "./screens/Placeholder.tsx"
+import { ThemeSwitch } from "./theme/ThemeSwitch.tsx"
+import { useTheme } from "./theme/theme.ts"
 
 /**
  * A path router: the app is a handful of pages, opened in new tabs from the canvas, with no in-app navigation.
  * The Worker serves index.html for every path (single-page-application fallback in wrangler.jsonc).
  */
 export function App() {
+  const theme = useTheme()
+  return (
+    <IconStyle weight={theme.iconWeight}>
+      <Page />
+      <ThemeSwitch {...theme} />
+    </IconStyle>
+  )
+}
+
+function Page(): ReactNode {
   const path = window.location.pathname.replace(/\/+$/, "") || "/"
   if (path === "/") return <Canvas />
   if (path === "/index") return <Index />

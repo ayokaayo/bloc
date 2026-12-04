@@ -20,6 +20,9 @@ importers:
       '@bloc/domain':
         specifier: workspace:*
         version: link:../../packages/domain
+      '@dna/tokens':
+        specifier: workspace:*
+        version: link:../../vendor/dna/packages/tokens
       '@dna/web':
         specifier: workspace:*
         version: link:../../vendor/dna/packages/web

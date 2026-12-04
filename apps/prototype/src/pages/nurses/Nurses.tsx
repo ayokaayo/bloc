@@ -36,11 +36,12 @@ const COLUMNS = [
 
 const homeUnit = (s: StaffMember) => (s.role === "float" ? "Float pool" : "This ward")
 
+/** The role badge carries the home unit as its icon: a house for this ward, people for the float pool. */
 function role(s: StaffMember): Cell {
-  if (s.role === "student") return { label: "Student" }
-  if (s.role === "float") return { label: "Float", tone: "accent" }
-  if (s.flags.newGrad) return { label: "New graduate", tone: "info" }
-  return { label: "Senior" }
+  if (s.role === "float") return { label: "Float pool", tone: "accent", icon: "users" }
+  if (s.role === "student") return { label: "Student", icon: "home" }
+  if (s.flags.newGrad) return { label: "New graduate", tone: "info", icon: "home" }
+  return { label: "Senior", icon: "home" }
 }
 
 function pattern(s: StaffMember): Cell {
