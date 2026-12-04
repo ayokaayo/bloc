@@ -1,6 +1,7 @@
 import {
   basePlan,
   CONTRACTS,
+  history,
   LANGUAGES,
   leaveStatus,
   staffStatus,
@@ -20,6 +21,9 @@ type Cell = TableProps["rows"][number]["cells"][string]
 const DAY = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 const hh = (h: number) => `${String(h).padStart(2, "0")}:00`
 const when = (m: Moment) => `${DAY[weekday(m.date)]} ${Number(m.date.slice(8))}, ${hh(m.hour)}`
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+/** The plan's month, short, such as Feb. */
+const MONTH = MONTHS[Number(basePlan.month.slice(5)) - 1] ?? ""
 
 /**
  * The columns, in order. Each has a DNA icon, which doubles as the platform's icon for that idea.
@@ -30,9 +34,9 @@ const COLUMNS = [
   { id: "role", header: "Role", icon: "graduation-cap", kind: "badge" },
   { id: "availability", header: "Availability", icon: "sun", kind: "badge" },
   { id: "rest", header: "Rest", icon: "hourglass", kind: "badge" },
-  { id: "hours", header: "Hours (Jan)", icon: "clock", kind: "badge", isSecondary: true },
+  { id: "hours", header: `Hours (${MONTH})`, icon: "clock", kind: "badge", isSecondary: true },
   { id: "extra", header: "Extra shifts", icon: "plus", kind: "badge", isSecondary: true },
-  { id: "weekends", header: "Weekends (Jan)", icon: "calendar", isSecondary: true },
+  { id: "weekends", header: `Weekends (${MONTH})`, icon: "calendar", isSecondary: true },
 ] satisfies Columns
 
 /** The line under the name: ward staff by their specialty, pool nurses by theirs plus "Pool", so the two never blur. */
@@ -56,7 +60,7 @@ const LEAVE = {
   maternity: { word: "maternity", icon: "baby" },
   vacation: { word: "vacation", icon: "map-pin" },
 } as const
-const dayMonth = (d: string) => `${Number(d.slice(8))} ${["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][Number(d.slice(5, 7)) - 1]}`
+const dayMonth = (d: string) => `${Number(d.slice(8))} ${MONTHS[Number(d.slice(5, 7)) - 1]}`
 
 function availability(s: StaffMember, leave?: LeaveStatus): Cell {
   if (leave?.current) {
@@ -67,7 +71,9 @@ function availability(s: StaffMember, leave?: LeaveStatus): Cell {
   const nights = p.length === 1 && p[0] === "N"
   const base = nights ? "Nights" : p.includes("N") ? "Any shift" : "Days"
   const icon = nights ? "moon" : p.includes("N") ? "clock" : "sun"
-  if (s.flags.pregnant) return { label: `${base}, never nights`, icon: "baby", tone: "warning" }
+  // The restriction, never its reason: occupational health tells the ward what someone cannot work, not why.
+  if (s.flags.restriction === "mornings-only") return { label: "Mornings only", icon: "sun", tone: "warning" }
+  if (s.flags.restriction === "no-nights") return { label: `${base}, never nights`, icon, tone: "warning" }
   if (s.flags.weekendVolunteer) return { label: `${base}, extra weekends`, icon: "heart" }
   return { label: base, icon }
 }
@@ -125,14 +131,14 @@ const GROUPS: { id: Group; label: string; icon: "users" | "home" | "globe"; coun
 ]
 
 export function Nurses() {
-  const [date, setDate] = useState("2027-01-12")
+  const [date, setDate] = useState(basePlan.days[0] ?? "")
   const [hour, setHour] = useState(8)
   const [open, setOpen] = useState<string | null>(null)
   const [group, setGroup] = useState<Group>("all")
   const everyone = useMemo(() => [...ward.staff, ...ward.floatPool], [])
   const people = useMemo(() => everyone.filter((s) => group === "all" || (group === "pool") === (s.role === "float")), [everyone, group])
   const rows = useMemo(
-    () => people.map((s) => ({ id: s.id, cells: cellsOf(s, staffStatus(basePlan, s, { date, hour }), date, leaveStatus(basePlan, s, date)) })),
+    () => people.map((s) => ({ id: s.id, cells: cellsOf(s, staffStatus(basePlan, s, { date, hour }, history), date, leaveStatus(basePlan, s, date)) })),
     [people, date, hour],
   )
   const selected = everyone.find((s) => s.id === open)
@@ -151,7 +157,7 @@ export function Nurses() {
               <Text style="label.md">Roster snapshot</Text>
               <div aria-live="polite" aria-atomic="true"><Text style="body.md">{dayMonth(date)} {date.slice(0, 4)} · {hh(hour)}</Text></div>
             </Stack>
-            <Text style="body.sm" color="muted">Rest, leave and hours are shown for this moment in the January demo roster.</Text>
+            <Text style="body.sm" color="muted">Rest, leave and hours are shown for this moment in the {MONTH} demo roster.</Text>
             <details>
               <summary className="font-text text-label-md text-fg-default" style={{ cursor: "pointer" }}>Change snapshot</summary>
               <div style={{ marginTop: "var(--dna-space-md)" }}>
@@ -182,7 +188,7 @@ const textOf = (c: Cell | undefined): string => (c === undefined ? "" : typeof c
  * then their profile.
  */
 function Details({ person, at, onClose }: { person: StaffMember; at: Moment; onClose: () => void }) {
-  const st = staffStatus(basePlan, person, at)
+  const st = staffStatus(basePlan, person, at, history)
   const leave = leaveStatus(basePlan, person, at.date)
   const cells = cellsOf(person, st, at.date, leave)
   const isNurse = person.role === "nurse"
@@ -209,7 +215,7 @@ function Details({ person, at, onClose }: { person: StaffMember; at: Moment; onC
               <ListItem
                 icon="clock"
                 title={`${st.hoursToDate} of ${st.hoursDue} h`}
-                description="Hours (Jan): worked so far this month vs expected by now, less leave."
+                description={`Hours (${MONTH}): worked so far this month vs expected by now, less leave.`}
               />
             )}
             <ListItem
@@ -232,7 +238,7 @@ function Details({ person, at, onClose }: { person: StaffMember; at: Moment; onC
               {st.annualHours !== undefined && (
                 <ListItem
                   icon="clock"
-                  title={`${st.hoursToDate} of ${st.annualHours.toLocaleString("en")} h, ${(st.annualHours - st.hoursToDate).toLocaleString("en")} h to go`}
+                  title={`${st.hoursYearToDate} of ${st.annualHours.toLocaleString("en")} h, ${(st.annualHours - st.hoursYearToDate).toLocaleString("en")} h to go`}
                   description="Annual hours: the year's contract hours, set by the collective agreement."
                 />
               )}
@@ -240,11 +246,6 @@ function Details({ person, at, onClose }: { person: StaffMember; at: Moment; onC
                 icon="map-pin"
                 title={`${leave.vacation.remaining} of ${leave.vacation.entitlement} vacation days left to book`}
                 description={`Vacation: ${leave.vacation.taken} taken, ${leave.vacation.booked} booked ahead.`}
-              />
-              <ListItem
-                icon="alert-circle"
-                title={leave.sickDays === 0 ? "No sick days this year" : `${leave.sickDays} sick day${leave.sickDays === 1 ? "" : "s"} this year`}
-                description="Sick leave: days off sick so far in 2027."
               />
             </List>
           </Section>

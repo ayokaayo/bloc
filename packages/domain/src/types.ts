@@ -19,9 +19,14 @@ export interface Contract {
   annualHours?: number
 }
 
+/**
+ * A work restriction set by occupational health (rule L-PREGNANCY, L-NIGHT-HEALTH). The plan checks the
+ * restriction, never its reason. mornings-only: no work after 22:00, so no afternoons (to 23:00) or nights.
+ */
+export type Restriction = "no-nights" | "mornings-only"
+
 export interface StaffFlags {
-  /** No night shifts. */
-  pregnant?: boolean
+  restriction?: Restriction
   /** Needs a senior nurse on the same shift. */
   newGrad?: boolean
   /** Happy to work more weekends than the 1 in 2 rotation. */
@@ -103,9 +108,12 @@ export interface Plan {
   demand: DemandOverride[]
 }
 
-/** Something that disrupts the plan. Only the shape: how incidents are handled waits for research. */
+/**
+ * Something that disrupts the plan. Only the shape: how incidents are handled waits for research.
+ * No diagnosis or family detail is stored: what matters to the plan is who is away, and when.
+ */
 export type Incident =
-  | { id: string; kind: "sick-leave"; staffId: string; from: IsoDate; to: IsoDate; note?: string }
-  | { id: string; kind: "absence"; staffId: string; date: IsoDate; note?: string }
-  | { id: string; kind: "training"; staffId: string; date: IsoDate; note?: string }
-  | { id: string; kind: "demand-change"; date: IsoDate; shift: Shift; minimum: number; note?: string }
+  | { id: string; kind: "sick-leave"; staffId: string; from: IsoDate; to: IsoDate }
+  | { id: string; kind: "absence"; staffId: string; date: IsoDate }
+  | { id: string; kind: "training"; staffId: string; date: IsoDate }
+  | { id: string; kind: "demand-change"; date: IsoDate; shift: Shift; minimum: number }

@@ -1,99 +1,92 @@
 [
   {
-    "id": "inc-02",
+    "id": "inc-01",
     "kind": "absence",
     "staffId": "n23",
-    "date": "2027-01-03",
-    "note": "Migraine."
+    "date": "2027-01-03"
   },
   {
-    "id": "inc-03",
+    "id": "inc-02",
     "kind": "sick-leave",
     "staffId": "n06",
     "from": "2027-01-04",
-    "to": "2027-01-07",
-    "note": "Flu."
+    "to": "2027-01-07"
+  },
+  {
+    "id": "inc-03",
+    "kind": "training",
+    "staffId": "n11",
+    "date": "2027-01-06"
   },
   {
     "id": "inc-04",
-    "kind": "training",
-    "staffId": "n11",
-    "date": "2027-01-05",
-    "note": "Sepsis protocol course."
+    "kind": "absence",
+    "staffId": "n25",
+    "date": "2027-01-07"
   },
   {
     "id": "inc-05",
-    "kind": "absence",
-    "staffId": "n25",
-    "date": "2027-01-06",
-    "note": "Child sick at home."
+    "kind": "sick-leave",
+    "staffId": "n19",
+    "from": "2027-01-09",
+    "to": "2027-01-25"
   },
   {
     "id": "inc-06",
-    "kind": "sick-leave",
-    "staffId": "n26",
-    "from": "2027-01-08",
-    "to": "2027-01-10",
-    "note": "Back injury."
+    "kind": "absence",
+    "staffId": "n10",
+    "date": "2027-01-10"
   },
   {
     "id": "inc-07",
     "kind": "sick-leave",
-    "staffId": "n17",
-    "from": "2027-01-09",
-    "to": "2027-01-11",
-    "note": "Gastroenteritis."
+    "staffId": "n14",
+    "from": "2027-01-13",
+    "to": "2027-01-14"
   },
   {
     "id": "inc-08",
     "kind": "sick-leave",
-    "staffId": "n19",
-    "from": "2027-01-08",
-    "to": "2027-01-24",
-    "note": "Knee surgery, long-term sick leave."
+    "staffId": "n27",
+    "from": "2027-01-14",
+    "to": "2027-01-16"
+  },
+  {
+    "id": "inc-09",
+    "kind": "training",
+    "staffId": "n20",
+    "date": "2027-01-14"
   },
   {
     "id": "inc-10",
     "kind": "absence",
     "staffId": "n15",
-    "date": "2027-01-03",
-    "note": "Flight delayed back from Manila."
+    "date": "2027-01-17"
   },
   {
     "id": "inc-11",
     "kind": "sick-leave",
-    "staffId": "n27",
-    "from": "2027-01-04",
-    "to": "2027-01-05",
-    "note": "Fever."
+    "staffId": "n24",
+    "from": "2027-01-18",
+    "to": "2027-01-19"
   },
   {
     "id": "inc-12",
-    "kind": "sick-leave",
-    "staffId": "n13",
-    "from": "2027-01-06",
-    "to": "2027-01-08",
-    "note": "Sprained ankle."
+    "kind": "absence",
+    "staffId": "n12",
+    "date": "2027-01-21"
   },
   {
     "id": "inc-13",
-    "kind": "absence",
-    "staffId": "n12",
-    "date": "2027-01-07",
-    "note": "Personal matter."
+    "kind": "sick-leave",
+    "staffId": "n09",
+    "from": "2027-01-27",
+    "to": "2027-01-29"
   },
   {
     "id": "inc-14",
-    "kind": "training",
-    "staffId": "n20",
-    "date": "2027-01-08",
-    "note": "Wound care workshop."
-  },
-  {
-    "id": "inc-15",
     "kind": "absence",
-    "staffId": "n24",
-    "date": "2027-01-11",
-    "note": "Called in sick at 21:00."
+    "staffId": "n28",
+    "date": "2027-01-30"
   }
 ]

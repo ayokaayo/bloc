@@ -1,585 +1,3361 @@
 {
   "month": "2027-01",
-  "days": ["2027-01-01", "2027-01-02", "2027-01-03", "2027-01-04", "2027-01-05", "2027-01-06", "2027-01-07", "2027-01-08", "2027-01-09", "2027-01-10", "2027-01-11", "2027-01-12", "2027-01-13", "2027-01-14", "2027-01-15", "2027-01-16", "2027-01-17", "2027-01-18", "2027-01-19", "2027-01-20", "2027-01-21", "2027-01-22", "2027-01-23", "2027-01-24", "2027-01-25", "2027-01-26", "2027-01-27", "2027-01-28", "2027-01-29", "2027-01-30", "2027-01-31"],
+  "days": [
+    "2027-01-01",
+    "2027-01-02",
+    "2027-01-03",
+    "2027-01-04",
+    "2027-01-05",
+    "2027-01-06",
+    "2027-01-07",
+    "2027-01-08",
+    "2027-01-09",
+    "2027-01-10",
+    "2027-01-11",
+    "2027-01-12",
+    "2027-01-13",
+    "2027-01-14",
+    "2027-01-15",
+    "2027-01-16",
+    "2027-01-17",
+    "2027-01-18",
+    "2027-01-19",
+    "2027-01-20",
+    "2027-01-21",
+    "2027-01-22",
+    "2027-01-23",
+    "2027-01-24",
+    "2027-01-25",
+    "2027-01-26",
+    "2027-01-27",
+    "2027-01-28",
+    "2027-01-29",
+    "2027-01-30",
+    "2027-01-31"
+  ],
   "assignments": [
-    {"staffId": "n02", "date": "2027-01-01", "shift": "M", "source": "plan"},
-    {"staffId": "n06", "date": "2027-01-01", "shift": "M", "source": "plan"},
-    {"staffId": "n10", "date": "2027-01-01", "shift": "M", "source": "plan"},
-    {"staffId": "n16", "date": "2027-01-01", "shift": "M", "source": "plan"},
-    {"staffId": "n17", "date": "2027-01-01", "shift": "M", "source": "plan"},
-    {"staffId": "n19", "date": "2027-01-01", "shift": "M", "source": "plan"},
-    {"staffId": "s1", "date": "2027-01-01", "shift": "M", "source": "plan"},
-    {"staffId": "n08", "date": "2027-01-01", "shift": "T", "source": "plan"},
-    {"staffId": "n12", "date": "2027-01-01", "shift": "T", "source": "plan"},
-    {"staffId": "n14", "date": "2027-01-01", "shift": "T", "source": "plan"},
-    {"staffId": "n18", "date": "2027-01-01", "shift": "T", "source": "plan"},
-    {"staffId": "n20", "date": "2027-01-01", "shift": "T", "source": "plan"},
-    {"staffId": "s2", "date": "2027-01-01", "shift": "T", "source": "plan"},
-    {"staffId": "n21", "date": "2027-01-01", "shift": "N", "source": "plan"},
-    {"staffId": "n24", "date": "2027-01-01", "shift": "N", "source": "plan"},
-    {"staffId": "n26", "date": "2027-01-01", "shift": "N", "source": "plan"},
-    {"staffId": "n28", "date": "2027-01-01", "shift": "N", "source": "plan"},
-    {"staffId": "n01", "date": "2027-01-02", "shift": "M", "source": "plan"},
-    {"staffId": "n04", "date": "2027-01-02", "shift": "M", "source": "plan"},
-    {"staffId": "n05", "date": "2027-01-02", "shift": "M", "source": "plan"},
-    {"staffId": "n07", "date": "2027-01-02", "shift": "M", "source": "plan"},
-    {"staffId": "n09", "date": "2027-01-02", "shift": "M", "source": "plan"},
-    {"staffId": "n13", "date": "2027-01-02", "shift": "M", "source": "plan"},
-    {"staffId": "n11", "date": "2027-01-02", "shift": "T", "source": "plan"},
-    {"staffId": "n15", "date": "2027-01-02", "shift": "T", "source": "plan"},
-    {"staffId": "n17", "date": "2027-01-02", "shift": "T", "source": "plan"},
-    {"staffId": "n19", "date": "2027-01-02", "shift": "T", "source": "plan"},
-    {"staffId": "n29", "date": "2027-01-02", "shift": "T", "source": "plan"},
-    {"staffId": "n21", "date": "2027-01-02", "shift": "N", "source": "plan"},
-    {"staffId": "n23", "date": "2027-01-02", "shift": "N", "source": "plan"},
-    {"staffId": "n25", "date": "2027-01-02", "shift": "N", "source": "plan"},
-    {"staffId": "n27", "date": "2027-01-02", "shift": "N", "source": "plan"},
-    {"staffId": "n01", "date": "2027-01-03", "shift": "M", "source": "plan"},
-    {"staffId": "n04", "date": "2027-01-03", "shift": "M", "source": "plan"},
-    {"staffId": "n05", "date": "2027-01-03", "shift": "M", "source": "plan"},
-    {"staffId": "n07", "date": "2027-01-03", "shift": "M", "source": "plan"},
-    {"staffId": "n09", "date": "2027-01-03", "shift": "M", "source": "plan"},
-    {"staffId": "n13", "date": "2027-01-03", "shift": "M", "source": "plan"},
-    {"staffId": "n11", "date": "2027-01-03", "shift": "T", "source": "plan"},
-    {"staffId": "n17", "date": "2027-01-03", "shift": "T", "source": "plan"},
-    {"staffId": "n19", "date": "2027-01-03", "shift": "T", "source": "plan"},
-    {"staffId": "n28", "date": "2027-01-03", "shift": "T", "source": "cover"},
-    {"staffId": "n29", "date": "2027-01-03", "shift": "T", "source": "plan"},
-    {"staffId": "n21", "date": "2027-01-03", "shift": "N", "source": "plan"},
-    {"staffId": "n22", "date": "2027-01-03", "shift": "N", "source": "cover"},
-    {"staffId": "n25", "date": "2027-01-03", "shift": "N", "source": "plan"},
-    {"staffId": "n27", "date": "2027-01-03", "shift": "N", "source": "plan"},
-    {"staffId": "n02", "date": "2027-01-04", "shift": "M", "source": "plan"},
-    {"staffId": "n04", "date": "2027-01-04", "shift": "M", "source": "cover"},
-    {"staffId": "n10", "date": "2027-01-04", "shift": "M", "source": "plan"},
-    {"staffId": "n14", "date": "2027-01-04", "shift": "M", "source": "plan"},
-    {"staffId": "n18", "date": "2027-01-04", "shift": "M", "source": "plan"},
-    {"staffId": "n30", "date": "2027-01-04", "shift": "M", "source": "plan"},
-    {"staffId": "s1", "date": "2027-01-04", "shift": "M", "source": "plan"},
-    {"staffId": "n01", "date": "2027-01-04", "shift": "T", "source": "plan"},
-    {"staffId": "n05", "date": "2027-01-04", "shift": "T", "source": "plan"},
-    {"staffId": "n07", "date": "2027-01-04", "shift": "T", "source": "plan"},
-    {"staffId": "n09", "date": "2027-01-04", "shift": "T", "source": "plan"},
-    {"staffId": "n13", "date": "2027-01-04", "shift": "T", "source": "plan"},
-    {"staffId": "s2", "date": "2027-01-04", "shift": "T", "source": "plan"},
-    {"staffId": "n22", "date": "2027-01-04", "shift": "N", "source": "plan"},
-    {"staffId": "n23", "date": "2027-01-04", "shift": "N", "source": "plan"},
-    {"staffId": "n25", "date": "2027-01-04", "shift": "N", "source": "plan"},
-    {"staffId": "n26", "date": "2027-01-04", "shift": "N", "source": "plan"},
-    {"staffId": "n14", "date": "2027-01-05", "shift": "M", "source": "plan"},
-    {"staffId": "n15", "date": "2027-01-05", "shift": "M", "source": "plan"},
-    {"staffId": "n18", "date": "2027-01-05", "shift": "M", "source": "plan"},
-    {"staffId": "n28", "date": "2027-01-05", "shift": "M", "source": "cover"},
-    {"staffId": "n29", "date": "2027-01-05", "shift": "M", "source": "plan"},
-    {"staffId": "n30", "date": "2027-01-05", "shift": "M", "source": "plan"},
-    {"staffId": "s1", "date": "2027-01-05", "shift": "M", "source": "plan"},
-    {"staffId": "f3", "date": "2027-01-05", "shift": "T", "source": "cover"},
-    {"staffId": "n01", "date": "2027-01-05", "shift": "T", "source": "plan"},
-    {"staffId": "n02", "date": "2027-01-05", "shift": "T", "source": "plan"},
-    {"staffId": "n05", "date": "2027-01-05", "shift": "T", "source": "plan"},
-    {"staffId": "n10", "date": "2027-01-05", "shift": "T", "source": "plan"},
-    {"staffId": "s2", "date": "2027-01-05", "shift": "T", "source": "plan"},
-    {"staffId": "n21", "date": "2027-01-05", "shift": "N", "source": "plan"},
-    {"staffId": "n22", "date": "2027-01-05", "shift": "N", "source": "plan"},
-    {"staffId": "n23", "date": "2027-01-05", "shift": "N", "source": "cover"},
-    {"staffId": "n26", "date": "2027-01-05", "shift": "N", "source": "plan"},
-    {"staffId": "n08", "date": "2027-01-06", "shift": "M", "source": "plan"},
-    {"staffId": "n11", "date": "2027-01-06", "shift": "M", "source": "plan"},
-    {"staffId": "n12", "date": "2027-01-06", "shift": "M", "source": "plan"},
-    {"staffId": "n16", "date": "2027-01-06", "shift": "M", "source": "plan"},
-    {"staffId": "n19", "date": "2027-01-06", "shift": "M", "source": "plan"},
-    {"staffId": "n20", "date": "2027-01-06", "shift": "M", "source": "plan"},
-    {"staffId": "s1", "date": "2027-01-06", "shift": "M", "source": "plan"},
-    {"staffId": "f2", "date": "2027-01-06", "shift": "T", "source": "cover"},
-    {"staffId": "n01", "date": "2027-01-06", "shift": "T", "source": "plan"},
-    {"staffId": "n04", "date": "2027-01-06", "shift": "T", "source": "plan"},
-    {"staffId": "n07", "date": "2027-01-06", "shift": "T", "source": "plan"},
-    {"staffId": "n17", "date": "2027-01-06", "shift": "T", "source": "plan"},
-    {"staffId": "s2", "date": "2027-01-06", "shift": "T", "source": "plan"},
-    {"staffId": "n22", "date": "2027-01-06", "shift": "N", "source": "cover"},
-    {"staffId": "n23", "date": "2027-01-06", "shift": "N", "source": "plan"},
-    {"staffId": "n24", "date": "2027-01-06", "shift": "N", "source": "plan"},
-    {"staffId": "n28", "date": "2027-01-06", "shift": "N", "source": "plan"},
-    {"staffId": "n05", "date": "2027-01-07", "shift": "M", "source": "plan"},
-    {"staffId": "n08", "date": "2027-01-07", "shift": "M", "source": "plan"},
-    {"staffId": "n11", "date": "2027-01-07", "shift": "M", "source": "cover"},
-    {"staffId": "n15", "date": "2027-01-07", "shift": "M", "source": "plan"},
-    {"staffId": "n16", "date": "2027-01-07", "shift": "M", "source": "plan"},
-    {"staffId": "n20", "date": "2027-01-07", "shift": "M", "source": "plan"},
-    {"staffId": "s1", "date": "2027-01-07", "shift": "M", "source": "plan"},
-    {"staffId": "f2", "date": "2027-01-07", "shift": "T", "source": "cover"},
-    {"staffId": "n04", "date": "2027-01-07", "shift": "T", "source": "plan"},
-    {"staffId": "n07", "date": "2027-01-07", "shift": "T", "source": "plan"},
-    {"staffId": "n09", "date": "2027-01-07", "shift": "T", "source": "plan"},
-    {"staffId": "n19", "date": "2027-01-07", "shift": "T", "source": "plan"},
-    {"staffId": "s2", "date": "2027-01-07", "shift": "T", "source": "plan"},
-    {"staffId": "n21", "date": "2027-01-07", "shift": "N", "source": "plan"},
-    {"staffId": "n23", "date": "2027-01-07", "shift": "N", "source": "plan"},
-    {"staffId": "n25", "date": "2027-01-07", "shift": "N", "source": "plan"},
-    {"staffId": "n27", "date": "2027-01-07", "shift": "N", "source": "plan"},
-    {"staffId": "n02", "date": "2027-01-08", "shift": "M", "source": "plan"},
-    {"staffId": "n08", "date": "2027-01-08", "shift": "M", "source": "plan"},
-    {"staffId": "n12", "date": "2027-01-08", "shift": "M", "source": "plan"},
-    {"staffId": "n14", "date": "2027-01-08", "shift": "M", "source": "plan"},
-    {"staffId": "n18", "date": "2027-01-08", "shift": "M", "source": "plan"},
-    {"staffId": "n29", "date": "2027-01-08", "shift": "M", "source": "plan"},
-    {"staffId": "s1", "date": "2027-01-08", "shift": "M", "source": "plan"},
-    {"staffId": "f4", "date": "2027-01-08", "shift": "T", "source": "cover"},
-    {"staffId": "n10", "date": "2027-01-08", "shift": "T", "source": "plan"},
-    {"staffId": "n11", "date": "2027-01-08", "shift": "T", "source": "plan"},
-    {"staffId": "n15", "date": "2027-01-08", "shift": "T", "source": "plan"},
-    {"staffId": "n16", "date": "2027-01-08", "shift": "T", "source": "plan"},
-    {"staffId": "s2", "date": "2027-01-08", "shift": "T", "source": "plan"},
-    {"staffId": "f1", "date": "2027-01-08", "shift": "N", "source": "cover"},
-    {"staffId": "n22", "date": "2027-01-08", "shift": "N", "source": "plan"},
-    {"staffId": "n24", "date": "2027-01-08", "shift": "N", "source": "plan"},
-    {"staffId": "n28", "date": "2027-01-08", "shift": "N", "source": "plan"},
-    {"staffId": "n02", "date": "2027-01-09", "shift": "M", "source": "plan"},
-    {"staffId": "n04", "date": "2027-01-09", "shift": "M", "source": "plan"},
-    {"staffId": "n06", "date": "2027-01-09", "shift": "M", "source": "plan"},
-    {"staffId": "n09", "date": "2027-01-09", "shift": "M", "source": "plan"},
-    {"staffId": "n12", "date": "2027-01-09", "shift": "M", "source": "plan"},
-    {"staffId": "n30", "date": "2027-01-09", "shift": "M", "source": "plan"},
-    {"staffId": "n08", "date": "2027-01-09", "shift": "T", "source": "plan"},
-    {"staffId": "n10", "date": "2027-01-09", "shift": "T", "source": "plan"},
-    {"staffId": "n14", "date": "2027-01-09", "shift": "T", "source": "plan"},
-    {"staffId": "n16", "date": "2027-01-09", "shift": "T", "source": "plan"},
-    {"staffId": "n20", "date": "2027-01-09", "shift": "T", "source": "plan"},
-    {"staffId": "n22", "date": "2027-01-09", "shift": "N", "source": "plan"},
-    {"staffId": "n23", "date": "2027-01-09", "shift": "N", "source": "cover"},
-    {"staffId": "n24", "date": "2027-01-09", "shift": "N", "source": "plan"},
-    {"staffId": "n28", "date": "2027-01-09", "shift": "N", "source": "plan"},
-    {"staffId": "n04", "date": "2027-01-10", "shift": "M", "source": "plan"},
-    {"staffId": "n06", "date": "2027-01-10", "shift": "M", "source": "plan"},
-    {"staffId": "n09", "date": "2027-01-10", "shift": "M", "source": "plan"},
-    {"staffId": "n12", "date": "2027-01-10", "shift": "M", "source": "plan"},
-    {"staffId": "n18", "date": "2027-01-10", "shift": "M", "source": "plan"},
-    {"staffId": "n30", "date": "2027-01-10", "shift": "M", "source": "plan"},
-    {"staffId": "n02", "date": "2027-01-10", "shift": "T", "source": "plan"},
-    {"staffId": "n08", "date": "2027-01-10", "shift": "T", "source": "plan"},
-    {"staffId": "n10", "date": "2027-01-10", "shift": "T", "source": "plan"},
-    {"staffId": "n14", "date": "2027-01-10", "shift": "T", "source": "plan"},
-    {"staffId": "n16", "date": "2027-01-10", "shift": "T", "source": "plan"},
-    {"staffId": "n22", "date": "2027-01-10", "shift": "N", "source": "plan"},
-    {"staffId": "n23", "date": "2027-01-10", "shift": "N", "source": "cover"},
-    {"staffId": "n24", "date": "2027-01-10", "shift": "N", "source": "plan"},
-    {"staffId": "n28", "date": "2027-01-10", "shift": "N", "source": "plan"},
-    {"staffId": "f2", "date": "2027-01-11", "shift": "M", "source": "cover"},
-    {"staffId": "n01", "date": "2027-01-11", "shift": "M", "source": "plan"},
-    {"staffId": "n05", "date": "2027-01-11", "shift": "M", "source": "plan"},
-    {"staffId": "n13", "date": "2027-01-11", "shift": "M", "source": "plan"},
-    {"staffId": "n20", "date": "2027-01-11", "shift": "M", "source": "plan"},
-    {"staffId": "n29", "date": "2027-01-11", "shift": "M", "source": "plan"},
-    {"staffId": "s1", "date": "2027-01-11", "shift": "M", "source": "plan"},
-    {"staffId": "n04", "date": "2027-01-11", "shift": "T", "source": "plan"},
-    {"staffId": "n06", "date": "2027-01-11", "shift": "T", "source": "plan"},
-    {"staffId": "n08", "date": "2027-01-11", "shift": "T", "source": "plan"},
-    {"staffId": "n18", "date": "2027-01-11", "shift": "T", "source": "plan"},
-    {"staffId": "n30", "date": "2027-01-11", "shift": "T", "source": "plan"},
-    {"staffId": "s2", "date": "2027-01-11", "shift": "T", "source": "plan"},
-    {"staffId": "n21", "date": "2027-01-11", "shift": "N", "source": "plan"},
-    {"staffId": "n25", "date": "2027-01-11", "shift": "N", "source": "plan"},
-    {"staffId": "n26", "date": "2027-01-11", "shift": "N", "source": "cover"},
-    {"staffId": "n28", "date": "2027-01-11", "shift": "N", "source": "plan"},
-    {"staffId": "n01", "date": "2027-01-12", "shift": "M", "source": "plan"},
-    {"staffId": "n10", "date": "2027-01-12", "shift": "M", "source": "plan"},
-    {"staffId": "n13", "date": "2027-01-12", "shift": "M", "source": "plan"},
-    {"staffId": "n14", "date": "2027-01-12", "shift": "M", "source": "plan"},
-    {"staffId": "n16", "date": "2027-01-12", "shift": "M", "source": "plan"},
-    {"staffId": "n17", "date": "2027-01-12", "shift": "M", "source": "plan"},
-    {"staffId": "s1", "date": "2027-01-12", "shift": "M", "source": "plan"},
-    {"staffId": "n05", "date": "2027-01-12", "shift": "T", "source": "plan"},
-    {"staffId": "n09", "date": "2027-01-12", "shift": "T", "source": "plan"},
-    {"staffId": "n12", "date": "2027-01-12", "shift": "T", "source": "plan"},
-    {"staffId": "n29", "date": "2027-01-12", "shift": "T", "source": "plan"},
-    {"staffId": "n30", "date": "2027-01-12", "shift": "T", "source": "plan"},
-    {"staffId": "s2", "date": "2027-01-12", "shift": "T", "source": "plan"},
-    {"staffId": "n21", "date": "2027-01-12", "shift": "N", "source": "plan"},
-    {"staffId": "n25", "date": "2027-01-12", "shift": "N", "source": "plan"},
-    {"staffId": "n26", "date": "2027-01-12", "shift": "N", "source": "plan"},
-    {"staffId": "n07", "date": "2027-01-13", "shift": "M", "source": "plan"},
-    {"staffId": "n10", "date": "2027-01-13", "shift": "M", "source": "plan"},
-    {"staffId": "n11", "date": "2027-01-13", "shift": "M", "source": "plan"},
-    {"staffId": "n15", "date": "2027-01-13", "shift": "M", "source": "plan"},
-    {"staffId": "n20", "date": "2027-01-13", "shift": "M", "source": "plan"},
-    {"staffId": "s1", "date": "2027-01-13", "shift": "M", "source": "plan"},
-    {"staffId": "n02", "date": "2027-01-13", "shift": "T", "source": "plan"},
-    {"staffId": "n06", "date": "2027-01-13", "shift": "T", "source": "plan"},
-    {"staffId": "n14", "date": "2027-01-13", "shift": "T", "source": "plan"},
-    {"staffId": "n18", "date": "2027-01-13", "shift": "T", "source": "plan"},
-    {"staffId": "n30", "date": "2027-01-13", "shift": "T", "source": "plan"},
-    {"staffId": "s2", "date": "2027-01-13", "shift": "T", "source": "plan"},
-    {"staffId": "n23", "date": "2027-01-13", "shift": "N", "source": "plan"},
-    {"staffId": "n24", "date": "2027-01-13", "shift": "N", "source": "plan"},
-    {"staffId": "n27", "date": "2027-01-13", "shift": "N", "source": "plan"},
-    {"staffId": "n28", "date": "2027-01-13", "shift": "N", "source": "plan"},
-    {"staffId": "n04", "date": "2027-01-14", "shift": "M", "source": "plan"},
-    {"staffId": "n07", "date": "2027-01-14", "shift": "M", "source": "plan"},
-    {"staffId": "n08", "date": "2027-01-14", "shift": "M", "source": "plan"},
-    {"staffId": "n11", "date": "2027-01-14", "shift": "M", "source": "plan"},
-    {"staffId": "n15", "date": "2027-01-14", "shift": "M", "source": "plan"},
-    {"staffId": "s1", "date": "2027-01-14", "shift": "M", "source": "plan"},
-    {"staffId": "n02", "date": "2027-01-14", "shift": "T", "source": "plan"},
-    {"staffId": "n06", "date": "2027-01-14", "shift": "T", "source": "plan"},
-    {"staffId": "n12", "date": "2027-01-14", "shift": "T", "source": "plan"},
-    {"staffId": "n16", "date": "2027-01-14", "shift": "T", "source": "plan"},
-    {"staffId": "n18", "date": "2027-01-14", "shift": "T", "source": "plan"},
-    {"staffId": "s2", "date": "2027-01-14", "shift": "T", "source": "plan"},
-    {"staffId": "n24", "date": "2027-01-14", "shift": "N", "source": "plan"},
-    {"staffId": "n26", "date": "2027-01-14", "shift": "N", "source": "plan"},
-    {"staffId": "n27", "date": "2027-01-14", "shift": "N", "source": "plan"},
-    {"staffId": "n28", "date": "2027-01-14", "shift": "N", "source": "plan"},
-    {"staffId": "n01", "date": "2027-01-15", "shift": "M", "source": "plan"},
-    {"staffId": "n11", "date": "2027-01-15", "shift": "M", "source": "plan"},
-    {"staffId": "n13", "date": "2027-01-15", "shift": "M", "source": "plan"},
-    {"staffId": "n17", "date": "2027-01-15", "shift": "M", "source": "plan"},
-    {"staffId": "n29", "date": "2027-01-15", "shift": "M", "source": "plan"},
-    {"staffId": "s1", "date": "2027-01-15", "shift": "M", "source": "plan"},
-    {"staffId": "n06", "date": "2027-01-15", "shift": "T", "source": "plan"},
-    {"staffId": "n08", "date": "2027-01-15", "shift": "T", "source": "plan"},
-    {"staffId": "n12", "date": "2027-01-15", "shift": "T", "source": "plan"},
-    {"staffId": "n18", "date": "2027-01-15", "shift": "T", "source": "plan"},
-    {"staffId": "n20", "date": "2027-01-15", "shift": "T", "source": "plan"},
-    {"staffId": "s2", "date": "2027-01-15", "shift": "T", "source": "plan"},
-    {"staffId": "n21", "date": "2027-01-15", "shift": "N", "source": "plan"},
-    {"staffId": "n23", "date": "2027-01-15", "shift": "N", "source": "plan"},
-    {"staffId": "n25", "date": "2027-01-15", "shift": "N", "source": "plan"},
-    {"staffId": "n26", "date": "2027-01-15", "shift": "N", "source": "plan"},
-    {"staffId": "n05", "date": "2027-01-16", "shift": "M", "source": "plan"},
-    {"staffId": "n07", "date": "2027-01-16", "shift": "M", "source": "plan"},
-    {"staffId": "n09", "date": "2027-01-16", "shift": "M", "source": "plan"},
-    {"staffId": "n15", "date": "2027-01-16", "shift": "M", "source": "plan"},
-    {"staffId": "n17", "date": "2027-01-16", "shift": "M", "source": "plan"},
-    {"staffId": "n29", "date": "2027-01-16", "shift": "M", "source": "plan"},
-    {"staffId": "n01", "date": "2027-01-16", "shift": "T", "source": "plan"},
-    {"staffId": "n04", "date": "2027-01-16", "shift": "T", "source": "plan"},
-    {"staffId": "n11", "date": "2027-01-16", "shift": "T", "source": "plan"},
-    {"staffId": "n13", "date": "2027-01-16", "shift": "T", "source": "plan"},
-    {"staffId": "n21", "date": "2027-01-16", "shift": "N", "source": "plan"},
-    {"staffId": "n23", "date": "2027-01-16", "shift": "N", "source": "plan"},
-    {"staffId": "n25", "date": "2027-01-16", "shift": "N", "source": "plan"},
-    {"staffId": "n27", "date": "2027-01-16", "shift": "N", "source": "plan"},
-    {"staffId": "n05", "date": "2027-01-17", "shift": "M", "source": "plan"},
-    {"staffId": "n07", "date": "2027-01-17", "shift": "M", "source": "plan"},
-    {"staffId": "n09", "date": "2027-01-17", "shift": "M", "source": "plan"},
-    {"staffId": "n15", "date": "2027-01-17", "shift": "M", "source": "plan"},
-    {"staffId": "n17", "date": "2027-01-17", "shift": "M", "source": "plan"},
-    {"staffId": "n29", "date": "2027-01-17", "shift": "M", "source": "plan"},
-    {"staffId": "n01", "date": "2027-01-17", "shift": "T", "source": "plan"},
-    {"staffId": "n04", "date": "2027-01-17", "shift": "T", "source": "plan"},
-    {"staffId": "n11", "date": "2027-01-17", "shift": "T", "source": "plan"},
-    {"staffId": "n13", "date": "2027-01-17", "shift": "T", "source": "plan"},
-    {"staffId": "n21", "date": "2027-01-17", "shift": "N", "source": "plan"},
-    {"staffId": "n23", "date": "2027-01-17", "shift": "N", "source": "plan"},
-    {"staffId": "n25", "date": "2027-01-17", "shift": "N", "source": "plan"},
-    {"staffId": "n27", "date": "2027-01-17", "shift": "N", "source": "plan"},
-    {"staffId": "n07", "date": "2027-01-18", "shift": "M", "source": "plan"},
-    {"staffId": "n08", "date": "2027-01-18", "shift": "M", "source": "plan"},
-    {"staffId": "n12", "date": "2027-01-18", "shift": "M", "source": "plan"},
-    {"staffId": "n15", "date": "2027-01-18", "shift": "M", "source": "plan"},
-    {"staffId": "n16", "date": "2027-01-18", "shift": "M", "source": "plan"},
-    {"staffId": "n20", "date": "2027-01-18", "shift": "M", "source": "plan"},
-    {"staffId": "s1", "date": "2027-01-18", "shift": "M", "source": "plan"},
-    {"staffId": "n04", "date": "2027-01-18", "shift": "T", "source": "plan"},
-    {"staffId": "n05", "date": "2027-01-18", "shift": "T", "source": "plan"},
-    {"staffId": "n09", "date": "2027-01-18", "shift": "T", "source": "plan"},
-    {"staffId": "n13", "date": "2027-01-18", "shift": "T", "source": "plan"},
-    {"staffId": "n29", "date": "2027-01-18", "shift": "T", "source": "plan"},
-    {"staffId": "s2", "date": "2027-01-18", "shift": "T", "source": "plan"},
-    {"staffId": "n23", "date": "2027-01-18", "shift": "N", "source": "plan"},
-    {"staffId": "n24", "date": "2027-01-18", "shift": "N", "source": "plan"},
-    {"staffId": "n27", "date": "2027-01-18", "shift": "N", "source": "plan"},
-    {"staffId": "n28", "date": "2027-01-18", "shift": "N", "source": "plan"},
-    {"staffId": "n01", "date": "2027-01-19", "shift": "M", "source": "plan"},
-    {"staffId": "n08", "date": "2027-01-19", "shift": "M", "source": "plan"},
-    {"staffId": "n11", "date": "2027-01-19", "shift": "M", "source": "plan"},
-    {"staffId": "n16", "date": "2027-01-19", "shift": "M", "source": "plan"},
-    {"staffId": "n20", "date": "2027-01-19", "shift": "M", "source": "plan"},
-    {"staffId": "s1", "date": "2027-01-19", "shift": "M", "source": "plan"},
-    {"staffId": "n05", "date": "2027-01-19", "shift": "T", "source": "plan"},
-    {"staffId": "n07", "date": "2027-01-19", "shift": "T", "source": "plan"},
-    {"staffId": "n12", "date": "2027-01-19", "shift": "T", "source": "plan"},
-    {"staffId": "n15", "date": "2027-01-19", "shift": "T", "source": "plan"},
-    {"staffId": "n17", "date": "2027-01-19", "shift": "T", "source": "plan"},
-    {"staffId": "s2", "date": "2027-01-19", "shift": "T", "source": "plan"},
-    {"staffId": "n21", "date": "2027-01-19", "shift": "N", "source": "plan"},
-    {"staffId": "n24", "date": "2027-01-19", "shift": "N", "source": "plan"},
-    {"staffId": "n25", "date": "2027-01-19", "shift": "N", "source": "plan"},
-    {"staffId": "n28", "date": "2027-01-19", "shift": "N", "source": "plan"},
-    {"staffId": "n02", "date": "2027-01-20", "shift": "M", "source": "plan"},
-    {"staffId": "n06", "date": "2027-01-20", "shift": "M", "source": "plan"},
-    {"staffId": "n10", "date": "2027-01-20", "shift": "M", "source": "plan"},
-    {"staffId": "n14", "date": "2027-01-20", "shift": "M", "source": "plan"},
-    {"staffId": "n18", "date": "2027-01-20", "shift": "M", "source": "plan"},
-    {"staffId": "n30", "date": "2027-01-20", "shift": "M", "source": "plan"},
-    {"staffId": "s1", "date": "2027-01-20", "shift": "M", "source": "plan"},
-    {"staffId": "n09", "date": "2027-01-20", "shift": "T", "source": "plan"},
-    {"staffId": "n11", "date": "2027-01-20", "shift": "T", "source": "plan"},
-    {"staffId": "n15", "date": "2027-01-20", "shift": "T", "source": "plan"},
-    {"staffId": "n17", "date": "2027-01-20", "shift": "T", "source": "plan"},
-    {"staffId": "n29", "date": "2027-01-20", "shift": "T", "source": "plan"},
-    {"staffId": "s2", "date": "2027-01-20", "shift": "T", "source": "plan"},
-    {"staffId": "n22", "date": "2027-01-20", "shift": "N", "source": "plan"},
-    {"staffId": "n23", "date": "2027-01-20", "shift": "N", "source": "plan"},
-    {"staffId": "n26", "date": "2027-01-20", "shift": "N", "source": "plan"},
-    {"staffId": "n27", "date": "2027-01-20", "shift": "N", "source": "plan"},
-    {"staffId": "n02", "date": "2027-01-21", "shift": "M", "source": "plan"},
-    {"staffId": "n06", "date": "2027-01-21", "shift": "M", "source": "plan"},
-    {"staffId": "n10", "date": "2027-01-21", "shift": "M", "source": "plan"},
-    {"staffId": "n14", "date": "2027-01-21", "shift": "M", "source": "plan"},
-    {"staffId": "n18", "date": "2027-01-21", "shift": "M", "source": "plan"},
-    {"staffId": "n30", "date": "2027-01-21", "shift": "M", "source": "plan"},
-    {"staffId": "s1", "date": "2027-01-21", "shift": "M", "source": "plan"},
-    {"staffId": "n01", "date": "2027-01-21", "shift": "T", "source": "plan"},
-    {"staffId": "n05", "date": "2027-01-21", "shift": "T", "source": "plan"},
-    {"staffId": "n07", "date": "2027-01-21", "shift": "T", "source": "plan"},
-    {"staffId": "n17", "date": "2027-01-21", "shift": "T", "source": "plan"},
-    {"staffId": "s2", "date": "2027-01-21", "shift": "T", "source": "plan"},
-    {"staffId": "n21", "date": "2027-01-21", "shift": "N", "source": "plan"},
-    {"staffId": "n22", "date": "2027-01-21", "shift": "N", "source": "plan"},
-    {"staffId": "n25", "date": "2027-01-21", "shift": "N", "source": "plan"},
-    {"staffId": "n27", "date": "2027-01-21", "shift": "N", "source": "plan"},
-    {"staffId": "n02", "date": "2027-01-22", "shift": "M", "source": "plan"},
-    {"staffId": "n04", "date": "2027-01-22", "shift": "M", "source": "plan"},
-    {"staffId": "n13", "date": "2027-01-22", "shift": "M", "source": "plan"},
-    {"staffId": "n14", "date": "2027-01-22", "shift": "M", "source": "plan"},
-    {"staffId": "n16", "date": "2027-01-22", "shift": "M", "source": "plan"},
-    {"staffId": "n20", "date": "2027-01-22", "shift": "M", "source": "plan"},
-    {"staffId": "s1", "date": "2027-01-22", "shift": "M", "source": "plan"},
-    {"staffId": "n10", "date": "2027-01-22", "shift": "T", "source": "plan"},
-    {"staffId": "n15", "date": "2027-01-22", "shift": "T", "source": "plan"},
-    {"staffId": "n17", "date": "2027-01-22", "shift": "T", "source": "plan"},
-    {"staffId": "n29", "date": "2027-01-22", "shift": "T", "source": "plan"},
-    {"staffId": "n30", "date": "2027-01-22", "shift": "T", "source": "plan"},
-    {"staffId": "s2", "date": "2027-01-22", "shift": "T", "source": "plan"},
-    {"staffId": "n23", "date": "2027-01-22", "shift": "N", "source": "plan"},
-    {"staffId": "n24", "date": "2027-01-22", "shift": "N", "source": "plan"},
-    {"staffId": "n26", "date": "2027-01-22", "shift": "N", "source": "plan"},
-    {"staffId": "n28", "date": "2027-01-22", "shift": "N", "source": "plan"},
-    {"staffId": "n04", "date": "2027-01-23", "shift": "M", "source": "plan"},
-    {"staffId": "n06", "date": "2027-01-23", "shift": "M", "source": "plan"},
-    {"staffId": "n08", "date": "2027-01-23", "shift": "M", "source": "plan"},
-    {"staffId": "n09", "date": "2027-01-23", "shift": "M", "source": "plan"},
-    {"staffId": "n12", "date": "2027-01-23", "shift": "M", "source": "plan"},
-    {"staffId": "n18", "date": "2027-01-23", "shift": "M", "source": "plan"},
-    {"staffId": "n02", "date": "2027-01-23", "shift": "T", "source": "plan"},
-    {"staffId": "n10", "date": "2027-01-23", "shift": "T", "source": "plan"},
-    {"staffId": "n14", "date": "2027-01-23", "shift": "T", "source": "plan"},
-    {"staffId": "n20", "date": "2027-01-23", "shift": "T", "source": "plan"},
-    {"staffId": "n30", "date": "2027-01-23", "shift": "T", "source": "plan"},
-    {"staffId": "n22", "date": "2027-01-23", "shift": "N", "source": "plan"},
-    {"staffId": "n24", "date": "2027-01-23", "shift": "N", "source": "plan"},
-    {"staffId": "n26", "date": "2027-01-23", "shift": "N", "source": "plan"},
-    {"staffId": "n28", "date": "2027-01-23", "shift": "N", "source": "plan"},
-    {"staffId": "n04", "date": "2027-01-24", "shift": "M", "source": "plan"},
-    {"staffId": "n06", "date": "2027-01-24", "shift": "M", "source": "plan"},
-    {"staffId": "n08", "date": "2027-01-24", "shift": "M", "source": "plan"},
-    {"staffId": "n12", "date": "2027-01-24", "shift": "M", "source": "plan"},
-    {"staffId": "n16", "date": "2027-01-24", "shift": "M", "source": "plan"},
-    {"staffId": "n18", "date": "2027-01-24", "shift": "M", "source": "plan"},
-    {"staffId": "n02", "date": "2027-01-24", "shift": "T", "source": "plan"},
-    {"staffId": "n09", "date": "2027-01-24", "shift": "T", "source": "plan"},
-    {"staffId": "n10", "date": "2027-01-24", "shift": "T", "source": "plan"},
-    {"staffId": "n14", "date": "2027-01-24", "shift": "T", "source": "plan"},
-    {"staffId": "n30", "date": "2027-01-24", "shift": "T", "source": "plan"},
-    {"staffId": "n22", "date": "2027-01-24", "shift": "N", "source": "plan"},
-    {"staffId": "n24", "date": "2027-01-24", "shift": "N", "source": "plan"},
-    {"staffId": "n26", "date": "2027-01-24", "shift": "N", "source": "plan"},
-    {"staffId": "n28", "date": "2027-01-24", "shift": "N", "source": "plan"},
-    {"staffId": "n07", "date": "2027-01-25", "shift": "M", "source": "plan"},
-    {"staffId": "n11", "date": "2027-01-25", "shift": "M", "source": "plan"},
-    {"staffId": "n12", "date": "2027-01-25", "shift": "M", "source": "plan"},
-    {"staffId": "n15", "date": "2027-01-25", "shift": "M", "source": "plan"},
-    {"staffId": "n16", "date": "2027-01-25", "shift": "M", "source": "plan"},
-    {"staffId": "n19", "date": "2027-01-25", "shift": "M", "source": "plan"},
-    {"staffId": "s1", "date": "2027-01-25", "shift": "M", "source": "plan"},
-    {"staffId": "n02", "date": "2027-01-25", "shift": "T", "source": "plan"},
-    {"staffId": "n06", "date": "2027-01-25", "shift": "T", "source": "plan"},
-    {"staffId": "n08", "date": "2027-01-25", "shift": "T", "source": "plan"},
-    {"staffId": "n18", "date": "2027-01-25", "shift": "T", "source": "plan"},
-    {"staffId": "n30", "date": "2027-01-25", "shift": "T", "source": "plan"},
-    {"staffId": "s2", "date": "2027-01-25", "shift": "T", "source": "plan"},
-    {"staffId": "n22", "date": "2027-01-25", "shift": "N", "source": "plan"},
-    {"staffId": "n23", "date": "2027-01-25", "shift": "N", "source": "plan"},
-    {"staffId": "n24", "date": "2027-01-25", "shift": "N", "source": "plan"},
-    {"staffId": "n27", "date": "2027-01-25", "shift": "N", "source": "plan"},
-    {"staffId": "n10", "date": "2027-01-26", "shift": "M", "source": "plan"},
-    {"staffId": "n11", "date": "2027-01-26", "shift": "M", "source": "plan"},
-    {"staffId": "n14", "date": "2027-01-26", "shift": "M", "source": "plan"},
-    {"staffId": "n15", "date": "2027-01-26", "shift": "M", "source": "plan"},
-    {"staffId": "n19", "date": "2027-01-26", "shift": "M", "source": "plan"},
-    {"staffId": "n20", "date": "2027-01-26", "shift": "M", "source": "plan"},
-    {"staffId": "s1", "date": "2027-01-26", "shift": "M", "source": "plan"},
-    {"staffId": "n02", "date": "2027-01-26", "shift": "T", "source": "plan"},
-    {"staffId": "n06", "date": "2027-01-26", "shift": "T", "source": "plan"},
-    {"staffId": "n07", "date": "2027-01-26", "shift": "T", "source": "plan"},
-    {"staffId": "n12", "date": "2027-01-26", "shift": "T", "source": "plan"},
-    {"staffId": "n16", "date": "2027-01-26", "shift": "T", "source": "plan"},
-    {"staffId": "s2", "date": "2027-01-26", "shift": "T", "source": "plan"},
-    {"staffId": "n23", "date": "2027-01-26", "shift": "N", "source": "plan"},
-    {"staffId": "n26", "date": "2027-01-26", "shift": "N", "source": "plan"},
-    {"staffId": "n27", "date": "2027-01-26", "shift": "N", "source": "plan"},
-    {"staffId": "n28", "date": "2027-01-26", "shift": "N", "source": "plan"},
-    {"staffId": "n01", "date": "2027-01-27", "shift": "M", "source": "plan"},
-    {"staffId": "n05", "date": "2027-01-27", "shift": "M", "source": "plan"},
-    {"staffId": "n09", "date": "2027-01-27", "shift": "M", "source": "plan"},
-    {"staffId": "n13", "date": "2027-01-27", "shift": "M", "source": "plan"},
-    {"staffId": "n17", "date": "2027-01-27", "shift": "M", "source": "plan"},
-    {"staffId": "n29", "date": "2027-01-27", "shift": "M", "source": "plan"},
-    {"staffId": "s1", "date": "2027-01-27", "shift": "M", "source": "plan"},
-    {"staffId": "n04", "date": "2027-01-27", "shift": "T", "source": "plan"},
-    {"staffId": "n10", "date": "2027-01-27", "shift": "T", "source": "plan"},
-    {"staffId": "n16", "date": "2027-01-27", "shift": "T", "source": "plan"},
-    {"staffId": "n18", "date": "2027-01-27", "shift": "T", "source": "plan"},
-    {"staffId": "n20", "date": "2027-01-27", "shift": "T", "source": "plan"},
-    {"staffId": "s2", "date": "2027-01-27", "shift": "T", "source": "plan"},
-    {"staffId": "n21", "date": "2027-01-27", "shift": "N", "source": "plan"},
-    {"staffId": "n22", "date": "2027-01-27", "shift": "N", "source": "plan"},
-    {"staffId": "n24", "date": "2027-01-27", "shift": "N", "source": "plan"},
-    {"staffId": "n25", "date": "2027-01-27", "shift": "N", "source": "plan"},
-    {"staffId": "n01", "date": "2027-01-28", "shift": "M", "source": "plan"},
-    {"staffId": "n05", "date": "2027-01-28", "shift": "M", "source": "plan"},
-    {"staffId": "n13", "date": "2027-01-28", "shift": "M", "source": "plan"},
-    {"staffId": "n17", "date": "2027-01-28", "shift": "M", "source": "plan"},
-    {"staffId": "n29", "date": "2027-01-28", "shift": "M", "source": "plan"},
-    {"staffId": "n30", "date": "2027-01-28", "shift": "M", "source": "plan"},
-    {"staffId": "s1", "date": "2027-01-28", "shift": "M", "source": "plan"},
-    {"staffId": "n08", "date": "2027-01-28", "shift": "T", "source": "plan"},
-    {"staffId": "n09", "date": "2027-01-28", "shift": "T", "source": "plan"},
-    {"staffId": "n14", "date": "2027-01-28", "shift": "T", "source": "plan"},
-    {"staffId": "n18", "date": "2027-01-28", "shift": "T", "source": "plan"},
-    {"staffId": "n20", "date": "2027-01-28", "shift": "T", "source": "plan"},
-    {"staffId": "s2", "date": "2027-01-28", "shift": "T", "source": "plan"},
-    {"staffId": "n22", "date": "2027-01-28", "shift": "N", "source": "plan"},
-    {"staffId": "n24", "date": "2027-01-28", "shift": "N", "source": "plan"},
-    {"staffId": "n26", "date": "2027-01-28", "shift": "N", "source": "plan"},
-    {"staffId": "n28", "date": "2027-01-28", "shift": "N", "source": "plan"},
-    {"staffId": "n01", "date": "2027-01-29", "shift": "M", "source": "plan"},
-    {"staffId": "n02", "date": "2027-01-29", "shift": "M", "source": "plan"},
-    {"staffId": "n07", "date": "2027-01-29", "shift": "M", "source": "plan"},
-    {"staffId": "n10", "date": "2027-01-29", "shift": "M", "source": "plan"},
-    {"staffId": "n19", "date": "2027-01-29", "shift": "M", "source": "plan"},
-    {"staffId": "n30", "date": "2027-01-29", "shift": "M", "source": "plan"},
-    {"staffId": "s1", "date": "2027-01-29", "shift": "M", "source": "plan"},
-    {"staffId": "n06", "date": "2027-01-29", "shift": "T", "source": "plan"},
-    {"staffId": "n08", "date": "2027-01-29", "shift": "T", "source": "plan"},
-    {"staffId": "n12", "date": "2027-01-29", "shift": "T", "source": "plan"},
-    {"staffId": "n14", "date": "2027-01-29", "shift": "T", "source": "plan"},
-    {"staffId": "n16", "date": "2027-01-29", "shift": "T", "source": "plan"},
-    {"staffId": "s2", "date": "2027-01-29", "shift": "T", "source": "plan"},
-    {"staffId": "n21", "date": "2027-01-29", "shift": "N", "source": "plan"},
-    {"staffId": "n22", "date": "2027-01-29", "shift": "N", "source": "plan"},
-    {"staffId": "n25", "date": "2027-01-29", "shift": "N", "source": "plan"},
-    {"staffId": "n27", "date": "2027-01-29", "shift": "N", "source": "plan"},
-    {"staffId": "n04", "date": "2027-01-30", "shift": "M", "source": "plan"},
-    {"staffId": "n05", "date": "2027-01-30", "shift": "M", "source": "plan"},
-    {"staffId": "n09", "date": "2027-01-30", "shift": "M", "source": "plan"},
-    {"staffId": "n11", "date": "2027-01-30", "shift": "M", "source": "plan"},
-    {"staffId": "n13", "date": "2027-01-30", "shift": "M", "source": "plan"},
-    {"staffId": "n17", "date": "2027-01-30", "shift": "M", "source": "plan"},
-    {"staffId": "n01", "date": "2027-01-30", "shift": "T", "source": "plan"},
-    {"staffId": "n07", "date": "2027-01-30", "shift": "T", "source": "plan"},
-    {"staffId": "n15", "date": "2027-01-30", "shift": "T", "source": "plan"},
-    {"staffId": "n19", "date": "2027-01-30", "shift": "T", "source": "plan"},
-    {"staffId": "n29", "date": "2027-01-30", "shift": "T", "source": "plan"},
-    {"staffId": "n21", "date": "2027-01-30", "shift": "N", "source": "plan"},
-    {"staffId": "n23", "date": "2027-01-30", "shift": "N", "source": "plan"},
-    {"staffId": "n25", "date": "2027-01-30", "shift": "N", "source": "plan"},
-    {"staffId": "n27", "date": "2027-01-30", "shift": "N", "source": "plan"},
-    {"staffId": "n04", "date": "2027-01-31", "shift": "M", "source": "plan"},
-    {"staffId": "n05", "date": "2027-01-31", "shift": "M", "source": "plan"},
-    {"staffId": "n09", "date": "2027-01-31", "shift": "M", "source": "plan"},
-    {"staffId": "n11", "date": "2027-01-31", "shift": "M", "source": "plan"},
-    {"staffId": "n13", "date": "2027-01-31", "shift": "M", "source": "plan"},
-    {"staffId": "n17", "date": "2027-01-31", "shift": "M", "source": "plan"},
-    {"staffId": "n01", "date": "2027-01-31", "shift": "T", "source": "plan"},
-    {"staffId": "n07", "date": "2027-01-31", "shift": "T", "source": "plan"},
-    {"staffId": "n15", "date": "2027-01-31", "shift": "T", "source": "plan"},
-    {"staffId": "n19", "date": "2027-01-31", "shift": "T", "source": "plan"},
-    {"staffId": "n29", "date": "2027-01-31", "shift": "T", "source": "plan"},
-    {"staffId": "n21", "date": "2027-01-31", "shift": "N", "source": "plan"},
-    {"staffId": "n23", "date": "2027-01-31", "shift": "N", "source": "plan"},
-    {"staffId": "n25", "date": "2027-01-31", "shift": "N", "source": "plan"},
-    {"staffId": "n27", "date": "2027-01-31", "shift": "N", "source": "plan"}
+    {
+      "staffId": "n23",
+      "date": "2027-01-01",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n24",
+      "date": "2027-01-01",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n25",
+      "date": "2027-01-01",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n26",
+      "date": "2027-01-01",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n12",
+      "date": "2027-01-01",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n01",
+      "date": "2027-01-01",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n13",
+      "date": "2027-01-01",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n02",
+      "date": "2027-01-01",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n14",
+      "date": "2027-01-01",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n15",
+      "date": "2027-01-01",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n04",
+      "date": "2027-01-01",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n16",
+      "date": "2027-01-01",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n05",
+      "date": "2027-01-01",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n17",
+      "date": "2027-01-01",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n29",
+      "date": "2027-01-01",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n27",
+      "date": "2027-01-02",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n28",
+      "date": "2027-01-02",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n21",
+      "date": "2027-01-02",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n22",
+      "date": "2027-01-02",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n06",
+      "date": "2027-01-02",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n18",
+      "date": "2027-01-02",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n07",
+      "date": "2027-01-02",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n19",
+      "date": "2027-01-02",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n08",
+      "date": "2027-01-02",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n09",
+      "date": "2027-01-02",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n20",
+      "date": "2027-01-02",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n30",
+      "date": "2027-01-02",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n10",
+      "date": "2027-01-02",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n11",
+      "date": "2027-01-02",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n04",
+      "date": "2027-01-02",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n25",
+      "date": "2027-01-03",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n27",
+      "date": "2027-01-03",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n21",
+      "date": "2027-01-03",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n01",
+      "date": "2027-01-03",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n13",
+      "date": "2027-01-03",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n15",
+      "date": "2027-01-03",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n07",
+      "date": "2027-01-03",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n19",
+      "date": "2027-01-03",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n09",
+      "date": "2027-01-03",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n05",
+      "date": "2027-01-03",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n17",
+      "date": "2027-01-03",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n29",
+      "date": "2027-01-03",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n11",
+      "date": "2027-01-03",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n24",
+      "date": "2027-01-04",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n26",
+      "date": "2027-01-04",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n28",
+      "date": "2027-01-04",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n22",
+      "date": "2027-01-04",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n12",
+      "date": "2027-01-04",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n02",
+      "date": "2027-01-04",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n14",
+      "date": "2027-01-04",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n16",
+      "date": "2027-01-04",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n18",
+      "date": "2027-01-04",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n08",
+      "date": "2027-01-04",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n30",
+      "date": "2027-01-04",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n20",
+      "date": "2027-01-04",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n10",
+      "date": "2027-01-04",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n04",
+      "date": "2027-01-04",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "s1",
+      "date": "2027-01-04",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "s2",
+      "date": "2027-01-04",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n23",
+      "date": "2027-01-05",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n24",
+      "date": "2027-01-05",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n25",
+      "date": "2027-01-05",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n26",
+      "date": "2027-01-05",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n12",
+      "date": "2027-01-05",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n01",
+      "date": "2027-01-05",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n13",
+      "date": "2027-01-05",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n02",
+      "date": "2027-01-05",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n14",
+      "date": "2027-01-05",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n15",
+      "date": "2027-01-05",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n05",
+      "date": "2027-01-05",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n17",
+      "date": "2027-01-05",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n29",
+      "date": "2027-01-05",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n07",
+      "date": "2027-01-05",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n19",
+      "date": "2027-01-05",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "s1",
+      "date": "2027-01-05",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "s2",
+      "date": "2027-01-05",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n27",
+      "date": "2027-01-06",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n28",
+      "date": "2027-01-06",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n21",
+      "date": "2027-01-06",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n22",
+      "date": "2027-01-06",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n16",
+      "date": "2027-01-06",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n18",
+      "date": "2027-01-06",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n09",
+      "date": "2027-01-06",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n12",
+      "date": "2027-01-06",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n08",
+      "date": "2027-01-06",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n30",
+      "date": "2027-01-06",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n20",
+      "date": "2027-01-06",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n10",
+      "date": "2027-01-06",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n04",
+      "date": "2027-01-06",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n23",
+      "date": "2027-01-07",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n24",
+      "date": "2027-01-07",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n26",
+      "date": "2027-01-07",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n01",
+      "date": "2027-01-07",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n13",
+      "date": "2027-01-07",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n02",
+      "date": "2027-01-07",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n14",
+      "date": "2027-01-07",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n15",
+      "date": "2027-01-07",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n16",
+      "date": "2027-01-07",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n05",
+      "date": "2027-01-07",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n17",
+      "date": "2027-01-07",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n29",
+      "date": "2027-01-07",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n07",
+      "date": "2027-01-07",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n19",
+      "date": "2027-01-07",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "s1",
+      "date": "2027-01-07",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "s2",
+      "date": "2027-01-07",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n27",
+      "date": "2027-01-08",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n28",
+      "date": "2027-01-08",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n21",
+      "date": "2027-01-08",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n22",
+      "date": "2027-01-08",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n06",
+      "date": "2027-01-08",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n18",
+      "date": "2027-01-08",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n09",
+      "date": "2027-01-08",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n11",
+      "date": "2027-01-08",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n12",
+      "date": "2027-01-08",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n01",
+      "date": "2027-01-08",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n08",
+      "date": "2027-01-08",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n30",
+      "date": "2027-01-08",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n20",
+      "date": "2027-01-08",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n10",
+      "date": "2027-01-08",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n04",
+      "date": "2027-01-08",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "s1",
+      "date": "2027-01-08",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "s2",
+      "date": "2027-01-08",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n23",
+      "date": "2027-01-09",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n24",
+      "date": "2027-01-09",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n25",
+      "date": "2027-01-09",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n26",
+      "date": "2027-01-09",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n13",
+      "date": "2027-01-09",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n02",
+      "date": "2027-01-09",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n14",
+      "date": "2027-01-09",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n15",
+      "date": "2027-01-09",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n16",
+      "date": "2027-01-09",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n06",
+      "date": "2027-01-09",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n05",
+      "date": "2027-01-09",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n17",
+      "date": "2027-01-09",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n29",
+      "date": "2027-01-09",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n07",
+      "date": "2027-01-09",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n28",
+      "date": "2027-01-10",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n22",
+      "date": "2027-01-10",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n24",
+      "date": "2027-01-10",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n26",
+      "date": "2027-01-10",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n18",
+      "date": "2027-01-10",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n12",
+      "date": "2027-01-10",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n02",
+      "date": "2027-01-10",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n14",
+      "date": "2027-01-10",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n16",
+      "date": "2027-01-10",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n06",
+      "date": "2027-01-10",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n08",
+      "date": "2027-01-10",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n30",
+      "date": "2027-01-10",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n20",
+      "date": "2027-01-10",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n04",
+      "date": "2027-01-10",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n21",
+      "date": "2027-01-11",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n27",
+      "date": "2027-01-11",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n23",
+      "date": "2027-01-11",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n22",
+      "date": "2027-01-11",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n11",
+      "date": "2027-01-11",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n09",
+      "date": "2027-01-11",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n01",
+      "date": "2027-01-11",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n18",
+      "date": "2027-01-11",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n15",
+      "date": "2027-01-11",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n13",
+      "date": "2027-01-11",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n20",
+      "date": "2027-01-11",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n17",
+      "date": "2027-01-11",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n10",
+      "date": "2027-01-11",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n30",
+      "date": "2027-01-11",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "s1",
+      "date": "2027-01-11",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "s2",
+      "date": "2027-01-11",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n21",
+      "date": "2027-01-12",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n28",
+      "date": "2027-01-12",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n27",
+      "date": "2027-01-12",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n25",
+      "date": "2027-01-12",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n11",
+      "date": "2027-01-12",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n09",
+      "date": "2027-01-12",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n29",
+      "date": "2027-01-12",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n07",
+      "date": "2027-01-12",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n05",
+      "date": "2027-01-12",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n02",
+      "date": "2027-01-12",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n08",
+      "date": "2027-01-12",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n20",
+      "date": "2027-01-12",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n17",
+      "date": "2027-01-12",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n16",
+      "date": "2027-01-12",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "s1",
+      "date": "2027-01-12",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "s2",
+      "date": "2027-01-12",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n24",
+      "date": "2027-01-13",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n23",
+      "date": "2027-01-13",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n22",
+      "date": "2027-01-13",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n21",
+      "date": "2027-01-13",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n01",
+      "date": "2027-01-13",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n18",
+      "date": "2027-01-13",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n15",
+      "date": "2027-01-13",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n13",
+      "date": "2027-01-13",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n12",
+      "date": "2027-01-13",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n10",
+      "date": "2027-01-13",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n30",
+      "date": "2027-01-13",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n08",
+      "date": "2027-01-13",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n06",
+      "date": "2027-01-13",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n04",
+      "date": "2027-01-13",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "s1",
+      "date": "2027-01-13",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "s2",
+      "date": "2027-01-13",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n28",
+      "date": "2027-01-14",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n26",
+      "date": "2027-01-14",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n25",
+      "date": "2027-01-14",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n11",
+      "date": "2027-01-14",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n09",
+      "date": "2027-01-14",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n29",
+      "date": "2027-01-14",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n07",
+      "date": "2027-01-14",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n05",
+      "date": "2027-01-14",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n02",
+      "date": "2027-01-14",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n17",
+      "date": "2027-01-14",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n16",
+      "date": "2027-01-14",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n10",
+      "date": "2027-01-14",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "s1",
+      "date": "2027-01-14",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "s2",
+      "date": "2027-01-14",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n24",
+      "date": "2027-01-15",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n23",
+      "date": "2027-01-15",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n22",
+      "date": "2027-01-15",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n21",
+      "date": "2027-01-15",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n01",
+      "date": "2027-01-15",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n18",
+      "date": "2027-01-15",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n15",
+      "date": "2027-01-15",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n14",
+      "date": "2027-01-15",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n13",
+      "date": "2027-01-15",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n12",
+      "date": "2027-01-15",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n08",
+      "date": "2027-01-15",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n30",
+      "date": "2027-01-15",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n06",
+      "date": "2027-01-15",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n04",
+      "date": "2027-01-15",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n20",
+      "date": "2027-01-15",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "s1",
+      "date": "2027-01-15",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "s2",
+      "date": "2027-01-15",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n28",
+      "date": "2027-01-16",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n26",
+      "date": "2027-01-16",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n25",
+      "date": "2027-01-16",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n11",
+      "date": "2027-01-16",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n09",
+      "date": "2027-01-16",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n29",
+      "date": "2027-01-16",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n07",
+      "date": "2027-01-16",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n05",
+      "date": "2027-01-16",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n02",
+      "date": "2027-01-16",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n17",
+      "date": "2027-01-16",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n16",
+      "date": "2027-01-16",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n10",
+      "date": "2027-01-16",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n30",
+      "date": "2027-01-16",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n23",
+      "date": "2027-01-17",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n21",
+      "date": "2027-01-17",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n27",
+      "date": "2027-01-17",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n25",
+      "date": "2027-01-17",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n01",
+      "date": "2027-01-17",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n13",
+      "date": "2027-01-17",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n11",
+      "date": "2027-01-17",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n09",
+      "date": "2027-01-17",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n29",
+      "date": "2027-01-17",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n17",
+      "date": "2027-01-17",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n18",
+      "date": "2027-01-17",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n14",
+      "date": "2027-01-17",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n22",
+      "date": "2027-01-18",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n28",
+      "date": "2027-01-18",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n26",
+      "date": "2027-01-18",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n12",
+      "date": "2027-01-18",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n08",
+      "date": "2027-01-18",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n07",
+      "date": "2027-01-18",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n06",
+      "date": "2027-01-18",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n05",
+      "date": "2027-01-18",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n04",
+      "date": "2027-01-18",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n20",
+      "date": "2027-01-18",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n18",
+      "date": "2027-01-18",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n16",
+      "date": "2027-01-18",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n14",
+      "date": "2027-01-18",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n10",
+      "date": "2027-01-18",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "s1",
+      "date": "2027-01-18",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "s2",
+      "date": "2027-01-18",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n23",
+      "date": "2027-01-19",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n22",
+      "date": "2027-01-19",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n21",
+      "date": "2027-01-19",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n02",
+      "date": "2027-01-19",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n01",
+      "date": "2027-01-19",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n15",
+      "date": "2027-01-19",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n13",
+      "date": "2027-01-19",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n12",
+      "date": "2027-01-19",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n11",
+      "date": "2027-01-19",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n09",
+      "date": "2027-01-19",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n30",
+      "date": "2027-01-19",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n29",
+      "date": "2027-01-19",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n20",
+      "date": "2027-01-19",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "s1",
+      "date": "2027-01-19",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "s2",
+      "date": "2027-01-19",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n28",
+      "date": "2027-01-20",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n27",
+      "date": "2027-01-20",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n26",
+      "date": "2027-01-20",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n25",
+      "date": "2027-01-20",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n08",
+      "date": "2027-01-20",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n07",
+      "date": "2027-01-20",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n06",
+      "date": "2027-01-20",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n05",
+      "date": "2027-01-20",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n04",
+      "date": "2027-01-20",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n02",
+      "date": "2027-01-20",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n18",
+      "date": "2027-01-20",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n17",
+      "date": "2027-01-20",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n16",
+      "date": "2027-01-20",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n14",
+      "date": "2027-01-20",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n10",
+      "date": "2027-01-20",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "s1",
+      "date": "2027-01-20",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "s2",
+      "date": "2027-01-20",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n25",
+      "date": "2027-01-21",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n24",
+      "date": "2027-01-21",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n23",
+      "date": "2027-01-21",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n22",
+      "date": "2027-01-21",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n04",
+      "date": "2027-01-21",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n01",
+      "date": "2027-01-21",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n15",
+      "date": "2027-01-21",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n13",
+      "date": "2027-01-21",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n11",
+      "date": "2027-01-21",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n09",
+      "date": "2027-01-21",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n30",
+      "date": "2027-01-21",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n29",
+      "date": "2027-01-21",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n20",
+      "date": "2027-01-21",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "s1",
+      "date": "2027-01-21",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "s2",
+      "date": "2027-01-21",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n21",
+      "date": "2027-01-22",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n28",
+      "date": "2027-01-22",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n27",
+      "date": "2027-01-22",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n26",
+      "date": "2027-01-22",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n08",
+      "date": "2027-01-22",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n07",
+      "date": "2027-01-22",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n06",
+      "date": "2027-01-22",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n05",
+      "date": "2027-01-22",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n04",
+      "date": "2027-01-22",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n02",
+      "date": "2027-01-22",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n18",
+      "date": "2027-01-22",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n17",
+      "date": "2027-01-22",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n16",
+      "date": "2027-01-22",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n14",
+      "date": "2027-01-22",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n10",
+      "date": "2027-01-22",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "s1",
+      "date": "2027-01-22",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "s2",
+      "date": "2027-01-22",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n25",
+      "date": "2027-01-23",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n24",
+      "date": "2027-01-23",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n23",
+      "date": "2027-01-23",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n22",
+      "date": "2027-01-23",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n01",
+      "date": "2027-01-23",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n15",
+      "date": "2027-01-23",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n13",
+      "date": "2027-01-23",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n12",
+      "date": "2027-01-23",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n11",
+      "date": "2027-01-23",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n08",
+      "date": "2027-01-23",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n09",
+      "date": "2027-01-23",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n30",
+      "date": "2027-01-23",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n29",
+      "date": "2027-01-23",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n20",
+      "date": "2027-01-23",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n28",
+      "date": "2027-01-24",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n26",
+      "date": "2027-01-24",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n24",
+      "date": "2027-01-24",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n22",
+      "date": "2027-01-24",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n06",
+      "date": "2027-01-24",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n04",
+      "date": "2027-01-24",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n02",
+      "date": "2027-01-24",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n12",
+      "date": "2027-01-24",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n08",
+      "date": "2027-01-24",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n16",
+      "date": "2027-01-24",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n10",
+      "date": "2027-01-24",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n30",
+      "date": "2027-01-24",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n20",
+      "date": "2027-01-24",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n21",
+      "date": "2027-01-25",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n27",
+      "date": "2027-01-25",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n25",
+      "date": "2027-01-25",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n23",
+      "date": "2027-01-25",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n07",
+      "date": "2027-01-25",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n05",
+      "date": "2027-01-25",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n01",
+      "date": "2027-01-25",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n18",
+      "date": "2027-01-25",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n17",
+      "date": "2027-01-25",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n15",
+      "date": "2027-01-25",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n14",
+      "date": "2027-01-25",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n13",
+      "date": "2027-01-25",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n11",
+      "date": "2027-01-25",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n09",
+      "date": "2027-01-25",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n29",
+      "date": "2027-01-25",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "s1",
+      "date": "2027-01-25",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "s2",
+      "date": "2027-01-25",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n21",
+      "date": "2027-01-26",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n28",
+      "date": "2027-01-26",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n27",
+      "date": "2027-01-26",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n26",
+      "date": "2027-01-26",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n07",
+      "date": "2027-01-26",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n06",
+      "date": "2027-01-26",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n05",
+      "date": "2027-01-26",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n04",
+      "date": "2027-01-26",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n02",
+      "date": "2027-01-26",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n01",
+      "date": "2027-01-26",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n19",
+      "date": "2027-01-26",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n16",
+      "date": "2027-01-26",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n14",
+      "date": "2027-01-26",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n13",
+      "date": "2027-01-26",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n12",
+      "date": "2027-01-26",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "s1",
+      "date": "2027-01-26",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "s2",
+      "date": "2027-01-26",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n25",
+      "date": "2027-01-27",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n24",
+      "date": "2027-01-27",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n23",
+      "date": "2027-01-27",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n22",
+      "date": "2027-01-27",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n18",
+      "date": "2027-01-27",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n17",
+      "date": "2027-01-27",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n15",
+      "date": "2027-01-27",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n10",
+      "date": "2027-01-27",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n30",
+      "date": "2027-01-27",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n08",
+      "date": "2027-01-27",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n11",
+      "date": "2027-01-27",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n29",
+      "date": "2027-01-27",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n20",
+      "date": "2027-01-27",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n19",
+      "date": "2027-01-27",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "s1",
+      "date": "2027-01-27",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "s2",
+      "date": "2027-01-27",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n21",
+      "date": "2027-01-28",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n28",
+      "date": "2027-01-28",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n27",
+      "date": "2027-01-28",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n26",
+      "date": "2027-01-28",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n07",
+      "date": "2027-01-28",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n06",
+      "date": "2027-01-28",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n05",
+      "date": "2027-01-28",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n04",
+      "date": "2027-01-28",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n02",
+      "date": "2027-01-28",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n01",
+      "date": "2027-01-28",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n16",
+      "date": "2027-01-28",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n14",
+      "date": "2027-01-28",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n13",
+      "date": "2027-01-28",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n12",
+      "date": "2027-01-28",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n11",
+      "date": "2027-01-28",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "s1",
+      "date": "2027-01-28",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "s2",
+      "date": "2027-01-28",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n25",
+      "date": "2027-01-29",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n24",
+      "date": "2027-01-29",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n23",
+      "date": "2027-01-29",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n22",
+      "date": "2027-01-29",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n18",
+      "date": "2027-01-29",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n17",
+      "date": "2027-01-29",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n15",
+      "date": "2027-01-29",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n10",
+      "date": "2027-01-29",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n30",
+      "date": "2027-01-29",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n08",
+      "date": "2027-01-29",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n29",
+      "date": "2027-01-29",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n20",
+      "date": "2027-01-29",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n19",
+      "date": "2027-01-29",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n16",
+      "date": "2027-01-29",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "s1",
+      "date": "2027-01-29",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "s2",
+      "date": "2027-01-29",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n21",
+      "date": "2027-01-30",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n27",
+      "date": "2027-01-30",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n26",
+      "date": "2027-01-30",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n07",
+      "date": "2027-01-30",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n06",
+      "date": "2027-01-30",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n05",
+      "date": "2027-01-30",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n04",
+      "date": "2027-01-30",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n02",
+      "date": "2027-01-30",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n01",
+      "date": "2027-01-30",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n14",
+      "date": "2027-01-30",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n13",
+      "date": "2027-01-30",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n12",
+      "date": "2027-01-30",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n11",
+      "date": "2027-01-30",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n09",
+      "date": "2027-01-30",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n25",
+      "date": "2027-01-31",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n23",
+      "date": "2027-01-31",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n21",
+      "date": "2027-01-31",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n27",
+      "date": "2027-01-31",
+      "shift": "N",
+      "source": "plan"
+    },
+    {
+      "staffId": "n17",
+      "date": "2027-01-31",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n15",
+      "date": "2027-01-31",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n07",
+      "date": "2027-01-31",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n05",
+      "date": "2027-01-31",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n01",
+      "date": "2027-01-31",
+      "shift": "M",
+      "source": "plan"
+    },
+    {
+      "staffId": "n19",
+      "date": "2027-01-31",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n29",
+      "date": "2027-01-31",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n13",
+      "date": "2027-01-31",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n11",
+      "date": "2027-01-31",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n09",
+      "date": "2027-01-31",
+      "shift": "T",
+      "source": "plan"
+    },
+    {
+      "staffId": "n01",
+      "date": "2027-01-04",
+      "shift": "M",
+      "source": "cover"
+    },
+    {
+      "staffId": "n13",
+      "date": "2027-01-06",
+      "shift": "M",
+      "source": "cover"
+    },
+    {
+      "staffId": "n02",
+      "date": "2027-01-06",
+      "shift": "M",
+      "source": "cover"
+    },
+    {
+      "staffId": "n28",
+      "date": "2027-01-07",
+      "shift": "N",
+      "source": "cover"
+    },
+    {
+      "staffId": "n08",
+      "date": "2027-01-09",
+      "shift": "T",
+      "source": "cover"
+    },
+    {
+      "staffId": "n08",
+      "date": "2027-01-11",
+      "shift": "T",
+      "source": "cover"
+    },
+    {
+      "staffId": "n10",
+      "date": "2027-01-12",
+      "shift": "T",
+      "source": "cover"
+    },
+    {
+      "staffId": "n04",
+      "date": "2027-01-14",
+      "shift": "T",
+      "source": "cover"
+    },
+    {
+      "staffId": "n20",
+      "date": "2027-01-16",
+      "shift": "T",
+      "source": "cover"
+    },
+    {
+      "staffId": "f4",
+      "date": "2027-01-17",
+      "shift": "T",
+      "source": "cover"
+    },
+    {
+      "staffId": "n17",
+      "date": "2027-01-19",
+      "shift": "T",
+      "source": "cover"
+    },
+    {
+      "staffId": "n16",
+      "date": "2027-01-21",
+      "shift": "T",
+      "source": "cover"
+    },
+    {
+      "staffId": "n14",
+      "date": "2027-01-23",
+      "shift": "T",
+      "source": "cover"
+    },
+    {
+      "staffId": "n11",
+      "date": "2027-01-13",
+      "shift": "M",
+      "source": "cover"
+    },
+    {
+      "staffId": "n23",
+      "date": "2027-01-14",
+      "shift": "N",
+      "source": "cover"
+    },
+    {
+      "staffId": "n22",
+      "date": "2027-01-16",
+      "shift": "N",
+      "source": "cover"
+    },
+    {
+      "staffId": "n07",
+      "date": "2027-01-17",
+      "shift": "M",
+      "source": "cover"
+    },
+    {
+      "staffId": "n25",
+      "date": "2027-01-18",
+      "shift": "N",
+      "source": "cover"
+    },
+    {
+      "staffId": "n26",
+      "date": "2027-01-19",
+      "shift": "N",
+      "source": "cover"
+    },
+    {
+      "staffId": "n05",
+      "date": "2027-01-21",
+      "shift": "M",
+      "source": "cover"
+    },
+    {
+      "staffId": "n16",
+      "date": "2027-01-27",
+      "shift": "T",
+      "source": "cover"
+    },
+    {
+      "staffId": "n11",
+      "date": "2027-01-29",
+      "shift": "T",
+      "source": "cover"
+    },
+    {
+      "staffId": "n25",
+      "date": "2027-01-30",
+      "shift": "N",
+      "source": "cover"
+    }
   ],
   "absences": [
-    {"staffId": "n03", "date": "2027-01-01", "reason": "maternity"},
-    {"staffId": "n03", "date": "2027-01-02", "reason": "maternity"},
-    {"staffId": "n03", "date": "2027-01-03", "reason": "maternity"},
-    {"staffId": "n03", "date": "2027-01-04", "reason": "maternity"},
-    {"staffId": "n03", "date": "2027-01-05", "reason": "maternity"},
-    {"staffId": "n03", "date": "2027-01-06", "reason": "maternity"},
-    {"staffId": "n03", "date": "2027-01-07", "reason": "maternity"},
-    {"staffId": "n03", "date": "2027-01-08", "reason": "maternity"},
-    {"staffId": "n03", "date": "2027-01-09", "reason": "maternity"},
-    {"staffId": "n03", "date": "2027-01-10", "reason": "maternity"},
-    {"staffId": "n03", "date": "2027-01-11", "reason": "maternity"},
-    {"staffId": "n03", "date": "2027-01-12", "reason": "maternity"},
-    {"staffId": "n03", "date": "2027-01-13", "reason": "maternity"},
-    {"staffId": "n03", "date": "2027-01-14", "reason": "maternity"},
-    {"staffId": "n03", "date": "2027-01-15", "reason": "maternity"},
-    {"staffId": "n03", "date": "2027-01-16", "reason": "maternity"},
-    {"staffId": "n03", "date": "2027-01-17", "reason": "maternity"},
-    {"staffId": "n03", "date": "2027-01-18", "reason": "maternity"},
-    {"staffId": "n03", "date": "2027-01-19", "reason": "maternity"},
-    {"staffId": "n03", "date": "2027-01-20", "reason": "maternity"},
-    {"staffId": "n03", "date": "2027-01-21", "reason": "maternity"},
-    {"staffId": "n03", "date": "2027-01-22", "reason": "maternity"},
-    {"staffId": "n03", "date": "2027-01-23", "reason": "maternity"},
-    {"staffId": "n03", "date": "2027-01-24", "reason": "maternity"},
-    {"staffId": "n03", "date": "2027-01-25", "reason": "maternity"},
-    {"staffId": "n03", "date": "2027-01-26", "reason": "maternity"},
-    {"staffId": "n03", "date": "2027-01-27", "reason": "maternity"},
-    {"staffId": "n03", "date": "2027-01-28", "reason": "maternity"},
-    {"staffId": "n03", "date": "2027-01-29", "reason": "maternity"},
-    {"staffId": "n03", "date": "2027-01-30", "reason": "maternity"},
-    {"staffId": "n03", "date": "2027-01-31", "reason": "maternity"},
-    {"staffId": "n06", "date": "2027-01-04", "reason": "sick-leave"},
-    {"staffId": "n06", "date": "2027-01-05", "reason": "sick-leave"},
-    {"staffId": "n06", "date": "2027-01-06", "reason": "sick-leave"},
-    {"staffId": "n06", "date": "2027-01-07", "reason": "sick-leave"},
-    {"staffId": "n11", "date": "2027-01-05", "reason": "training"},
-    {"staffId": "n12", "date": "2027-01-07", "reason": "absence"},
-    {"staffId": "n13", "date": "2027-01-06", "reason": "sick-leave"},
-    {"staffId": "n13", "date": "2027-01-07", "reason": "sick-leave"},
-    {"staffId": "n13", "date": "2027-01-08", "reason": "sick-leave"},
-    {"staffId": "n15", "date": "2027-01-03", "reason": "absence"},
-    {"staffId": "n17", "date": "2027-01-09", "reason": "sick-leave"},
-    {"staffId": "n17", "date": "2027-01-10", "reason": "sick-leave"},
-    {"staffId": "n17", "date": "2027-01-11", "reason": "sick-leave"},
-    {"staffId": "n19", "date": "2027-01-08", "reason": "sick-leave"},
-    {"staffId": "n19", "date": "2027-01-09", "reason": "sick-leave"},
-    {"staffId": "n19", "date": "2027-01-10", "reason": "sick-leave"},
-    {"staffId": "n19", "date": "2027-01-11", "reason": "sick-leave"},
-    {"staffId": "n19", "date": "2027-01-12", "reason": "sick-leave"},
-    {"staffId": "n19", "date": "2027-01-13", "reason": "sick-leave"},
-    {"staffId": "n19", "date": "2027-01-14", "reason": "sick-leave"},
-    {"staffId": "n19", "date": "2027-01-15", "reason": "sick-leave"},
-    {"staffId": "n19", "date": "2027-01-16", "reason": "sick-leave"},
-    {"staffId": "n19", "date": "2027-01-17", "reason": "sick-leave"},
-    {"staffId": "n19", "date": "2027-01-18", "reason": "sick-leave"},
-    {"staffId": "n19", "date": "2027-01-19", "reason": "sick-leave"},
-    {"staffId": "n19", "date": "2027-01-20", "reason": "sick-leave"},
-    {"staffId": "n19", "date": "2027-01-21", "reason": "sick-leave"},
-    {"staffId": "n19", "date": "2027-01-22", "reason": "sick-leave"},
-    {"staffId": "n19", "date": "2027-01-23", "reason": "sick-leave"},
-    {"staffId": "n19", "date": "2027-01-24", "reason": "sick-leave"},
-    {"staffId": "n20", "date": "2027-01-08", "reason": "training"},
-    {"staffId": "n22", "date": "2027-01-11", "reason": "annual-leave"},
-    {"staffId": "n22", "date": "2027-01-12", "reason": "annual-leave"},
-    {"staffId": "n22", "date": "2027-01-13", "reason": "annual-leave"},
-    {"staffId": "n22", "date": "2027-01-14", "reason": "annual-leave"},
-    {"staffId": "n22", "date": "2027-01-15", "reason": "annual-leave"},
-    {"staffId": "n22", "date": "2027-01-16", "reason": "annual-leave"},
-    {"staffId": "n22", "date": "2027-01-17", "reason": "annual-leave"},
-    {"staffId": "n23", "date": "2027-01-03", "reason": "absence"},
-    {"staffId": "n24", "date": "2027-01-11", "reason": "absence"},
-    {"staffId": "n25", "date": "2027-01-06", "reason": "absence"},
-    {"staffId": "n26", "date": "2027-01-08", "reason": "sick-leave"},
-    {"staffId": "n26", "date": "2027-01-09", "reason": "sick-leave"},
-    {"staffId": "n26", "date": "2027-01-10", "reason": "sick-leave"},
-    {"staffId": "n27", "date": "2027-01-04", "reason": "sick-leave"},
-    {"staffId": "n27", "date": "2027-01-05", "reason": "sick-leave"}
+    {
+      "staffId": "n03",
+      "date": "2027-01-01",
+      "reason": "maternity"
+    },
+    {
+      "staffId": "n03",
+      "date": "2027-01-02",
+      "reason": "maternity"
+    },
+    {
+      "staffId": "n03",
+      "date": "2027-01-03",
+      "reason": "maternity"
+    },
+    {
+      "staffId": "n03",
+      "date": "2027-01-04",
+      "reason": "maternity"
+    },
+    {
+      "staffId": "n03",
+      "date": "2027-01-05",
+      "reason": "maternity"
+    },
+    {
+      "staffId": "n03",
+      "date": "2027-01-06",
+      "reason": "maternity"
+    },
+    {
+      "staffId": "n03",
+      "date": "2027-01-07",
+      "reason": "maternity"
+    },
+    {
+      "staffId": "n03",
+      "date": "2027-01-08",
+      "reason": "maternity"
+    },
+    {
+      "staffId": "n03",
+      "date": "2027-01-09",
+      "reason": "maternity"
+    },
+    {
+      "staffId": "n03",
+      "date": "2027-01-10",
+      "reason": "maternity"
+    },
+    {
+      "staffId": "n03",
+      "date": "2027-01-11",
+      "reason": "maternity"
+    },
+    {
+      "staffId": "n03",
+      "date": "2027-01-12",
+      "reason": "maternity"
+    },
+    {
+      "staffId": "n03",
+      "date": "2027-01-13",
+      "reason": "maternity"
+    },
+    {
+      "staffId": "n03",
+      "date": "2027-01-14",
+      "reason": "maternity"
+    },
+    {
+      "staffId": "n03",
+      "date": "2027-01-15",
+      "reason": "maternity"
+    },
+    {
+      "staffId": "n03",
+      "date": "2027-01-16",
+      "reason": "maternity"
+    },
+    {
+      "staffId": "n03",
+      "date": "2027-01-17",
+      "reason": "maternity"
+    },
+    {
+      "staffId": "n03",
+      "date": "2027-01-18",
+      "reason": "maternity"
+    },
+    {
+      "staffId": "n03",
+      "date": "2027-01-19",
+      "reason": "maternity"
+    },
+    {
+      "staffId": "n03",
+      "date": "2027-01-20",
+      "reason": "maternity"
+    },
+    {
+      "staffId": "n03",
+      "date": "2027-01-21",
+      "reason": "maternity"
+    },
+    {
+      "staffId": "n03",
+      "date": "2027-01-22",
+      "reason": "maternity"
+    },
+    {
+      "staffId": "n03",
+      "date": "2027-01-23",
+      "reason": "maternity"
+    },
+    {
+      "staffId": "n03",
+      "date": "2027-01-24",
+      "reason": "maternity"
+    },
+    {
+      "staffId": "n03",
+      "date": "2027-01-25",
+      "reason": "maternity"
+    },
+    {
+      "staffId": "n03",
+      "date": "2027-01-26",
+      "reason": "maternity"
+    },
+    {
+      "staffId": "n03",
+      "date": "2027-01-27",
+      "reason": "maternity"
+    },
+    {
+      "staffId": "n03",
+      "date": "2027-01-28",
+      "reason": "maternity"
+    },
+    {
+      "staffId": "n03",
+      "date": "2027-01-29",
+      "reason": "maternity"
+    },
+    {
+      "staffId": "n03",
+      "date": "2027-01-30",
+      "reason": "maternity"
+    },
+    {
+      "staffId": "n03",
+      "date": "2027-01-31",
+      "reason": "maternity"
+    },
+    {
+      "staffId": "n23",
+      "date": "2027-01-03",
+      "reason": "absence"
+    },
+    {
+      "staffId": "n06",
+      "date": "2027-01-04",
+      "reason": "sick-leave"
+    },
+    {
+      "staffId": "n06",
+      "date": "2027-01-05",
+      "reason": "sick-leave"
+    },
+    {
+      "staffId": "n06",
+      "date": "2027-01-06",
+      "reason": "sick-leave"
+    },
+    {
+      "staffId": "n06",
+      "date": "2027-01-07",
+      "reason": "sick-leave"
+    },
+    {
+      "staffId": "n11",
+      "date": "2027-01-06",
+      "reason": "training"
+    },
+    {
+      "staffId": "n25",
+      "date": "2027-01-07",
+      "reason": "absence"
+    },
+    {
+      "staffId": "n19",
+      "date": "2027-01-09",
+      "reason": "sick-leave"
+    },
+    {
+      "staffId": "n19",
+      "date": "2027-01-10",
+      "reason": "sick-leave"
+    },
+    {
+      "staffId": "n19",
+      "date": "2027-01-11",
+      "reason": "sick-leave"
+    },
+    {
+      "staffId": "n19",
+      "date": "2027-01-12",
+      "reason": "sick-leave"
+    },
+    {
+      "staffId": "n19",
+      "date": "2027-01-13",
+      "reason": "sick-leave"
+    },
+    {
+      "staffId": "n19",
+      "date": "2027-01-14",
+      "reason": "sick-leave"
+    },
+    {
+      "staffId": "n19",
+      "date": "2027-01-15",
+      "reason": "sick-leave"
+    },
+    {
+      "staffId": "n19",
+      "date": "2027-01-16",
+      "reason": "sick-leave"
+    },
+    {
+      "staffId": "n19",
+      "date": "2027-01-17",
+      "reason": "sick-leave"
+    },
+    {
+      "staffId": "n19",
+      "date": "2027-01-18",
+      "reason": "sick-leave"
+    },
+    {
+      "staffId": "n19",
+      "date": "2027-01-19",
+      "reason": "sick-leave"
+    },
+    {
+      "staffId": "n19",
+      "date": "2027-01-20",
+      "reason": "sick-leave"
+    },
+    {
+      "staffId": "n19",
+      "date": "2027-01-21",
+      "reason": "sick-leave"
+    },
+    {
+      "staffId": "n19",
+      "date": "2027-01-22",
+      "reason": "sick-leave"
+    },
+    {
+      "staffId": "n19",
+      "date": "2027-01-23",
+      "reason": "sick-leave"
+    },
+    {
+      "staffId": "n19",
+      "date": "2027-01-24",
+      "reason": "sick-leave"
+    },
+    {
+      "staffId": "n19",
+      "date": "2027-01-25",
+      "reason": "sick-leave"
+    },
+    {
+      "staffId": "n10",
+      "date": "2027-01-10",
+      "reason": "absence"
+    },
+    {
+      "staffId": "n14",
+      "date": "2027-01-13",
+      "reason": "sick-leave"
+    },
+    {
+      "staffId": "n14",
+      "date": "2027-01-14",
+      "reason": "sick-leave"
+    },
+    {
+      "staffId": "n27",
+      "date": "2027-01-14",
+      "reason": "sick-leave"
+    },
+    {
+      "staffId": "n27",
+      "date": "2027-01-15",
+      "reason": "sick-leave"
+    },
+    {
+      "staffId": "n27",
+      "date": "2027-01-16",
+      "reason": "sick-leave"
+    },
+    {
+      "staffId": "n20",
+      "date": "2027-01-14",
+      "reason": "training"
+    },
+    {
+      "staffId": "n15",
+      "date": "2027-01-17",
+      "reason": "absence"
+    },
+    {
+      "staffId": "n24",
+      "date": "2027-01-18",
+      "reason": "sick-leave"
+    },
+    {
+      "staffId": "n24",
+      "date": "2027-01-19",
+      "reason": "sick-leave"
+    },
+    {
+      "staffId": "n12",
+      "date": "2027-01-21",
+      "reason": "absence"
+    },
+    {
+      "staffId": "n09",
+      "date": "2027-01-27",
+      "reason": "sick-leave"
+    },
+    {
+      "staffId": "n09",
+      "date": "2027-01-28",
+      "reason": "sick-leave"
+    },
+    {
+      "staffId": "n09",
+      "date": "2027-01-29",
+      "reason": "sick-leave"
+    },
+    {
+      "staffId": "n28",
+      "date": "2027-01-30",
+      "reason": "absence"
+    }
   ],
   "demand": []
 }

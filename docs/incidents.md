@@ -1,6 +1,6 @@
 # Incident taxonomy
 
-What disrupts the January plan on a 32-bed private surgical ward in Catalonia, how much warning each disruption gives, how a supervisor handles it today, and which rules in [rules.md](rules.md) it triggers. This is research track 1, from desk research: no real supervisors were interviewed, so frequencies are estimates to check.
+What disrupts a month's plan on a 32-bed private surgical ward in Catalonia, how much warning each disruption gives, how a supervisor handles it today, and which rules in [rules.md](rules.md) it triggers. This is research track 1, from desk research: no real supervisors were interviewed, so frequencies are estimates to check.
 
 ## Three axes, not one list
 
@@ -28,16 +28,16 @@ Priority comes from the gap and the clock, not from the incident's type. A sick 
 
 | Priority | When | Example |
 | --- | --- | --- |
-| **P1 · Critical** | A shift is below its minimum (H-MIN-STAFF), or breaks a tier 1 or H-SENIOR-NEWGRAD rule, within 12 h | Tonight's night shift drops to 2 nurses |
-| **P2 · Urgent** | Below minimum within 72 h, or below target (H-TARGET-STAFF) within 12 h | Saturday morning drops to 4 |
-| **P3 · Planned** | Below minimum after 72 h, or below target after 12 h | A long sick leave leaves gaps in week 4 |
-| **P4 · Info** | No gap: the margin absorbs it, or it is a swap or a surplus | A sick nurse on a morning staffed at 6 |
+| **P1 · Now** | Below its minimum (H-MIN-STAFF) or a new graduate without a senior (H-SENIOR-NEWGRAD), starting within 12 h | Tonight's night shift drops to 2 nurses |
+| **P2 · Today** | The same within 72 h, or the spare nurse lost (below target, H-TARGET-STAFF) within 12 h | This afternoon drops from 5 to 4 |
+| **P3 · This week** | Below minimum later than 72 h, or the spare lost within 72 h | A long sick leave leaves gaps next week |
+| **P4 · Monitor** | The spare lost later than 72 h, or no gap at all | A sick nurse on a morning staffed above target |
 
-Because the base plan staffs one above the minimum (H-TARGET-STAFF), most single losses land in P3 or P4 at first and only become P1 or P2 when a second loss hits the same shift.
+The full rule, with the three kinds of gap (deficit, mix, margin), is in [model.md](model.md) and in code in `packages/domain/src/gaps.ts`. Because the plan staffs one above the minimum where it can, most single losses are margin gaps at first and only become deficits when a second loss hits the same shift.
 
 ## Incident types
 
-Frequencies are per month for this ward (30 nurses, about 540 shifts a month). They are anchored on Spain's 2025 absence rate, 7.7 % of agreed hours, of which sick leave is 6 % ([Adecco XV report, 2026](https://www.adeccoinstitute.es/wp-content/uploads/2026/07/xv-informe-absentismo-anual-2026.pdf)). That is about 32 shifts a month lost to sick leave on this ward. Health staff sick leave has been rising for years ([Infobae, 2025](https://www.infobae.com/espana/2025/07/07/los-sanitarios-faltan-cada-vez-mas-al-trabajo-la-sobrecarga-y-el-burnout-hacen-aumentar-las-bajas/)). The mock January data matches: in the first 11 days, 7 sick leaves, 5 absences and 2 training days.
+Frequencies are per month for this ward (30 nurses, about 540 shifts a month), and are hypotheses: a lost-hours rate does not tell how many incidents there are or how much warning they give. They are anchored on Spain's 2025 absence rate, 7.6 % of agreed hours, of which sick leave is 5.95 % ([Adecco XV report, 2026](https://www.adeccoinstitute.es/wp-content/uploads/2026/07/xv-informe-absentismo-anual-2026.pdf)). That is about 32 shifts a month lost to sick leave on this ward. Health staff sick leave has been rising for years ([Infobae, 2025](https://www.infobae.com/espana/2025/07/07/los-sanitarios-faltan-cada-vez-mas-al-trabajo-la-sobrecarga-y-el-burnout-hacen-aumentar-las-bajas/)). The mock January history has 6 sick leaves, 6 absences and 2 training days, ahead of the February plan.
 
 ### Loss
 
@@ -51,7 +51,7 @@ Frequencies are per month for this ward (30 nurses, about 540 shifts a month). T
 | I-LEAVE-PAID | Statutory paid leave: a relative in hospital or deceased, moving house, an exam, public duty | 1 to 2 | N1 to N2 | 1 to 5 days | As sick leave, but the nurse often warns a day or two ahead. | L-LEAVE-PAID |
 | I-PERSONAL-DAY | A personal day or personal hours asked for after the plan was published | 2 to 4 | N2 to N3: at least 5 days by the agreement | One shift | Approve if the margin covers it; personal hours can only be refused for service needs. | C-EXTRA-DAYS |
 | I-TRAINING | Training, a course or a meeting set after the plan was published | 2 to 4 | N3: usually 1 to 4 weeks | One shift | Swap the day with another nurse, or approve against the margin. | H-MIN-STAFF, H-SENIOR-NEWGRAD |
-| I-PREGNANCY | A pregnancy is announced and occupational health restricts nights or shifts; later, risk leave and birth leave | Under 1 | N3: weeks | Months | Re-plan her nights and the months ahead; book long-term cover. | L-PREGNANCY, L-BIRTH-19W, L-BREASTFEED |
+| I-PREGNANCY | A pregnancy is announced and occupational health restricts nights or shifts; later, risk leave and birth leave | Under 1 | N3: weeks | Months | Re-plan her nights and the months ahead; book long-term cover. | L-PREGNANCY, L-BIRTH-20W, L-BREASTFEED |
 | I-STRIKE | A strike day | Rare | N3: at least 10 days for essential services ([RDL 17/1977 art. 4](https://www.boe.es/buscar/act.php?id=BOE-A-1977-6061)) | One day or more | Staff to the minimum services set by the authority. No agency cover for strikers. | L-AGENCY-STRIKE, H-MIN-STAFF |
 
 ### Demand
