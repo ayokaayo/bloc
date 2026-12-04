@@ -1,3 +1,4 @@
+import "@xyflow/react/dist/base.css"
 import "@dna/web/styles.css"
 import { StrictMode } from "react"
 import { createRoot } from "react-dom/client"

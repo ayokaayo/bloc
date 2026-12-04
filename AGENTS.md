@@ -10,7 +10,11 @@ Bloc is a prototype of a workforce re-planning tool for hospital nurse superviso
 
 - `apps/prototype`: Vite + React 19 + TypeScript. Mock data only, no backend.
   - `src/data`: mock ward, nurses, roster and incidents.
-  - `src/screens`: one folder per key moment of the flow.
+  - `src/canvas`: the home canvas (React Flow) and the `/index` list. `graph.ts` is the one config for every node, edge and route.
+  - `src/screens`: one folder per key moment of the flow, registered by route in `screens/index.ts`.
+- `packages/domain`: framework-free TS shared by the screens: types, the mock ward (`ward.ts`), the fixed January 2027 base plan (`data/plan-2027-01.json`) and plain status counts read off it (`status.ts`). No planning or rules engine yet: that waits for research.
+- `apps/prototype/src/theme`: the light, dark or system switch and the DNA theme picker. Themes come from `@dna/tokens` (`themeTokens`): a new DNA theme shows up without Bloc changes.
+- `apps/prototype/src/pages`: supporting pages that are not moments of the flow, such as `/nurses`.
 - `vendor/dna`: the DNA design system, a git submodule on branch `prototype/milestone-1`. Read-only from Bloc.
 - `docs`: delivery material (brief, workflow, alternatives, assumptions, walkthrough).
 
@@ -22,6 +26,7 @@ pnpm install
 pnpm dna:build                # build DNA tokens and web CSS (needed before dev)
 pnpm dev                      # http://localhost:5173
 pnpm typecheck
+pnpm test                     # domain unit tests (vitest)
 pnpm build                    # apps/prototype/dist
 ```
 

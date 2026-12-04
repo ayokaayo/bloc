@@ -1,0 +1,99 @@
+[
+  {
+    "id": "inc-02",
+    "kind": "absence",
+    "staffId": "n23",
+    "date": "2027-01-03",
+    "note": "Migraine."
+  },
+  {
+    "id": "inc-03",
+    "kind": "sick-leave",
+    "staffId": "n06",
+    "from": "2027-01-04",
+    "to": "2027-01-07",
+    "note": "Flu."
+  },
+  {
+    "id": "inc-04",
+    "kind": "training",
+    "staffId": "n11",
+    "date": "2027-01-05",
+    "note": "Sepsis protocol course."
+  },
+  {
+    "id": "inc-05",
+    "kind": "absence",
+    "staffId": "n25",
+    "date": "2027-01-06",
+    "note": "Child sick at home."
+  },
+  {
+    "id": "inc-06",
+    "kind": "sick-leave",
+    "staffId": "n26",
+    "from": "2027-01-08",
+    "to": "2027-01-10",
+    "note": "Back injury."
+  },
+  {
+    "id": "inc-07",
+    "kind": "sick-leave",
+    "staffId": "n17",
+    "from": "2027-01-09",
+    "to": "2027-01-11",
+    "note": "Gastroenteritis."
+  },
+  {
+    "id": "inc-08",
+    "kind": "sick-leave",
+    "staffId": "n19",
+    "from": "2027-01-08",
+    "to": "2027-01-24",
+    "note": "Knee surgery, long-term sick leave."
+  },
+  {
+    "id": "inc-10",
+    "kind": "absence",
+    "staffId": "n15",
+    "date": "2027-01-03",
+    "note": "Flight delayed back from Manila."
+  },
+  {
+    "id": "inc-11",
+    "kind": "sick-leave",
+    "staffId": "n27",
+    "from": "2027-01-04",
+    "to": "2027-01-05",
+    "note": "Fever."
+  },
+  {
+    "id": "inc-12",
+    "kind": "sick-leave",
+    "staffId": "n13",
+    "from": "2027-01-06",
+    "to": "2027-01-08",
+    "note": "Sprained ankle."
+  },
+  {
+    "id": "inc-13",
+    "kind": "absence",
+    "staffId": "n12",
+    "date": "2027-01-07",
+    "note": "Personal matter."
+  },
+  {
+    "id": "inc-14",
+    "kind": "training",
+    "staffId": "n20",
+    "date": "2027-01-08",
+    "note": "Wound care workshop."
+  },
+  {
+    "id": "inc-15",
+    "kind": "absence",
+    "staffId": "n24",
+    "date": "2027-01-11",
+    "note": "Called in sick at 21:00."
+  }
+]
