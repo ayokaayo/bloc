@@ -5,6 +5,8 @@
   "previews": {},
   "assets": {
     "directory": "./apps/prototype/dist",
+    // Let the app handle /index instead of redirecting it to the canvas at /.
+    "html_handling": "none",
     "not_found_handling": "single-page-application"
   }
 }

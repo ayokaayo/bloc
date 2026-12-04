@@ -18,7 +18,7 @@ Each phase maps to a deliverable in [docs/brief.md](docs/brief.md).
 
 ## Next up
 
-Review `/index`, now a compact project overview with two destinations (Staff Sheet and the flow canvas), then project references and research lists. Flow nodes and unbuilt alternative/screen cards are no longer duplicated as navigation. On the Staff Sheet, the current roster snapshot is explicit; date and time controls live under Change snapshot. The flow keeps its existing steps and decisions, with separate entry arrows into the preview and short explanations on all 11 nodes. The owner approved merging and deploying this UI release. The DNA dependency is merged in [DNA PR 40](https://github.com/ayokaayo/dna/pull/40). Continue with workflow research and the three prototype moments below.
+Use `pnpm test:routes` against Wrangler or a deployment when checking navigation; Vite alone does not reproduce Cloudflare redirects. Review `/index`, now a compact project overview with two destinations (Staff Sheet and the flow canvas), then project references and research lists. Flow nodes and unbuilt alternative/screen cards are no longer duplicated as navigation. On the Staff Sheet, the current roster snapshot is explicit; date and time controls live under Change snapshot. The flow keeps its existing steps and decisions, with separate entry arrows into the preview and short explanations on all 11 nodes. The owner approved merging and deploying this UI release. The DNA dependency is merged in [DNA PR 40](https://github.com/ayokaayo/dna/pull/40). Continue with workflow research and the three prototype moments below.
 
 1. **Navigation, decided:** a workspace with the roster always visible, incidents handled in a side panel beside it, and a slim left rail for Roster, Staff and Incidents. Keep the supervisor in the month while they re-plan. Full CRM-style pages, one per object, become one of the two alternative directions.
 2. **Research (phase 3), done:** the rules ([docs/rules.md](docs/rules.md)), incident taxonomy ([docs/incidents.md](docs/incidents.md)), competitor scan ([docs/competitors.md](docs/competitors.md)), cover ranking ([docs/cover-ranking.md](docs/cover-ranking.md)) and supervisor journey ([docs/journey.md](docs/journey.md)). Validate with a real supervisor if one becomes available.
@@ -28,6 +28,8 @@ Review `/index`, now a compact project overview with two destinations (Staff She
 ## Last done
 
 Newest first. One line per merged PR or decision, with a link.
+
+- **2026-12-04** · Fixed the production overview link: Cloudflare’s default HTML handling redirected `/index` to `/` before the app router ran. Disabled HTML canonicalisation while keeping the SPA fallback. Added `pnpm test:routes [base URL]` for Wrangler or deployment smoke checks; reproduced the 307 before the fix and verified direct routes return app HTML afterwards.
 
 - **2026-12-04** · Owner approved the UI release in [Bloc PR 12](https://github.com/ayokaayo/bloc/pull/12): light canvas, four themes, fixed cards and clear routes, project overview, document readers and illustrated Staff Sheet. DNA dependency merged in [DNA PR 40](https://github.com/ayokaayo/dna/pull/40); source links now target main. Preserved the newer research notes from main. Final typecheck, 10 domain tests and production build pass; existing bundle-size warning remains. Added the required empty `previews` configuration after Cloudflare built successfully but rejected its preview deploy command.
 

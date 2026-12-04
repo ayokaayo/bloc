@@ -10,6 +10,7 @@
     "build": "pnpm dna:build && pnpm --filter @bloc/prototype build",
     "typecheck": "pnpm --filter @bloc/domain --filter @bloc/prototype typecheck",
     "test": "pnpm --filter @bloc/domain test",
+    "test:routes": "node scripts/check-routes.mjs",
     "preview": "pnpm --filter @bloc/prototype preview"
   },
   "devDependencies": {
