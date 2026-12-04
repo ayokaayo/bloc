@@ -21,9 +21,9 @@ export interface Document {
 }
 
 const phaseIds = [
-  { title: "Report and assess", ids: ["plan", "incident", "impact", "gap", "logged"] },
-  { title: "Find cover", ids: ["options", "inWard", "escalate"] },
-  { title: "Review and apply", ids: ["preview", "violations", "updated"] },
+  { title: "Report and assess", ids: ["plan", "incident", "impact", "gap", "noGap", "restore", "monitored"] },
+  { title: "Choose cover", ids: ["options", "clean", "escalated", "short", "pick", "left"] },
+  { title: "Ask and apply", ids: ["request", "answer", "recheck", "applied", "notified", "resolved"] },
 ]
 const titleOf = (id: string) => nodes.find(n => n.id === id)?.title ?? id
 const workflow = `# Workflow

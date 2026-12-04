@@ -15,10 +15,10 @@ const shiftAt = (n: number) => {
 
 describe("priorityOf", () => {
   it("ranks by what is wrong and how soon, not by the incident", () => {
-    expect(priorityOf("deficit", 6)).toBe("P1")
-    expect(priorityOf("mix", -2)).toBe("P1")
-    expect(priorityOf("deficit", 48)).toBe("P2")
-    expect(priorityOf("deficit", 100)).toBe("P3")
+    expect(priorityOf("shortage", 6)).toBe("P1")
+    expect(priorityOf("fit", -2)).toBe("P1")
+    expect(priorityOf("shortage", 48)).toBe("P2")
+    expect(priorityOf("shortage", 100)).toBe("P3")
     expect(priorityOf("margin", 8)).toBe("P2")
     expect(priorityOf("margin", 30)).toBe("P3")
     expect(priorityOf("margin", 200)).toBe("P4")
@@ -30,14 +30,14 @@ describe("gapsAt", () => {
     expect(gapsAt(publishedPlan, publishedPlan, { date: "2027-02-01", hour: 6 }, history)).toEqual([])
   })
 
-  it("sees a lost spare nurse as margin, and a second loss as a deficit", () => {
+  it("sees a lost spare nurse as margin, and a second loss as a shortage", () => {
     const one = shiftAt(1)
     const now = { date: one.date, hour: 8 }
     const margin = gapsAt(without((a) => a.date === one.date && a.shift === "T" && one.ids.includes(a.staffId)), publishedPlan, now, history)
     expect(margin[0]).toMatchObject({ date: one.date, shift: "T", kind: "margin", staffed: 4, hoursToStart: 7, priority: "P2" })
     const two = shiftAt(2)
-    const deficit = gapsAt(without((a) => a.date === two.date && a.shift === "T" && two.ids.includes(a.staffId)), publishedPlan, now, history)
-    expect(deficit[0]).toMatchObject({ kind: "deficit", staffed: 3, priority: "P1" })
+    const shortage = gapsAt(without((a) => a.date === two.date && a.shift === "T" && two.ids.includes(a.staffId)), publishedPlan, now, history)
+    expect(shortage[0]).toMatchObject({ kind: "shortage", staffed: 3, priority: "P1" })
   })
 
   it("ignores shifts already over, and puts the most urgent first", () => {

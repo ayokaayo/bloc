@@ -24,7 +24,7 @@ Node 22+ and pnpm 10.28.0.
 - [Assumptions and questions](docs/assumptions.md)
 - [Walkthrough](docs/walkthrough.md)
 - [Brief](docs/brief.md)
-- [Re-planning model](docs/model.md): gaps, urgency, how each rule is enforced, how cover is ordered
+- [Re-planning model](docs/model.md): gaps, priority, how each rule is enforced, how cover is ordered
 
 Desk research behind the design: [rules](docs/rules.md), [incidents](docs/incidents.md), [competitors](docs/competitors.md), [cover ranking](docs/cover-ranking.md) and [supervisor journey](docs/journey.md).
 

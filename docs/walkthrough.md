@@ -16,7 +16,7 @@ Draft review outline for the current prototype. Allow about four minutes. The th
 
 - A fixed canvas with readable flow cards and prototype entry points.
 - A Staff Sheet driven by the February 2027 plan as published, with January 2027 as worked history, date/time controls, group filters and person details.
-- A domain package that checks the whole plan against the rules, counts the plan's headline figures and finds gaps and their urgency, with tests.
+- A domain package that checks the whole plan against the rules, counts the plan's headline figures and finds gaps and their priority, with tests.
 - Locally readable project documents and research, with tables and source links.
 - DNA themes and light, dark or system appearance.
 

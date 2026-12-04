@@ -75,10 +75,12 @@ function LabelledEdge(props: EdgeProps<DnaFlowEdge>) {
   }
   if (props.data?.route === "outside") {
     // Return above the cards, outside the review column; never cut through a step.
+    // Several loops can share the lane, so each label sits on the lane beside its own source.
     const laneX = props.sourceX + 96
-    y = props.targetY - 48
-    x = (laneX + props.targetX) / 2
-    path = `M ${props.sourceX} ${props.sourceY} H ${laneX} V ${y} H ${props.targetX} V ${props.targetY}`
+    const laneY = props.targetY - 48
+    x = laneX
+    y = props.sourceY
+    path = `M ${props.sourceX} ${props.sourceY} H ${laneX} V ${laneY} H ${props.targetX} V ${props.targetY}`
   }
   return (
     <>

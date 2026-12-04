@@ -2,7 +2,7 @@
 
 The decisions the workflow, the canvas and the prototype are built on. **Status: confirmed by the owner on 4 December 2026.** It settles the contradictions the review found between [incidents.md](incidents.md), [journey.md](journey.md), [cover-ranking.md](cover-ranking.md) and the canvas. Where this page and an older one disagree, this page wins.
 
-Gaps and urgency are code: `packages/domain/src/gaps.ts`, with tests. The rest is specification for the prototype.
+Gaps and priority are code: `packages/domain/src/gaps.ts`, with tests. The rest is specification for the prototype.
 
 ## 1 · What counts as a gap
 
@@ -10,19 +10,19 @@ A shift has one of three problems, measured against the plan as published:
 
 | Gap | When | What the supervisor must do |
 | --- | --- | --- |
-| **Deficit** | Fewer counted nurses than the minimum (H-MIN-STAFF). | Find cover, or escalate. Leaving it needs a reason and notifies nursing management. |
-| **Mix** | Enough nurses, but a new graduate has no senior (H-SENIOR-NEWGRAD). | Find a senior, or move the graduate. |
+| **Shortage** | Fewer counted nurses than the minimum (H-MIN-STAFF). | Find cover, or escalate. Leaving it needs a reason and notifies nursing management. |
+| **Fit** | Enough nurses, but a new graduate has no senior (H-SENIOR-NEWGRAD). | Find a senior, or move the graduate. |
 | **Margin** | At or above the minimum, but below target and below what was published: an incident took the spare nurse. | Choose: restore it, or monitor it. Both are logged, so losing the spare is a decision, not an accident. |
 
 A shift published at its minimum (5 in February, all on Sundays) is **tight, not a gap**: nothing changed since the plan was made. It shows as having no spare.
 
 **Why below target counts.** The review found three answers to the same case: an afternoon going from 5 to 4 against a minimum of 4 and a target of 5 (now scenario A, Sergi's afternoon, in [scenarios.md](scenarios.md)). Treating it as a margin gap keeps the journey's story (the supervisor acts on it) and the incident taxonomy's priority, and gives the canvas one rule. Making the restore optional keeps the tool from treating every lost spare as an emergency.
 
-## 2 · Urgency
+## 2 · Priority
 
 Priority comes from the gap and the time to the shift's start, never from the incident's type.
 
-| Priority | Deficit or mix | Margin |
+| Priority | Shortage or fit | Margin |
 | --- | --- | --- |
 | **P1 · Now** | Starts within 12 h, or under way | (none) |
 | **P2 · Today** | Starts within 72 h | Starts within 12 h |
@@ -40,7 +40,7 @@ A gap's priority rises as its shift gets closer. Shifts past the estimated end o
 | **Block** | The option is never offered. Counted in the "can't" summary with its reason. | L-REST-12H, L-WEEKLY-REST, L-DAY-MAX, L-WEEK-48H, L-NIGHT-8H, L-NIGHT-NO-OT, L-NIGHT-ROTATION, L-NIGHT-HEALTH, L-PREGNANCY, L-UNAVAILABLE, L-BIRTH-20W, L-LEAVE-PAID, L-BREASTFEED, L-CARE-REDUCED, L-OT-80H (at the cap), L-SUBSTANTIAL, L-AGENCY-STRIKE, C-REST-12H, C-SUNDAYS, C-VACATION, C-LEAVE-CONFIRMED, H-NO-DOUBLE, H-STUDENTS |
 | **Ask the nurse** | Offered as a request the nurse can refuse without a reason. Their yes is recorded with what they are owed. | L-NOTICE-5D (any change inside 5 days), L-OT-80H (overtime below the cap is voluntary), C-HOURS-YEAR (hours beyond the year are overtime), C-FLEX-BAG (only with 5 days' notice; inside it, a request), H-PATTERN (a shift outside their contract pattern) |
 | **Supervisor's reason** | Offered, marked with the rule. The supervisor gives a reason to send it. | H-MAX-STREAK, H-SENIOR-NEWGRAD (when no senior can be found), H-COVER-ORDER, H-TARGET-STAFF (leaving a margin gap) |
-| **Management approval** | Offered, but the request waits for nursing management. | H-AGENCY-APPROVAL, H-MIN-STAFF (leaving a deficit) |
+| **Management approval** | Offered, but the request waits for nursing management. | H-AGENCY-APPROVAL, H-MIN-STAFF (leaving a shortage) |
 | **Rank** | Never blocks. Orders the options and explains them. | F-WEEKENDS, F-EXTRA-SPREAD, F-HOURS-BALANCE, F-HOLIDAYS, F-NIGHTS, F-DISRUPTION, P-DAYS-OFF, P-SHIFT |
 | **Never used** | Kept out of ranking and out of sight in cover. | F-NO-SICK-PENALTY: sick leave, pregnancy, age or attendance never rank anyone. |
 | **Record only** | Shapes data or cost, not which option is allowed. | L-SICK-CERT, L-RETURN-CHECK, L-RECORD, C-HOURS-55, C-HOLIDAY-PAY, C-SICK-VACATION, C-SICK-PAY, C-EXTRA-DAYS, C-SHIFT-SENIORITY, C-CALENDAR, H-SICK-NOTICE, H-SICK-HOURS, P-CALL-LIST, P-VACATION-SPLIT |
@@ -53,7 +53,7 @@ No weights. Options are compared in this fixed order, and the first difference d
 
 1. **Allowed.** Blocked options are out.
 2. **Reachable.** For P1 and P2, nurses on the call list who can be reached now (P-CALL-LIST) come first. This is what the nurse declared, not a prediction of their answer.
-3. **Effect on the rest of the month.** Fewer new problems later in the month: deficits, margins lost, rules touched, compared with the plan's figures before the choice (`figures.ts`).
+3. **Effect on the rest of the month.** Fewer new problems later in the month: shortages, margins lost, rules touched, compared with the plan's figures before the choice (`figures.ts`).
 4. **Fewer permissions.** No request beats a nurse's yes, which beats a supervisor's reason, which beats management approval.
 5. **Cost.** A move within the ward, then hours still due, then flexibility hours, then overtime, then the float pool, then an agency.
 6. **Fairness**, in this order: fewest extra shifts this year (F-EXTRA-SPREAD), then furthest behind on their hours (F-HOURS-BALANCE), then fewest weekends worked this year (F-WEEKENDS), then fewest changes in the last 30 days (F-DISRUPTION).
@@ -91,6 +91,7 @@ The first option is marked **Best fit**, with a panel titled **What it changes**
 - **A yes after the deadline or after cover is found:** thanked, not applied.
 - **Contact hours:** no requests during a nurse's stated quiet hours, except P1 to nurses who opted in for it.
 - **Unresolved:** a gap with no cover keeps an owner and a time to look again. Escalating is logged, but the gap stays open until it is covered or left with a reason.
+- **Starts short (contingency):** when no cover is applied by 1 h before the shift, the latest deadline, the gap escalates on its own: the float pool, then an agency with management's approval. If the shift starts without cover, it runs short: nursing management is told, and what was tried is logged. What the team does on the floor, such as sharing out patients or closing beds, is clinical and out of scope.
 
 ## 7 · Out of hours
 
