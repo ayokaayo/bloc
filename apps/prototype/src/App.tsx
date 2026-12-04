@@ -5,6 +5,7 @@ import { Canvas } from "./canvas/Canvas.tsx"
 import { nodes } from "./canvas/graph.ts"
 import { Index } from "./canvas/Index.tsx"
 import { Nurses } from "./pages/nurses/Nurses.tsx"
+import { Compare } from "./pages/compare/Compare.tsx"
 import { screens } from "./screens/index.ts"
 import { Placeholder } from "./screens/Placeholder.tsx"
 import { ThemeSwitch } from "./theme/ThemeSwitch.tsx"
@@ -30,6 +31,7 @@ function Page({ themeName }: { themeName: ThemeName }): ReactNode {
   if (path === "/") return <Canvas key={themeName} />
   if (path === "/index") return <Index />
   if (path === "/nurses") return <Nurses />
+  if (path === "/compare") return <Compare />
   const Screen = screens[path]
   if (Screen) return <Screen />
   const node = nodes.find((n) => n.route === path)

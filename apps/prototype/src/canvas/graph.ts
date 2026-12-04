@@ -173,6 +173,15 @@ export const nodes: GraphNode[] = [
 
   // Alternative directions and reference documents live in the index.
   {
+    id: "doc-comparison",
+    kind: "doc",
+    group: "doc",
+    title: "Process comparison",
+    description: "Codex and Claude side by side, with a recommended v1 and examples of how each handles changing circumstances.",
+    route: "/compare",
+    position: { x: col(0), y: row(4) },
+  },
+  {
     id: "alt-a",
     kind: "alternative",
     group: "alternative",

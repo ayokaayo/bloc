@@ -153,6 +153,7 @@ export function Canvas() {
             <Text style="body.sm">Re-planning flow · Fixed layout · Drag the background to pan, scroll to zoom</Text>
           </Stack>
           <Stack direction="row" gap="md" wrap>
+            <Link label="Compare proposals" href="/compare" style="label.sm" />
             <Link label="All items" href="/index" style="label.sm" />
             <Link label="Reference library" href="/index#doc" style="label.sm" />
             <Link label="Repository" href={REPO_URL} external style="label.sm" />
