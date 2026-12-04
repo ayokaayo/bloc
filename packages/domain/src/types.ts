@@ -5,10 +5,10 @@ export const SHIFTS: readonly Shift[] = ["M", "T", "N"]
 /** An ISO date, such as 2027-01-14. */
 export type IsoDate = string
 
-/** nurse: a ward nurse who counts towards minimums. student: never counts. float and agency cover gaps. */
-export type Role = "nurse" | "student" | "float" | "agency"
+/** nurse: a ward nurse who counts towards minimums. student: never counts. agency: outside cover for gaps. */
+export type Role = "nurse" | "student" | "agency"
 
-export type ContractId = "rotating" | "night-only" | "float" | "agency" | "student"
+export type ContractId = "rotating" | "night-only" | "agency" | "student"
 
 export interface Contract {
   id: ContractId
@@ -37,11 +37,26 @@ export type LanguageCode = "ca" | "es" | "eu" | "en" | "tl" | "fr" | "it" | "ro"
 
 /** Background facts about a person. */
 export interface StaffProfile {
-  /** The nurse's home specialty, such as Surgical or ICU. For the float pool, where they come from. */
+  /** The nurse's home specialty, such as Surgical or ICU. For agency nurses, their usual field. */
   specialty: string
   /** Years working as a nurse. */
   yearsExperience: number
   languages: LanguageCode[]
+}
+
+/**
+ * What the ward needs to know about an agency nurse, in place of the hours, weekends and extra shifts that only
+ * mean something for its own staff. Rates and response times are illustrative, not market data.
+ */
+export interface AgencyTerms {
+  /** What the agency charges per hour, in euros. */
+  hourlyRate: number
+  /** How long they usually take to confirm a request, in minutes. A P1 request waits 15. */
+  confirmsInMinutes: number
+  /** Shifts worked on this ward in the last 12 months: how well they know it. */
+  shiftsOnWard: number
+  /** Whether they take night shifts. Some agency nurses work days only. */
+  nights: boolean
 }
 
 export interface StaffMember {
@@ -58,6 +73,8 @@ export interface StaffMember {
     /** Happy to be called for an extra shift on a day off. */
     openToExtraShifts: boolean
   }
+  /** Agency nurses only. */
+  agency?: AgencyTerms
 }
 
 export interface Ward {
@@ -66,10 +83,10 @@ export interface Ward {
   beds: number
   /** Ward nurses and students. */
   staff: StaffMember[]
-  /** The hospital-wide float pool, shared with other wards. */
-  floatPool: StaffMember[]
-  /** Float nurses' days already booked by other wards. */
-  floatUnavailable: Record<string, IsoDate[]>
+  /** The agency nurses the hospital can book: a short, finite list, so outside cover can run out. */
+  agency: StaffMember[]
+  /** Days each agency nurse is already booked by another client. */
+  agencyBooked: Record<string, IsoDate[]>
   /** Floor per shift. */
   minimums: Record<Shift, number>
   /** What the base plan staffs to when hours allow. */

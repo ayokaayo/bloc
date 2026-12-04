@@ -18,7 +18,7 @@ import {
 } from "../src/index.ts"
 
 const person = (id: string) => {
-  const s = [...ward.staff, ...ward.floatPool].find((x) => x.id === id)
+  const s = [...ward.staff, ...ward.agency].find((x) => x.id === id)
   if (!s) throw new Error(id)
   return s
 }
@@ -40,11 +40,21 @@ describe("ward", () => {
     expect(nurses.filter((n) => n.contract === "night-only")).toHaveLength(8)
     expect(nurses.filter((n) => n.flags.newGrad)).toHaveLength(2)
     expect(ward.staff.filter((s) => s.role === "student")).toHaveLength(2)
-    expect(ward.floatPool).toHaveLength(6)
+    expect(ward.agency).toHaveLength(12)
+  })
+
+  it("gives every agency nurse their terms, and only them", () => {
+    expect(ward.agency.every((a) => a.agency !== undefined)).toBe(true)
+    expect(ward.staff.some((s) => s.agency !== undefined)).toBe(false)
+  })
+
+  it("leaves two agency nurses who can work the night of scenario B", () => {
+    const free = ward.agency.filter((a) => !(ward.agencyBooked[a.id] ?? []).includes("2027-02-21") && a.agency?.nights)
+    expect(free.map((a) => a.id)).toEqual(["f1", "f9"])
   })
 
   it("has unique ids and names", () => {
-    const all = [...ward.staff, ...ward.floatPool]
+    const all = [...ward.staff, ...ward.agency]
     expect(new Set(all.map((s) => s.id)).size).toBe(all.length)
     expect(new Set(all.map((s) => s.name)).size).toBe(all.length)
   })
@@ -133,7 +143,7 @@ describe("January history", () => {
     expect(januaryPlan.assignments.some((a) => absent.has(`${a.staffId}|${a.date}`))).toBe(false)
   })
 
-  it("spreads cover across volunteers, with the float pool as a fallback", () => {
+  it("spreads cover across volunteers, with the agency as a fallback", () => {
     const extra = new Map<string, number>()
     for (const a of januaryPlan.assignments) if (a.source === "cover") extra.set(a.staffId, (extra.get(a.staffId) ?? 0) + 1)
     expect(extra.size).toBeGreaterThan(10)

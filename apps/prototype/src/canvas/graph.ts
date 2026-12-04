@@ -129,7 +129,7 @@ export const nodes: GraphNode[] = [
     kind: "flow",
     group: "flow",
     title: "Escalated",
-    description: "Float pool first, then an agency with management's approval. Every escalation has an owner.",
+    description: "Agency nurses from a short list, each needing management's approval. Every escalation has an owner.",
     position: { x: col(2), y: row(2) },
   },
   {
@@ -268,7 +268,7 @@ export const nodes: GraphNode[] = [
     kind: "doc",
     group: "doc",
     title: "Staff Sheet",
-    description: "The 30 nurses, students and float pool, with rest, hours and weekends at any moment of the February plan.",
+    description: "The 30 nurses, students and agency nurses, with rest, hours and weekends at any moment of the February plan.",
     route: "/nurses",
     position: { x: col(2), y: row(3) },
   },

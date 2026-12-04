@@ -18,7 +18,7 @@ export interface Figures {
   ruleBreaks: Record<string, number>
   /** Shifts added as cover by ward nurses. */
   extraShifts: number
-  /** Shifts covered from outside the ward: float pool or agency. */
+  /** Shifts covered from outside the ward: the agency. */
   outsideShifts: number
 }
 

@@ -16,7 +16,7 @@ Who handles incidents on the ward, and what their day looks like when one hits. 
 
 ### Duty supervisor (secondary)
 
-- **Role:** covers the whole hospital at nights, weekends and holidays. Controls the float pool out of hours.
+- **Role:** covers the whole hospital at nights, weekends and holidays. Approves agency cover out of hours.
 - **Knows:** the hospital, not each ward's nurses, their hours or who owes whom a favour.
 - **Needs:** to see at a glance how bad a ward's gap is and who can safely cover, then to hand over to the ward supervisor in the morning.
 
@@ -39,7 +39,7 @@ Scenario A in [scenarios.md](scenarios.md), on the February 2027 plan. The facts
 | **5. Review and apply** · 09:30 | Ainhoa says yes. Carme checks the change before it goes in. | "Is it still fine? Does it cost her anything later?" | Knock-on found late, or never. Consent and compensation are not recorded. | Re-checked against the plan as it stands. The change, what it changes in the month and what is owed (hours still due, no overtime), then applied as a new version. The gap closes here. | Re-checked, applied |
 | **6. Close** · 09:35 | Thanks Ainhoa, tells the afternoon team. | "Done. Next." | The record lives in her head and the messaging group. Payroll gets it at month end, by hand. | Ainhoa and the team notified. Who agreed, what is owed and why logged once (L-RECORD). | Notified, resolved |
 
-**Out of hours:** the same flow, run by the duty supervisor with less context. Scenario B in [scenarios.md](scenarios.md) is that case: a Sunday night where every ward nurse is blocked and the float pool is the best fit. In the morning Carme sees what happened in the handover, not in a note.
+**Out of hours:** the same flow, run by the duty supervisor with less context. Scenario B in [scenarios.md](scenarios.md) is that case: a Sunday night where every ward nurse is blocked and the agency is the best fit. In the morning Carme sees what happened in the handover, not in a note.
 
 ## Decision points
 

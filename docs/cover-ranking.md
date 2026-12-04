@@ -12,15 +12,14 @@ Ranking alone is not enough. Under 5 days' notice nobody can be ordered in (L-NO
 
 ## 1 · Candidate sources
 
-Options are generated from five sources, in the order H-COVER-ORDER sets. The bands are a cost order, not a hard rule: an outside option comes first when every ward option does more damage to the rest of the month ([model.md](model.md), section 4).
+Options are generated from four sources, in the order H-COVER-ORDER sets. The bands are a cost order, not a hard rule: an outside option comes first when every ward option does more damage to the rest of the month ([model.md](model.md), section 4).
 
 | Band | Source | What happens | Typical cost |
 | --- | --- | --- | --- |
 | **A · Reshuffle** | **Move**: a nurse on the same day, on a shift above its target, moves to the short shift. **Swap**: a nurse working another day swaps with a nurse who is off today. | No extra hours. Uses up margin elsewhere. | € (none) |
 | **B · Ward extra** | A ward nurse who is off works an extra shift: as hours still due if they are behind their target (F-HOURS-BALANCE), as flexibility hours (C-FLEX-BAG), or as paid overtime (L-OT-80H). | Extra hours for someone who knows the ward. | €€ (overtime +25 %, holiday +75 % or +100 %) |
-| **C · Float pool** | A float nurse who is free that day. | Hospital staff, knows the hospital, may not know the ward. | €€ |
-| **D · External** | An agency nurse or an external pool. A hand-off: Bloc posts the need and tracks the answer. Needs approval (H-AGENCY-APPROVAL). | Fast, dearest, cannot supervise a new graduate. | €€€ |
-| **E · Leave it** | Run the shift as it is: below target is fine; below minimum needs a reason and notifies management (H-MIN-STAFF). | Always shown, last, so leaving the gap is a decision, not an accident. | Risk, not money |
+| **C · Agency** | An agency nurse from the short list. A hand-off: Bloc posts the need and tracks the answer. Needs approval (H-AGENCY-APPROVAL). | Fast, dearest, cannot supervise a new graduate. | €€€ |
+| **D · Leave it** | Run the shift as it is: below target is fine; below minimum needs a reason and notifies management (H-MIN-STAFF). | Always shown, last, so leaving the gap is a decision, not an accident. | Risk, not money |
 
 ## 2 · Filters and 3 · Order
 
@@ -53,7 +52,7 @@ Each option reads in plain words, with the reasons that ranked it and what it ch
 > No extra hours. This morning drops from 6 to 5: no spare left. The month keeps 6 shifts with no spare.
 > Asks Sofia to agree (under 5 days' notice).
 
-> **Float pool · Wed 10, afternoon**
+> **Agency · Wed 10, afternoon**
 > Not asked first: four ward nurses on the call list can cover.
 
 Blocked nurses are summarised, not listed, such as "9 can't: 4 would break their rest, 4 night nurses outside their pattern, 1 on leave". That answers the supervisor's "what about...?" without a long list.
@@ -77,9 +76,8 @@ Once the supervisor picks an option, Bloc asks the nurse and tracks the answer.
 **Fallbacks**, in order, when the list runs out:
 
 1. Re-rank with the options that needed a reason, if the supervisor allows.
-2. Hand off to the float pool coordinator or the duty supervisor (nights and weekends).
-3. Post to an external pool, with approval.
-4. Leave the gap: below target with a note, below minimum with a reason and a notice to management (H-MIN-STAFF).
+2. Ask the agency, with management's approval. Its list is short, so it can run out.
+3. Leave the gap: below target with a note, below minimum with a reason and a notice to management (H-MIN-STAFF).
 
 **Everything is logged** (L-RECORD): who was asked, when, the answer, who applied the change and why. That log is also the fairness ledger for the next ranking.
 
@@ -96,14 +94,14 @@ The parked "recommended pick with a prognosis" idea is now part of the model: th
 The pushed branch `claude/domain-engine-draft` already has:
 
 - **`checkPlan` and `compareChecks`**: re-check the whole month and diff violations before and after. This is the filter and the month impact factor.
-- **`coverOptions`**: candidate generation for move, extra shift, float and agency, each placed into a copy of the plan. A good base for bands A to D.
+- **`coverOptions`**: candidate generation for move, extra shift and agency (the draft also had float), each placed into a copy of the plan. A good base for bands A to C.
 - **Tests** for rest, nights, weekly rest, pregnancy, minimums, new graduates and demand changes.
 
 What it needs before it is restored:
 
 - Rule IDs and tiers from [rules.md](rules.md) instead of a hard or soft flag, and 1,726 h instead of 1,688 h.
 - Weekly rest averaged over 14 days, not per calendar week; drop the 4-night cap, which no source supports.
-- Swaps, band E, the notice and consent check, the overtime and flexibility split, and the factor scores above, in place of a single cost number.
+- Swaps, band D, the notice and consent check, the overtime and flexibility split, and the factor scores above, in place of a single cost number.
 
 ## Open questions for a supervisor
 

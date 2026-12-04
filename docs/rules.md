@@ -82,9 +82,9 @@ All assumed: no hospital is named, so these are the policies a well-run private 
 | --- | --- | --- | --- | --- |
 | H-MIN-STAFF | Every shift has at least 5 nurses on mornings, 4 on afternoons and 3 on nights. | Counted nurses per shift | Supervisor with reason, and nursing management is notified | Assumed |
 | H-TARGET-STAFF | The plan aims for 6 / 5 / 4, one above the minimum, so one absence does not drop a shift below it. | Counted nurses per shift | Supervisor, no reason needed | Assumed |
-| H-SENIOR-NEWGRAD | A new graduate always has a senior nurse on the same shift. A float nurse can be that senior; an agency nurse cannot. | Roles on the shift | Supervisor with reason | Assumed |
+| H-SENIOR-NEWGRAD | A new graduate always has a senior nurse on the same shift. An agency nurse cannot be that senior, since they do not know the ward. | Roles on the shift | Supervisor with reason | Assumed |
 | H-STUDENTS | Nursing students never count towards minimums: they are on placement, not employed ([RD 592/2014 art. 2.3](https://www.boe.es/buscar/act.php?id=BOE-A-2014-8138)). | Role | None | Verified basis, policy Assumed |
-| H-COVER-ORDER | Cover is sought in this order: reshuffle the ward plan without extra hours, then a ward nurse who volunteers an extra shift, then the float pool, then an agency. | Option type | Supervisor with reason (e.g. skills) | Assumed |
+| H-COVER-ORDER | Cover is sought in this order: reshuffle the ward plan without extra hours, then a ward nurse who volunteers an extra shift, then an agency nurse. | Option type | Supervisor with reason (e.g. skills) | Assumed |
 | H-NO-DOUBLE | No double shifts. Also follows from L-REST-12H and L-DAY-MAX. | Consecutive shifts | None | Assumed |
 | H-PATTERN | Nurses work their contract's shifts: rotating nurses mornings and afternoons, night-only nurses nights. A one-off shift outside the pattern is a request the nurse can refuse. | Shift against the contract pattern | The nurse agrees, and the supervisor gives a reason | Assumed |
 | H-MAX-STREAK | No more than 6 working days in a row. | Consecutive working days | Supervisor with reason | Assumed |
@@ -132,7 +132,7 @@ Corrections to what the repo said before this page:
 New constraints that will shape the design:
 
 - **Same-day cover is always a request.** With 5 days' notice required for changes (L-NOTICE-5D, C-FLEX-BAG), anything inside that window needs the nurse's yes. Cover ranking has to predict willingness, not only legality.
-- **Night-only nurses cannot do overtime** (L-NIGHT-NO-OT). Covering a night means rebalancing hours, a rotating nurse, the float pool or an agency.
+- **Night-only nurses cannot do overtime** (L-NIGHT-NO-OT). Covering a night means rebalancing hours, a rotating nurse or an agency nurse.
 - **The flexibility bag is not for sick leave**, except as urgency (C-FLEX-BAG). Most sick-leave cover is overtime, a swap or external staff.
 - **Afternoon to next morning is illegal** (L-REST-12H), which rules out the most obvious "stay on" swap.
 
@@ -141,6 +141,5 @@ New constraints that will shape the design:
 - Will the XIII agreement change annual hours or vacation for 2027?
 - Does RDL 42/2026 survive its vote in Congress, and when can the 20th week of birth leave be taken?
 - Does the hospital have its own rules on minimums, cover order and agency approval, or does each supervisor decide?
-- Do nurses on the float pool fall under this ward's fairness counts?
 - Is overtime paid or rested by default, and is there an internal cap below 80 h?
 - How does occupational health flag pregnant nurses, and how soon does the supervisor know?

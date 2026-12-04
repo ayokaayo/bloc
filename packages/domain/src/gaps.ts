@@ -48,7 +48,7 @@ const ORDER: Record<Priority, number> = { P1: 0, P2: 1, P3: 2, P4: 3 }
 export function gapsAt(current: Plan, published: Plan, now: Moment, history: Plan[] = [], w: Ward = defaultWard): Gap[] {
   const t = timeline(...history, current)
   const before = timeline(...history, published)
-  const people = new Map([...w.staff, ...w.floatPool].map((s) => [s.id, s]))
+  const people = new Map([...w.staff, ...w.agency].map((s) => [s.id, s]))
   const nowHour = current.days.indexOf(now.date) * 24 + now.hour
   const gaps: Gap[] = []
   current.days.forEach((date, d) => {
@@ -59,8 +59,9 @@ export function gapsAt(current: Plan, published: Plan, now: Moment, history: Pla
       const minimum = minimumFor(t, date, shift, w)
       const target = w.targets[shift]
       const grads = on.filter((id) => people.get(id)?.flags.newGrad).length
+      const seniors = on.filter((id) => { const p = people.get(id); return p !== undefined && !p.flags.newGrad && p.role !== "agency" }).length
       const kind: GapKind | undefined =
-        on.length < minimum ? "shortage" : grads > 0 && grads === on.length ? "fit" : on.length < target && on.length < staffOn(before, date, shift, w).length ? "margin" : undefined
+        on.length < minimum ? "shortage" : grads > 0 && seniors === 0 ? "fit" : on.length < target && on.length < staffOn(before, date, shift, w).length ? "margin" : undefined
       if (!kind) continue
       const hoursToStart = start - nowHour
       gaps.push({ date, shift, kind, staffed: on.length, minimum, target, hoursToStart, priority: priorityOf(kind, hoursToStart) })

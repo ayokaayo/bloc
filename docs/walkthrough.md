@@ -8,7 +8,7 @@ Draft review outline for the current prototype. Allow about four minutes. The th
 | --- | --- | --- |
 | 0:00–0:40 | Brief and domain context | A nurse supervisor needs to handle daily incidents without losing sight of the monthly roster. The mock setting is one surgical ward, with 32 beds. |
 | 0:40–1:30 | Main canvas | Follow the existing report, assess, find-cover and review path. Show the no-cover-needed branch and the re-rank loop. The diagram describes a proposed product, not an operating rules engine. |
-| 1:30–2:30 | Staff Sheet | Change the date and time, switch between ward and pool staff, and open a person. Explain availability, rest, February hours, extra shifts and weekends from the published February plan, with January as the month already worked. |
+| 1:30–2:30 | Staff Sheet | Change the date and time, switch between ward and agency staff, and open a person. Explain availability, rest, February hours, extra shifts and weekends from the published February plan, with January as the month already worked. |
 | 2:30–3:20 | Reference library | Review the assumptions register and the research tables. Separate sourced constraints from local policy assumptions and unvalidated workflow hypotheses. |
 | 3:20–4:00 | Next steps | Build and test the three key moments with realistic incidents. Validate the rules and workflow with a supervisor before presenting suggestions as safe or operational. |
 

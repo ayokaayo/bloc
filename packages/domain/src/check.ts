@@ -35,9 +35,8 @@ const WEEKLY_REST = { windowDays: 14, blockHours: 36, totalHours: 72 }
 const MAX_STREAK = 6
 const SUNDAYS = { window: 4, maxWorked: 2 }
 
-/** Ward, float and agency nurses count towards minimums; students never do (H-STUDENTS). */
-export function counts(person: StaffMember | undefined, id: string): boolean {
-  if (id.startsWith("agency-")) return true
+/** Ward and agency nurses count towards minimums; students never do (H-STUDENTS). */
+export function counts(person: StaffMember | undefined, _id: string): boolean {
   return person !== undefined && person.role !== "student"
 }
 
@@ -48,7 +47,7 @@ export function minimumFor(t: Timeline, date: IsoDate, shift: Shift, w: Ward = d
 
 /** Counted nurses on one shift, each person once. */
 export function staffOn(t: Timeline, date: IsoDate, shift: Shift, w: Ward = defaultWard): string[] {
-  const people = new Map([...w.staff, ...w.floatPool].map((s) => [s.id, s]))
+  const people = new Map([...w.staff, ...w.agency].map((s) => [s.id, s]))
   const ids = new Set(t.assignments.filter((a) => a.date === date && a.shift === shift).map((a) => a.staffId))
   return [...ids].filter((id) => counts(people.get(id), id))
 }
@@ -59,7 +58,7 @@ export function staffOn(t: Timeline, date: IsoDate, shift: Shift, w: Ward = defa
  */
 export function checkPlan(t: Timeline, w: Ward = defaultWard): Violation[] {
   const out: Violation[] = []
-  const people = new Map([...w.staff, ...w.floatPool].map((s) => [s.id, s]))
+  const people = new Map([...w.staff, ...w.agency].map((s) => [s.id, s]))
   const dayIndex = new Map(t.days.map((d, i) => [d, i]))
   const absent = new Set(t.absences.map((a) => `${a.staffId}|${a.date}`))
 
@@ -69,8 +68,10 @@ export function checkPlan(t: Timeline, w: Ward = defaultWard): Violation[] {
       const on = staffOn(t, date, shift, w)
       const min = minimumFor(t, date, shift, w)
       if (on.length < min) out.push({ rule: "H-MIN-STAFF", date, shift, detail: `${on.length} nurses, minimum ${min}` })
+      // An agency nurse does not know the ward, so cannot be a new graduate's senior.
       const grads = on.filter((id) => people.get(id)?.flags.newGrad)
-      if (grads.length > 0 && grads.length === on.length) out.push({ rule: "H-SENIOR-NEWGRAD", date, shift, detail: "New graduate with no senior on shift" })
+      const seniors = on.filter((id) => { const p = people.get(id); return p !== undefined && !p.flags.newGrad && p.role !== "agency" })
+      if (grads.length > 0 && seniors.length === 0) out.push({ rule: "H-SENIOR-NEWGRAD", date, shift, detail: "New graduate with no senior on shift" })
     }
   }
 
@@ -80,8 +81,8 @@ export function checkPlan(t: Timeline, w: Ward = defaultWard): Violation[] {
 
   for (const [id, mine] of byPerson) {
     const person = people.get(id)
-    if (!person && !id.startsWith("agency-")) {
-      out.push({ rule: "DATA-UNKNOWN-STAFF", date: mine[0]?.date ?? "", staffId: id, detail: "Not on the ward or in the float pool" })
+    if (!person) {
+      out.push({ rule: "DATA-UNKNOWN-STAFF", date: mine[0]?.date ?? "", staffId: id, detail: "Not on the ward or on the agency list" })
       continue
     }
     // Students are on placement, not employed: working-time rules do not apply to them (H-STUDENTS).
@@ -102,8 +103,10 @@ export function checkPlan(t: Timeline, w: Ward = defaultWard): Violation[] {
         const r = person.flags.restriction
         if ((r === "mornings-only" && a.shift !== "M") || (r === "no-nights" && a.shift === "N"))
           out.push({ rule: "L-PREGNANCY", date: a.date, staffId: id, shift: a.shift, detail: `Restricted to ${r}` })
-        if (person.role === "float" && (w.floatUnavailable[id] ?? []).includes(a.date))
-          out.push({ rule: "DATA-FLOAT-BOOKED", date: a.date, staffId: id, shift: a.shift, detail: "Booked by another ward" })
+        if (person.agency && !person.agency.nights && a.shift === "N")
+          out.push({ rule: "H-PATTERN", date: a.date, staffId: id, shift: a.shift, detail: "Agency nurse who works days only" })
+        if (person.role === "agency" && (w.agencyBooked[id] ?? []).includes(a.date))
+          out.push({ rule: "DATA-AGENCY-BOOKED", date: a.date, staffId: id, shift: a.shift, detail: "Booked by another client" })
       }
     }
 

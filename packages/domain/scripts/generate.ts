@@ -25,7 +25,7 @@ const PLAN_STREAK = 5
 const COVER_STREAK = 6
 
 const nurses = ward.staff.filter((s) => s.role === "nurse")
-const people = new Map([...ward.staff, ...ward.floatPool].map((s) => [s.id, s]))
+const people = new Map([...ward.staff, ...ward.agency].map((s) => [s.id, s]))
 const idx = new Map(DAYS.map((d, i) => [d, i]))
 const sundays = DAYS.filter((d) => weekday(d) === 6)
 
@@ -75,7 +75,8 @@ function eligible(p: StaffMember, d: number, shift: Shift, lim: Limits): boolean
   const date = DAYS[d] ?? ""
   if (p.role === "student") return false
   if (p.role === "nurse" && !CONTRACTS[p.contract].pattern.includes(shift)) return false
-  if (p.role === "float" && (ward.floatUnavailable[p.id] ?? []).includes(date)) return false
+  if (p.role === "agency" && (ward.agencyBooked[p.id] ?? []).includes(date)) return false
+  if (p.agency && !p.agency.nights && shift === "N") return false
   const r = p.flags.restriction
   if ((r === "mornings-only" && shift !== "M") || (r === "no-nights" && shift === "N")) return false
   if (isAbsent(p.id, date)) return false
@@ -165,7 +166,7 @@ const SPECS: Spec[] = [
   { kind: "absence", staffId: "n28", near: "2027-01-29" },
 ]
 
-/** Takes a nurse off the given days, then covers each lost shift below target, as cover policy says: ward volunteers, then float below the minimum. */
+/** Takes a nurse off the given days, then covers each lost shift below target, as cover policy says: ward volunteers, then the agency below the minimum. */
 function handle(spec: Spec, n: number): Incident {
   let start = spec.near
   while (!assignments.some((a) => a.staffId === spec.staffId && a.date === start)) start = addDays(start, 1)
@@ -187,7 +188,7 @@ function handle(spec: Spec, n: number): Incident {
   const volunteers = nurses.filter((p) => p.preferences.openToExtraShifts && !p.flags.newGrad && p.id !== spec.staffId)
   for (const { d, shift } of lost) {
     fill(d, shift, ward.targets[shift], volunteers, { streak: COVER_STREAK, cover: true, ahead: 24, alternate: false }, "cover")
-    if (onShift(d, shift).length < ward.minimums[shift]) fill(d, shift, ward.minimums[shift], ward.floatPool, { streak: COVER_STREAK, cover: true, ahead: 0, alternate: false }, "cover")
+    if (onShift(d, shift).length < ward.minimums[shift]) fill(d, shift, ward.minimums[shift], ward.agency, { streak: COVER_STREAK, cover: true, ahead: 0, alternate: false }, "cover")
   }
   const id = `inc-${String(n + 1).padStart(2, "0")}`
   if (spec.kind === "sick-leave") return { id, kind: "sick-leave", staffId: spec.staffId, from: start, to: addDays(start, span - 1) }
