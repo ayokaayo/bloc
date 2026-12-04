@@ -19,13 +19,14 @@ Each phase maps to a deliverable in [docs/brief.md](docs/brief.md).
 ## Next up
 
 1. **Navigation, decided:** a workspace with the roster always visible, incidents handled in a side panel beside it, and a slim left rail for Roster, Staff and Incidents. Keep the supervisor in the month while they re-plan. Full CRM-style pages, one per object, become one of the two alternative directions.
-2. **Research (phase 3), one track at a time:** the rules are done in [docs/rules.md](docs/rules.md) the incident taxonomy in [docs/incidents.md](docs/incidents.md) and the competitor scan in [docs/competitors.md](docs/competitors.md). Next, cover ranking, then the supervisor journey. Each feeds the workflow.
+2. **Research (phase 3), one track at a time:** done so far: the rules ([docs/rules.md](docs/rules.md)), the incident taxonomy ([docs/incidents.md](docs/incidents.md)), the competitor scan ([docs/competitors.md](docs/competitors.md)) and cover ranking ([docs/cover-ranking.md](docs/cover-ranking.md)). Next, the supervisor journey. Each feeds the workflow.
 3. **Workflow (phase 3):** write `docs/workflow.md` and update the canvas nodes in `apps/prototype/src/canvas/graph.ts` to match.
 
 ## Last done
 
 Newest first. One line per merged PR or decision, with a link.
 
+- **2026-12-04** · Cover ranking in [docs/cover-ranking.md](docs/cover-ranking.md): five candidate bands, filters by rule tier, six scoring factors led by likelihood of a yes, plain-language reasons per option, and a request loop whose mode and timeout follow priority. Notes what the parked engine draft can reuse. PRLINK
 - **2026-12-04** · Competitor scan in [docs/competitors.md](docs/competitors.md): 10 tools scored on the supervisor's six job steps, a strategy canvas, an ERRC grid and Kano tags. Gaps Bloc can own: month impact before applying, the margin, consent-aware ranking, rules that explain themselves, uncertain sick leave. In [Bloc PR 5](https://github.com/ayokaayo/bloc/pull/5).
 - **2026-12-04** · Incident taxonomy in [docs/incidents.md](docs/incidents.md): 15 incident types sorted by effect on the plan (loss, demand, mix, change) and by notice (in shift, same day, short, planned), with frequencies, today's handling and the rules each triggers. Priority comes from the gap and the clock, not the type. In [Bloc PR 4](https://github.com/ayokaayo/bloc/pull/4).
 - **2026-12-04** · Rules of the game in [docs/rules.md](docs/rules.md): every scheduling rule in five enforcement tiers (law, agreement, policy, fairness, preferences), each with an ID, source and verified or assumed status. Checked against the BOE and the agreement text. Fixed CONTEXT.md and assumptions: Sundays are an agreement right, birth leave is 19 weeks, vacation is 30 or 34 days. Sick leave rules gathered in one place. In [Bloc PR 3](https://github.com/ayokaayo/bloc/pull/3).
@@ -42,7 +43,7 @@ Newest first. One line per merged PR or decision, with a link.
 
 - Will the XIII Catalan private health agreement change annual hours or vacation for 2027? The 2025 figures are verified and assumed to carry over; see [docs/rules.md](docs/rules.md).
 - Does the hospital set its own minimums, cover order and agency approval? All tier 3 rules in [docs/rules.md](docs/rules.md) are assumed.
-- How does a supervisor decide between asking a ward nurse for an extra shift, borrowing from the float pool and booking an agency? This decides the cover ranking.
+- Who do supervisors ask first, and would nurses accept requests by message? The cover ranking weights in [docs/cover-ranking.md](docs/cover-ranking.md) are assumed.
 - Who handles incidents at night and at weekends: the ward supervisor or a hospital duty supervisor? See [docs/incidents.md](docs/incidents.md).
 - What does "impact on the monthly plan" mean to a supervisor: gaps, hours, fairness, cost, or something else?
 
