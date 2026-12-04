@@ -1,6 +1,6 @@
 /**
- * The presentation graph: every node and edge on the home canvas, and every entry on the index page.
- * Add a node here and it shows on both. A node with a `route` gets its own page in the app.
+ * The presentation graph: every node and edge on the home canvas, and the project’s routes and references.
+ * Flow nodes appear on the canvas. The project overview links to usable destinations.
  */
 
 export type NodeKind = "screen" | "flow" | "decision" | "state" | "doc" | "alternative"

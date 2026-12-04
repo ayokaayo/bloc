@@ -9,7 +9,7 @@ export function Documents({ document }: { document: Document }) {
     <main style={{ maxWidth: "calc(var(--dna-size-dialog-lg) * 2)", marginInline: "auto", paddingBottom: "calc(var(--dna-space-3xl) * 2)" }}>
       <Stack padding="lg" gap="lg">
         <PageHeader
-          back={{ label: "Reference library", href: "/index#doc" }}
+          back={{ label: "Project overview", href: "/index#doc" }}
           eyebrow={`${document.category} / Reference library`}
           title={document.title}
           description={document.description}

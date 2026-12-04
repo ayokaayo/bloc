@@ -11,7 +11,7 @@ import {
   type StaffMember,
   type StaffStatus,
 } from "@bloc/domain"
-import { DatePicker, Drawer, Image, Link, List, ListItem, PageHeader, Section, Select, Stack, Table, Tabs, Text, type TableProps } from "@dna/web"
+import { DatePicker, Drawer, Image, List, ListItem, PageHeader, Section, Select, Stack, Surface, Table, Tabs, Text, type TableProps } from "@dna/web"
 import { useMemo, useState } from "react"
 
 type Columns = TableProps["columns"]
@@ -141,14 +141,31 @@ export function Nurses() {
     <main style={{ paddingBottom: "calc(var(--dna-space-3xl) * 2)" }}>
       <Stack padding="lg" gap="lg">
         <PageHeader
+          back={{ label: "Project overview", href: "/index" }}
           title="Staff Sheet"
-          description={`${ward.name}, ${ward.beds} beds. The January 2027 plan, as it stands at a moment you pick. Select a row for details.`}
+          description={`${everyone.length} people · ${ward.name}. Profiles, availability and workload. Select a person for details.`}
         />
-        <Stack direction="row" gap="md" align="end" wrap>
-          <DatePicker label="Date" value={date} minValue={basePlan.days[0] ?? date} maxValue={basePlan.days.at(-1) ?? date} onChange={(v) => typeof v === "string" && setDate(v)} />
-          <Select label="Time" options={HOURS.map((h) => ({ value: String(h), label: hh(h) }))} defaultValue={String(hour)} onChange={(v) => setHour(Number(v))} />
-          <Link label="Back to the canvas" href="/" />
-        </Stack>
+        <Surface border padding="md" background="sunken">
+          <Stack gap="sm">
+            <Stack direction="row" gap="sm" align="baseline" wrap>
+              <Text style="label.md">Roster snapshot</Text>
+              <div aria-live="polite" aria-atomic="true"><Text style="body.md">{dayMonth(date)} {date.slice(0, 4)} · {hh(hour)}</Text></div>
+            </Stack>
+            <Text style="body.sm" color="muted">Rest, leave and hours are shown for this moment in the January demo roster.</Text>
+            <details>
+              <summary className="font-text text-label-md text-fg-default" style={{ cursor: "pointer" }}>Change snapshot</summary>
+              <div style={{ marginTop: "var(--dna-space-md)" }}>
+                <Stack gap="sm">
+                  <Stack direction="row" gap="md" align="end" wrap>
+                    <DatePicker label="Snapshot date" value={date} minValue={basePlan.days[0] ?? date} maxValue={basePlan.days.at(-1) ?? date} onChange={(v) => typeof v === "string" && setDate(v)} />
+                    <Select label="Snapshot time" options={HOURS.map((h) => ({ value: String(h), label: hh(h) }))} defaultValue={String(hour)} onChange={(v) => setHour(Number(v))} />
+                  </Stack>
+                  <Text style="body.sm" color="muted">Changing the snapshot recalculates the table and profile status. It does not edit the roster.</Text>
+                </Stack>
+              </div>
+            </details>
+          </Stack>
+        </Surface>
         <Tabs label="Show" tabs={GROUPS} defaultValue={group} onChange={(id) => setGroup(id as Group)} />
         <Table label="Staff Sheet" columns={COLUMNS} rows={rows} density="regular" defaultSort={{ column: "nurse" }} onRowAction={setOpen} />
         <Text style="body.sm" color="muted">Mock roster · Portraits are AI-generated illustrations of fictional staff.</Text>
@@ -184,8 +201,8 @@ function Details({ person, at, onClose }: { person: StaffMember; at: Moment; onC
             <Text style="label.sm" color="muted">Fictional portrait</Text>
           </Stack>
         </Stack>
-        <Section title={`Now: ${when(at)}`} level={3}>
-          <List label="Now" boxed={false}>
+        <Section title={`At snapshot: ${dayMonth(at.date)} ${at.date.slice(0, 4)}, ${hh(at.hour)}`} level={3}>
+          <List label="At selected time" boxed={false}>
             {leave.current && <ListItem icon={LEAVE[leave.current.kind].icon} title={textOf(cells.availability)} description="Leave: away from the ward, so not available for cover." />}
             {!leave.current && <ListItem icon="hourglass" title={textOf(cells.rest)} description="Rest: 12 h must pass between two shifts." />}
             {st.hoursDue !== undefined && (
