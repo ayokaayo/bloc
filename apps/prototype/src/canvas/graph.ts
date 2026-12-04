@@ -32,7 +32,7 @@ export interface GraphEdge {
   style?: "main" | "default" | "alternative"
   labelTone?: "neutral" | "danger"
   /** Use an outside feedback loop or a separate lane for converging cover paths. */
-  route?: "outside" | "merge" | "feedback-right" | "feedback-left"
+  route?: "outside" | "merge"
   /** Which side of each node the edge leaves and joins. Defaults to right to left. */
   from?: Side
   to?: Side
@@ -173,15 +173,6 @@ export const nodes: GraphNode[] = [
 
   // Alternative directions and reference documents live in the index.
   {
-    id: "doc-comparison",
-    kind: "doc",
-    group: "doc",
-    title: "Process comparison",
-    description: "The current flow beside the simplified proposal, with the merged steps and new waiting states visible.",
-    route: "/compare",
-    position: { x: col(0), y: row(4) },
-  },
-  {
     id: "alt-a",
     kind: "alternative",
     group: "alternative",
@@ -292,40 +283,3 @@ export const GROUPS: { id: NodeGroup; title: string }[] = [
 export function linksOf(node: GraphNode): { label: string; href: string }[] {
   return [...(node.route ? [{ label: "Open", href: node.route }] : []), ...(node.links ?? [])].slice(0, 3)
 }
-
-/** Comparison layouts preserve the existing flow's labels and every connection. */
-const currentRows: Record<string, [number, number]> = {
-  plan: [0, 0], incident: [0, 1], impact: [0, 2], gap: [0, 3], logged: [1, 3],
-  options: [0, 4], inWard: [0, 5], escalate: [1, 5], preview: [0, 6], violations: [0, 7], updated: [0, 8],
-}
-export const currentComparisonNodes: GraphNode[] = nodes.filter(n => n.group === "flow").map(n => {
-  const [column, row] = currentRows[n.id]!
-  return { ...n, position: { x: column * 480, y: row * 160 } }
-})
-export const currentComparisonEdges: GraphEdge[] = edges.map(({ route: _route, ...edge }) => ({
-  ...edge,
-  ...(edge.id === "violations-options" ? { route: "feedback-right" as const } : {}),
-  from: edge.id === "gap-logged" || edge.id === "inWard-escalate" || edge.id === "violations-options" ? "right" : "bottom",
-  to: edge.id === "gap-logged" || edge.id === "inWard-escalate" ? "left" : edge.id === "violations-options" || edge.id === "escalate-preview" ? "right" : "top",
-}))
-
-export const proposedComparisonNodes: GraphNode[] = [
-  { id: "understand", kind: "flow", group: "flow", eyebrow: "Moment 1 · Plan + incident + impact", title: "Understand what needs attention", position: { x: 0, y: 0 } },
-  { id: "record", kind: "state", group: "flow", eyebrow: "Outcome", title: "Record: no action / monitor", position: { x: 480, y: 0 } },
-  { id: "resolve", kind: "flow", group: "flow", eyebrow: "Moment 2 · Options + ward + escalation", title: "Choose & preview one response", position: { x: 0, y: 320 } },
-  { id: "waiting", kind: "state", group: "flow", eyebrow: "Explicit state · Owner + deadline", title: "Await required agreements", position: { x: 0, y: 640 } },
-  { id: "unresolved", kind: "state", group: "flow", eyebrow: "Explicit state · Still owned", title: "Unresolved · Escalate / monitor", position: { x: 480, y: 320 } },
-  { id: "apply", kind: "flow", group: "flow", eyebrow: "Moment 3 · Final checks + approval", title: "Recheck, then supervisor Apply", position: { x: 0, y: 960 } },
-  { id: "done", kind: "state", group: "flow", eyebrow: "Outcome", title: "Roster + decision record updated", position: { x: 0, y: 1280 } },
-]
-export const proposedComparisonEdges: GraphEdge[] = [
-  { id: "p-action", source: "understand", target: "resolve", label: "Action needed", from: "bottom", to: "top", style: "main" },
-  { id: "p-record", source: "understand", target: "record", label: "No action now" },
-  { id: "p-ask", source: "resolve", target: "waiting", label: "Ask / record agreement", from: "bottom", to: "top", style: "main" },
-  { id: "p-unresolved", source: "resolve", target: "unresolved", label: "No feasible option" },
-  { id: "p-resume", source: "unresolved", target: "resolve", label: "New option", from: "bottom", to: "right", style: "alternative" },
-  { id: "p-agreed", source: "waiting", target: "apply", label: "All requirements met", from: "bottom", to: "top", style: "main" },
-  { id: "p-declined", source: "waiting", target: "resolve", label: "Declined / expired", route: "feedback-left", from: "left", to: "left", style: "alternative" },
-  { id: "p-stale", source: "apply", target: "resolve", label: "Conditions changed", route: "feedback-right", from: "right", to: "right", style: "alternative", labelTone: "danger" },
-  { id: "p-done", source: "apply", target: "done", label: "Checks pass · Apply", from: "bottom", to: "top", style: "main" },
-]
