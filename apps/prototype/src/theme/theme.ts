@@ -4,8 +4,8 @@ import { useEffect, useState } from "react"
 export type Mode = "system" | "light" | "dark"
 export const THEMES: readonly ThemeName[] = themeTokens
 export const MODES: { value: Mode; label: string }[] = [
-  { value: "system", label: "System" },
   { value: "light", label: "Light" },
+  { value: "system", label: "System" },
   { value: "dark", label: "Dark" },
 ]
 
@@ -21,10 +21,10 @@ function read(): ThemeChoice {
     const saved = JSON.parse(localStorage.getItem(KEY) ?? "{}") as Partial<ThemeChoice>
     return {
       theme: saved.theme && THEMES.includes(saved.theme) ? saved.theme : defaultTheme,
-      mode: saved.mode && MODES.some((m) => m.value === saved.mode) ? saved.mode : "system",
+      mode: saved.mode && MODES.some((m) => m.value === saved.mode) ? saved.mode : "light",
     }
   } catch {
-    return { theme: defaultTheme, mode: "system" }
+    return { theme: defaultTheme, mode: "light" }
   }
 }
 

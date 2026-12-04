@@ -9,7 +9,7 @@ Each phase maps to a deliverable in [docs/brief.md](docs/brief.md).
 | # | Phase | Deliverable | Status |
 | --- | --- | --- | --- |
 | 1 | Context: brief, domain, scenario | [CONTEXT.md](CONTEXT.md), [docs/brief.md](docs/brief.md) | Done |
-| 2 | Tooling: repo, deploy, DNA components, canvas, mock ward | This repo, [bloc.miguelangelo.tech](https://bloc.miguelangelo.tech) | Done |
+| 2 | Tooling: repo, deploy, DNA components, canvas, mock ward | This repo, [bloc.miguelangelo.tech](https://bloc.miguelangelo.tech) | Done; UI release approved in PR 12 |
 | 3 | Research and flow design: the rules of the game, how supervisors handle incidents today, then the re-planning flow with its branches and states | [docs/rules.md](docs/rules.md), [docs/workflow.md](docs/workflow.md), the canvas | In progress |
 | 4 | Prototype of three key moments: report an incident, choose cover, review and apply | `apps/prototype/src/screens` | To do |
 | 5 | Two alternative directions, low fidelity | [docs/alternatives.md](docs/alternatives.md) | To do |
@@ -17,6 +17,8 @@ Each phase maps to a deliverable in [docs/brief.md](docs/brief.md).
 | 7 | Walkthrough, 3 to 5 minutes, and the AI tools used and why | [docs/walkthrough.md](docs/walkthrough.md) | To do |
 
 ## Next up
+
+Review `/index`, now a compact project overview with two destinations (Staff Sheet and the flow canvas), then project references and research lists. Flow nodes and unbuilt alternative/screen cards are no longer duplicated as navigation. On the Staff Sheet, the current roster snapshot is explicit; date and time controls live under Change snapshot. The flow keeps its existing steps and decisions, with separate entry arrows into the preview and short explanations on all 11 nodes. The owner approved merging and deploying this UI release. The DNA dependency is merged in [DNA PR 40](https://github.com/ayokaayo/dna/pull/40). Continue with workflow research and the three prototype moments below.
 
 1. **Navigation, decided:** a workspace with the roster always visible, incidents handled in a side panel beside it, and a slim left rail for Roster, Staff and Incidents. Keep the supervisor in the month while they re-plan. Full CRM-style pages, one per object, become one of the two alternative directions.
 2. **Research (phase 3), done:** the rules ([docs/rules.md](docs/rules.md)), incident taxonomy ([docs/incidents.md](docs/incidents.md)), competitor scan ([docs/competitors.md](docs/competitors.md)), cover ranking ([docs/cover-ranking.md](docs/cover-ranking.md)) and supervisor journey ([docs/journey.md](docs/journey.md)). Validate with a real supervisor if one becomes available.
@@ -27,6 +29,18 @@ Each phase maps to a deliverable in [docs/brief.md](docs/brief.md).
 
 Newest first. One line per merged PR or decision, with a link.
 
+- **2026-12-04** · Owner approved the UI release in [Bloc PR 12](https://github.com/ayokaayo/bloc/pull/12): light canvas, four themes, fixed cards and clear routes, project overview, document readers and illustrated Staff Sheet. DNA dependency merged in [DNA PR 40](https://github.com/ayokaayo/dna/pull/40); source links now target main. Preserved the newer research notes from main. Final typecheck, 10 domain tests and production build pass; existing bundle-size warning remains. Added the required empty `previews` configuration after Cloudflare built successfully but rejected its preview deploy command.
+
+- **2026-12-04** · Separated the ward and external-cover routes into distinct lanes and preview entry points, labelled external cover, and hid editing handles so arrowheads stay visible. Reviewed all 11 flow descriptions; every decision now explains both Yes and No. Browser-checked the whole diagram and close-up routing; typecheck and production build pass. Not released.
+
+- **2026-12-04** · Replaced the all-nodes index with a project overview: Staff Sheet and canvas entry points, compact reference/research lists, and one honest note about unfinished screens. Staff snapshot controls are explained and collapsed by default; page navigation is separate. Profile status names the selected snapshot. Browser-verified changing 08:00 to 16:00 updates the table and profile consistently. Not released.
+
+- **2026-12-04** · Added DNA-styled readers for all project references and five research documents, including a workflow derived from the existing graph, an assumptions register, a draft walkthrough and a repository guide. Renamed Ward and nurses to Staff Sheet; added 38 individual fictional portraits to table rows and the detail panel. Appearance is illustrative and does not add demographic fields to domain data. Prompt provenance lives alongside the portrait assets. Browser-checked project readers, research, staff photos, group filtering and the larger detail portrait; typecheck, 10 domain tests and production build pass. Not released.
+
+- **2026-12-04** · Removed the rejected process comparison pages, routes, navigation links and comparison-only diagram code. Retained the original main flow and the earlier light-mode, theme and fixed-layout improvements. Do not revive the discarded redesign.
+
+- **2026-12-04** · Compact presentation layout on `codex/canvas-light-themes`: 11 uniform DNA cards on an aligned grid, three labelled phases, orthogonal connectors and an outside re-rank loop. Cards cannot be dragged, selected or connected; background pan, zoom and prototype links remain available. Documents and alternatives stay in the shared index. Theme changes refit the diagram. DNA revision `134378a`. Browser-checked Zero and Punch, card drag lock and prototype navigation; DNA contract tests and CanvasNode conformance checks pass. Not released.
+- **2026-12-04** · Light canvas and theme comparison ready locally on `codex/canvas-light-themes`: Light is the default for new preferences, explicit saved modes still work, DNA supplies a quieter and more widely spaced dot grid, and its Harbor, Orbit and Punch themes join Zero in the picker with their fonts loaded. DNA revision `807fe45`. Verified all four themes in the browser, grid at overview and reading zoom, and saved Light/Zero after reload. Bloc typecheck, 10 domain tests and production build pass; DNA's 39 token tests, theme contrast checks and web typecheck pass. Not released.
 - **2026-12-04** · Engine draft pushed to GitHub as `claude/domain-engine-draft`, unmerged, so work can continue from any machine. Pausing for an adversarial review of the research before the workflow diagram.
 - **2026-12-04** · Supervisor journey in [docs/journey.md](docs/journey.md): ward and duty supervisor personas, a morning with an incident from the mock data, seven decision points, the system states, and the three moments to prototype. Research phase done. In [Bloc PR 7](https://github.com/ayokaayo/bloc/pull/7).
 - **2026-12-04** · Cover ranking in [docs/cover-ranking.md](docs/cover-ranking.md): five candidate bands, filters by rule tier, six scoring factors led by likelihood of a yes, plain-language reasons per option, and a request loop whose mode and timeout follow priority. Notes what the parked engine draft can reuse. In [Bloc PR 6](https://github.com/ayokaayo/bloc/pull/6).
@@ -57,7 +71,7 @@ Newest first. One line per merged PR or decision, with a link.
 ## Deferred
 
 - **Rules engine draft:** plan generator, rules checker, incident impact and cover ranking, with tests. It lives on the branch [`claude/domain-engine-draft`](https://github.com/ayokaayo/bloc/tree/claude/domain-engine-draft), pushed but not merged. It produced the January plan data. Restore it with the fixes listed in [docs/cover-ranking.md](docs/cover-ranking.md).
-- **DNA follow-ups:** saved themes beyond `zero`, a Popover anchored to a roster cell, a segmented control, a marker cell for Table (the weekend dots are text today), and native parity for the new pieces.
+- **DNA follow-ups:** a Popover anchored to a roster cell, a segmented control, a marker cell for Table (the weekend dots are text today), and native parity for the new pieces.
 
 ## How to contribute
 

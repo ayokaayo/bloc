@@ -16,7 +16,7 @@ export function ThemeSwitch({ theme, mode, setTheme, setMode }: Props) {
       <Surface border shadow="raised" padding="xs">
         <Stack direction="row" gap="xs">
           <Select label="Mode" hideLabel options={MODES} defaultValue={mode} onChange={(v) => setMode(v as Mode)} />
-          <Select label="Theme" hideLabel options={THEMES.map((t) => ({ value: t, label: `Theme: ${t}` }))} defaultValue={theme} onChange={(v) => setTheme(v as ThemeName)} />
+          <Select label="Theme" hideLabel options={THEMES.map((t) => ({ value: t, label: `Theme: ${t[0]?.toUpperCase()}${t.slice(1)}` }))} defaultValue={theme} onChange={(v) => setTheme(v as ThemeName)} />
         </Stack>
       </Surface>
     </div>

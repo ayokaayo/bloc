@@ -2,6 +2,7 @@
   // Static-assets Worker serving the prototype build.
   "name": "bloc",
   "compatibility_date": "2026-12-04",
+  "previews": {},
   "assets": {
     "directory": "./apps/prototype/dist",
     "not_found_handling": "single-page-application"
