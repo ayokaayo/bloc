@@ -19,13 +19,15 @@ Each phase maps to a deliverable in [docs/brief.md](docs/brief.md).
 ## Next up
 
 1. **Navigation, decided:** a workspace with the roster always visible, incidents handled in a side panel beside it, and a slim left rail for Roster, Staff and Incidents. Keep the supervisor in the month while they re-plan. Full CRM-style pages, one per object, become one of the two alternative directions.
-2. **Research (phase 3), one track at a time:** done so far: the rules ([docs/rules.md](docs/rules.md)), the incident taxonomy ([docs/incidents.md](docs/incidents.md)), the competitor scan ([docs/competitors.md](docs/competitors.md)) and cover ranking ([docs/cover-ranking.md](docs/cover-ranking.md)). Next, the supervisor journey. Each feeds the workflow.
-3. **Workflow (phase 3):** write `docs/workflow.md` and update the canvas nodes in `apps/prototype/src/canvas/graph.ts` to match.
+2. **Research (phase 3), done:** the rules ([docs/rules.md](docs/rules.md)), incident taxonomy ([docs/incidents.md](docs/incidents.md)), competitor scan ([docs/competitors.md](docs/competitors.md)), cover ranking ([docs/cover-ranking.md](docs/cover-ranking.md)) and supervisor journey ([docs/journey.md](docs/journey.md)). Validate with a real supervisor if one becomes available.
+3. **Workflow (phase 3), next:** write `docs/workflow.md` from the decision points and system states in [docs/journey.md](docs/journey.md), and update the canvas nodes in `apps/prototype/src/canvas/graph.ts` to match.
+4. **Prototype (phase 4):** the three moments named in [docs/journey.md](docs/journey.md): report an incident and see the impact, choose cover, review and apply. Restore the engine draft first, with the fixes listed in [docs/cover-ranking.md](docs/cover-ranking.md).
 
 ## Last done
 
 Newest first. One line per merged PR or decision, with a link.
 
+- **2026-12-04** · Supervisor journey in [docs/journey.md](docs/journey.md): ward and duty supervisor personas, a morning with an incident from the mock data, seven decision points, the system states, and the three moments to prototype. Research phase done. In [Bloc PR 7](https://github.com/ayokaayo/bloc/pull/7).
 - **2026-12-04** · Cover ranking in [docs/cover-ranking.md](docs/cover-ranking.md): five candidate bands, filters by rule tier, six scoring factors led by likelihood of a yes, plain-language reasons per option, and a request loop whose mode and timeout follow priority. Notes what the parked engine draft can reuse. In [Bloc PR 6](https://github.com/ayokaayo/bloc/pull/6).
 - **2026-12-04** · Competitor scan in [docs/competitors.md](docs/competitors.md): 10 tools scored on the supervisor's six job steps, a strategy canvas, an ERRC grid and Kano tags. Gaps Bloc can own: month impact before applying, the margin, consent-aware ranking, rules that explain themselves, uncertain sick leave. In [Bloc PR 5](https://github.com/ayokaayo/bloc/pull/5).
 - **2026-12-04** · Incident taxonomy in [docs/incidents.md](docs/incidents.md): 15 incident types sorted by effect on the plan (loss, demand, mix, change) and by notice (in shift, same day, short, planned), with frequencies, today's handling and the rules each triggers. Priority comes from the gap and the clock, not the type. In [Bloc PR 4](https://github.com/ayokaayo/bloc/pull/4).
