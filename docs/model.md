@@ -16,7 +16,7 @@ A shift has one of three problems, measured against the plan as published:
 
 A shift published at its minimum (5 in February, all on Sundays) is **tight, not a gap**: nothing changed since the plan was made. It shows as having no spare.
 
-**Why below target counts.** The review found three answers to the same case: Javier's afternoon going from 5 to 4 against a minimum of 4 and a target of 5. Treating it as a margin gap keeps the journey's story (the supervisor acts on it) and the incident taxonomy's priority, and gives the canvas one rule. Making the restore optional keeps the tool from treating every lost spare as an emergency.
+**Why below target counts.** The review found three answers to the same case: an afternoon going from 5 to 4 against a minimum of 4 and a target of 5 (now scenario A, Sergi's afternoon, in [scenarios.md](scenarios.md)). Treating it as a margin gap keeps the journey's story (the supervisor acts on it) and the incident taxonomy's priority, and gives the canvas one rule. Making the restore optional keeps the tool from treating every lost spare as an emergency.
 
 ## 2 · Urgency
 
@@ -56,9 +56,11 @@ No weights. Options are compared in this fixed order, and the first difference d
 3. **Effect on the rest of the month.** Fewer new problems later in the month: deficits, margins lost, rules touched, compared with the plan's figures before the choice (`figures.ts`).
 4. **Fewer permissions.** No request beats a nurse's yes, which beats a supervisor's reason, which beats management approval.
 5. **Cost.** A move within the ward, then hours still due, then flexibility hours, then overtime, then the float pool, then an agency.
-6. **Fairness.** Fewest extra shifts, weekends and recent asks this year (F-EXTRA-SPREAD, F-WEEKENDS, F-DISRUPTION).
+6. **Fairness**, in this order: fewest extra shifts this year (F-EXTRA-SPREAD), then furthest behind on their hours (F-HOURS-BALANCE), then fewest weekends worked this year (F-WEEKENDS), then fewest changes in the last 30 days (F-DISRUPTION).
 7. **Preference.** Preferred shift type, days not asked off (P-SHIFT, P-DAYS-OFF).
 8. **Ties.** Asked least recently, then a stable order.
+
+In scenario A this puts Ainhoa first: the move from the morning loses at step 3, the four volunteers tie on steps 4 and 5, and she is furthest behind on her hours among those with 1 extra shift. Worked through in [scenarios.md](scenarios.md).
 
 Because effect on the month (3) comes before cost (5), a float nurse is suggested over a ward nurse when every ward option damages the month. That is the threshold the review asked for.
 

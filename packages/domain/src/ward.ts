@@ -33,7 +33,7 @@ const rotating: Row[] = [
   ["n09", "Oriol Roca Pujol", 6, ["ca", "es", "en"], false, { weekendVolunteer: true }],
   ["n10", "Amara Okafor", 10, ["en", "es", "ca"], true, {}, ["2027-02-11"]],
   ["n11", "Meritxell Riera Font", 19, ["ca", "es", "fr"], true],
-  ["n12", "Javier Moreno Gil", 12, ["es", "ca"], false],
+  ["n12", "Sergi Moreno Gil", 12, ["es", "ca"], false],
   ["n13", "Ainhoa Larrañaga Uriarte", 6, ["eu", "es", "en"], true, {}, ["2027-02-26"]],
   ["n14", "Rosa Jiménez Prat", 36, ["es", "ca"], true],
   ["n15", "Joseph Bautista Mendoza", 14, ["tl", "en", "es"], false, {}, ["2027-02-06"]],

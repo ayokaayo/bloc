@@ -1,6 +1,18 @@
 # Assumptions and questions
 
-To do: the full list for the delivery. Data assumptions made so far, for the mock ward in `packages/domain`:
+No supervisor was interviewed: everything here comes from desk research, the brief and the mock ward. These five assumptions shape the design most. If any is wrong, the design changes.
+
+## The five that shape the design
+
+- **The phone is the tool today, and nurses would answer a request from Bloc.** Supervisors find cover by calling and messaging nurses on their days off, and a message from a tool, with the shift, the reason and what is owed, would get an answer as fast. Question: who do you ask first today, and would your nurses answer a request sent by a tool?
+- **Minimums are the hospital's, and one spare nurse is the aim.** No binding nurse-to-patient ratio applies to the ward, so 5, 4 and 3 nurses per shift are hospital policy, and planning one above them is a goal, not a rule. Question: who sets the minimums, and is one spare per shift what you plan for?
+- **Losing the spare is a choice, not an emergency.** When an incident takes a shift below its target but not its minimum, the supervisor decides whether to restore it or watch it. Question: when a shift is down to its minimum, do you look for cover, or wait?
+- **A nurse cannot give up a Sunday off or confirmed vacation, and nobody can be ordered in at short notice.** Bloc blocks the first and turns every change inside 5 days into a request the nurse can refuse. Question for HR: can a nurse agree to work a third Sunday in four, and is there any case where short-notice cover can be required?
+- **Nights and weekends belong to a duty supervisor who does not know the ward.** Out of hours, incidents are handled by someone who knows the hospital but not each nurse's hours or history, and hands over in the morning. Question: who handles a sick call at 19:00 on a Sunday, and what do they tell you the next day?
+
+## Data and rules notes
+
+For the mock ward in `packages/domain`:
 
 - **Annual hours.** 1,726 h a year on day shifts and 1,704 h on nights: verified in the Catalan private health agreement (art. 31.2, from 2025). It expired in 2025 and stays in force while the next one is negotiated; the 2026 partial deal changed pay only. Assumed unchanged for 2027. Question: will the XIII agreement change hours for 2027? See [rules.md](rules.md), C-HOURS-YEAR.
 - **Hours.** Expected hours are annual hours spread evenly over the days of the year, less days on leave. Question: do wards pace hours monthly, or balance them over the year?
