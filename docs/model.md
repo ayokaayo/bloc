@@ -1,6 +1,6 @@
 # Re-planning model
 
-The decisions the workflow, the canvas and the prototype are built on. **Status: confirmed by the owner on 4 December 2026, except the names in section 5.** It settles the contradictions the review found between [incidents.md](incidents.md), [journey.md](journey.md), [cover-ranking.md](cover-ranking.md) and the canvas. Where this page and an older one disagree, this page wins.
+The decisions the workflow, the canvas and the prototype are built on. **Status: confirmed by the owner on 4 December 2026.** It settles the contradictions the review found between [incidents.md](incidents.md), [journey.md](journey.md), [cover-ranking.md](cover-ranking.md) and the canvas. Where this page and an older one disagree, this page wins.
 
 Gaps and urgency are code: `packages/domain/src/gaps.ts`, with tests. The rest is specification for the prototype.
 
@@ -62,16 +62,16 @@ No weights. Options are compared in this fixed order, and the first difference d
 
 Because effect on the month (3) comes before cost (5), a float nurse is suggested over a ward nurse when every ward option damages the month. That is the threshold the review asked for.
 
-## 5 · The suggestion and its effect on the month
+## 5 · Best fit, and what it changes
 
-The first option is shown as **Suggested to ask first**, with a panel titled **Effect on the rest of the month**. It replaces the parked "recommended pick with a prognosis" idea.
+The first option is marked **Best fit**, with a panel titled **What it changes**. It replaces the parked "recommended pick with a prognosis" idea. "Best fit" alone does not say best for what, so it always comes with its reason in one line, and the nurse is always asked, never told.
 
 - **What it shows:** the plan's figures (shifts below minimum, shifts with no spare, rules touched, extra and outside shifts) now, if this option is applied, and if the gap is left. Each change is linked to its dates on the roster.
-- **Why it is first,** in one line, from the order above: the first step where it beat the next option.
+- **Why it is the best fit,** in one line under the badge, always: the first step of the order above where it beat the next option, such as "Leaves Thursday's spare nurse in place".
 - **If [name] says no:** what the next option would change. Recalculated whenever the plan changes.
 - **Worded as "if nothing else changes".** Arithmetic on the plan, never a probability. When a sick leave's end is uncertain, the figures show both: the leave ends as estimated, or runs on.
 - **No clean option.** When every option needs a reason or an approval, Bloc says so before showing them, and never suggests breaking a blocked rule.
-- **P1 with several nurses asked at once:** the suggestion is a group of up to 3, and the panel shows the worst case among them.
+- **P1 with several nurses asked at once:** the best fit is a group of up to 3, and the panel shows the worst case among them.
 
 ## 6 · A request, from sent to applied
 
@@ -98,4 +98,4 @@ Nights, weekends and holidays run the same flow, owned by the duty supervisor. E
 
 - **Confirmed:** a margin gap is optional to restore; the supervisor restores or monitors it (section 1).
 - **Confirmed:** Sundays and vacation are blocked until the hospital says nurses can waive them (section 3).
-- **Open:** the names of the suggestion and its panel (section 5). Working names until then: "Suggested to ask first" and "Effect on the rest of the month".
+- **Confirmed:** the top option is marked "Best fit", always with its one-line reason, and its panel is titled "What it changes" (section 5).

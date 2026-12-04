@@ -13,7 +13,7 @@ flowchart TD
   G -- "Margin: below target,<br/>not the minimum" --> M{Restore or monitor?}
   M -- Monitor --> MM([Margin monitored<br/>logged, rises in priority as the shift nears])
   M -- Restore --> O
-  G -- "Deficit or mix" --> O[Options ranked<br/>blocked ones counted, not shown;<br/>first one suggested to ask first,<br/>with its effect on the rest of the month]
+  G -- "Deficit or mix" --> O[Options ranked<br/>blocked ones counted, not shown;<br/>first one marked best fit,<br/>with what it changes in the month]
   O --> C{Any option<br/>without a block?}
   C -- No --> E
   C -- Yes --> S{Supervisor picks}
@@ -57,7 +57,7 @@ Urgency (P1 to P4) does not add branches: it sets how many nurses are asked at o
 | Impact assessed | The gaps it opens, the margin it uses, the shifts it puts at risk. | Each gap is routed. |
 | No gap | The loss is absorbed above target. | (final) |
 | Margin monitored | The spare nurse is gone and the supervisor chose to watch it. | The shift passes, or a second loss makes it a deficit. |
-| Options ranked | Allowed options in order, with the first suggested and its effect on the month. | An option is picked, or the gap is escalated or left. |
+| Options ranked | Allowed options in order, with the first marked best fit and what it changes in the month. | An option is picked, or the gap is escalated or left. |
 | Request sent | Waiting for the nurse, with a deadline. The gap is still open. | An answer, the deadline, or the supervisor withdraws it. |
 | Re-checked | An acceptance tested against the plan as it stands. | Applied, or back to options. |
 | Applied | The plan has a new version. The gap is closed. | Notified. |

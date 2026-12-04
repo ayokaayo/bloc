@@ -88,9 +88,9 @@ Once the supervisor picks an option, Bloc asks the nurse and tracks the answer.
 
 A sick leave of weeks makes many gaps from one incident. Bloc ranks the first gap as usual, then offers to extend the chosen cover to the next days if the same nurse stays valid (continuity), and marks shifts past the estimated end as at risk (H-SICK-HORIZON). Each extension is its own request: one yes does not commit a nurse to a week.
 
-## The suggestion and its effect on the month
+## Best fit, and what it changes
 
-The parked "recommended pick with a prognosis" idea is now part of the model: the first option is shown as **Suggested to ask first**, with an **Effect on the rest of the month** panel that compares the plan's figures with and without it, and with the next option. See [model.md](model.md), section 5, for what it shows and what it never claims.
+The parked "recommended pick with a prognosis" idea is now part of the model: the first option is marked **Best fit**, with its reason in one line, and a **What it changes** panel that compares the plan's figures with and without it, and with the next option. See [model.md](model.md), section 5, for what it shows and what it never claims.
 
 ## What the parked engine draft can reuse
 
