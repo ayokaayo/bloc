@@ -14,6 +14,7 @@ import {
 } from "@bloc/domain"
 import { DatePicker, Drawer, Image, List, ListItem, PageHeader, Section, Select, Stack, Surface, Table, Tabs, Text, type TableProps } from "@dna/web"
 import { useMemo, useState } from "react"
+import manifest from "../../../public/portraits/manifest.json"
 
 type Columns = TableProps["columns"]
 type Cell = TableProps["rows"][number]["cells"][string]
@@ -38,6 +39,10 @@ const COLUMNS = [
   { id: "extra", header: "Extra shifts", icon: "plus", kind: "badge", isSecondary: true },
   { id: "weekends", header: `Weekends (${MONTH})`, icon: "calendar", isSecondary: true },
 ] satisfies Columns
+
+/** Portraits exist for the ward, the students and the first 6 agency nurses (public/portraits/manifest.json); the rest show initials. */
+const PORTRAITS = new Set(manifest.portraits.map((p) => p.id))
+const hasPortrait = (id: string) => PORTRAITS.has(id)
 
 /** The line under the name: ward staff by their specialty, agency nurses by theirs plus "Agency", so the two never blur. */
 const subtitle = (s: StaffMember) =>
@@ -108,7 +113,7 @@ function weekends(st: StaffStatus): string {
 
 function cellsOf(s: StaffMember, st: StaffStatus, date: string, leave: LeaveStatus): Record<string, Cell> {
   const cells: Record<string, Cell> = {
-    nurse: { kind: "person", label: s.name, description: subtitle(s), src: `/portraits/${s.id}.jpg` },
+    nurse: { kind: "person", label: s.name, description: subtitle(s), ...(hasPortrait(s.id) ? { src: `/portraits/${s.id}.jpg` } : {}) },
     role: role(s),
     availability: availability(s, leave),
     rest: rest(s, st, date),
@@ -197,14 +202,16 @@ function Details({ person, at, onClose }: { person: StaffMember; at: Moment; onC
     <Drawer mode="overlay" size="lg" isOpen title={person.name} description={subtitle(person)} onClose={onClose}>
       <Stack gap="lg">
         <Stack direction="row" align="center" gap="lg" wrap>
-          <div style={{ width: "calc(var(--dna-size-dialog-sm) / 2)", flexShrink: 0 }}>
-            <Image src={`/portraits/${person.id}.jpg`} alt={`Fictional portrait of ${person.name}`} aspectRatio="square" />
-          </div>
+          {hasPortrait(person.id) && (
+            <div style={{ width: "calc(var(--dna-size-dialog-sm) / 2)", flexShrink: 0 }}>
+              <Image src={`/portraits/${person.id}.jpg`} alt={`Fictional portrait of ${person.name}`} aspectRatio="square" />
+            </div>
+          )}
           <Stack gap="xs">
             <Text style="heading.sm">{textOf(role(person))}</Text>
             <Text style="body.sm" color="muted">{person.profile.languages.map(l => LANGUAGES[l]).join(" · ")}</Text>
             <Text style="body.sm">{person.profile.yearsExperience === 0 ? "Beginning their nursing career" : `${person.profile.yearsExperience} years of nursing experience`}</Text>
-            <Text style="label.sm" color="muted">Fictional portrait</Text>
+            {hasPortrait(person.id) && <Text style="label.sm" color="muted">Fictional portrait</Text>}
           </Stack>
         </Stack>
         <Section title={`At snapshot: ${dayMonth(at.date)} ${at.date.slice(0, 4)}, ${hh(at.hour)}`} level={3}>

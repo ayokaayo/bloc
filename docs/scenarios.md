@@ -59,9 +59,9 @@ Blocked, and only counted: 4 rotating nurses who would break their 12 h rest (L-
 | Biel | On vacation (L-UNAVAILABLE) |
 | Rotating nurses | Nights are outside their pattern (H-PATTERN), and each would also break the Sunday rule or their rest after today's shift (C-SUNDAYS, L-REST-12H); the restricted nurses cannot work after 22:00 (L-PREGNANCY) |
 
-**What is left:** two agency nurses not booked by other clients tonight, Marc Vidal (f2) and Mark Anthony Garcia (f4). Bloc says so before showing them: there is no clean ward option. Either restores the night to its minimum of 3, and both need management's approval (H-AGENCY-APPROVAL).
+**What is left:** the 4 agency nurses of 12 not booked by other clients tonight: Ángela Ramos (f1), Pilar Romero (f5), Irene Navarro (f9) and Oriol Camps (f10). Bloc says so before showing them: there is no clean ward option. Any of them restores the night to its minimum of 3, and every agency request needs management's approval (H-AGENCY-APPROVAL).
 
-**Best fit: the agency**, as a group. Management approves the request first. P1 asks up to 3 at once, so both are asked together, with a 15-minute deadline, never later than 22:00. The first yes that is applied wins; the other is thanked. The agency list is finite: if neither says yes by 22:00, the shift **starts short**, management is told and what was tried is logged. That branch is how the prototype tests outside sourcing and the contingency.
+**Best fit: the agency**, as a group. Management approves the request first. P1 asks up to 3 at once: they tie on every step of the order, so the stable order picks Ángela, Pilar and Irene, with Oriol next. They are asked together, with a 15-minute deadline, never later than 22:00. The first yes that is applied wins; the others are thanked. If none of the three says yes, Oriol is asked; the list is finite, so if nobody says yes by 22:00, the shift **starts short**, management is told and what was tried is logged. That branch is how the prototype tests outside sourcing and the contingency.
 
 **In the morning**, Carme sees the handover: the shortage, who covered, what is owed, and that a Sunday rule kept every ward nurse out.
 

@@ -14,7 +14,10 @@ const person = (role: Role, contract: ContractId, specialty = "Surgical") => ([i
 })
 
 /** Agency nurses' usual fields; ward nurses are surgical. */
-const specialties: Record<string, string> = { f1: "ICU", f2: "Medical", f3: "Emergency", f4: "Cardiology", f5: "Medical", f6: "Oncology" }
+const specialties: Record<string, string> = {
+  f1: "ICU", f2: "Medical", f3: "Emergency", f4: "Cardiology", f5: "Medical", f6: "Oncology",
+  f7: "Surgical", f8: "Medical", f9: "Emergency", f10: "Surgical", f11: "Paediatric", f12: "Medical",
+}
 
 /**
  * 20 full-time nurses on the rotating morning and afternoon pattern. The first 3 are pregnant: occupational
@@ -79,14 +82,24 @@ const agency: Row[] = [
   ["f4", "Mark Anthony Garcia Lim", 12, ["tl", "en", "es"], false],
   ["f5", "Pilar Romero Castro", 27, ["es", "ca"], true],
   ["f6", "Chiara Bianchi", 5, ["it", "en", "es"], true],
+  ["f7", "Nuria Soler Puig", 15, ["ca", "es"], true],
+  ["f8", "Youssef El Amrani", 8, ["ar", "es", "fr"], true],
+  ["f9", "Irene Navarro Gil", 4, ["es", "en"], true],
+  ["f10", "Oriol Camps Riera", 18, ["ca", "es", "en"], true],
+  ["f11", "Andreea Ionescu", 9, ["ro", "es", "en"], true],
+  ["f12", "Lucas Moreau", 6, ["fr", "es", "en"], true],
 ]
 
-/** Days each agency nurse is already booked by another client in January and February 2027: about 3 days in 5. */
+/**
+ * Days each agency nurse is already booked by another client in January and February 2027: free about 1 day in 4,
+ * so a typical date has 2 to 4 agency nurses free and a bad one can have none. A fixed hash, so the data is stable.
+ */
+const hash = (key: string) => [...key].reduce((h, c) => Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0, 2166136261)
 const agencyBooked: Record<string, IsoDate[]> = Object.fromEntries(
-  agency.map(([id], k) => [id, [...daysOf("2027-01"), ...daysOf("2027-02")].filter((_, d) => (d + 1 + k * 2) % 5 < 3)]),
+  agency.map(([id]) => [id, [...daysOf("2027-01"), ...daysOf("2027-02")].filter((date) => hash(`${id}|${date}`) % 4 !== 0)]),
 )
 
-/** The surgical ward the prototype plans for: 32 beds, 30 counting nurses, 2 students, and 6 agency nurses to call on. */
+/** The surgical ward the prototype plans for: 32 beds, 30 counting nurses, 2 students, and 12 agency nurses to call on, most of them booked elsewhere on any given day. */
 export const ward: Ward = {
   id: "surgical-3",
   name: "Surgical ward, 3rd floor",

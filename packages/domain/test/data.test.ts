@@ -40,7 +40,7 @@ describe("ward", () => {
     expect(nurses.filter((n) => n.contract === "night-only")).toHaveLength(8)
     expect(nurses.filter((n) => n.flags.newGrad)).toHaveLength(2)
     expect(ward.staff.filter((s) => s.role === "student")).toHaveLength(2)
-    expect(ward.agency).toHaveLength(6)
+    expect(ward.agency).toHaveLength(12)
   })
 
   it("has unique ids and names", () => {

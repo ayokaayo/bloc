@@ -26,7 +26,7 @@ Domain context for Bloc. Facts here are working assumptions for the prototype; s
 
 Plus 2 nursing students, who never count towards minimums.
 
-When the ward cannot cover a gap: an external agency, from a short list of 6 nurses who are often booked elsewhere, with management's approval. If none can come, the shift starts short.
+When the ward cannot cover a gap: an external agency, from a list of 12 nurses, of whom only 2 to 4 are free on any given day, with management's approval. If none can come, the shift starts short.
 
 ## Rules
 
