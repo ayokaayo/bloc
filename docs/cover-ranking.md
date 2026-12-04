@@ -35,7 +35,7 @@ Replaced by [model.md](model.md): what each rule does to an option (blocked, ask
 | Notice | L-NOTICE-5D | Any gap under 5 days away: the nurse can say no |
 | Sundays | C-SUNDAYS | A third Sunday in four |
 | Pattern | H-PATTERN | A night-only nurse asked for a morning |
-| Mix | H-SENIOR-NEWGRAD | Agency nurse as the only senior beside a new graduate |
+| Fit | H-SENIOR-NEWGRAD | Agency nurse as the only senior beside a new graduate |
 | Streak | H-MAX-STREAK | A seventh day in a row |
 
 **Never used:** sick leave history (F-NO-SICK-PENALTY), pregnancy, age, gender, or any attendance score.

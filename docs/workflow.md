@@ -1,6 +1,6 @@
 # Workflow
 
-Re-planning from end to end: what happens from the moment an incident is reported until the plan is whole again, with the decisions the supervisor makes and the states the system goes through. It follows [model.md](model.md) (gaps, urgency, enforcement, cover order, requests) and the morning in [journey.md](journey.md).
+Re-planning from end to end: what happens from the moment an incident is reported until the plan is whole again, with the decisions the supervisor makes and the states the system goes through. It follows [model.md](model.md) (gaps, priority, enforcement, cover order, requests) and the morning in [journey.md](journey.md).
 
 ## The flow
 
@@ -13,7 +13,7 @@ flowchart TD
   G -- "Margin: below target,<br/>not the minimum" --> M{Restore or monitor?}
   M -- Monitor --> MM([Margin monitored<br/>logged, rises in priority as the shift nears])
   M -- Restore --> O
-  G -- "Deficit or mix" --> O[Options ranked<br/>blocked ones counted, not shown;<br/>first one marked best fit,<br/>with what it changes in the month]
+  G -- "Shortage or fit" --> O[Options ranked<br/>blocked ones counted, not shown;<br/>first one marked best fit,<br/>with what it changes in the month]
   O --> C{Any option<br/>without a block?}
   C -- No --> E
   C -- Yes --> S{Supervisor picks}
@@ -32,13 +32,14 @@ flowchart TD
   U -- Yes --> RK([At risk<br/>shifts past the estimate,<br/>looked at again on confirmation])
   E[Escalated<br/>duty supervisor, float coordinator,<br/>external pool] --> O
   E --> L
+  E -- "No cover 1 h<br/>before the shift" --> SS([Shift starts short<br/>management told, what was tried logged])
 ```
 
 ## Decision points
 
 | # | Decision | Who | Branches |
 | --- | --- | --- | --- |
-| 1 | Is there a gap? | Bloc | No gap; margin; deficit or mix. Measured against the plan as published, so a shift published at its minimum is not a gap. |
+| 1 | Is there a gap? | Bloc | No gap; margin; shortage or fit. Measured against the plan as published, so a shift published at its minimum is not a gap. |
 | 2 | Restore or monitor a margin gap? | Supervisor | Restore goes to options; monitor is logged and the gap's priority rises as its shift nears. |
 | 3 | Any option without a block? | Bloc | If none, escalate. Blocked options are never offered, only counted. |
 | 4 | Which option? | Supervisor | Ask the nurse, give a reason or seek an approval first, or leave the gap with a reason. |
@@ -46,7 +47,7 @@ flowchart TD
 | 6 | Does it still fit? | Bloc | The plan may have changed while waiting. If not, the nurse is told and the next option is offered. |
 | 7 | Is the end date certain? | Bloc | If not, shifts past the estimate stay at risk until the leave is confirmed or ends. |
 
-Urgency (P1 to P4) does not add branches: it sets how many nurses are asked at once and how long Bloc waits ([model.md](model.md), sections 2 and 6).
+Priority (P1 to P4) does not add branches: it sets how many nurses are asked at once and how long Bloc waits ([model.md](model.md), sections 2 and 6).
 
 ## System states
 
@@ -56,15 +57,16 @@ Urgency (P1 to P4) does not add branches: it sets how many nurses are asked at o
 | Incident reported | Who is away and when, with an estimated end if uncertain. No diagnosis is recorded. | Impact is assessed, straight away. |
 | Impact assessed | The gaps it opens, the margin it uses, the shifts it puts at risk. | Each gap is routed. |
 | No gap | The loss is absorbed above target. | (final) |
-| Margin monitored | The spare nurse is gone and the supervisor chose to watch it. | The shift passes, or a second loss makes it a deficit. |
+| Margin monitored | The spare nurse is gone and the supervisor chose to watch it. | The shift passes, or a second loss makes it a shortage. |
 | Options ranked | Allowed options in order, with the first marked best fit and what it changes in the month. | An option is picked, or the gap is escalated or left. |
 | Request sent | Waiting for the nurse, with a deadline. The gap is still open. | An answer, the deadline, or the supervisor withdraws it. |
 | Re-checked | An acceptance tested against the plan as it stands. | Applied, or back to options. |
 | Applied | The plan has a new version. The gap is closed. | Notified. |
 | Notified | The nurse and the team know; what is owed is logged. | Resolved or at risk. |
 | At risk | Covered up to the estimated end; shifts after it are flagged. | The leave is confirmed, extended or ends. |
-| Escalated | Handed to the duty supervisor, the float coordinator or an external pool, with an owner. | Cover is found, or the gap is left with a reason. |
+| Escalated | Handed to the duty supervisor, the float coordinator or an external pool, with an owner. | Cover is found, the gap is left with a reason, or the shift starts short. |
 | Gap left with a reason | Run short on purpose. Below minimum, nursing management is told. | The shift passes; reviewed at the time set. |
+| Shift starts short | No cover was applied by 1 h before the start, even after escalating. Nursing management is told; what was tried is logged. Clinical measures on the floor are out of scope. | The shift passes. |
 
 ## Out of hours
 

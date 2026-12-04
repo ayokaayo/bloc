@@ -7,13 +7,13 @@ import { ward as defaultWard } from "./ward.ts"
 
 /**
  * What is wrong with a shift, from docs/model.md:
- * - deficit: below its minimum (H-MIN-STAFF). Always a gap.
- * - mix: enough nurses, but a new graduate has no senior (H-SENIOR-NEWGRAD). Always a gap.
+ * - shortage: below its minimum (H-MIN-STAFF). Always a gap.
+ * - fit: enough nurses, but a new graduate has no senior (H-SENIOR-NEWGRAD). Always a gap.
  * - margin: still at or above the minimum, but below target and below what was published. An incident took
  *   the spare nurse. A gap the supervisor can restore or choose to monitor.
  * A shift published at its minimum is tight, not a gap: nothing has changed since it was planned.
  */
-export type GapKind = "deficit" | "mix" | "margin"
+export type GapKind = "shortage" | "fit" | "margin"
 
 /** P1 act now, P2 today, P3 this week, P4 monitor. */
 export type Priority = "P1" | "P2" | "P3" | "P4"
@@ -60,7 +60,7 @@ export function gapsAt(current: Plan, published: Plan, now: Moment, history: Pla
       const target = w.targets[shift]
       const grads = on.filter((id) => people.get(id)?.flags.newGrad).length
       const kind: GapKind | undefined =
-        on.length < minimum ? "deficit" : grads > 0 && grads === on.length ? "mix" : on.length < target && on.length < staffOn(before, date, shift, w).length ? "margin" : undefined
+        on.length < minimum ? "shortage" : grads > 0 && grads === on.length ? "fit" : on.length < target && on.length < staffOn(before, date, shift, w).length ? "margin" : undefined
       if (!kind) continue
       const hoursToStart = start - nowHour
       gaps.push({ date, shift, kind, staffed: on.length, minimum, target, hoursToStart, priority: priorityOf(kind, hoursToStart) })

@@ -10,7 +10,7 @@ Each phase maps to a deliverable in [docs/brief.md](docs/brief.md).
 | --- | --- | --- | --- |
 | 1 | Context: brief, domain, scenario | [CONTEXT.md](CONTEXT.md), [docs/brief.md](docs/brief.md) | Done |
 | 2 | Tooling: repo, deploy, DNA components, canvas, mock ward | This repo, [bloc.miguelangelo.tech](https://bloc.miguelangelo.tech) | Done; UI release approved in PR 12 |
-| 3 | Research and flow design: the rules of the game, how supervisors handle incidents today, then the re-planning flow with its branches and states | [docs/rules.md](docs/rules.md), [docs/workflow.md](docs/workflow.md), the canvas | In progress |
+| 3 | Research and flow design: the rules of the game, how supervisors handle incidents today, then the re-planning flow with its branches and states | [docs/rules.md](docs/rules.md), [docs/workflow.md](docs/workflow.md), the canvas | Done; canvas matches the workflow |
 | 4 | Prototype of three key moments: report an incident, choose cover, review and apply | `apps/prototype/src/screens` | To do |
 | 5 | Two alternative directions, low fidelity | [docs/alternatives.md](docs/alternatives.md) | To do |
 | 6 | Assumptions and stakeholder questions, 3 to 5 | [docs/assumptions.md](docs/assumptions.md) | Started |
@@ -20,7 +20,7 @@ Each phase maps to a deliverable in [docs/brief.md](docs/brief.md).
 
 Navigation and release notes from the UI release: check routes with `pnpm test:routes` against Wrangler or a deployment, since Vite alone does not reproduce Cloudflare redirects. `/index` is a compact project overview with two destinations, Staff Sheet and the flow canvas.
 
-1. **Canvas (phase 3):** update `apps/prototype/src/canvas/graph.ts` to match [docs/workflow.md](docs/workflow.md): the gap decision, margin, request and re-check states. The UI release in PR 12 redrew the canvas layout but kept the old flow steps.
+1. **Simplify (owner to decide):** a proposed list of cuts to focus on the brief's deliverables is waiting for a conversation with the owner. Nothing has been removed.
 2. **Alternatives before the main design hardens:** the workspace with a side panel is the lead direction, not final. One alternative is a guided incident worklist that starts from the suggested next action; sketch both against the same February scenario.
 3. **Prototype (phase 4):** the three moments in [docs/journey.md](docs/journey.md). Port only the engine functions the scenario needs; the draft is a rewrite, not a restore (see Deferred).
 
@@ -28,6 +28,7 @@ Navigation and release notes from the UI release: check routes with `pnpm test:r
 
 Newest first. One line per merged PR or decision, with a link.
 
+- **2026-12-04** · Renamed, as the owner asked: gap kinds and incident effects are now shortage and fit (was deficit or loss, and mix); margin stays. Urgency is called priority everywhere, levels P1 to P4. Added the contingency the model lacked: with no cover applied 1 h before the shift, the gap escalates on its own, and if nothing comes the shift starts short, management is told and what was tried is logged; clinical measures are out of scope. Scenario B's branch (both float nurses decline, the agency does not confirm in time) is how outside sourcing gets tested. The canvas now follows docs/workflow.md: gap kinds, restore or monitor, escalation, the request loop, the re-check and the new contingency state.
 - **2026-12-04** · Scenarios chosen in [docs/scenarios.md](docs/scenarios.md): A, Sergi's afternoon on 10 February, for the prototype; B, a Sunday night with no spare on 21 February, for the guided worklist alternative. Facts computed from the data. Journey, cover ranking examples, alternatives, assumptions and walkthrough updated to match; Javier renamed Sergi. In [Bloc PR 14](https://github.com/ayokaayo/bloc/pull/14).
 - **2026-12-04** · Re-planning model in [docs/model.md](docs/model.md), confirmed by the owner: three kinds of gap (deficit, mix, margin) measured against the published plan, urgency from the gap and the clock, enforcement set per rule instead of per tier, cover compared in a fixed order instead of weights, the best fit option and what it changes, and a request lifecycle in which the gap closes only when a change is applied. Gaps and urgency are code (`gaps.ts`) with tests. The workflow diagram, with its decision points and states, is in [docs/workflow.md](docs/workflow.md). Incidents, journey, cover ranking and rules now point to it. In [Bloc PR 11](https://github.com/ayokaayo/bloc/pull/11).
 - **2026-12-04** · Schedule rebuilt for February 2027, with January 2027 as worked history (14 incidents, cover spread across volunteers and the float pool). Built by `packages/domain/scripts/generate.ts`; a whole-plan check (`check.ts`) finds no rule broken across both months, and the tests prove each check catches its rule. Added the plan's headline figures (`figures.ts`) for before-and-after comparisons, a frozen published plan, year-to-date hours, and hours paced per day of the year. The three pregnant nurses carry a mornings-only restriction instead of a pregnancy flag; incident notes and the sick-day count are gone. Tight spots: 5 shifts at their minimum, all on Sundays, one of them the night of 21 February while Biel is on vacation. In [Bloc PR 10](https://github.com/ayokaayo/bloc/pull/10).
@@ -57,6 +58,7 @@ Newest first. One line per merged PR or decision, with a link.
 
 ## Open questions
 
+- Preference rule IDs use a P- prefix, which reads like the P1 to P4 priorities. Rename them PR-? Waiting for the owner.
 - Will the XIII Catalan private health agreement change annual hours or vacation for 2027? The 2025 figures are verified and assumed to carry over; see [docs/rules.md](docs/rules.md).
 - Does the hospital set its own minimums, cover order and agency approval? All tier 3 rules in [docs/rules.md](docs/rules.md) are assumed.
 - Who do supervisors ask first, and would nurses accept requests by message? The cover ranking weights in [docs/cover-ranking.md](docs/cover-ranking.md) are assumed.

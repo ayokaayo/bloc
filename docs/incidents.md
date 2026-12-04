@@ -17,9 +17,9 @@ An incident's type says what happened. Two other things decide how urgent it is 
 
 **Effect on the plan**: what the incident does to coverage.
 
-- **Loss**: a nurse cannot work one or more shifts.
+- **Shortage**: a nurse cannot work one or more shifts.
 - **Demand**: the ward needs more or fewer nurses than planned.
-- **Mix**: the count is fine but the shift breaks a rule, e.g. a new graduate with no senior (H-SENIOR-NEWGRAD).
+- **Fit**: the count is fine but the shift breaks a rule, e.g. a new graduate with no senior (H-SENIOR-NEWGRAD).
 - **Change**: no gap, but a change that must pass the rules, e.g. a swap.
 
 ## Priority
@@ -33,13 +33,13 @@ Priority comes from the gap and the clock, not from the incident's type. A sick 
 | **P3 · This week** | Below minimum later than 72 h, or the spare lost within 72 h | A long sick leave leaves gaps next week |
 | **P4 · Monitor** | The spare lost later than 72 h, or no gap at all | A sick nurse on a morning staffed above target |
 
-The full rule, with the three kinds of gap (deficit, mix, margin), is in [model.md](model.md) and in code in `packages/domain/src/gaps.ts`. Because the plan staffs one above the minimum where it can, most single losses are margin gaps at first and only become deficits when a second loss hits the same shift.
+The full rule, with the three kinds of gap (shortage, fit, margin), is in [model.md](model.md) and in code in `packages/domain/src/gaps.ts`. Because the plan staffs one above the minimum where it can, most single losses are margin gaps at first and only become shortages when a second loss hits the same shift.
 
 ## Incident types
 
 Frequencies are per month for this ward (30 nurses, about 540 shifts a month), and are hypotheses: a lost-hours rate does not tell how many incidents there are or how much warning they give. They are anchored on Spain's 2025 absence rate, 7.6 % of agreed hours, of which sick leave is 5.95 % ([Adecco XV report, 2026](https://www.adeccoinstitute.es/wp-content/uploads/2026/07/xv-informe-absentismo-anual-2026.pdf)). That is about 32 shifts a month lost to sick leave on this ward. Health staff sick leave has been rising for years ([Infobae, 2025](https://www.infobae.com/espana/2025/07/07/los-sanitarios-faltan-cada-vez-mas-al-trabajo-la-sobrecarga-y-el-burnout-hacen-aumentar-las-bajas/)). The mock January history has 6 sick leaves, 6 absences and 2 training days, ahead of the February plan.
 
-### Loss
+### Shortage
 
 | ID | Incident | How often | Notice | Duration | How it is handled today | Rules |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -58,7 +58,7 @@ Frequencies are per month for this ward (30 nurses, about 540 shifts a month), a
 
 | ID | Incident | How often | Notice | Duration | How it is handled today | Rules |
 | --- | --- | --- | --- | --- | --- | --- |
-| I-DEMAND-UP | The ward needs more nurses: extra beds opened, a surgical list added, overflow from the emergency department, a patient who needs one-to-one care | 2 to 4 | N1 to N2 | One or a few shifts | The minimum for those shifts goes up; cover as a loss. Usually agreed with the bed manager or the duty supervisor. | H-MIN-STAFF, H-TARGET-STAFF |
+| I-DEMAND-UP | The ward needs more nurses: extra beds opened, a surgical list added, overflow from the emergency department, a patient who needs one-to-one care | 2 to 4 | N1 to N2 | One or a few shifts | The minimum for those shifts goes up; cover as a shortage. Usually agreed with the bed manager or the duty supervisor. | H-MIN-STAFF, H-TARGET-STAFF |
 | I-DEMAND-DOWN | The ward needs fewer: a surgical list cancelled, beds closed | 1 to 3 | N1 to N2 | One or a few shifts | Lend the spare nurse to another ward, or cancel booked float or agency cover. Hours cannot be cut on short notice. | L-NOTICE-5D, C-FLEX-BAG |
 | I-RETURN-EARLY | A nurse comes back from sick leave earlier than the estimate | 1 to 2 | N1 to N2 | n/a | Cancel the cover booked for those shifts, agency first. | L-RETURN-CHECK, H-SICK-HORIZON |
 
@@ -66,10 +66,10 @@ Frequencies are per month for this ward (30 nurses, about 540 shifts a month), a
 
 | ID | Incident | How often | Notice | Duration | How it is handled today | Rules |
 | --- | --- | --- | --- | --- | --- | --- |
-| I-SWAP | Two nurses ask to swap shifts | 5 to 15 | N2 to N3 | One shift each | The supervisor checks rest, Sundays and mix by eye, then approves. | L-REST-12H, L-WEEKLY-REST, C-SUNDAYS, H-SENIOR-NEWGRAD, C-SHIFT-SENIORITY |
+| I-SWAP | Two nurses ask to swap shifts | 5 to 15 | N2 to N3 | One shift each | The supervisor checks rest, Sundays and fit by eye, then approves. | L-REST-12H, L-WEEKLY-REST, C-SUNDAYS, H-SENIOR-NEWGRAD, C-SHIFT-SENIORITY |
 | I-COVER-DECLINED | A nurse who agreed to cover pulls out | 1 to 2 | N1 | One shift | Back to the call list, now with less time. | L-NOTICE-5D |
 
-Every cover found for a loss is itself a change, and can cause a new problem: the nurse who covers a Saturday may lose a Sunday off (C-SUNDAYS) or their rest before Monday (L-REST-12H). That knock-on is the "impact on the monthly plan" the brief asks about.
+Every cover found for a shortage is itself a change, and can cause a new problem: the nurse who covers a Saturday may lose a Sunday off (C-SUNDAYS) or their rest before Monday (L-REST-12H). That knock-on is the "impact on the monthly plan" the brief asks about.
 
 ## How supervisors handle it today
 

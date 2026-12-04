@@ -6,7 +6,7 @@ The two incidents the prototype and the alternatives are built on, chosen by the
 | --- | --- | --- |
 | **Used for** | The prototype's three moments, and both alternatives | The stress case for the guided worklist alternative |
 | **Who handles it** | Carme, ward supervisor, office hours | The duty supervisor, out of hours |
-| **Gap** | Margin, P2 | Deficit, P1 |
+| **Gap** | Margin, P2 | Shortage, P1 |
 | **Shows** | Restore or monitor, Best fit against the intuitive choice, the request loop, review | Every ward option blocked, outside cover as the best fit, several nurses asked at once |
 
 ## A · Sergi's afternoon
@@ -49,7 +49,7 @@ Blocked, and only counted: 4 rotating nurses who would break their 12 h rest (L-
 
 **Sunday 21 February 2027, 19:00.** Montserrat Vila (n26), a night nurse, calls in sick for tonight (23:00 to 07:00).
 
-**The gap.** The night was published at its minimum of 3, because Biel is on vacation that week. Without Montserrat it has 2: a **deficit**, starting in 4 h, so **P1**. The ward supervisor is off; the **duty supervisor** owns it.
+**The gap.** The night was published at its minimum of 3, because Biel is on vacation that week. Without Montserrat it has 2: a **shortage**, starting in 4 h, so **P1**. The ward supervisor is off; the **duty supervisor** owns it.
 
 **Every ward option is blocked:**
 
@@ -61,8 +61,8 @@ Blocked, and only counted: 4 rotating nurses who would break their 12 h rest (L-
 
 **What is left:** two float nurses not booked by other wards tonight, Marc Vidal (f2) and Mark Anthony Garcia (f4). Bloc says so before showing them: there is no clean ward option. Both float options restore the night to its minimum of 3.
 
-**Best fit: the float pool**, as a group. P1 asks up to 3 at once, so both are asked together, with a 15-minute deadline, never later than 22:00. The first yes that is applied wins; the other is thanked. If neither answers, the next step is an agency nurse, which needs management's approval, and then the gap left with a reason, an owner and a time to look again.
+**Best fit: the float pool**, as a group. P1 asks up to 3 at once, so both are asked together, with a 15-minute deadline, never later than 22:00. The first yes that is applied wins; the other is thanked. If neither answers, the next step is an agency nurse, which needs management's approval. If no cover is applied by 22:00, the shift **starts short**: management is told and what was tried is logged. This branch, both float nurses declining and the agency not confirming in time, is how the prototype tests outside sourcing and the contingency.
 
-**In the morning**, Carme sees the handover: the deficit, who covered, what is owed, and that a Sunday rule kept every ward nurse out.
+**In the morning**, Carme sees the handover: the shortage, who covered, what is owed, and that a Sunday rule kept every ward nurse out.
 
 **What it shows that A does not:** the cost of a rule decision (blocking Sundays empties the ward's options on a Sunday), outside cover as the best fit, several nurses asked at once, and a supervisor who does not know the ward's nurses.
