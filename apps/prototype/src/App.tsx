@@ -9,6 +9,8 @@ import { Index } from "./canvas/Index.tsx"
 import { Nurses } from "./pages/nurses/Nurses.tsx"
 import { screens } from "./screens/index.ts"
 import { Placeholder } from "./screens/Placeholder.tsx"
+import { Portal } from "./screens/portal/Portal.tsx"
+import { Presentation } from "./screens/portal/Presentation.tsx"
 import { ThemeSwitch } from "./theme/ThemeSwitch.tsx"
 import { useTheme } from "./theme/theme.ts"
 
@@ -27,7 +29,7 @@ export function App() {
     <IconStyle weight={theme.iconWeight}>
       <Page themeName={theme.theme} />
       {/* The workspace fills the screen and its panel's actions sit where the switch floats. */}
-      {!window.location.pathname.startsWith("/prototype") && <ThemeSwitch {...theme} />}
+      {window.self === window.top && !["/", "/walkthrough"].includes(window.location.pathname.replace(/\/+$/, "") || "/") && !window.location.pathname.startsWith("/prototype") && <ThemeSwitch {...theme} />}
     </IconStyle>
   )
 }
@@ -35,7 +37,9 @@ export function App() {
 function Page({ themeName }: { themeName: ThemeName }): ReactNode {
   const path = window.location.pathname.replace(/\/+$/, "") || "/"
   // Themes change card dimensions. Fit the canvas again using the new measurements.
-  if (path === "/") return <Canvas key={themeName} />
+  if (path === "/") return <Portal />
+  if (path === "/walkthrough") return <Presentation />
+  if (path === "/flow") return <Canvas key={themeName} />
   if (path === "/index") return <Index />
   if (path === "/nurses") return <Nurses />
   const document = documents.find(d => path === `/documents/${d.slug}`)
@@ -48,7 +52,7 @@ function Page({ themeName }: { themeName: ThemeName }): ReactNode {
   return (
     <Stack padding="xl" gap="lg" align="center">
       <EmptyState title="Page not found" description={`Nothing lives at ${path}.`} />
-      <Link label="Back to the canvas" href="/" />
+      <Link label="Back to the portal" href="/" />
     </Stack>
   )
 }

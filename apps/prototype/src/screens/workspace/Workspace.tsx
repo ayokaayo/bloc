@@ -15,6 +15,7 @@ import { Nurses } from "../../pages/nurses/Nurses.tsx"
 import { Incidents } from "./Incidents.tsx"
 import { incidentsOf } from "./incidents.ts"
 import { Roster, rosterStaff, type CellRef } from "./Roster.tsx"
+import { Alternatives } from "../alternatives/Alternatives.tsx"
 import { NurseApp } from "./NurseApp.tsx"
 import { answerNurseRequest, nurseRequestState } from "./nurse-request.ts"
 import "./workspace.css"
@@ -48,7 +49,7 @@ function viewAt(path: string): { view: View; doc?: string } | undefined {
   const p = path.replace(/\/+$/, "") || "/"
   const own = (Object.entries(VIEW_PATH) as [View, string][]).find(([, v]) => v === p)
   if (own) return { view: own[0] }
-  if (p === "/") return { view: "flow" }
+  if (p === "/flow") return { view: "flow" }
   if (p === "/index") return { view: "documents" }
   if (p === "/nurses") return { view: "staff" }
   const slug = p.match(/^\/(?:prototype\/)?documents\/([\w-]+)$/)?.[1]
@@ -261,7 +262,7 @@ export function Workspace() {
       contentLabel="Workspace"
       header={
         <TopNav
-          brand={{ name: "Bloc", href: "/prototype" }}
+          brand={{ name: "Bloc", href: "/" }}
           title="Surgical ward"
           actions={
             <>
@@ -386,7 +387,8 @@ function EmbeddedPage({ view, doc }: { view: View; doc: string | undefined }) {
   const find = (slug: string) => documents.find((d) => d.slug === slug)
   if (view === "staff") return <Nurses />
   if (view === "flow") return <Canvas />
-  if (view === "alternatives" || view === "assumptions") return <Documents key={view} document={find(view)!} />
+  if (view === "alternatives") return <Alternatives />
+  if (view === "assumptions") return <Documents key={view} document={find(view)!} />
   const open = doc ? find(doc) : undefined
   return open ? <Documents key={open.slug} document={open} /> : <Index />
 }

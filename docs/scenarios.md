@@ -1,10 +1,10 @@
 # Scenarios
 
-The two incidents the prototype and the alternatives are built on, chosen by the owner. Every fact below comes from the February 2027 plan in `packages/domain`, run through `checkPlan`, `figures` and `gapsAt`, not written by hand. If the data is rebuilt, check them again.
+The two core incidents were chosen by the owner. Scenario A and B facts come from the February 2027 plan in `packages/domain`, run through `checkPlan`, `figures` and `gapsAt`. If the data is rebuilt, check them again. The additional low-fidelity fixture at the end is explicitly an illustrative assumption.
 
 | | A · Sergi's sick week | B · Sunday night with no spare |
 | --- | --- | --- |
-| **Used for** | The prototype's three moments, and both alternatives | The stress case for the guided worklist alternative |
+| **Used for** | The prototype's three moments and Open-shift offers | The Coverage board alternative |
 | **Gap** | Three margin gaps across the week: Soon, This week, Later | Shortage, priority Now |
 | **Shows** | Problems ahead in the month, cover it or leave it open, Best fit against the intuitive choice, a cover that moves the problem to tomorrow, the request loop, review | Every ward option blocked, outside cover as the best fit, several nurses asked at once |
 
@@ -30,12 +30,12 @@ Carme handles the first today; the other two wait on the roster and in "Coming u
 
 | Option | Allowed? | Hours this month after it (pace: 132 h) | Extra shifts this year | Weekends worked so far | What it changes in the month |
 | --- | --- | --- | --- | --- | --- |
-| **Ainhoa Larrañaga** (n13), extra shift | Ask her (inside 5 days) | 112 h | 1 | 6 | Afternoon back to 5; shifts with no spare back to 5; +1 extra shift, paid as hours still due |
+| **Ainhoa Larrañaga** (n13), extra shift | Ask her (inside 5 days) | 112 h | 1 | 6 | Afternoon back to 5; shifts with no spare down to 7; +1 extra shift, paid as hours still due |
 | Jordi Casals (n04), extra shift | Ask him | 120 h | 1 | 5 | The same |
 | Amara Okafor (n10), extra shift | Ask her | 128 h | 1 | 4 | The same |
 | Gemma Batlle (n16), extra shift | Ask her | 112 h | 2 | 4 | The same |
 | Meritxell Riera (n11), covers and gives up her Thursday morning | Ask her | unchanged | 0 | | Afternoon back to 5, but she would finish at 23:00 and is due at 07:00, so to keep her 12 h rest **her morning on Thu 11 Feb comes off: it drops from 6 to 5, a new gap tomorrow.** The month's count of shifts with no spare does not move: the problem moves a day ahead |
-| Sofia Rossi (n17), moved from this morning to the afternoon | Ask her | unchanged | | | Afternoon back to 5, but **this morning drops from 6 to 5: no spare.** Shifts with no spare stay at 6 |
+| Sofia Rossi (n17), moved from this morning to the afternoon | Ask her | unchanged | | | Afternoon back to 5, but **this morning drops from 6 to 5: no spare.** Shifts with no spare stay at 8 |
 | Nurses not on the call list, the agency | Not asked first | | | | In the same list, below reachable call-list options for this Soon gap |
 
 Blocked, and only counted: 3 more rotating nurses who would break their 12 h rest (L-REST-12H), Lucía on birth leave (L-UNAVAILABLE), and the night nurses free that afternoon, who would break both their pattern and their rest (H-PATTERN, L-REST-12H).
@@ -43,7 +43,7 @@ Blocked, and only counted: 3 more rotating nurses who would break their 12 h res
 **The order** ([model.md](model.md), section 4) decides it:
 
 1. All six options are allowed and reachable.
-2. **Effect on the month:** each move leaves a shift with no spare, Sofia's this morning and Meritxell's tomorrow morning; every extra shift leaves the month as published. The moves drop out, although they look easiest: Sofia is already in the building and costs no hours. **This is the intuitive choice that loses.**
+2. **Effect on the month:** each move leaves a shift with no spare, Sofia's this morning and Meritxell's tomorrow morning; each extra shift restores today without creating another gap; the two later absence gaps remain. The moves drop out, although they look easiest: Sofia is already in the building and costs no hours. **This is the intuitive choice that loses.**
 3. Permissions and cost are the same for the four volunteers: a request inside 5 days, paid as hours still due, since all are below their pace.
 4. **Fairness:** Gemma has had 2 extra shifts this year, the others 1. Of those, Ainhoa is furthest behind on her hours (112 h against a pace of 132 h).
 
@@ -74,3 +74,7 @@ Blocked, and only counted: 3 more rotating nurses who would break their 12 h res
 **Best fit: the agency**, as a group. Among agency nurses, knowing the ward ranks before rate ([model.md](model.md), section 4), so Ángela comes first, although Irene is cheaper. A Now gap asks up to 3 at once, so both are asked together. At 19:00, their 15-minute request deadline is 19:15. Later requests follow the final-hour and in-shift exception in [model.md](model.md), section 6. This shift needs one nurse: the first suitable yes applied fills that need, and the other is thanked. There is nobody else on the current list to ask. If no cover is applied by the actual start at 23:00, the shift is **running with an unresolved gap**, logged with what was tried. A newly available option can still be asked and applied during the shift. That branch is how the prototype tests outside sourcing and the contingency.
 
 **What it shows that A does not:** the cost of a rule decision (blocking Sundays empties the ward's options on a Sunday), outside cover as the best fit, and several nurses asked at once.
+
+## Additional low-fidelity fixture
+
+Coverage board adds an explicitly illustrative training conflict on Monday 22 February morning: 6 nurses become 5, still at minimum 5. This is a storyboard assumption, not an incident computed from the generated plan. It lets the manager handle a second need while the Sunday-night request waits, then resume after a timeout. No named nurse assignment or production plan data is changed.

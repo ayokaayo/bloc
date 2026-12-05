@@ -9,8 +9,8 @@ Bloc is a prototype of a workforce re-planning tool for hospital nurse managers.
 ## Layout
 
 - `apps/prototype`: Vite + React 19 + TypeScript. Mock data only, no backend.
-  - `src/canvas`: the home canvas (React Flow) and the `/index` list. `graph.ts` is the one config for every node, edge and route.
-  - `src/screens`: one folder per key moment of the flow, registered by route in `screens/index.ts`.
+  - `src/canvas`: the workflow canvas at `/flow` (React Flow) and the `/index` reference library. `graph.ts` configures the canvas nodes, edges and destination links.
+  - `src/screens`: the workspace and its moments, two low-fidelity alternatives, and the case-study portal (`/`) with presenter mode (`/walkthrough`).
 - `packages/domain`: framework-free TS shared by the screens: types, the mock ward (`ward.ts`), the February 2027 plan as published (`data/plan-2027-02.json`) with January as worked history (`data/plan-2027-01.json`), a whole-plan rule check (`check.ts`), the plan's headline figures (`figures.ts`), open gaps and their priority (`gaps.ts`) and plain status counts (`status.ts`). The data is built by `scripts/generate.ts` (`pnpm --filter @bloc/domain generate`). No cover ranking yet. The rules for gaps, enforcement and ranking are in `docs/model.md`.
 - `apps/prototype/src/theme`: the light, dark or system switch and the DNA theme picker. Themes come from `@dna/tokens` (`themeTokens`): a new DNA theme shows up without Bloc changes.
 - `apps/prototype/src/pages`: supporting pages that are not moments of the flow, such as `/nurses`.

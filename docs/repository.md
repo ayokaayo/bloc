@@ -25,7 +25,7 @@ pnpm dna:build
 pnpm dev
 ```
 
-Open [the local prototype](http://localhost:5173).
+Open [the local portal](http://localhost:5173). It links to the prototype (`/prototype`), presenter mode (`/walkthrough`), workflow (`/flow`), alternatives (`/prototype/alternatives`) and reference library (`/index`).
 
 ## Quality checks
 
