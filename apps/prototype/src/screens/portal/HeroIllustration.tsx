@@ -26,6 +26,26 @@ const photo = (id: string) => `/portraits/${id}.jpg`
 export function HeroIllustration() {
   return (
     <div className="bh" aria-hidden>
+      {/* One notice at a time, each replacing the last, so none covers the roster. */}
+      <div className="bh-notices">
+        <div className="bh-pop bh-alert">
+          <img src={photo("n12")} alt="" />
+          <span><small>From the nurse app · 06:40</small><strong>Sergi is off sick, 10 to 16 Feb</strong></span>
+          <UserMinus className="bh-pop-icon" size={18} weight="fill" />
+        </div>
+        <div className="bh-pop bh-best">
+          <img src={photo("n13")} alt="" />
+          <span><strong>Ainhoa</strong><small>Extra shift · furthest behind on hours</small></span>
+          <span className="bh-tag"><Sparkle size={12} weight="fill" />Best fit</span>
+        </div>
+        <div className="bh-pop bh-rules">
+          <CheckCircle className="bh-pop-icon" size={18} weight="fill" />
+          <span><strong>Plan still holds</strong><small>12 h rest · senior on shift · no Sunday touched</small></span>
+        </div>
+        <div className="bh-pop bh-metric">
+          <span><small>Shifts with no spare</small><strong><span className="bh-before">8</span> → <span className="bh-after">7</span></strong></span>
+        </div>
+      </div>
       <div className="bh-card">
         <div className="bh-head">
           <span>February 2027 · Surgical ward</span>
@@ -39,23 +59,6 @@ export function HeroIllustration() {
             ...row.cells.map((cell, i) => <span key={`${row.id}${i}`} className="bh-cell" data-today={i === 2 ? "" : undefined}><CellFace cell={cell} /></span>),
           ])}
         </div>
-      </div>
-      <div className="bh-pop bh-alert">
-        <img src={photo("n12")} alt="" />
-        <span><small>From the nurse app · 06:40</small><strong>Sergi is off sick, 10 to 16 Feb</strong></span>
-        <UserMinus className="bh-pop-icon" size={18} weight="fill" />
-      </div>
-      <div className="bh-pop bh-best">
-        <img src={photo("n13")} alt="" />
-        <span><strong>Ainhoa</strong><small>Extra shift · furthest behind on hours</small></span>
-        <span className="bh-tag"><Sparkle size={12} weight="fill" />Best fit</span>
-      </div>
-      <div className="bh-pop bh-rules">
-        <CheckCircle className="bh-pop-icon" size={18} weight="fill" />
-        <span><strong>Plan still holds</strong><small>12 h rest · senior on shift · no Sunday touched</small></span>
-      </div>
-      <div className="bh-pop bh-metric">
-        <span><small>Shifts with no spare</small><strong><span className="bh-before">8</span> → <span className="bh-after">7</span></strong></span>
       </div>
     </div>
   )
