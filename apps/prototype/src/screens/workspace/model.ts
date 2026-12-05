@@ -70,6 +70,11 @@ export function withCover(plan: Plan, staffId: string, date: IsoDate, shift: Shi
 
 export const figuresOf = (plan: Plan): Figures => figures(plan, history)
 export const gapsOf = (plan: Plan): Gap[] => gapsAt(plan, publishedPlan, NOW, history)
+/** The gaps a change opened: open now, and not already open in the plan as published. */
+export function newGaps(plan: Plan): Gap[] {
+  const before = gapsOf(publishedPlan)
+  return gapsOf(plan).filter((g) => !before.some((b) => b.date === g.date && b.shift === g.shift))
+}
 export const ruleCount = (f: Figures) => Object.values(f.ruleBreaks).reduce((a, b) => a + b, 0)
 
 export const staffedOn = (plan: Plan, date: IsoDate, shift: Shift) =>

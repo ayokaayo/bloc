@@ -1,8 +1,8 @@
 import { publishedPlan, type IsoDate, type Plan } from "@bloc/domain"
 import { AppShell, Avatar, Button, IconStyle, Sidebar, TopNav } from "@dna/web"
 import { useEffect, useMemo, useRef, useState, type MouseEvent } from "react"
-import { dayLabel, figuresOf, gapsOf, person, shortName, SHIFT_NAME, withAbsence, type IncidentInput } from "./model.ts"
-import { applyOption, GAP, OPTIONS } from "./options.ts"
+import { dayLabel, figuresOf, newGaps, person, shortName, SHIFT_NAME, withAbsence, type IncidentInput } from "./model.ts"
+import { applyOption, GAP, OPTIONS, SCENARIO } from "./options.ts"
 import { attrsOf, ATTR_ORDER, type Attr, type FigureKey } from "./glyphs.tsx"
 import { figureShifts } from "./highlights.ts"
 import { Filters, MonthStrip } from "./parts.tsx"
@@ -57,7 +57,7 @@ function viewAt(path: string): { view: View; doc?: string } | undefined {
   return undefined
 }
 
-export const INCIDENT: IncidentInput = { staffId: "n12", date: GAP.date, shift: GAP.shift, reason: "absence" }
+export const INCIDENT: IncidentInput = { staffId: SCENARIO.staffId, date: GAP.date, shift: GAP.shift, reason: SCENARIO.reason }
 
 function initialFlow(): Flow {
   const path = window.location.pathname.replace(/\/+$/, "")
@@ -71,7 +71,7 @@ function initialFlow(): Flow {
     chosen: OPTIONS[0]!.id,
     declined: [],
     outcome: step === "applied" || step === "cover" ? "covered" : undefined,
-    draft: { staffId: INCIDENT.staffId, start: INCIDENT.date, end: INCIDENT.date, reason: "absence" },
+    draft: { staffId: SCENARIO.staffId, start: SCENARIO.start, end: SCENARIO.end, reason: SCENARIO.reason },
     source: step === "report" ? "manager" : "app",
     seen: step !== "overview" && step !== "incident",
     asked: step === "waiting",
@@ -112,8 +112,7 @@ export function Workspace() {
     waiting.set(`${away.id}:${GAP.date}`, `Waiting for ${shortName(person(chosen.staffId))}, answer by 10:20`)
   }
   if (flow.reported) {
-    const before = gapsOf(publishedPlan)
-    const opened = gapsOf(plan).filter((g) => !before.some((b) => b.date === g.date && b.shift === g.shift))
+    const opened = newGaps(plan)
     for (const a of shiftsOf(draft)) {
       if (opened.some((g) => g.date === a.date && g.shift === a.shift))
         gaps.set(`${away.id}:${a.date}`, `Uncovered: ${shortName(away)} can't work, ${SHIFT_NAME[a.shift].toLowerCase()} ${dayLabel(a.date)}`)
@@ -124,6 +123,8 @@ export function Workspace() {
     const by = person(chosen.staffId)
     covers.set(`${away.id}:${GAP.date}`, { role: "from", note: `Replaced: covered by ${shortName(by)}` })
     covers.set(`${by.id}:${GAP.date}`, { role: "to", note: `Covering ${shortName(away)}'s ${SHIFT_NAME[GAP.shift].toLowerCase()}` })
+    // The knock-on: the shift the nurse gave up to keep her rest, now a gap of its own.
+    if (chosen.gives) gaps.set(`${by.id}:${chosen.gives.date}`, `Gave up her ${SHIFT_NAME[chosen.gives.shift].toLowerCase()} ${dayLabel(chosen.gives.date)} to keep 12 h rest after covering`)
   }
 
   // The roster shows what the panel is about: the reported period, or the option being looked at.
@@ -131,7 +132,7 @@ export function Workspace() {
     flow.step === "report"
       ? daysBetween(draft.start, draft.end).map((date) => ({ staffId: draft.staffId, date }))
       : (flow.step === "options" || flow.step === "ask" || flow.step === "waiting") && chosen.staffId
-        ? [{ staffId: chosen.staffId, date: GAP.date }]
+        ? [{ staffId: chosen.staffId, date: GAP.date }, ...(chosen.gives ? [{ staffId: chosen.staffId, date: chosen.gives.date }] : [])]
         : []
 
   const onSelect = (cell: CellRef, extend: boolean) => {
@@ -149,7 +150,7 @@ export function Workspace() {
     }
     // Clicking the one selected cell again lets it go.
     if (flow.step === "report" && cell.staffId === draft.staffId && draft.start === date && draft.end === date) {
-      setFlow((f) => ({ ...f, step: "overview", draft: { staffId: INCIDENT.staffId, start: INCIDENT.date, end: INCIDENT.date, reason: "absence" } }))
+      setFlow((f) => ({ ...f, step: "overview", draft: { staffId: SCENARIO.staffId, start: SCENARIO.start, end: SCENARIO.end, reason: SCENARIO.reason } }))
       return
     }
     setFlow((f) => ({ ...f, step: "report", draft: { ...f.draft, staffId: cell.staffId, start: date, end: date } }))
@@ -186,8 +187,11 @@ export function Workspace() {
     return () => cancelAnimationFrame(frame)
   }, [flow.step])
 
-  const incidents = incidentsOf(flow)
-  const alerts = Number(flow.source === "app" && !flow.reported && !flow.withdrawn) + Number(flow.answer === "yes" && !flow.outcome)
+  const incidents = incidentsOf(flow, incidentPlan, plan)
+  // The rail keeps incidents still to solve in sight: a count of those that need the manager, and a quiet
+  // Waiting tag while an answer is out. Both stay until the incident settles, the rail collapsed or not.
+  const toSolve = incidents.filter((i) => i.status === "opened").length
+  const waitingAnswer = incidents.some((i) => i.status === "waiting")
   const open = (view: View, doc?: string) =>
     setFlow((f) => ({
       ...f,
@@ -278,7 +282,7 @@ export function Workspace() {
               label: "Prototype",
               items: [
                 { id: "roster", label: "Roster", icon: "calendar", href: VIEW_PATH.roster },
-                { id: "incidents", label: "Incidents", icon: "bell", href: VIEW_PATH.incidents, ...(alerts > 0 ? { count: alerts } : {}) },
+                { id: "incidents", label: "Incidents", icon: "bell", href: VIEW_PATH.incidents, ...(toSolve > 0 ? { count: toSolve } : waitingAnswer ? { badge: "Waiting" } : {}) },
                 { id: "staff", label: "Staff", icon: "users", href: VIEW_PATH.staff },
               ],
             },
