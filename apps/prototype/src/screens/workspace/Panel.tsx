@@ -21,6 +21,9 @@ import {
   PencilSimple,
   Sparkle,
   Thermometer,
+  ThumbsDown,
+  ThumbsUp,
+  Clock,
   UserMinus,
   UsersThree,
   WarningCircle,
@@ -99,12 +102,31 @@ export function Panel(p: Props) {
           {content.title}
         </h2>
         {content.description && <p className="font-text text-body-sm text-fg-muted" style={{ margin: 0 }}>{content.description}</p>}
-        {trail !== undefined && <StepTrail current={flow.step === "applied" ? 5 : trail} />}
+        {trail !== undefined && (
+          <StepTrail
+            current={flow.step === "applied" ? 5 : trail}
+            locked={lockedSteps(flow)}
+            onGo={(i) => (i === 0 ? go("report", { reported: false }) : go(i === 1 ? "impact" : "options"))}
+          />
+        )}
       </header>
       <div className="bw-side-body" ref={body}>{content.body}</div>
       {content.actions && <footer className="bw-side-foot">{content.actions}</footer>}
     </aside>
   )
+}
+
+/** Why a done milestone can't be reopened; undefined where going back is safe. */
+function lockedSteps(flow: Flow): (string | undefined)[] {
+  const sent = flow.asked || flow.answer === "yes" ? "The request is out: withdraw it first" : undefined
+  const done = flow.outcome ? "Applied: the plan has a new version" : undefined
+  return [
+    done ?? sent ?? (flow.source === "app" ? "Reported from the nurse's app: it can't be edited here" : undefined),
+    done ?? sent,
+    done ?? sent,
+    done ?? "The request was sent",
+    done,
+  ]
 }
 
 interface PanelContent {
@@ -836,16 +858,7 @@ function Waiting({ flow, go }: PanelProps): PanelContent {
         <Notice tone="info" Glyph={BellRinging} title="You'll get an alert when she answers">
           A yes comes back to be checked and applied. A no, or no answer by 10:20, moves to {OPTIONS[1]!.title}, next on the list.
         </Notice>
-        <div className="bw-demo">
-          <Text style="label.sm" color="muted">
-            Prototype only: choose {name}'s answer
-          </Text>
-          <div className="bw-row" data-wrap>
-            <Button label="Yes" size="sm" iconStart="thumbs-up" onPress={() => go("overview", { answer: "yes" })} />
-            <Button label="No" size="sm" iconStart="thumbs-down" onPress={no} />
-            <Button label="No answer by 10:20" size="sm" iconStart="clock" onPress={no} />
-          </div>
-        </div>
+        <DemoAnswers name={name} onYes={() => go("overview", { answer: "yes" })} onNo={no} onTimeout={no} />
       </>
     ),
     actions: (
@@ -997,15 +1010,11 @@ function IncidentProfile(p: PanelProps): PanelContent {
           </ol>
         </Section>
         {live && row.status === "waiting" && (
-          <div className="bw-demo">
-            <Text style="label.sm" color="muted">
-              Prototype only: {asked} answers
-            </Text>
-            <div className="bw-row" data-wrap>
-              <Button label="Yes" size="sm" iconStart="thumbs-up" onPress={() => go("incident", { answer: "yes" })} />
-              <Button label="No" size="sm" iconStart="thumbs-down" onPress={() => toRoster("options", { asked: false, declined: [...flow.declined, o.id], chosen: OPTIONS.find((x) => x.id !== o.id && !flow.declined.includes(x.id))!.id })} />
-            </div>
-          </div>
+          <DemoAnswers
+            name={asked}
+            onYes={() => go("incident", { answer: "yes" })}
+            onNo={() => toRoster("options", { asked: false, declined: [...flow.declined, o.id], chosen: OPTIONS.find((x) => x.id !== o.id && !flow.declined.includes(x.id))!.id })}
+          />
         )}
         <Text style="body.sm" color="muted">
           Status: {STATUS_LABEL[row.status]}. It follows the gaps: settled once each is covered, left open or started short.
@@ -1014,4 +1023,29 @@ function IncidentProfile(p: PanelProps): PanelContent {
     ),
     actions,
   }
+}
+
+/** The prototype's stand-in for the nurse's phone: big answers, set apart from the product. */
+function DemoAnswers({ name, onYes, onNo, onTimeout }: { name: string; onYes: () => void; onNo: () => void; onTimeout?: () => void }) {
+  return (
+    <div className="bw-demo">
+      <span className="bw-demo-label">Prototype only: {name}'s answer</span>
+      <div className="bw-demo-answers">
+        <button type="button" className="bw-demo-btn" data-tone="success" onClick={onYes}>
+          <ThumbsUp size={20} weight="fill" aria-hidden />
+          Yes
+        </button>
+        <button type="button" className="bw-demo-btn" data-tone="danger" onClick={onNo}>
+          <ThumbsDown size={20} weight="fill" aria-hidden />
+          No
+        </button>
+        {onTimeout && (
+          <button type="button" className="bw-demo-btn" data-tone="neutral" data-wide onClick={onTimeout}>
+            <Clock size={20} weight="fill" aria-hidden />
+            No answer by 10:20
+          </button>
+        )}
+      </div>
+    </div>
+  )
 }

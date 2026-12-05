@@ -37,18 +37,31 @@ export function KindBadge({ kind }: { kind: "shortage" | "fit" | "margin" }) {
 
 /** The five steps of re-planning, as milestones: done ones checked, the current one ringed. */
 export const STEPS = ["Report", "Impact", "Options", "Ask", "Apply"] as const
-export function StepTrail({ current }: { current: number }) {
+export function StepTrail({ current, onGo, locked = [] }: { current: number; onGo?: (i: number) => void; locked?: (string | undefined)[] }) {
   return (
     <ol className="bw-trail" aria-label="Re-planning steps">
       {STEPS.map((s, i) => {
         const state = i < current ? "done" : i === current ? "current" : "todo"
-        return (
-          <li key={s} data-state={state} {...(state === "current" ? { "aria-current": "step" as const } : {})}>
+        const why = state === "todo" ? "Not reached yet" : state === "done" ? locked[i] : undefined
+        const canGo = state === "done" && !why && onGo
+        const face = (
+          <>
             <span className="bw-trail-dot" aria-hidden>
               {state === "done" ? <Check size={12} weight="bold" /> : i + 1}
             </span>
             <span className="bw-trail-label">{s}</span>
-            {state === "done" && <span className="sr-only">, done</span>}
+          </>
+        )
+        return (
+          <li key={s} data-state={state} {...(why ? { "data-locked": "", title: why } : {})} {...(state === "current" ? { "aria-current": "step" as const } : {})}>
+            {canGo ? (
+              <button type="button" className="bw-trail-step" onClick={() => onGo(i)} aria-label={`Back to ${s}`}>
+                {face}
+              </button>
+            ) : (
+              face
+            )}
+            {state === "done" && <span className="sr-only">, done{why ? `. ${why}` : ""}</span>}
           </li>
         )
       })}

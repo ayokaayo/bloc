@@ -2,10 +2,10 @@ import { history, minimumFor, SHIFTS, ward, weekday, type IsoDate, type Plan, ty
 import { timeline } from "@bloc/domain"
 import { ArrowsLeftRight, CaretDown, CaretRight, Hourglass } from "@phosphor-icons/react"
 import { Avatar } from "@dna/web"
-import { useMemo, type CSSProperties } from "react"
+import { useLayoutEffect, useMemo, useRef, type CSSProperties } from "react"
 import { ABSENCE_KIND, ATTR, attrsOf, CELL, FIGURE_ORDER, LEGEND_ORDER, SHORT, Tip, type Attr, type CellKind, type FigureKey } from "./glyphs.tsx"
 import type { ShiftKey } from "./highlights.ts"
-import { people, portrait, shortName, staffedOn } from "./model.ts"
+import { firstName, people, portrait, shortName, staffedOn } from "./model.ts"
 
 /**
  * Bloc's month roster. DNA's RosterGrid draws codes as letters, keeps coverage under the grid and cannot tint
@@ -59,7 +59,37 @@ export function Roster(p: Props) {
     for (const a of plan.assignments) m.set(`${a.staffId}:${a.date}`, a.shift)
     return m
   }, [plan])
-  const staff = rosterStaff(plan).filter((s) => p.filters.size === 0 || attrsOf(s).some((a) => p.filters.has(a)))
+  const filtered = rosterStaff(plan).filter((s) => p.filters.size === 0 || attrsOf(s).some((a) => p.filters.has(a)))
+  // Day mode: the day's shifts in sequence, morning, afternoon, night, then leave, then whoever is off.
+  const staff = p.focusDay === undefined ? filtered : [...filtered].sort((a, b) => rankOn(byCell.get(`${a.id}:${p.focusDay}`)) - rankOn(byCell.get(`${b.id}:${p.focusDay}`)))
+  const dayMode = p.focusDay !== undefined
+
+  // Rows glide to their new place when the order changes (FLIP), unless motion is reduced.
+  const rows = useRef(new Map<string, HTMLTableRowElement>())
+  const tops = useRef(new Map<string, number>())
+  const order = staff.map((s) => s.id).join()
+  const wasDayMode = useRef(dayMode)
+  useLayoutEffect(() => {
+    // Entering or leaving day mode restacks softly; moving between days only swaps the cards.
+    const toggled = wasDayMode.current !== dayMode
+    wasDayMode.current = dayMode
+    const still = !toggled || window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    const next = new Map<string, number>()
+    for (const [id, el] of rows.current) next.set(id, el.offsetTop)
+    if (!still)
+      for (const [id, el] of rows.current) {
+        const was = tops.current.get(id)
+        const now = next.get(id)
+        if (was === undefined || now === undefined || Math.abs(was - now) < 1) continue
+        el.style.transition = "none"
+        el.style.transform = `translateY(${was - now}px)`
+        requestAnimationFrame(() => {
+          el.style.transition = "transform 420ms cubic-bezier(0.2, 0, 0, 1)"
+          el.style.transform = ""
+        })
+      }
+    tops.current = next
+  }, [order])
 
   // A day lights up in the colour of the first figure switched on that touches it.
   const dayLit = (date: IsoDate): FigureKey[] => FIGURE_ORDER.filter((f) => p.lit.includes(f) && SHIFTS.some((s) => p.shifts[f].has(`${date}:${s}`)))
@@ -72,7 +102,7 @@ export function Roster(p: Props) {
   return (
     <div className="bw-grid-wrap" onKeyDown={(e) => e.key === "Escape" && p.focusDay && p.onFocusDay(undefined)}>
       <div className="bw-grid-scroll">
-        <table className="bw-grid" aria-label="February 2027 roster">
+        <table className="bw-grid" aria-label="February 2027 roster" {...(dayMode ? { "data-day-mode": "" } : {})}>
           <thead>
             <tr>
               <th scope="col" className="bw-corner">
@@ -155,7 +185,16 @@ export function Roster(p: Props) {
                           <span className="sr-only">
                             {SHIFT_LABEL[s]} {Number(d.slice(8))} February:{" "}
                           </span>
-                          {p.focusDay === d ? `${n} of ${ward.targets[s] + min - ward.minimums[s]} · min ${min}` : n}
+                          {p.focusDay === d ? (
+                            <span className="bw-focus-staffing">
+                              <span className="bw-shift-mark" data-kind={s} aria-hidden>
+                                <Glyph size={12} weight="fill" />
+                              </span>
+                              {SHIFT_LABEL[s]} · {n} of {ward.targets[s] + min - ward.minimums[s]} · min {min}
+                            </span>
+                          ) : (
+                            n
+                          )}
                           {flag && <span className="sr-only">{flag === "short" ? ", below minimum" : ", below target"}</span>}
                         </td>
                       )
@@ -166,7 +205,13 @@ export function Roster(p: Props) {
           </thead>
           <tbody>
             {staff.map((s) => (
-              <tr key={s.id}>
+              <tr
+                key={s.id}
+                ref={(el) => {
+                  if (el) rows.current.set(s.id, el)
+                  else rows.current.delete(s.id)
+                }}
+              >
                 <th scope="row" className="bw-name">
                   <div className="bw-name-in">
                   <Avatar name={s.name} src={portrait(s.id)} size="sm" decorative />
@@ -219,8 +264,16 @@ export function Roster(p: Props) {
                         {...(lit ? { "data-lit": lit } : {})}
                         title={wait ?? gap ?? cover?.note ?? (kind ? SHORT[kind] : undefined)}
                       >
-                        {kind && <CellGlyph kind={kind} />}
-                        {kind && p.focusDay === d && <span className="bw-cell-label">{SHORT[kind]}</span>}
+                        {kind && p.focusDay === d ? (
+                          <span className="bw-day-card">
+                            <img src={portrait(s.id)} alt="" className="bw-day-photo" />
+                            <span className="bw-day-who">{firstName(s)}</span>
+                            <CellGlyph kind={kind} />
+                            <span className="bw-cell-label">{SHORT[kind]}</span>
+                          </span>
+                        ) : (
+                          kind && <CellGlyph kind={kind} />
+                        )}
                         {cover && <CoverMark />}
                         {wait && <WaitMark />}
                       </button>
@@ -256,6 +309,11 @@ function CoverMark() {
       <ArrowsLeftRight size={10} weight="bold" />
     </span>
   )
+}
+
+const RANK: Partial<Record<CellKind, number>> = { M: 0, T: 1, N: 2 }
+function rankOn(kind: CellKind | undefined): number {
+  return kind === undefined ? 4 : (RANK[kind] ?? 3)
 }
 
 function WaitMark() {
