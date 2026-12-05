@@ -8,3 +8,5 @@ export * from "./leave.ts"
 export * from "./check.ts"
 export * from "./figures.ts"
 export * from "./gaps.ts"
+
+export * from "./cover.ts"
