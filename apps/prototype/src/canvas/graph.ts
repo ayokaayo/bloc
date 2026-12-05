@@ -291,7 +291,7 @@ export const edges: GraphEdge[] = [
   { id: "incident-impact", source: "incident", target: "impact", style: "main", from: "bottom", to: "top" },
   { id: "impact-gap", source: "impact", target: "gap", style: "main", from: "bottom", to: "top" },
   { id: "gap-noGap", source: "gap", target: "noGap", label: "No", from: "left", to: "right" },
-  { id: "gap-options", source: "gap", target: "options", label: "Yes, for each gap", style: "main", route: "ward" },
+  { id: "gap-options", source: "gap", target: "options", label: "Yes", style: "main", route: "ward" },
   { id: "options-pick", source: "options", target: "pick", style: "main" },
   { id: "options-short", source: "options", target: "short", label: "No cover 1 h before", labelTone: "danger", from: "bottom", to: "top" },
   { id: "pick-request", source: "pick", target: "request", label: "Ask a nurse", style: "main" },

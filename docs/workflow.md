@@ -12,7 +12,7 @@ flowchart TD
   R --> I[2 · Impact<br/>every shift it touches, against what each needs now:<br/>gaps by priority, at-risk shifts, the month's figures]
   I --> G{Is there a gap?<br/>asked for each shift touched}
   G -- No --> N([No gap<br/>logged])
-  G -- "Yes, for each gap" --> O[3 · Cover options ranked<br/>gap is OPEN<br/>Best fit first, with what it changes in the month;<br/>ward and agency nurses in one list;<br/>blocked ones counted, not shown]
+  G -- Yes --> O[3 · Cover options ranked<br/>gap is OPEN<br/>Best fit first, with what it changes in the month;<br/>ward and agency nurses in one list;<br/>blocked ones counted, not shown]
   O --> S{Manager picks}
   S -- "Leave it" --> L([LEFT OPEN<br/>logged; a shortage needs a reason])
   L -- "Its shift nears,<br/>or the manager reopens it" --> O
