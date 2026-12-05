@@ -96,8 +96,8 @@ export const nodes: GraphNode[] = [
     id: "options",
     kind: "flow",
     group: "flow",
-    title: "3 · Options",
-    description: "The gap is open. Ward and agency nurses ranked in one list; the first is Best fit, with What it changes in the month.",
+    title: "3 · Cover options ranked",
+    description: "Best fit first, with What it changes in the month. Ward and agency nurses in one list; blocked ones counted, not shown.",
     position: { x: col(2), y: row(0) },
   },
   {
@@ -112,8 +112,8 @@ export const nodes: GraphNode[] = [
     id: "pick",
     kind: "decision",
     group: "flow",
-    title: "Which option?",
-    description: "The manager asks a nurse or leaves the gap. A reason, or the cost of an agency nurse, is confirmed here, on the spot.",
+    title: "Manager picks",
+    description: "Ask the Best fit or another option, or leave the gap open. An agency nurse's cost, or a rule's reason, is approved here.",
     position: { x: col(3), y: row(0) },
   },
   {

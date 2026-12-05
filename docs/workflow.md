@@ -12,8 +12,8 @@ flowchart TD
   R --> I[2 · Impact<br/>every shift it touches, against what each needs now:<br/>gaps by priority, at-risk shifts, the month's figures]
   I --> G{Is there a gap?<br/>asked for each shift touched}
   G -- No --> N([No gap<br/>logged])
-  G -- "Yes, for each gap" --> O[3 · Options<br/>gap is OPEN<br/>ranked, ward and agency together;<br/>first one marked best fit,<br/>with what it changes in the month]
-  O --> S{Which option?}
+  G -- "Yes, for each gap" --> O[3 · Cover options ranked<br/>gap is OPEN<br/>Best fit first, with what it changes in the month;<br/>ward and agency nurses in one list;<br/>blocked ones counted, not shown]
+  O --> S{Manager picks}
   S -- "Leave it" --> L([LEFT OPEN<br/>logged; a shortage needs a reason])
   L -- "Its shift nears,<br/>or the manager reopens it" --> O
   S -- "Ask a nurse" --> W[4 · Ask<br/>gap is WAITING FOR AN ANSWER<br/>shift, why them, what they are owed, deadline]
@@ -34,7 +34,7 @@ flowchart TD
 | --- | --- | --- |
 | 1 | **Report** | Takes what changed: a nurse cannot work one or more shifts (sick leave, an absence, training, a schedule conflict), or a shift needs more or fewer nurses. No diagnosis is recorded. An update to an incident, such as a leave that runs on, comes in here too. |
 | 2 | **Impact** | Compares every shift the change touches with what that shift needs now. Shows each gap with its priority, the shifts at risk past an uncertain end date, and the month's figures before and after. |
-| 3 | **Options** | For each gap, ranks what is allowed, ward nurses and agency nurses in one list. Blocked options are counted, not shown. The first is marked best fit, with what it changes in the month. Leaving the gap is always the last option. |
+| 3 | **Cover options ranked** | The moment the decision is made. For each gap, Bloc ranks what is allowed, ward nurses and agency nurses in one list. The first is marked **Best fit**, with its one-line reason and **What it changes** in the month. Blocked options are counted, not shown. If no option is clean, Bloc says so before showing them. Leaving the gap open is always the last option. |
 | 4 | **Ask** | Sends the request: the shift, why them, what they are owed and a deadline. The gap stays open while waiting. |
 | 5 | **Apply** | Re-checks the yes against the plan as it stands, then makes a new version of the plan and tells the nurse and the team. The gap closes here, not when the nurse says yes. |
 
@@ -43,7 +43,7 @@ flowchart TD
 | # | Decision | Who | Branches |
 | --- | --- | --- | --- |
 | 1 | Is there a gap? | Bloc | Asked for each shift the change touches. No: logged. Yes: one incident can open several gaps, and each goes through the rest of the flow on its own. |
-| 2 | Which option? | Manager | Ask a nurse, or leave the gap. An option that needs the manager's confirmation (a reason, or the cost of an agency nurse) gets it here, on the spot. |
+| 2 | Manager picks | Manager | Ask the Best fit or another option, or leave the gap open. An option that needs the manager's confirmation (a reason, or the cost of an agency nurse) gets it here, on the spot. |
 | 3 | What was the answer? | Nurse | Yes goes to the re-check. A no, or no answer by the deadline, goes back to the options, recalculated. |
 | 4 | Does it still fit? | Bloc | The plan may have changed while waiting. If the yes no longer fits, the nurse is told and the next option is offered. |
 
