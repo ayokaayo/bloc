@@ -20,10 +20,9 @@ export function Portal() {
       <main className="bp-main">
         <section className="bp-hero">
           <div className="bp-hero-copy">
-            <span className="bp-eyebrow">Bloc · nurse workforce planning</span>
-            <h1>Every shift covered, whatever happens.</h1>
-            <p>Bloc helps a ward manager handle the day's absences without breaking the month's plan: see the impact, pick the best cover, apply it safely.</p>
-            <Link label="Open the prototype" href="/prototype" iconEnd="arrow-right" style="label.md" />
+            <span className="bp-eyebrow">A design exercise · surgical ward, February 2027</span>
+            <h1>Nurse scheduling and re-planning tool</h1>
+            <p>Ward managers plan nurses' shifts a month ahead, then adjust the plan as absences and changes in demand arrive. Below are the five deliverables the brief asks for.</p>
           </div>
           <HeroIllustration />
         </section>
