@@ -37,7 +37,7 @@ Node 22+, pnpm 10.28.0.
 - Do not edit `vendor/dna` from Bloc. A missing component (roster grid, date picker, side panel, app nav, charts) is added to DNA as a new contract in the DNA repo, then the submodule is bumped.
 - Styling comes from DNA tokens only. No ad hoc colours, fonts or spacing.
 - TypeScript is strict with `exactOptionalPropertyTypes`: use conditional spreads, not `prop={maybeUndefined}`.
-- Domain rules live in `docs/rules.md`, each with an ID, tier, source and status; `CONTEXT.md` is the short version. Encode them in data and logic, never only in copy.
+- Domain rule evidence lives in `docs/rules.md`, each with an ID, source tier and research status. `docs/model.md` defines per-rule enforcement, gaps, ranking and requests; `docs/workflow.md` defines branches and states. `CONTEXT.md` is the short version. Encode them in data and logic, never only in copy.
 - English only in the UI and docs.
 - Pin dependency versions exactly.
 - Commit small, with clear messages. Do not push to `main` without the owner's OK.

@@ -1,22 +1,24 @@
 # Rules of the game
 
-Every rule that decides whether a schedule, or a change to it, is allowed, and which cover option is better. Scenario: a private surgical ward in Catalonia, nurses only, three 8 h shifts (M 07–15, T 15–23, N 23–07), minimums 5 / 4 / 3, January 2027.
+Every rule that decides whether a schedule, or a change to it, is allowed, and which cover option is better. Scenario: a private surgical ward in Catalonia, nurses only, three 8 h shifts (M 07–15, T 15–23, N 23–07), base minimums 5 / 4 / 3, February 2027 with January as worked history.
 
-This is the input for the incident taxonomy, the cover ranking and the rules engine (deferred). Each rule has a stable ID so screens, data and tests can point at it.
+This is the evidence behind the incident taxonomy and the approved [model](model.md). A whole-plan checker exists; cover ranking and request handling remain prototype specifications. Each rule has a stable ID so screens, data and tests can point at it.
 
-## How enforcement works
+## Source tiers and enforcement
 
-| Tier | Source | Priority | What the system does | Who can override |
-| --- | --- | --- | --- | --- |
-| **1 · Law** | Spanish and EU law | Must | Blocks. The option is never shown as valid. | Nobody, not even with the nurse's consent. |
-| **2 · Agreement** | Catalan private health agreement | Must, unless agreed | Warns, and asks for the nurse's recorded consent and the compensation owed. Logged. | The nurse, by consenting. The manager records it. |
-| **3 · Policy** | The hospital's own rules | Should | Warns, and asks for a reason. Logged. | The manager, with a reason. |
-| **4 · Fairness** | Equity between nurses | Could | Ranks options. Never blocks. | Not needed. |
-| **5 · Preferences** | What each nurse asked for | Nice to have | Ranks options, below fairness. | Not needed. |
+| Tier | Source | What it describes |
+| --- | --- | --- |
+| **1 · Law** | Spanish and EU law | Statutory constraints and entitlements. |
+| **2 · Agreement** | Catalan private health agreement | Contractual hours, rest, leave and compensation. |
+| **3 · Policy** | The hospital's own rules | Staffing needs and local working assumptions. |
+| **4 · Fairness** | Equity between nurses | How work and disruption are shared. |
+| **5 · Preferences** | What each nurse asked for | Preferred shifts, days off and contact availability. |
 
-The tier says where a rule comes from and how strong it usually is. What Bloc actually does with each rule (block it, ask the nurse, ask the manager to confirm, or rank by it) is set per rule in [model.md](model.md), section 3: a source does not decide it, because a nurse cannot sign away a legal or agreement right just by saying yes (ET art. 3.5).
+These tiers classify sources, not override permissions. The four enforcement levels are **blocked**, **needs the nurse's yes**, **needs the manager's confirmation** and **ranks**. Their authoritative per-rule mapping is in [model.md](model.md), section 3. Rules that only shape data or cost are identified there too.
 
-When two rules collide, the higher tier wins. Inside a tier, the rule that protects the nurse more wins: the agreement can improve on the law but never go below it ([ET art. 3](https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430#a3)).
+In particular, Bloc blocks breaching the Sunday-off rule and changing confirmed vacation/leave rather than accepting consent as a waiver. It also blocks counting students and double shifts, although these sit in the policy tier. A permitted policy exception requires the manager's confirmation; agency cost is approved by that same manager. Consent never bypasses a blocked option.
+
+The existing source hierarchy and rights research is retained: the agreement can improve on the law but never go below it ([ET art. 3](https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430#a3)).
 
 **Status:** *Verified* means checked against the official text linked. *Assumed* means a reasonable guess for the prototype, to confirm with stakeholders.
 
@@ -28,7 +30,7 @@ When two rules collide, the higher tier wins. Inside a tier, the rule that prote
 - **WTD**: EU Working Time Directive, [2003/88/EC](https://eur-lex.europa.eu/eli/dir/2003/88/oj).
 - **Agreement**: Conveni col·lectiu d'establiments sanitaris d'hospitalització, assistència, consulta i laboratoris d'anàlisis clíniques de Catalunya 2023–2025, code 79000815011994, [DOGC 9253, 23.9.2024](https://portaldogc.gencat.cat/utilsEADOP/PDF/9253/2047934.pdf). It covers private centres outside the public network (SISCAT), art. 1. It expired on 31.12.2025 and stays in force while the XIII agreement is negotiated (art. 6). The only 2026 change is pay: [Resolució EMT/2626/2026, DOGC 9719, 30.7.2026](https://ugtserveispublics.cat/wp-content/uploads/2026/08/Acord-Pacial-i-Taules-Salarials.pdf). Working time for 2027 is still open.
 
-## Tier 1 · Law (never breakable)
+## Tier 1 · Law
 
 | ID | Rule | Checks | Source | Status |
 | --- | --- | --- | --- | --- |
@@ -54,43 +56,43 @@ When two rules collide, the higher tier wins. Inside a tier, the rule that prote
 | L-RECORD | Every worker's daily hours are recorded and kept for 4 years. Bloc's change log is not that record, but every change it makes must leave a trace. | Change log | [ET 34.9](https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430#a34) | Verified |
 | L-AGENCY-STRIKE | An agency (ETT) nurse cannot replace a nurse who is on strike. | Absence reason | [Ley 14/1994 art. 8](https://www.boe.es/eli/es/l/1994/06/01/14/con#a8) | Verified |
 
-## Tier 2 · Collective agreement (breakable only with consent and compensation)
+## Tier 2 · Collective agreement
 
-These protect the nurse. The tool warns, asks for the nurse's consent, records what is owed, and logs it.
+The rule and source columns retain the research. “Bloc handling” describes the approved prototype behaviour, not a blanket right to waive an agreement provision.
 
-| ID | Rule | Checks | Override | Source | Status |
+| ID | Rule | Checks | Bloc handling | Source | Status |
 | --- | --- | --- | --- | --- | --- |
-| C-REST-12H | The agreement restates 12 h between shifts as a minimum. Kept in tier 1 through L-REST-12H; listed here because it rules out the 7 h exception. | Same as L-REST-12H | None | Agreement art. 36.1 | Verified |
+| C-REST-12H | The agreement restates 12 h between shifts as a minimum. Kept in tier 1 through L-REST-12H; listed here because it rules out the 7 h exception. | Same as L-REST-12H | Blocked | Agreement art. 36.1 | Verified |
 | C-HOURS-YEAR | Annual hours: 1,726 h on day shifts and 1,704 h on nights since 2025. They still apply in 2027 until a new agreement sets other figures. Going over is overtime (L-OT-80H). | Hours worked and planned per nurse, per year | Nurse consents to overtime, paid +25 % or rested | Agreement art. 31.2, art. 6, art. 20.1 | Verified to 2026; 2027 Assumed |
 | C-HOURS-55 | Nurses aged 55 or more work one usual shift less a year. | Age band, annual target | None | Agreement art. 31.4 | Verified |
-| C-FLEX-BAG | The hospital can move up to 120 h a year of a nurse's hours (60 per half-year) with 5 days' notice, in writing and with a reason. Volunteers first, then rotate. The bag is not meant to cover planned days off, vacation or sick leave, except for urgency. Hours are paid back in time off, never money. | Bag balance per nurse, notice, reason | Shorter notice or other uses need the nurse's consent | Agreement art. 74 | Verified |
-| C-SUNDAYS | Every nurse gets 2 Sundays off in every 4, alternating. A shift belongs to the day it starts, as rosters read it, so a Saturday night counts as Saturday (Assumed reading). | Sundays worked per nurse, rolling 4 weeks | Nurse consents | Agreement art. 33.1 | Verified |
+| C-FLEX-BAG | The hospital can move up to 120 h a year of a nurse's hours (60 per half-year) with 5 days' notice, in writing and with a reason. Volunteers first, then rotate. The bag is not meant to cover planned days off, vacation or sick leave, except for urgency. Hours are paid back in time off, never money. | Bag balance per nurse, notice, reason | Inside 5 days, a request the nurse can refuse; the bag's limits still apply | Agreement art. 74 | Verified |
+| C-SUNDAYS | Every nurse gets 2 Sundays off in every 4, alternating. A shift belongs to the day it starts, as rosters read it, so a Saturday night counts as Saturday (Assumed reading). | Sundays worked per nurse, rolling 4 weeks | Blocked; no consent override in Bloc | Agreement art. 33.1 | Verified |
 | C-HOLIDAY-PAY | Hours on a public holiday without a day off in return are paid +75 %. In January 2027 the holidays are 1 January (Friday) and 6 January (Wednesday). 1 January is a special holiday with a higher rate; how it is calculated is disputed in the agreement's joint commission, so Bloc shows it as owed, not as a figure. | Shift date against the holiday calendar | Compensation is owed, not waived | Agreement arts. 29, 33.2–33.3; [Catalan 2027 calendar, Ordre EMT/52/2026](https://cido.diba.cat/calendaris-oficials) | Verified |
-| C-VACATION | 30 calendar days of vacation if taken May to October, 34 if service needs push it all outside that period (pro rata if partly). Dates are known at least 2 months ahead, and start on a working day. | Vacation calendar, balances | Moving confirmed vacation needs the nurse's consent | Agreement art. 34; [ET 38](https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430#a38) | Verified |
-| C-LEAVE-CONFIRMED | Confirmed vacation and leave cannot be cancelled or overridden by flexibility. | Leave records | Nurse consents | Agreement art. 74.k | Verified |
+| C-VACATION | 30 calendar days of vacation if taken May to October, 34 if service needs push it all outside that period (pro rata if partly). Dates are known at least 2 months ahead, and start on a working day. | Vacation calendar, balances | Blocked; confirmed vacation is not moved for cover | Agreement art. 34; [ET 38](https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430#a38) | Verified |
+| C-LEAVE-CONFIRMED | Confirmed vacation and leave cannot be cancelled or overridden by flexibility. | Leave records | Blocked; confirmed leave is not cancelled for cover | Agreement art. 74.k | Verified |
 | C-SICK-VACATION | Vacation that falls during sick leave is not lost: it is taken later, in most cases up to 18 months after the end of the year (the agreement sets exceptions by type of leave). | Leave overlaps | None | Agreement art. 34.3.b | Verified |
 | C-SICK-PAY | The hospital tops sick pay up to full salary for 30 separate days and up to 90 continuous days a year, with no top-up for 7 waiting days from the second sick leave of the year (statutory benefit still applies); 120 days for work accidents. A cost signal, not a scheduling constraint. | Sick days this year | None | Agreement art. 37.1–37.2 | Verified |
 | C-EXTRA-DAYS | Each nurse also has 3 paid personal days, 24 recoverable personal hours, 1 medical-appointment day, and 1 extra day off near Easter and 1 near Christmas. Personal days are asked 5 days ahead, except urgency. | Balances per nurse, request date | Refusing a personal-hours request needs a service reason, and it must still fit in the year | Agreement arts. 35, 38.1 | Verified |
 | C-SHIFT-SENIORITY | When two nurses want the same shift change, the more senior one gets it, unless the law gives someone priority (e.g. studies). | Seniority, request | None | Agreement art. 51 | Verified (applying it to one-off swaps: Assumed) |
 | C-CALENDAR | Each centre sets an annual work calendar, after consulting staff representatives, in the first quarter. Each nurse's yearly calendar sets their hours. | Annual calendar | n/a | Agreement arts. 31.5, 74.a | Verified |
 
-## Tier 3 · Hospital policy (manager can override with a reason)
+## Tier 3 · Hospital policy
 
 All assumed: no hospital is named, so these are the policies a well-run private ward would plausibly have. We found no binding nurse-to-patient ratio that applies to this ward; a national [ratio bill](https://www.congreso.es/public_oficiales/L15/CONG/BOCG/B/BOCG-15-B-10-1.PDF) is still in Congress. To confirm with the hospital.
 
-| ID | Rule | Checks | Override | Status |
+| ID | Rule | Checks | Bloc handling | Status |
 | --- | --- | --- | --- | --- |
-| H-MIN-STAFF | Every shift has at least 5 nurses on mornings, 4 on afternoons and 3 on nights. | Counted nurses per shift | Manager with reason | Assumed |
-| H-TARGET-STAFF | The plan aims for 6 / 5 / 4, one above the minimum, so one absence does not drop a shift below it. | Counted nurses per shift | Manager, no reason needed | Assumed |
+| H-MIN-STAFF | Base minimums are 5 nurses on mornings, 4 on afternoons and 3 on nights; a demand incident can change a shift's minimum. | Counted nurses per shift | Manager with reason | Assumed |
+| H-TARGET-STAFF | Base targets are 6 / 5 / 4, one above the minimum. A demand incident moves the target with the minimum. Losing published spare capacity can open a margin gap. | Counted nurses per shift | Manager, no reason needed | Assumed |
 | H-SENIOR-NEWGRAD | A new graduate always has a senior nurse on the same shift. An agency nurse cannot be that senior, since they do not know the ward. | Roles on the shift | Manager with reason | Assumed |
-| H-STUDENTS | Nursing students never count towards minimums: they are on placement, not employed ([RD 592/2014 art. 2.3](https://www.boe.es/buscar/act.php?id=BOE-A-2014-8138)). | Role | None | Verified basis, policy Assumed |
-| H-COVER-ORDER | Cover is sought in this order: reshuffle the ward plan without extra hours, then a ward nurse who volunteers an extra shift, then an agency nurse. | Option type | Manager with reason (e.g. skills) | Assumed |
-| H-NO-DOUBLE | No double shifts. Also follows from L-REST-12H and L-DAY-MAX. | Consecutive shifts | None | Assumed |
-| H-PATTERN | Nurses work their contract's shifts: rotating nurses mornings and afternoons, night-only nurses nights. A one-off shift outside the pattern is a request the nurse can refuse. | Shift against the contract pattern | The nurse agrees, and the manager gives a reason | Assumed |
+| H-STUDENTS | Nursing students never count towards minimums: they are on placement, not employed ([RD 592/2014 art. 2.3](https://www.boe.es/buscar/act.php?id=BOE-A-2014-8138)). | Role | Blocked | Verified basis, policy Assumed |
+| H-COVER-ORDER | Cost order is a ward move, ward extra hours, then agency. All appear in one list: month impact ranks before cost, so agency can rank first (model section 4). | Option type | Manager confirms an exception to the cost order | Assumed |
+| H-NO-DOUBLE | No double shifts in the prototype; blocked alongside the rest and working-time checks. | Consecutive shifts | Blocked | Assumed |
+| H-PATTERN | Nurses work their contract's shifts: rotating nurses mornings and afternoons, night-only nurses nights. A one-off ward shift outside the pattern is a request the nurse can refuse. Agency shift types are fixed by their offered terms. | Shift against the contract pattern | Ward exception: needs the nurse's yes. Outside an agency nurse's offered shift types: blocked | Assumed |
 | H-MAX-STREAK | No more than 6 working days in a row. | Consecutive working days | Manager with reason | Assumed |
 | H-AGENCY-APPROVAL | Booking an agency nurse needs the manager's approval, because of cost. The manager gives it on the spot, when choosing the option. | Option type | Manager | Assumed |
-| H-SICK-NOTICE | A nurse who falls ill calls the manager as early as possible, at least 2 h before the shift. The law has no self-certified sick days, so HR later settles an absence without a certificate as paid leave, a personal day or unjustified. Bloc records the absence, not that judgement. | Call time against shift start | None | Assumed |
-| H-SICK-HORIZON | Cover is planned up to the estimated end on the certificate. Shifts after it are marked at risk until the next confirmation or the discharge. | Estimated end, confirmations | Manager | Assumed |
+| H-SICK-NOTICE | A nurse who falls ill calls the manager as early as possible, aiming for at least 2 h before the shift. Later and in-shift reports still enter the same flow. The law has no self-certified sick days, so HR later settles an absence without a certificate as paid leave, a personal day or unjustified. Bloc records the absence, not that judgement. | Call time against shift start | None | Assumed |
+| H-SICK-HORIZON | Cover is planned up to the estimated end on the certificate. Shifts after it are marked at risk until the next confirmation or the discharge. | Estimated end, confirmations | Marks shifts at risk; reassess when the incident changes | Assumed |
 | H-SICK-HOURS | Days on sick leave reduce the hours due, since the contract is suspended, so a sick nurse never ends the year in debt. | Leave days, hours due | None | Assumed (basis [ET 45](https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430#a45)) |
 
 ## Tier 4 · Fairness (ranks options, never blocks)
@@ -98,12 +100,12 @@ All assumed: no hospital is named, so these are the policies a well-run private 
 | ID | Rule | Checks | Status |
 | --- | --- | --- | --- |
 | F-WEEKENDS | Saturdays, and weekends beyond C-SUNDAYS, rotate evenly, about 1 in 2 off. Voluntary extra weekends are allowed. | Weekends worked, month and year to date | Assumed |
-| F-EXTRA-SPREAD | Extra shifts go to volunteers first, then rotate, so the same nurses are not always asked. | Extra shifts and calls per nurse, year to date | Verified basis (agreement art. 74.f), weighting Assumed |
+| F-EXTRA-SPREAD | Extra shifts go to volunteers first, then rotate, so the same nurses are not always asked. | Extra shifts and calls per nurse, year to date | Verified basis (agreement art. 74.f), ranking order Assumed |
 | F-HOURS-BALANCE | Prefer the nurse who is furthest below their hours due to date. | Hours worked against hours due | Assumed |
 | F-HOLIDAYS | Holidays worked (1 and 6 January, Christmas) rotate across years. | Holidays worked, last 12 months | Assumed |
 | F-NIGHTS | Nights spread evenly among night-only nurses. | Nights per nurse | Assumed |
 | F-DISRUPTION | Prefer the nurse who has been disrupted least recently (moved, called in, swapped). | Changes per nurse, last 30 days | Assumed |
-| F-NO-SICK-PENALTY | Sick leave never counts against a nurse in fairness or ranking. Illness is a protected ground against discrimination. | Absence reason | Verified basis ([Ley 15/2022 art. 2](https://www.boe.es/buscar/act.php?id=BOE-A-2022-11589)), weighting Assumed |
+| F-NO-SICK-PENALTY | Sick leave never counts against a nurse in fairness or ranking. Illness is a protected ground against discrimination. | Absence reason | Verified basis ([Ley 15/2022 art. 2](https://www.boe.es/buscar/act.php?id=BOE-A-2022-11589)), ranking order Assumed |
 
 ## Tier 5 · Preferences (ranks options, below fairness)
 
@@ -129,9 +131,9 @@ Corrections to what the repo said before this page:
 5. **Annual hours are confirmed** against the agreement text (art. 31.2), not just a payroll summary. Only 2027 stays assumed.
 6. **Pregnant nurses off nights** depends on an occupational health finding (L-PREGNANCY), not pregnancy alone.
 
-New constraints that will shape the design:
+How these constraints shape the approved design:
 
-- **Same-day cover is always a request.** With 5 days' notice required for changes (L-NOTICE-5D, C-FLEX-BAG), anything inside that window needs the nurse's yes. Cover ranking has to predict willingness, not only legality.
+- **Same-day cover is always a request.** With 5 days' notice required for changes (L-NOTICE-5D, C-FLEX-BAG), anything inside that window needs the nurse's yes. Cover ranking uses declared reachability and month impact; it does not predict willingness.
 - **Night-only nurses cannot do overtime** (L-NIGHT-NO-OT). Covering a night means rebalancing hours, a rotating nurse or an agency nurse.
 - **The flexibility bag is not for sick leave**, except as urgency (C-FLEX-BAG). Most sick-leave cover is overtime, a swap or external staff.
 - **Afternoon to next morning is illegal** (L-REST-12H), which rules out the most obvious "stay on" swap.
