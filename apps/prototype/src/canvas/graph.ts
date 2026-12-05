@@ -85,14 +85,6 @@ export const nodes: GraphNode[] = [
     position: { x: col(1), y: row(2) },
   },
   {
-    id: "noGap",
-    kind: "state",
-    group: "flow",
-    title: "No gap",
-    description: "The change is absorbed above target. Logged, nothing else to do.",
-    position: { x: col(0), y: row(2) },
-  },
-  {
     id: "options",
     kind: "flow",
     group: "flow",
@@ -160,9 +152,9 @@ export const nodes: GraphNode[] = [
     id: "whole",
     kind: "state",
     group: "flow",
-    title: "No open gaps in the month",
-    description: "The plan is whole again. The next incident, or an update to this one, such as a leave that runs on, starts the flow again.",
-    position: { x: col(5), y: row(3) },
+    title: "Plan up to date",
+    description: "Every shift has what it needs: nothing opened a gap, or each gap was covered. The next incident starts the flow again.",
+    position: { x: col(4), y: row(4) },
   },
 
   // Prototype screens: linked from phase headings, with full descriptions in the index.
@@ -290,7 +282,7 @@ export const edges: GraphEdge[] = [
   { id: "plan-incident", source: "plan", target: "incident", style: "main" },
   { id: "incident-impact", source: "incident", target: "impact", style: "main", from: "bottom", to: "top" },
   { id: "impact-gap", source: "impact", target: "gap", style: "main", from: "bottom", to: "top" },
-  { id: "gap-noGap", source: "gap", target: "noGap", label: "No", from: "left", to: "right" },
+  { id: "gap-whole", source: "gap", target: "whole", label: "No gap", from: "bottom", to: "left" },
   { id: "gap-options", source: "gap", target: "options", label: "Yes", style: "main", route: "ward" },
   { id: "options-pick", source: "options", target: "pick", style: "main" },
   { id: "options-short", source: "options", target: "short", label: "No cover 1 h before", labelTone: "danger", from: "bottom", to: "top" },
@@ -301,7 +293,7 @@ export const edges: GraphEdge[] = [
   { id: "answer-options", source: "answer", target: "options", label: "No, or no answer", labelTone: "danger", style: "alternative", from: "right", to: "top", route: "outside" },
   { id: "recheck-applied", source: "recheck", target: "applied", label: "Yes", style: "main", from: "bottom", to: "top" },
   { id: "recheck-options", source: "recheck", target: "options", label: "No longer fits", labelTone: "danger", style: "alternative", from: "right", to: "top", route: "outside" },
-  { id: "applied-whole", source: "applied", target: "whole", label: "Covered", style: "main" },
+  { id: "applied-whole", source: "applied", target: "whole", label: "Covered", style: "main", from: "bottom", to: "top" },
 ]
 
 export const GROUPS: { id: NodeGroup; title: string }[] = [

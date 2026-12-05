@@ -21,7 +21,7 @@ export interface Document {
 }
 
 const phaseIds = [
-  { title: "Report and assess", ids: ["plan", "incident", "impact", "gap", "noGap"] },
+  { title: "Report and assess", ids: ["plan", "incident", "impact", "gap"] },
   { title: "Choose cover", ids: ["options", "pick", "left", "short"] },
   { title: "Ask and apply", ids: ["request", "answer", "recheck", "applied", "whole"] },
 ]
