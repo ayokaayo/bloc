@@ -1605,3 +1605,14 @@ button.bw-cell {
 
 /* A narrower rail panel: its labels are short. */
 .bw-app { display: contents; --dna-size-sidebar-md: 184px; }
+
+/* ---------- The site's pages, inside the app ---------- */
+.bw-embed {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  background: var(--dna-color-bg-canvas);
+}
+/* The canvas fills the panel, not the window. */
+.bw-embed[data-view="flow"] > div { height: 100% !important; }

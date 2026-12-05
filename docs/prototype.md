@@ -54,3 +54,7 @@ DNA has no component for these yet, so Bloc composes them from DNA primitives an
 Decision panels share one language: a gap card (shift, staffing meter, labelled Kind, Priority and State tags with hints), system notices with an icon, big numbers for facts, and "What it changes" with moved figures first and unchanged ones in one line.
 
 Milestones: a done step can be reopened with a click while nothing is sent; steps that can't change (reported from the app, request out, applied) look disabled and say why on hover. Borders keep one width all around (no accent stripes); secondary buttons have a grey fill.
+
+## One roof (round 6)
+
+The rail holds every page in two groups. **Prototype:** Roster, Incidents, Staff. **Case study**, in walkthrough order: Flow (the canvas), Alternatives, Assumptions, Documents. All open in the main panel at `/prototype/<page>` (documents at `/prototype/documents/<slug>`); the incident panel stays beside Roster and Incidents only. Links inside these pages stay in the app, and canvas links open the prototype at their moment. The standalone site pages still exist for opening documentation on its own. The rail opens by its button only.

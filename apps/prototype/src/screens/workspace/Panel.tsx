@@ -38,6 +38,9 @@ import { STATUS_LABEL, type IncidentRow } from "./incidents.ts"
 
 export type Step = "overview" | "report" | "impact" | "options" | "ask" | "waiting" | "recheck" | "applied" | "cover" | "incident"
 
+/** Every page the app holds: the prototype's, then the case study's, all under one roof. */
+export type View = "roster" | "incidents" | "staff" | "flow" | "alternatives" | "assumptions" | "documents"
+
 export interface Flow {
   step: Step
   /** Sergi's absence is in the plan. */
@@ -59,8 +62,10 @@ export interface Flow {
   answer: "yes" | undefined
   /** The nurse can work after all. */
   withdrawn: boolean
-  /** The main area: the roster, or the incidents page. */
-  view: "roster" | "incidents"
+  /** The main area: a product page, or a case-study page. */
+  view: View
+  /** In Documents: the document open, or the library. */
+  doc: string | undefined
   /** The incident open in its profile. */
   profile: string
 }

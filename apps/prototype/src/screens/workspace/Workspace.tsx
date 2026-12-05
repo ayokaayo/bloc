@@ -1,12 +1,17 @@
 import { publishedPlan, type IsoDate, type Plan } from "@bloc/domain"
 import { AppShell, Avatar, Button, IconStyle, Sidebar, TopNav } from "@dna/web"
-import { useEffect, useMemo, useRef, useState } from "react"
+import { useEffect, useMemo, useRef, useState, type MouseEvent } from "react"
 import { dayLabel, figuresOf, gapsOf, person, shortName, SHIFT_NAME, withAbsence, type IncidentInput } from "./model.ts"
 import { applyOption, GAP, OPTIONS } from "./options.ts"
 import { attrsOf, ATTR_ORDER, type Attr, type FigureKey } from "./glyphs.tsx"
 import { figureShifts } from "./highlights.ts"
 import { Filters, MonthStrip } from "./parts.tsx"
-import { Panel, shiftsOf, type Flow, type Step } from "./Panel.tsx"
+import { Panel, shiftsOf, type Flow, type Step, type View } from "./Panel.tsx"
+import { Canvas } from "../../canvas/Canvas.tsx"
+import { Index } from "../../canvas/Index.tsx"
+import { Documents } from "../../pages/documents/Documents.tsx"
+import { documents } from "../../pages/documents/catalog.ts"
+import { Nurses } from "../../pages/nurses/Nurses.tsx"
 import { Incidents } from "./Incidents.tsx"
 import { incidentsOf } from "./incidents.ts"
 import { Roster, rosterStaff, type CellRef } from "./Roster.tsx"
@@ -21,6 +26,32 @@ const ROUTE_STEP: Record<string, Step> = {
   "/prototype/incidents": "incident",
 }
 const STEPS: Step[] = ["overview", "report", "impact", "options", "ask", "waiting", "recheck", "applied", "cover", "incident"]
+
+/** Where each page lives, so a link, the back button and a reload all land on it. */
+const VIEW_PATH: Record<View, string> = {
+  roster: "/prototype",
+  incidents: "/prototype/incidents",
+  staff: "/prototype/staff",
+  flow: "/prototype/flow",
+  alternatives: "/prototype/alternatives",
+  assumptions: "/prototype/assumptions",
+  documents: "/prototype/documents",
+}
+const pathOf = (view: View, doc?: string) => (view === "documents" && doc ? `${VIEW_PATH.documents}/${doc}` : VIEW_PATH[view])
+
+/** A page of the app from a path, including the site's own pages, which open here instead of on their own. */
+function viewAt(path: string): { view: View; doc?: string } | undefined {
+  const p = path.replace(/\/+$/, "") || "/"
+  const own = (Object.entries(VIEW_PATH) as [View, string][]).find(([, v]) => v === p)
+  if (own) return { view: own[0] }
+  if (p === "/") return { view: "flow" }
+  if (p === "/index") return { view: "documents" }
+  if (p === "/nurses") return { view: "staff" }
+  const slug = p.match(/^\/(?:prototype\/)?documents\/([\w-]+)$/)?.[1]
+  if (slug === "assumptions" || slug === "alternatives") return { view: slug }
+  if (slug && documents.some((d) => d.slug === slug)) return { view: "documents", doc: slug }
+  return undefined
+}
 
 export const INCIDENT: IncidentInput = { staffId: "n12", date: GAP.date, shift: GAP.shift, reason: "absence" }
 
@@ -42,10 +73,14 @@ function initialFlow(): Flow {
     asked: step === "waiting",
     answer: step === "recheck" ? "yes" : undefined,
     withdrawn: false,
-    view: step === "incident" ? "incidents" : "roster",
+    view: viewAt(path)?.view ?? (step === "incident" ? "incidents" : "roster"),
+    doc: viewAt(path)?.doc,
     profile: "feb-01",
   }
 }
+
+/** The views that keep the incident panel beside them. */
+const WITH_PANEL: View[] = ["roster", "incidents"]
 
 export function Workspace() {
   const [flow, setFlow] = useState<Flow>(initialFlow)
@@ -149,10 +184,47 @@ export function Workspace() {
 
   const incidents = incidentsOf(flow)
   const alerts = Number(flow.source === "app" && !flow.seen && !flow.withdrawn) + Number(flow.answer === "yes" && !flow.outcome)
-  const navigate = (id: string) => {
-    if (id === "roster") setFlow((f) => ({ ...f, view: "roster", step: f.step === "incident" ? "overview" : f.step }))
-    else if (id === "incidents") setFlow((f) => ({ ...f, view: "incidents", step: "incident" }))
-    else window.location.href = { staff: "/nurses", flow: "/", docs: "/index" }[id] ?? "/"
+  const open = (view: View, doc?: string) =>
+    setFlow((f) => ({
+      ...f,
+      view,
+      doc,
+      step: view === "incidents" ? "incident" : view === "roster" && f.step === "incident" ? "overview" : f.step,
+    }))
+  const navigate = (id: string) => open(id as View)
+
+  // The address follows the page, and the browser's back button walks the pages.
+  useEffect(() => {
+    const path = pathOf(flow.view, flow.doc)
+    if (window.location.pathname.replace(/\/+$/, "") !== path) window.history.pushState(null, "", path)
+  }, [flow.view, flow.doc])
+  useEffect(() => {
+    const back = () => {
+      const at = viewAt(window.location.pathname)
+      if (at) open(at.view, at.doc)
+    }
+    window.addEventListener("popstate", back)
+    return () => window.removeEventListener("popstate", back)
+  }, [])
+
+  // Links inside an embedded page stay in the app: the site's pages open in the main panel, prototype links at
+  // their moment. Links to other sites still open on their own.
+  const keepInside = (e: MouseEvent) => {
+    const a = (e.target as HTMLElement).closest("a")
+    const href = a?.getAttribute("href")
+    if (!a || !href || !href.startsWith("/") || e.metaKey || e.ctrlKey) return
+    const [path] = href.split("#")
+    const at = viewAt(path!)
+    const step = ROUTE_STEP[path!.replace(/\/+$/, "")]
+    if (at) {
+      e.preventDefault()
+      open(at.view, at.doc)
+    } else if (step) {
+      e.preventDefault()
+      window.history.pushState(null, "", path)
+      const next = initialFlow()
+      setFlow({ ...next, view: step === "incident" ? "incidents" : "roster" })
+    }
   }
 
   const restart = () => {
@@ -171,7 +243,7 @@ export function Workspace() {
       contentLabel="Workspace"
       header={
         <TopNav
-          brand={{ name: "Bloc", href: "/" }}
+          brand={{ name: "Bloc", href: "/prototype" }}
           title="Surgical ward"
           actions={
             <>
@@ -189,17 +261,21 @@ export function Workspace() {
           defaultCollapsed
           groups={[
             {
+              label: "Prototype",
               items: [
-                { id: "roster", label: "Roster", icon: "calendar", href: "/prototype" },
-                { id: "incidents", label: "Incidents", icon: "bell", href: "/prototype/incidents", ...(alerts > 0 ? { count: alerts } : {}) },
-                { id: "staff", label: "Staff", icon: "users", href: "/nurses" },
+                { id: "roster", label: "Roster", icon: "calendar", href: VIEW_PATH.roster },
+                { id: "incidents", label: "Incidents", icon: "bell", href: VIEW_PATH.incidents, ...(alerts > 0 ? { count: alerts } : {}) },
+                { id: "staff", label: "Staff", icon: "users", href: VIEW_PATH.staff },
               ],
             },
             {
-              label: "Project",
+              // In the order of the walkthrough: the flow, then the three moments above, then what else was weighed.
+              label: "Case study",
               items: [
-                { id: "flow", label: "Flow", icon: "share", href: "/" },
-                { id: "docs", label: "Documents", icon: "book", href: "/index" },
+                { id: "flow", label: "Flow", icon: "share", href: VIEW_PATH.flow },
+                { id: "alternatives", label: "Alternatives", icon: "grid", href: VIEW_PATH.alternatives },
+                { id: "assumptions", label: "Assumptions", icon: "help", href: VIEW_PATH.assumptions },
+                { id: "documents", label: "Documents", icon: "book", href: VIEW_PATH.documents },
               ],
             },
           ]}
@@ -207,6 +283,11 @@ export function Workspace() {
       }
     >
       <div className="bw-body">
+        {!WITH_PANEL.includes(flow.view) ? (
+          <div className="bw-embed" data-view={flow.view} onClickCapture={keepInside}>
+            <EmbeddedPage view={flow.view} doc={flow.doc} />
+          </div>
+        ) : (
         <div className="bw-main">
           {flow.view === "incidents" ? (
             <Incidents
@@ -253,9 +334,12 @@ export function Workspace() {
           </div>
           )}
         </div>
-        <div className="bw-panel">
-          <Panel incidents={incidents} flow={flow} setFlow={setFlow} incidentPlan={incidentPlan} plan={plan} />
-        </div>
+        )}
+        {WITH_PANEL.includes(flow.view) && (
+          <div className="bw-panel">
+            <Panel incidents={incidents} flow={flow} setFlow={setFlow} incidentPlan={incidentPlan} plan={plan} />
+          </div>
+        )}
       </div>
     </AppShell>
     </div>
@@ -276,4 +360,14 @@ function daysBetween(start: IsoDate, end: IsoDate): IsoDate[] {
   for (let d = new Date(`${start}T12:00:00Z`); d.toISOString().slice(0, 10) <= end; d.setUTCDate(d.getUTCDate() + 1))
     out.push(d.toISOString().slice(0, 10) as IsoDate)
   return out
+}
+
+/** The site's own pages, opened inside the app. */
+function EmbeddedPage({ view, doc }: { view: View; doc: string | undefined }) {
+  const find = (slug: string) => documents.find((d) => d.slug === slug)
+  if (view === "staff") return <Nurses />
+  if (view === "flow") return <Canvas />
+  if (view === "alternatives" || view === "assumptions") return <Documents key={view} document={find(view)!} />
+  const open = doc ? find(doc) : undefined
+  return open ? <Documents key={open.slug} document={open} /> : <Index />
 }
