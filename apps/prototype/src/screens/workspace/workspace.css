@@ -1700,3 +1700,46 @@ button.bw-cell {
 
 /* Follow-up options use one framed person row, with its action directly below. */
 .bw-followup-option { display: flex; flex-direction: column; gap: var(--dna-space-2xs); }
+
+/* One proposed cover, in two stable rows aligned with the actual month. */
+.bw-preview-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--dna-space-sm);
+  padding: var(--dna-space-sm);
+  border: var(--dna-border-width-default) solid var(--dna-color-border-default);
+  border-radius: var(--dna-radius-md);
+  background: var(--dna-color-bg-surface);
+  font-size: var(--dna-text-body-sm-font-size);
+}
+.bw-preview-bar small { display: block; color: var(--dna-color-fg-muted); margin-top: var(--dna-space-3xs); }
+.bw-preview-bar button { flex-shrink: 0; }
+.bw-preview-role { display: block; font-size: var(--dna-text-label-sm-font-size); color: var(--dna-color-fg-muted); font-weight: var(--dna-font-weight-regular); }
+.bw-grid[data-preview] { --bw-preview-row: calc(var(--dna-size-control-lg) + var(--dna-space-xs)); --bw-preview-top: var(--bw-head); }
+.bw-grid[data-preview][data-staffing-open] { --bw-preview-top: calc(var(--bw-head) + var(--bw-staff-row) * 3); }
+.bw-grid[data-preview] thead th, .bw-grid[data-preview] thead td { z-index: 5; }
+.bw-grid[data-preview] thead .bw-name, .bw-grid[data-preview] thead .bw-corner { z-index: 6; }
+.bw-grid[data-preview] .bw-day[data-preview-date] { min-width: calc(var(--dna-size-control-sm) * 2 + var(--dna-space-xs)); }
+.bw-grid[data-preview-focus] tr[data-preview-role] > * {
+  position: sticky;
+  top: var(--bw-preview-top);
+  height: var(--bw-preview-row);
+  box-sizing: border-box;
+  background: var(--dna-color-bg-surface);
+  z-index: 3;
+}
+.bw-grid[data-preview-focus] tr[data-preview-role="candidate"] > * { top: calc(var(--bw-preview-top) + var(--bw-preview-row)); border-bottom-color: var(--dna-color-border-strong); }
+.bw-grid[data-preview-focus] tr[data-preview-role] > .bw-name { z-index: 4; }
+.bw-grid tr[data-preview-muted] .bw-name-text, .bw-grid tr[data-preview-muted] .bw-attrs { color: var(--dna-color-fg-muted); }
+.bw-grid tr[data-preview-muted] .bw-cell[data-kind] { background: var(--dna-color-bg-neutral); color: var(--dna-color-fg-muted); border-color: var(--dna-color-border-default); }
+.bw-grid tr[data-preview-muted] .bw-name-in img { filter: grayscale(1); }
+.bw-grid .bw-cell[data-preview-change] { width: 100%; background: var(--dna-color-bg-surface); border: var(--dna-border-width-default) dashed var(--dna-color-border-focus); color: var(--dna-color-fg-default); }
+.bw-grid .bw-cell[data-preview-needed] { border-color: var(--dna-color-fg-danger); }
+.bw-preview-shifts { display: inline-flex; align-items: center; justify-content: center; gap: var(--dna-space-3xs); }
+.bw-preview-old { color: var(--dna-color-fg-muted); }
+.bw-preview-count { display: inline-flex; align-items: center; gap: var(--dna-space-3xs); color: var(--dna-color-fg-success); }
+.bw-preview-count > span:first-child { color: var(--dna-color-fg-muted); }
+.bw-preview-count[data-worse] { color: var(--dna-color-fg-danger); }
+
+.bw-staffing-toggle:disabled { cursor: default; }

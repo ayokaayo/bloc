@@ -18,6 +18,7 @@ import { Roster, rosterStaff, type CellRef } from "./Roster.tsx"
 import { Alternatives } from "../alternatives/Alternatives.tsx"
 import { NurseApp } from "./NurseApp.tsx"
 import { answerNurseRequest, nurseRequestState } from "./nurse-request.ts"
+import { coverPreview } from "./cover-preview.ts"
 import { FollowUpPanel } from "./FollowUpPanel.tsx"
 import { applyFollowUps, followUpFor, gapKey, pending, startFollowUp, transitionFollowUp, type FollowUpAction } from "./follow-up.ts"
 import "./workspace.css"
@@ -111,6 +112,7 @@ export function Workspace() {
   const activeFollowUp = flow.followUps.find(d => gapKey(d.gap) === flow.activeFollowUp)
   const originalGap = activeFollowUp && newGaps(basePlan).find(g => gapKey(g) === gapKey(activeFollowUp.gap))
   const followUpGap = originalGap && { ...originalGap, staffed: staffedOn(plan, originalGap.date, originalGap.shift) }
+  const preview = coverPreview(flow, plan)
   const version = 1 + Number(covered) + flow.followUps.filter(d => d.phase === "covered").length
   const manageGap = (gap: Gap) => setFlow(f => {
     // Keep the sampled first-shift decision intact; then continue through the remaining gaps.
@@ -153,7 +155,7 @@ export function Workspace() {
   }
 
   for (const d of flow.followUps) {
-    const owner = chosen.gives && gapKey(chosen.gives) === gapKey(d.gap) ? chosen.staffId! : away.id
+    const owner = covered && chosen.gives && gapKey(chosen.gives) === gapKey(d.gap) ? chosen.staffId! : away.id
     if (d.phase === "covered" && d.staffId) {
       gaps.delete(`${owner}:${d.gap.date}`)
       covers.set(`${owner}:${d.gap.date}`, { role: "from", note: `Replaced: covered by ${shortName(person(d.staffId))}` })
@@ -216,7 +218,7 @@ export function Workspace() {
   useEffect(() => {
     // After layout, since the panel's width changes with the step.
     const frame = requestAnimationFrame(() => {
-      const today = rosterRef.current?.querySelector<HTMLElement>(`th[data-date="${activeFollowUp?.gap.date ?? focusDay ?? GAP.date}"]`)
+      const today = rosterRef.current?.querySelector<HTMLElement>(`th[data-date="${preview?.target.date ?? activeFollowUp?.gap.date ?? focusDay ?? GAP.date}"]`)
       const scroller = rosterRef.current?.querySelector<HTMLElement>(".bw-grid-scroll")
       const names = rosterRef.current?.querySelector<HTMLElement>(".bw-corner")
       if (!today || !scroller || !names) return
@@ -227,7 +229,7 @@ export function Workspace() {
       scroller.scrollLeft = Math.max(0, scroller.scrollLeft + offset)
     })
     return () => cancelAnimationFrame(frame)
-  }, [flow.step, activeFollowUp?.gap.date, focusDay])
+  }, [flow.step, activeFollowUp?.gap.date, focusDay, preview?.candidateId, preview?.target.date])
 
   const incidents = incidentsOf(flow, incidentPlan, plan)
   // The rail keeps incidents still to solve in sight: a count of those that need the manager, and a quiet
@@ -389,8 +391,9 @@ export function Workspace() {
               filters={filters}
               staffingOpen={staffingOpen}
               onStaffingOpen={setStaffingOpen}
-              focusDay={focusDay}
+              focusDay={preview ? undefined : focusDay}
               onFocusDay={setFocusDay}
+              preview={preview}
             />
           </div>
           </div>

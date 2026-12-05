@@ -1,17 +1,19 @@
 import { history, minimumFor, SHIFTS, ward, weekday, type IsoDate, type Plan, type Shift, type StaffMember } from "@bloc/domain"
 import { timeline } from "@bloc/domain"
 import { ArrowsLeftRight, CaretDown, CaretRight, Hourglass } from "@phosphor-icons/react"
-import { Avatar } from "@dna/web"
-import { Fragment, useLayoutEffect, useMemo, useRef, type CSSProperties } from "react"
+import { Avatar, Button } from "@dna/web"
+import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from "react"
 import { ABSENCE_KIND, ATTR, attrsOf, CELL, FIGURE_ORDER, LEGEND_ORDER, SHORT, Tip, type Attr, type CellKind, type FigureKey } from "./glyphs.tsx"
 import type { ShiftKey } from "./highlights.ts"
-import { firstName, people, portrait, shiftHours, shortName, staffedOn } from "./model.ts"
+import { dayLabel, firstName, people, portrait, shiftHours, shortName, staffedOn } from "./model.ts"
 
 /**
  * Bloc's month roster. DNA's RosterGrid draws codes as letters, keeps coverage under the grid and cannot tint
  * columns, so the workspace has its own: coloured shift icons, staffing on top and collapsible, the nurse's
  * attributes as icons, and the month's figures lit on their dates.
  */
+
+import type { CoverPreview } from "./cover-preview.ts"
 
 export interface CellRef {
   staffId: string
@@ -20,6 +22,7 @@ export interface CellRef {
 
 interface Props {
   plan: Plan
+  preview: CoverPreview | undefined
   today: IsoDate
   /** Uncovered cells, by "staffId:date", with their note. */
   gaps: Map<string, string>
@@ -52,6 +55,22 @@ export function rosterStaff(plan: Plan): StaffMember[] {
 
 export function Roster(p: Props) {
   const { plan } = p
+  const [focusComparison, setFocusComparison] = useState(true)
+  const focused = !!p.preview && focusComparison
+  const staffingVisible = !!p.preview || p.staffingOpen
+  const scroller = useRef<HTMLDivElement>(null)
+  useEffect(() => setFocusComparison(true), [p.preview?.candidateId, p.preview?.target.date])
+  useLayoutEffect(() => { if (focused && scroller.current) scroller.current.scrollTop = 0 }, [focused, p.preview?.candidateId, p.preview?.target.date])
+  const involved = p.preview ? [...new Set([p.preview.affectedId, p.preview.candidateId])].map(id => people.get(id)!) : []
+  const involvedIds = new Set(involved.map(s => s.id))
+  const previewCells = useMemo(() => {
+    const cells = new Map<string, CellKind>()
+    if (p.preview) {
+      for (const a of p.preview.after.absences) cells.set(`${a.staffId}:${a.date}`, ABSENCE_KIND[a.reason])
+      for (const a of p.preview.after.assignments) cells.set(`${a.staffId}:${a.date}`, a.shift)
+    }
+    return cells
+  }, [p.preview?.after])
   const t = useMemo(() => timeline(...history, plan), [plan])
   const byCell = useMemo(() => {
     const m = new Map<string, CellKind>()
@@ -59,13 +78,15 @@ export function Roster(p: Props) {
     for (const a of plan.assignments) m.set(`${a.staffId}:${a.date}`, a.shift)
     return m
   }, [plan])
-  const filtered = rosterStaff(plan).filter((s) => p.filters.size === 0 || attrsOf(s).some((a) => p.filters.has(a)))
+  const filtered = rosterStaff(plan).filter((s) => involvedIds.has(s.id) || p.filters.size === 0 || attrsOf(s).some((a) => p.filters.has(a)))
+  for (const s of involved) if (!filtered.some(row => row.id === s.id)) filtered.push(s)
   // Day mode: the day's shifts in sequence, morning, afternoon, night, then leave, then whoever is off.
-  const staff = p.focusDay === undefined ? filtered : [...filtered].filter((s) => {
+  const normalOrder = p.focusDay === undefined ? filtered : [...filtered].filter((s) => {
     const key = `${s.id}:${p.focusDay}`
     // Hide unrelated leave, but keep the absence being handled and its gap/request/cover markers.
     return rankOn(byCell.get(key)) !== 3 || p.gaps.has(key) || p.waiting.has(key) || p.covers.has(key)
   }).sort((a, b) => rankOn(byCell.get(`${a.id}:${p.focusDay}`)) - rankOn(byCell.get(`${b.id}:${p.focusDay}`)))
+  const staff = focused ? [...involved, ...normalOrder.filter(s => !involvedIds.has(s.id))] : normalOrder
   const dayMode = p.focusDay !== undefined
 
   // Rows glide to their new place when the order changes (FLIP), unless motion is reduced.
@@ -77,7 +98,7 @@ export function Roster(p: Props) {
     // Entering or leaving day mode restacks softly; moving between days only swaps the cards.
     const toggled = wasDayMode.current !== dayMode
     wasDayMode.current = dayMode
-    const still = !toggled || window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    const still = !!p.preview || !toggled || window.matchMedia("(prefers-reduced-motion: reduce)").matches
     const next = new Map<string, number>()
     for (const [id, el] of rows.current) next.set(id, el.offsetTop)
     if (!still)
@@ -105,13 +126,22 @@ export function Roster(p: Props) {
 
   return (
     <div className="bw-grid-wrap" onKeyDown={(e) => e.key === "Escape" && p.focusDay && p.onFocusDay(undefined)}>
-      <div className="bw-grid-scroll">
-        <table className="bw-grid" aria-label="February 2027 roster" {...(dayMode ? { "data-day-mode": "" } : {})}>
+      {p.preview && <div className="bw-preview-bar">
+        <div><strong>{p.preview.status}</strong><span> {shortName(people.get(p.preview.candidateId)!)} for {shortName(people.get(p.preview.affectedId)!)} · {dayLabel(p.preview.target.date)}</span>
+        <small>Calendar changes below are a preview. + adds a shift; − removes one. Staffing shows current → if applied.{p.filters.size > 0 ? " Both involved nurses remain visible across filters." : ""}{people.get(p.preview.candidateId)?.role === "agency" ? " Agency bookings elsewhere are not shown." : ""}</small></div>
+        <Button label={focusComparison ? "Show normal roster" : "Focus involved nurses"} size="sm" onPress={() => setFocusComparison(v => !v)} />
+      </div>}
+      <span className="sr-only" role="status" aria-live="polite">{p.preview ? `Previewing ${shortName(people.get(p.preview.candidateId)!)} for ${shortName(people.get(p.preview.affectedId)!)}. ${p.preview.status}. ${p.preview.dates.flatMap(date => SHIFTS.flatMap(shift => {
+        const before = staffedOn(plan, date, shift), after = staffedOn(p.preview!.after, date, shift)
+        return before === after ? [] : [`${SHIFT_LABEL[shift]}, ${dayLabel(date)}: ${before} now, ${after} if applied.`]
+      })).join(" ")}` : ""}</span>
+      <div className="bw-grid-scroll" ref={scroller}>
+        <table className="bw-grid" data-preview={p.preview ? "" : undefined} data-preview-focus={focused ? "" : undefined} data-staffing-open={staffingVisible ? "" : undefined} aria-label="February 2027 roster" {...(dayMode ? { "data-day-mode": "" } : {})}>
           <thead>
             <tr>
               <th scope="col" className="bw-corner">
-                <button type="button" className="bw-staffing-toggle" aria-expanded={p.staffingOpen} onClick={() => p.onStaffingOpen(!p.staffingOpen)}>
-                  {p.staffingOpen ? <CaretDown size={14} /> : <CaretRight size={14} />}
+                <button type="button" className="bw-staffing-toggle" aria-expanded={staffingVisible} disabled={!!p.preview} title={p.preview ? "Staffing stays visible while comparing cover" : undefined} onClick={() => p.onStaffingOpen(!p.staffingOpen)}>
+                  {staffingVisible ? <CaretDown size={14} /> : <CaretRight size={14} />}
                   Staffing
                 </button>
               </th>
@@ -123,6 +153,7 @@ export function Roster(p: Props) {
                     scope="col"
                     className="bw-day"
                     data-date={d}
+                    data-preview-date={p.preview?.dates.includes(d) ? "" : undefined}
                     {...weekend(d)}
                     {...zoom(d)}
                     {...(d === p.today ? { "data-today": "" } : {})}
@@ -131,9 +162,9 @@ export function Roster(p: Props) {
                     <button
                       type="button"
                       className="bw-day-button"
-                      disabled={dayMode && p.focusDay !== d}
+                      disabled={!!p.preview || (dayMode && p.focusDay !== d)}
                       aria-pressed={p.focusDay === d}
-                      title={p.focusDay === d ? "Back to the whole month" : "Zoom in on this day"}
+                      title={p.preview ? "Month view keeps the proposed change and its consequences visible" : p.focusDay === d ? "Back to the whole month" : "Zoom in on this day"}
                       onClick={() => p.onFocusDay(p.focusDay === d ? undefined : d)}
                     >
                       <span aria-hidden className="bw-day-name">
@@ -156,7 +187,7 @@ export function Roster(p: Props) {
                 )
               })}
             </tr>
-            {p.staffingOpen &&
+            {staffingVisible &&
               SHIFTS.map((s) => {
                 const { Glyph } = CELL[s]
                 return (
@@ -176,6 +207,7 @@ export function Roster(p: Props) {
                     </th>
                     {plan.days.map((d) => {
                       const n = staffedOn(plan, d, s)
+                      const after = p.preview ? staffedOn(p.preview.after, d, s) : n
                       const min = minimumFor(t, d, s)
                       const flag = n < min ? "short" : n < ward.targets[s] + min - ward.minimums[s] ? "under" : undefined
                       const lit = shiftLit(d, s)
@@ -191,7 +223,7 @@ export function Roster(p: Props) {
                           <span className="sr-only">
                             {SHIFT_LABEL[s]} {Number(d.slice(8))} February:{" "}
                           </span>
-                          {p.focusDay === d ? (
+                          {after !== n ? <span className="bw-preview-count" aria-label={`${SHIFT_LABEL[s]} ${dayLabel(d)}: ${n} now, ${after} if applied`} data-worse={after < n ? "" : undefined}><span>{n}</span><span aria-hidden>→</span><strong>{after}</strong></span> : p.focusDay === d ? (
                             <span className="bw-focus-staffing">
                               <span className="bw-shift-mark" data-kind={s} aria-hidden>
                                 <Glyph size={12} weight="fill" />
@@ -216,6 +248,9 @@ export function Roster(p: Props) {
                 <GroupRow days={plan.days} focusDay={p.focusDay!} rank={rankOn(byCell.get(`${s.id}:${p.focusDay}`))} weekend={weekend} />
               ) : null}
               <tr
+                data-staff-id={s.id}
+                data-preview-role={p.preview && involvedIds.has(s.id) ? s.id === p.preview.affectedId ? "affected" : "candidate" : undefined}
+                data-preview-muted={focused && !involvedIds.has(s.id) ? "" : undefined}
                 ref={(el) => {
                   if (el) rows.current.set(s.id, el)
                   else rows.current.delete(s.id)
@@ -224,7 +259,7 @@ export function Roster(p: Props) {
                 <th scope="row" className="bw-name">
                   <div className="bw-name-in">
                   <Avatar name={s.name} src={portrait(s.id)} size="sm" decorative />
-                  <span className="bw-name-text">{shortName(s)}</span>
+                  <span className="bw-name-text">{shortName(s)}{p.preview && involvedIds.has(s.id) && <small className="bw-preview-role">{s.id === p.preview.affectedId ? "Affected nurse" : s.role === "agency" ? "Proposed cover · agency" : "Proposed cover"}</small>}</span>
                   <span className="bw-attrs">
                     {attrsOf(s).map((a) => {
                       const { Glyph, hint } = ATTR[a]
@@ -240,14 +275,19 @@ export function Roster(p: Props) {
                 {plan.days.map((d) => {
                   const key = `${s.id}:${d}`
                   const kind = byCell.get(key)
+                  const proposed = previewCells.get(key)
+                  const change = p.preview?.candidateId === s.id && kind !== proposed
+                  const needed = p.preview?.affectedId === s.id && p.preview.target.date === d
+                  const changeLabel = change ? `Proposed: ${kind ? SHORT[kind] : "off"} to ${proposed ? SHORT[proposed] : "off"}` : undefined
                   const lit = kind && (kind === "M" || kind === "T" || kind === "N") ? shiftLit(d, kind) : undefined
                   const col = dayLit(d)[0]
                   const gap = p.gaps.get(key)
                   const cover = p.covers.get(key)
                   const wait = p.waiting.get(key)
                   const selected = p.selected.some((c) => c.staffId === s.id && c.date === d)
-                  const clickable = s.role !== "student" && (!dayMode || p.focusDay === d)
-                  const label = `${shortName(s)}, ${DAY_LONG[weekday(d)]} ${Number(d.slice(8))}: ${kind ? SHORT[kind] : "off"}${gap ? `. ${gap}` : ""}${cover ? `. ${cover.note}` : ""}${wait ? `. ${wait}` : ""}`
+                  const previewReadable = !!p.preview && (change || needed)
+                  const clickable = !p.preview && s.role !== "student" && (!dayMode || p.focusDay === d)
+                  const label = `${shortName(s)}, ${DAY_LONG[weekday(d)]} ${Number(d.slice(8))}: ${kind ? SHORT[kind] : s.role === "agency" ? "no ward assignment" : "off"}${gap ? `. ${gap}` : ""}${cover ? `. ${cover.note}` : ""}${wait ? `. ${wait}` : ""}${changeLabel ? `. ${changeLabel}` : ""}${needed ? ". Shift needing cover" : ""}`
                   const style = (lit ? { "--lit": `var(--bw-edge-${lit})` } : {}) as CSSProperties
                   return (
                     <td
@@ -262,18 +302,21 @@ export function Roster(p: Props) {
                         className="bw-cell"
                         aria-label={label}
                         aria-pressed={selected}
-                        disabled={!clickable}
-                        onClick={(e) => p.onSelect({ staffId: s.id, date: d }, e.shiftKey)}
+                        disabled={!clickable && !previewReadable}
+                        aria-disabled={p.preview ? true : undefined}
+                        onClick={(e) => { if (!p.preview) p.onSelect({ staffId: s.id, date: d }, e.shiftKey) }}
                         style={style}
+                        data-preview-change={change ? "" : undefined}
+                        data-preview-needed={needed ? "" : undefined}
                         {...(kind ? { "data-kind": kind } : {})}
                         {...(gap ? { "data-gap": "" } : {})}
                         {...(cover ? { "data-cover": cover.role } : {})}
                         {...(wait ? { "data-waiting": "" } : {})}
                         {...(selected ? { "data-selected": "" } : {})}
                         {...(lit ? { "data-lit": lit } : {})}
-                        title={wait ?? gap ?? cover?.note ?? (kind ? SHORT[kind] : undefined)}
+                        title={changeLabel ?? (needed ? "Shift needing cover" : undefined) ?? wait ?? gap ?? cover?.note ?? (kind ? SHORT[kind] : undefined)}
                       >
-                        {kind && p.focusDay === d ? (
+                        {change ? <span className="bw-preview-shifts">{kind && <span className="bw-preview-old"><CellGlyph kind={kind} /></span>}<span aria-hidden>{kind && proposed ? "→" : proposed ? "+" : "−"}</span>{proposed && <CellGlyph kind={proposed} />}</span> : kind && p.focusDay === d ? (
                           <span className="bw-day-card">
                             <img src={portrait(s.id)} alt="" className="bw-day-photo" />
                             <span className="bw-day-who">{firstName(s)}</span>
