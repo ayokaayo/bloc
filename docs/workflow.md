@@ -69,8 +69,8 @@ An incident's status follows its gaps; the manager never sets it:
 
 | Status | When |
 | --- | --- |
-| **Opened** | At least one gap is open with nobody asked. An unread incident carries a "new" mark, not a status of its own. |
-| **Waiting answer** | A request is out and not answered. The nurse's answer updates the incident on its own: a yes raises an alert to check and apply, a no or a timeout returns to the options. |
+| **Opened** | At least one gap is open with nobody asked, and no request is out. An unread incident carries a "new" mark, not a status of its own. |
+| **Waiting answer** | A request is out and not answered, even while later gaps of the same incident wait their turn. The nurse's answer updates the incident on its own: a yes raises an alert to check and apply, a no or a timeout returns to the options. |
 | **Settled** | Every gap is covered, left open, or its shift ran with an unresolved gap. |
 | **Withdrawn** | The nurse can work after all. Outstanding requests are cancelled and the affected shifts reassessed. |
 

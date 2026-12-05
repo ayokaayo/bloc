@@ -1,4 +1,4 @@
-import { publishedPlan, type IsoDate, type Plan } from "@bloc/domain"
+import { publishedPlan, type Gap, type IsoDate, type Plan } from "@bloc/domain"
 import { Badge, Banner, Button, DatePicker, EmptyState, Icon, Select, Text, Avatar } from "@dna/web"
 import { useEffect, useId, useRef, useState, type Dispatch, type ReactNode, type SetStateAction } from "react"
 import { ward, type StaffMember } from "@bloc/domain"
@@ -30,8 +30,8 @@ import {
   type Icon as PhosphorIcon,
 } from "@phosphor-icons/react"
 import { ATTR, attrsOf, CELL } from "./glyphs.tsx"
-import { dayLabel, figuresOf, firstName, gapsOf, person, people, portrait, ruleCount, shiftHours, shortName, SHIFT_NAME } from "./model.ts"
-import { BLOCKED, blockedTotal, changesOf, GAP, OPTIONS, type Change, type CoverOption } from "./options.ts"
+import { dayLabel, figuresOf, firstName, newGaps, person, people, portrait, ruleCount, shiftHours, shortName, SHIFT_NAME } from "./model.ts"
+import { BLOCKED, blockedTotal, changesOf, GAP, givesLabel, OPTIONS, SCENARIO, type Change, type CoverOption } from "./options.ts"
 import { Checks, Facts, More, OptionFace, StepTrail, type GapState } from "./parts.tsx"
 import { Deltas, FacetTag, GapCard, INCIDENT_STATUS, Notice, PersonRow, Section, STATE, Stats } from "./cards.tsx"
 import { PREVIEW_NURSE } from "./nurse-request.ts"
@@ -175,10 +175,13 @@ function Overview(p: PanelProps): PanelContent {
   const waiting = flow.asked && !flow.answer && !flow.outcome
   const open = flow.reported && !flow.outcome && !flow.withdrawn
   const alerts = Number(arrived) + Number(yes)
+  // Gaps further ahead: the rest of the leave, and any knock-on of the cover chosen.
+  const later = flow.reported && !flow.withdrawn ? laterGaps(p.plan) : []
+  const toFollow = Number(open || flow.outcome === "left") + later.length
   const openIncident = () => go("incident", { view: "incidents", profile: live.id, seen: true })
   return {
     title: "Today",
-    description: `${dayLabel(GAP.date)} · ${alerts === 0 ? (open || flow.outcome === "left" ? "1 gap to follow" : "no new alerts") : alerts === 1 ? "1 alert" : `${alerts} alerts`}`,
+    description: `${dayLabel(GAP.date)} · ${alerts === 0 ? (toFollow > 0 ? `${toFollow} ${toFollow === 1 ? "gap" : "gaps"} to follow` : "no new alerts") : alerts === 1 ? "1 alert" : `${alerts} alerts`}`,
     body: (
       <>
         {alerts > 0 && (
@@ -188,8 +191,8 @@ function Overview(p: PanelProps): PanelContent {
                 tone="danger"
                 Glyph={DeviceMobile}
                 kicker={`${flow.seen ? "Needs review" : "New incident"} · 06:38`}
-                title={`${shortName(nurse)} can't work this afternoon`}
-                text={`Reported from ${firstName(nurse)}'s app. Absence, no reason needed.`}
+                title={`${shortName(nurse)} is off sick until ${dayLabel(SCENARIO.end)}`}
+                text={`Reported from ${firstName(nurse)}'s app. Sick leave, no diagnosis recorded. ${firstName(nurse)}'s ${shiftsOf(flow.draft).length} shifts this week come off, the first this afternoon.`}
                 actions={
                   <>
                     <Button label="See impact" size="sm" variant="primary" iconEnd="arrow-right" onPress={() => go("impact", { reported: true, seen: true })} />
@@ -211,7 +214,7 @@ function Overview(p: PanelProps): PanelContent {
           </Section>
         )}
         {open && (
-          <Section label="Open gaps" aside="1">
+          <Section label="Open gaps · today" aside="1">
             <ScenarioGap
               state={flow.outcome === "left" ? "left" : waiting ? "waiting" : "open"}
               step="overview"
@@ -233,7 +236,14 @@ function Overview(p: PanelProps): PanelContent {
             </ScenarioGap>
           </Section>
         )}
-        {!open && !arrived && flow.outcome !== "left" && (
+        {later.length > 0 && (
+          <Section label="Coming up" aside={String(later.length)}>
+            {later.map((g) => (
+              <GapOf key={`${g.date}${g.shift}`} gap={g} note={laterNote(g, flow)} />
+            ))}
+          </Section>
+        )}
+        {!open && !arrived && flow.outcome !== "left" && later.length === 0 && (
           <Notice tone="success" Glyph={CheckCircle} title="Plan up to date">
             {flow.outcome === "covered" ? "Every shift has what it needs." : "Every shift has what it needs. 5 shifts sit at their minimum, all on Sundays: tight, not gaps."}
           </Notice>
@@ -299,7 +309,7 @@ function Report(p: PanelProps): PanelContent {
     body: <ReportForm {...p} />,
     actions: (
       <>
-        <Button label="Cancel" onPress={() => p.go("overview", { draft: { staffId: "n12", start: GAP.date, end: GAP.date, reason: "absence" } })} />
+        <Button label="Cancel" onPress={() => p.go("overview", { draft: { ...SCENARIO } })} />
         <Button label="See impact" variant="primary" iconEnd="arrow-right" isDisabled={shifts.length === 0 || !supported} onPress={() => p.go("impact", { reported: true, seen: true, source: "manager", withdrawn: false })} />
       </>
     ),
@@ -307,7 +317,7 @@ function Report(p: PanelProps): PanelContent {
 }
 
 /** Cover options currently belong to scenario A only. Keep other form drafts from applying its cover. */
-const isScenarioDraft = (d: Draft) => d.staffId === "n12" && d.start === GAP.date && d.end === GAP.date
+const isScenarioDraft = (d: Draft) => d.staffId === SCENARIO.staffId && d.start === SCENARIO.start && d.end === SCENARIO.end
 
 /** The nurse's shifts in the reported period. */
 export function shiftsOf(d: Draft) {
@@ -333,9 +343,9 @@ function ReportForm({ flow, setFlow }: PanelProps) {
       {what === "absence" ? (
         <>
           {!isScenarioDraft(d) && (
-            <Notice tone="info" Glyph={Info} title="This walkthrough covers Sergi’s afternoon on 10 February">
+            <Notice tone="info" Glyph={Info} title="This walkthrough covers Sergi’s sick leave, 10 to 16 February">
               Other nurses and periods can be explored in the form; their cover flow is not wired yet.
-              <Button label="Use walkthrough example" size="sm" onPress={() => setDraft({ staffId: "n12", start: GAP.date, end: GAP.date })} />
+              <Button label="Use walkthrough example" size="sm" onPress={() => setDraft({ ...SCENARIO })} />
             </Notice>
           )}
           <NursePicker value={d.staffId} onChange={(staffId) => setDraft({ staffId })} />
@@ -518,8 +528,7 @@ function ScenarioGap({ state, step, note, children }: { state: GapState; step: S
 }
 
 function Impact({ flow, incidentPlan, go }: PanelProps): PanelContent {
-  const before = gapsOf(publishedPlan)
-  const gaps = gapsOf(incidentPlan).filter((g) => !before.some((b) => b.date === g.date && b.shift === g.shift))
+  const gaps = newGaps(incidentPlan)
   const nurse = person(flow.draft.staffId)
   const shifts = shiftsOf(flow.draft)
   const period = flow.draft.start === flow.draft.end ? dayLabel(flow.draft.start) : `${dayLabel(flow.draft.start)} to ${dayLabel(flow.draft.end)}`
@@ -548,20 +557,7 @@ function Impact({ flow, incidentPlan, go }: PanelProps): PanelContent {
             </Notice>
           )}
           {gaps.map((g) => (
-            <GapCard
-              key={`${g.date}${g.shift}`}
-              date={`${SHIFT_NAME[g.shift]}, ${dayLabel(g.date)}`}
-              shift={g.shift}
-              hours={shiftHours(g.shift)}
-              startsIn={`${Math.max(0, Math.floor(g.hoursToStart - 40 / 60))} h`}
-              staffed={g.staffed}
-              minimum={g.minimum}
-              target={g.target}
-              kind={g.kind}
-              priority={g.priority}
-              state="open"
-              note={g.kind === "margin" ? "Still safe, but the spare nurse is gone: one more absence makes it a shortage." : "Below its minimum: not safe until someone covers it."}
-            />
+            <GapOf key={`${g.date}${g.shift}`} gap={g} note={g.kind === "margin" ? "Still safe, but the spare nurse is gone: one more absence makes it a shortage." : "Below its minimum: not safe until someone covers it."} />
           ))}
         </Section>
         <Section label="The month" aside="Before → after">
@@ -591,6 +587,43 @@ function Impact({ flow, incidentPlan, go }: PanelProps): PanelContent {
       </>
     ),
   }
+}
+
+/** Starts in 8 h, or 4 d 3 h further ahead: the demo's clock is 06:40. */
+const startsIn = (hours: number) => {
+  const h = Math.max(0, Math.floor(hours - 40 / 60))
+  return h < 24 ? `${h} h` : `${Math.floor(h / 24)} d ${h % 24} h`
+}
+
+/** A gap the domain computed, as a card. */
+function GapOf({ gap: g, note }: { gap: Gap; note: ReactNode }) {
+  return (
+    <GapCard
+      date={`${SHIFT_NAME[g.shift]}, ${dayLabel(g.date)}`}
+      shift={g.shift}
+      hours={shiftHours(g.shift)}
+      startsIn={startsIn(g.hoursToStart)}
+      staffed={g.staffed}
+      minimum={g.minimum}
+      target={g.target}
+      kind={g.kind}
+      priority={g.priority}
+      state="open"
+      note={note}
+    />
+  )
+}
+
+/** Open gaps after today's: the rest of the leave, and any knock-on of the cover. */
+export function laterGaps(plan: Plan): Gap[] {
+  return newGaps(plan).filter((g) => !(g.date === GAP.date && g.shift === GAP.shift))
+}
+
+function laterNote(g: Gap, flow: Flow): string {
+  const o = chosenOf(flow)
+  if (flow.outcome === "covered" && o.gives && o.gives.date === g.date && o.gives.shift === g.shift)
+    return `Knock-on of today's cover: ${firstName(person(o.staffId!))} gave up her morning to keep 12 h rest.`
+  return `${shortName(person(flow.draft.staffId))}'s sick leave. No need to act today: its priority rises as the shift nears.`
 }
 
 /* ---------- A cover, from either end on the roster ---------- */
@@ -755,7 +788,7 @@ function OptionItem(props: { option: CoverOption; rank: number; best: boolean; n
         <OptionFace option={o} />
         <span className="bw-row" style={{ flexShrink: 0 }}>
           {best && <OptionTag tone="brand" Glyph={Sparkle} label="Best fit" />}
-          {o.warning && <OptionTag tone="warning" Glyph={WarningCircle} label="Costs a spare" />}
+          {o.warning && <OptionTag tone="warning" Glyph={WarningCircle} label={o.gives ? `Gap on ${dayLabel(o.gives.date)}` : "Costs a spare"} />}
           {o.kind === "agency" && <OptionTag tone="neutral" Glyph={Globe} label={o.cost ?? "Agency"} />}
           {leave && <OptionTag tone="neutral" Glyph={EyeSlash} label="No cover" />}
         </span>
@@ -766,7 +799,7 @@ function OptionItem(props: { option: CoverOption; rank: number; best: boolean; n
             {o.reason}
           </Notice>
           {o.warning && (
-            <Notice tone="warning" Glyph={WarningCircle} title="Side effect">
+            <Notice tone="warning" Glyph={WarningCircle} title={o.gives ? `Knock-on: ${givesLabel(o.gives)}` : "Side effect"}>
               {o.warning}
             </Notice>
           )}
@@ -844,7 +877,7 @@ function Ask({ flow, go }: PanelProps): PanelContent {
         <Section label={`What ${name} will read`}>
           <div className="bw-message">
             <Text style="body.sm">
-              Hi {name}, could you {o.kind === "move" ? "move from the morning to the afternoon shift" : "cover the afternoon shift"} today, Wed 10 Feb, 15:00 to 23:00? {o.kind === "move" ? "Your total hours stay the same; this changes your schedule at short notice." : o.kind === "agency" ? `The approved agency cost is ${o.cost}.` : "It would be an extra shift, paid as hours still due."} Please answer by 10:20. You can say no without a reason. Carme
+              Hi {name}, could you {o.gives ? "cover the afternoon shift" : o.kind === "move" ? "move from the morning to the afternoon shift" : "cover the afternoon shift"} today, Wed 10 Feb, 15:00 to 23:00? {o.gives ? `To keep your 12 h rest, you'd have your ${givesLabel(o.gives)} off instead, so your total hours stay the same.` : o.kind === "move" ? "Your total hours stay the same; this changes your schedule at short notice." : o.kind === "agency" ? `The approved agency cost is ${o.cost}.` : "It would be an extra shift, paid as hours still due."} Please answer by 10:20. You can say no without a reason. Carme
             </Text>
           </div>
         </Section>
@@ -912,7 +945,7 @@ function Recheck({ flow, go }: PanelProps): PanelContent {
             <Checks
               items={[
                 `${name} is still free on ${dayLabel(GAP.date)}`,
-                "12 h rest kept before and after the shift",
+                o.gives ? `12 h rest kept: ${givesLabel(o.gives)} comes off` : "12 h rest kept before and after the shift",
                 "Under 48 h this week",
                 "The afternoon still needs a nurse",
                 "No new rule broken in February",
@@ -937,15 +970,23 @@ function Recheck({ flow, go }: PanelProps): PanelContent {
 function Applied({ flow, plan, go }: PanelProps): PanelContent {
   const o = chosenOf(flow)
   const name = firstName(person(o.staffId!))
+  const later = laterGaps(plan)
   return {
     title: "Change applied",
     description: "Plan version 2 · 09:05",
     body: (
       <>
-        <Notice tone="success" Glyph={CheckCircle} title="Plan up to date">
-          Every shift in February has what it needs.
+        <Notice tone="success" Glyph={CheckCircle} title="This afternoon is covered">
+          {later.length === 0 ? "Every shift in February has what it needs." : `${later.length} ${later.length === 1 ? "gap stays" : "gaps stay"} open later in February.`}
         </Notice>
         <ScenarioGap state="covered" step="applied" />
+        {later.length > 0 && (
+          <Section label="Still open" aside={String(later.length)}>
+            {later.map((g) => (
+              <GapOf key={`${g.date}${g.shift}`} gap={g} note={laterNote(g, flow)} />
+            ))}
+          </Section>
+        )}
         <Section label="Logged">
           <Stats
             items={[
@@ -973,7 +1014,7 @@ function IncidentProfile(p: PanelProps): PanelContent {
   const asked = o.staffId ? firstName(person(o.staffId)) : ""
   const toRoster = (step: Step, patch: Partial<Flow> = {}) => go(step, { view: "roster", seen: true, ...patch })
   let actions: ReactNode = <Button label="Back to today" variant="primary" onPress={() => toRoster("overview")} />
-  if (live && row.status === "opened") {
+  if (live && row.status === "opened" && !flow.outcome) {
     actions = (
       <>
         <Button label="Withdraw" onPress={() => go("incident", { withdrawn: true, reported: false, asked: false, answer: undefined, seen: true })} />
@@ -1016,7 +1057,7 @@ function IncidentProfile(p: PanelProps): PanelContent {
                 <span className="bw-grow">
                   <Text style="label.md">{g.label}</Text>
                   <Text style="body.sm" color="muted">
-                    {shiftHours(GAP.shift)} · no spare · priority Soon
+                    {g.detail}
                   </Text>
                 </span>
                 <FacetTag name="State" facet={STATE[g.state]} />
