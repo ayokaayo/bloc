@@ -83,7 +83,7 @@ export function GapCard(g: GapCardProps) {
   const { Glyph } = CELL[g.shift]
   const slots = Math.max(g.target, g.staffed)
   return (
-    <article className="bw-gap" data-kind={g.kind}>
+    <article className="bw-gap" data-kind={g.kind} data-state={g.state}>
       <header className="bw-gap-head">
         <span className="bw-cell" data-kind={g.shift} aria-hidden>
           <Glyph size={16} weight="fill" />
@@ -109,7 +109,7 @@ export function GapCard(g: GapCardProps) {
         {g.staffed} nurses · minimum {g.minimum} · target {g.target}
       </p>
       <div className="bw-facets">
-        <FacetTag name="Kind" facet={KIND[g.kind]} />
+        <FacetTag name={g.state === "covered" ? "Was" : "Kind"} facet={KIND[g.kind]} />
         <FacetTag name="Priority" facet={PRIORITY[g.priority]} />
         <FacetTag name="State" facet={STATE[g.state]} />
       </div>

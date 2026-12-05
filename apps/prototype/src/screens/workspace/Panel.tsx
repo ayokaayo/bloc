@@ -177,7 +177,7 @@ function Overview(p: PanelProps): PanelContent {
   const openIncident = () => go("incident", { view: "incidents", profile: live.id, seen: true })
   return {
     title: "Today",
-    description: `${dayLabel(GAP.date)} · ${alerts === 0 ? "nothing needs you" : alerts === 1 ? "1 alert" : `${alerts} alerts`}`,
+    description: `${dayLabel(GAP.date)} · ${alerts === 0 ? (open || flow.outcome === "left" ? "1 gap to follow" : "no new alerts") : alerts === 1 ? "1 alert" : `${alerts} alerts`}`,
     body: (
       <>
         {alerts > 0 && (
@@ -214,7 +214,7 @@ function Overview(p: PanelProps): PanelContent {
             <ScenarioGap
               state={flow.outcome === "left" ? "left" : waiting ? "waiting" : "open"}
               step="overview"
-              note={waiting ? `Waiting for ${asked}, answer by 10:20. Her answer updates the incident on its own.` : yes ? `${asked} said yes. Nothing changes until you apply it.` : "Nobody asked yet."}
+              note={waiting ? `Waiting for ${asked}, answer by 10:20. Their answer updates the incident on its own.` : yes ? `${asked} said yes. Nothing changes until you apply it.` : "Nobody asked yet."}
             >
               <div className="bw-row" data-wrap>
                 <Button label="Open incident" size="sm" onPress={openIncident} />
@@ -260,7 +260,10 @@ function Overview(p: PanelProps): PanelContent {
         </Text>
       </>
     ),
-    actions: <Button label="Report incident" iconStart="plus" onPress={() => go("report")} />,
+    actions: <div className="bw-report-action">
+      {(flow.reported || flow.outcome || flow.asked) && <Text style="body.sm" color="muted">Restart demo to report another incident.</Text>}
+      <Button label="Report incident" iconStart="plus" isDisabled={flow.reported || !!flow.outcome || flow.asked} onPress={() => go("report")} />
+    </div>,
   }
 }
 
@@ -288,18 +291,22 @@ function Alert(props: { tone: "danger" | "success" | "info"; Glyph: PhosphorIcon
 
 function Report(p: PanelProps): PanelContent {
   const shifts = shiftsOf(p.flow.draft)
+  const supported = isScenarioDraft(p.flow.draft)
   return {
     title: "Report incident",
     description: "What changed. No diagnosis is recorded.",
     body: <ReportForm {...p} />,
     actions: (
       <>
-        <Button label="Cancel" onPress={() => p.go("overview")} />
-        <Button label="See impact" variant="primary" iconEnd="arrow-right" isDisabled={shifts.length === 0} onPress={() => p.go("impact", { reported: true, seen: true, source: "manager", withdrawn: false })} />
+        <Button label="Cancel" onPress={() => p.go("overview", { draft: { staffId: "n12", start: GAP.date, end: GAP.date, reason: "absence" } })} />
+        <Button label="See impact" variant="primary" iconEnd="arrow-right" isDisabled={shifts.length === 0 || !supported} onPress={() => p.go("impact", { reported: true, seen: true, source: "manager", withdrawn: false })} />
       </>
     ),
   }
 }
+
+/** Cover options currently belong to scenario A only. Keep other form drafts from applying its cover. */
+const isScenarioDraft = (d: Draft) => d.staffId === "n12" && d.start === GAP.date && d.end === GAP.date
 
 /** The nurse's shifts in the reported period. */
 export function shiftsOf(d: Draft) {
@@ -319,11 +326,17 @@ function ReportForm({ flow, setFlow }: PanelProps) {
         onChange={setWhat}
         options={[
           { value: "absence", label: "A nurse can't work", description: "Sick leave, an absence, training or a schedule conflict", Glyph: UserMinus },
-          { value: "demand", label: "A shift needs more or fewer nurses", description: "More patients or heavier care", Glyph: UsersThree },
+          { value: "demand", label: "A shift needs more or fewer nurses", description: "Coming next in the prototype", Glyph: UsersThree, disabled: true },
         ]}
       />
       {what === "absence" ? (
         <>
+          {!isScenarioDraft(d) && (
+            <Notice tone="info" Glyph={Info} title="This walkthrough covers Sergi’s afternoon on 10 February">
+              Other nurses and periods can be explored in the form; their cover flow is not wired yet.
+              <Button label="Use walkthrough example" size="sm" onPress={() => setDraft({ staffId: "n12", start: GAP.date, end: GAP.date })} />
+            </Notice>
+          )}
           <NursePicker value={d.staffId} onChange={(staffId) => setDraft({ staffId })} />
           <DatePicker
             key={`when-${d.start}-${d.end}`}
@@ -654,7 +667,7 @@ function Options(p: PanelProps): PanelContent {
         <ScenarioGap state="open" step="options" />
         {declined.map((d) => (
           <Notice key={d.id} tone="info" Glyph={ChatCircleText} title={`${firstName(d)} said no at 08:52`}>
-            Options recalculated without her. The gap is still open.
+            Options recalculated without this nurse. The gap is still open.
           </Notice>
         ))}
         <Section label="Which option to take?" aside={`${list.length - 1} options · ${blockedTotal} can't`}>
@@ -664,7 +677,7 @@ function Options(p: PanelProps): PanelContent {
                 key={o.id}
                 option={o}
                 rank={i + 1}
-                best={o.id === best.id}
+                best={o.id === best.id && o.kind !== "leave"}
                 next={list[1]}
                 selected={o.id === chosen.id}
                 onSelect={() => p.setFlow((f) => ({ ...f, chosen: o.id }))}
@@ -779,7 +792,7 @@ function OptionItem(props: { option: CoverOption; rank: number; best: boolean; n
           {best && props.next && props.next.kind !== "leave" && (
             <p className="bw-fallback">
               <ArrowBendDownRight size={14} weight="fill" aria-hidden /> <span>
-                If {label} says no: <strong>{props.next.title}</strong>, with the same effect on the month.
+                If {label} says no: <strong>{props.next.title}</strong>. {props.next.reason}
               </span>
             </p>
           )}
@@ -827,12 +840,12 @@ function Ask({ flow, go }: PanelProps): PanelContent {
         <Section label={`What ${name} will read`}>
           <div className="bw-message">
             <Text style="body.sm">
-              Hi {name}, could you cover the afternoon shift today, Wed 10 Feb, 15:00 to 23:00? It would be an extra shift, paid as hours still due. Please answer by 10:20. You can say no without a reason. Carme
+              Hi {name}, could you {o.kind === "move" ? "move from the morning to the afternoon shift" : "cover the afternoon shift"} today, Wed 10 Feb, 15:00 to 23:00? {o.kind === "move" ? "Your total hours stay the same; this changes your schedule at short notice." : o.kind === "agency" ? `The approved agency rate is ${o.cost}.` : "It would be an extra shift, paid as hours still due."} Please answer by 10:20. You can say no without a reason. Carme
             </Text>
           </div>
         </Section>
         <Notice tone="info" Glyph={Hourglass} title="The gap stays open while you wait">
-          Nothing changes in the plan until {name}'s yes is checked and applied. Her answer arrives as an alert.
+          Nothing changes in the plan until {name}'s yes is checked and applied. The answer arrives as an alert.
         </Notice>
       </>
     ),
@@ -850,6 +863,7 @@ function Ask({ flow, go }: PanelProps): PanelContent {
 function Waiting({ flow, go }: PanelProps): PanelContent {
   const o = chosenOf(flow)
   const name = firstName(person(o.staffId!))
+  const next = OPTIONS.find((x) => x.id !== o.id && !flow.declined.includes(x.id))!
   const no = () => go("options", { asked: false, declined: [...flow.declined, o.id], chosen: OPTIONS.find((x) => x.id !== o.id && !flow.declined.includes(x.id))!.id })
   return {
     title: `Waiting for ${name}`,
@@ -860,8 +874,8 @@ function Waiting({ flow, go }: PanelProps): PanelContent {
         <Section label="Asked">
           <PersonRow name={o.title} src={portrait(o.staffId!)} line={o.how} aside={<span className="bw-time" data-tone="info"><Hourglass size={12} weight="fill" aria-hidden /> Answer by 10:20</span>} />
         </Section>
-        <Notice tone="info" Glyph={BellRinging} title="You'll get an alert when she answers">
-          A yes comes back to be checked and applied. A no, or no answer by 10:20, moves to {OPTIONS[1]!.title}, next on the list.
+        <Notice tone="info" Glyph={BellRinging} title={`You’ll get an alert when ${name} answers`}>
+          A yes comes back to be checked and applied. {next.kind === "leave" ? "If this request does not work out, no sampled cover options remain; the gap stays open." : `A no, or no answer by 10:20, returns to the options, with ${next.title} next.`}
         </Notice>
         <DemoAnswers name={name} onYes={() => go("overview", { answer: "yes" })} onNo={no} onTimeout={no} />
       </>
@@ -882,7 +896,7 @@ function Recheck({ flow, go }: PanelProps): PanelContent {
   const name = firstName(person(o.staffId!))
   return {
     title: "Apply change",
-    description: "Her yes, checked against the plan as it stands now.",
+    description: `${name}’s yes, checked against the plan as it stands now.`,
     body: (
       <>
         <ScenarioGap state="waiting" step="recheck" />
@@ -914,7 +928,7 @@ function Recheck({ flow, go }: PanelProps): PanelContent {
   }
 }
 
-function Applied({ flow, go }: PanelProps): PanelContent {
+function Applied({ flow, plan, go }: PanelProps): PanelContent {
   const o = chosenOf(flow)
   const name = firstName(person(o.staffId!))
   return {
@@ -930,9 +944,9 @@ function Applied({ flow, go }: PanelProps): PanelContent {
           <Stats
             items={[
               { label: "Covered by", value: o.title },
-              { label: "Logged as", value: o.owed ? "Extra shift" : (o.cost ?? "") },
+              { label: "Logged as", value: o.kind === "move" ? "Shift moved" : o.kind === "agency" ? "Agency cover" : "Extra shift" },
               { label: "Told", value: `${name} + team (4)` },
-              { label: "No spare", value: "Back to 5" },
+              { label: "Shifts with no spare", value: String(figuresOf(plan).noSpare) },
             ]}
           />
         </Section>
@@ -960,7 +974,7 @@ function IncidentProfile(p: PanelProps): PanelContent {
         {flow.answer === "yes" ? (
           <Button label="Check and apply" variant="primary" iconEnd="arrow-right" onPress={() => toRoster("recheck")} />
         ) : (
-          <Button label={flow.reported ? "Find cover" : "See impact"} variant="primary" iconEnd="arrow-right" onPress={() => toRoster(flow.reported ? "options" : "impact", { reported: true })} />
+          <Button label={flow.reported ? "Find cover" : "See impact"} variant="primary" iconEnd="arrow-right" onPress={() => toRoster(flow.reported ? "options" : "impact", { reported: true, outcome: undefined })} />
         )}
       </>
     )
@@ -979,7 +993,7 @@ function IncidentProfile(p: PanelProps): PanelContent {
       <>
         <div className="bw-facets" data-cols="2">
           <FacetTag name="Status" facet={INCIDENT_STATUS[row.status]} />
-          <FacetTag name="Source" facet={row.source === "app" ? { label: "Nurse's app", Glyph: DeviceMobile, tone: "brand", hint: "Reported by the nurse from her phone: no manual entry." } : { label: "By hand", Glyph: PencilSimple, tone: "neutral", hint: "Reported by you on the roster: the backup when the app isn't used." }} />
+          <FacetTag name="Source" facet={row.source === "app" ? { label: "Nurse's app", Glyph: DeviceMobile, tone: "brand", hint: "Reported by the nurse from their phone: no manual entry." } : { label: "By hand", Glyph: PencilSimple, tone: "neutral", hint: "Reported by you on the roster: the backup when the app isn't used." }} />
         </div>
         <PersonRow name={shortName(nurse)} src={portrait(nurse.id)} line={`${row.reason} · reported ${row.reported}`} />
         <Notice

@@ -136,7 +136,7 @@ export function Workspace() {
       setFlow((f) => ({ ...f, step: f.step === "cover" ? "overview" : "cover" }))
       return
     }
-    if (!["overview", "report"].includes(flow.step)) return
+    if (!["overview", "report"].includes(flow.step) || flow.reported || flow.outcome || flow.asked) return
     if (flow.step === "report" && extend && cell.staffId === draft.staffId) {
       const start = date < draft.start ? date : draft.start
       const end = date > draft.end ? date : draft.end
@@ -145,7 +145,7 @@ export function Workspace() {
     }
     // Clicking the one selected cell again lets it go.
     if (flow.step === "report" && cell.staffId === draft.staffId && draft.start === date && draft.end === date) {
-      setFlow((f) => ({ ...f, step: "overview" }))
+      setFlow((f) => ({ ...f, step: "overview", draft: { staffId: INCIDENT.staffId, start: INCIDENT.date, end: INCIDENT.date, reason: "absence" } }))
       return
     }
     setFlow((f) => ({ ...f, step: "report", draft: { ...f.draft, staffId: cell.staffId, start: date, end: date } }))

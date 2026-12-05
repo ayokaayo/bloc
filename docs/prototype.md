@@ -9,12 +9,12 @@ Open it at `/prototype`. Any state opens directly with `?step=`: `overview`, `re
 | Area | What it holds | Built from |
 | --- | --- | --- |
 | Top bar | Product, ward, Restart demo, the manager | DNA `TopNav`, `Button`, `Avatar` |
-| Left rail | Roster, Staff, Flow, Documents; opens on hover | DNA `Sidebar`, collapsed |
+| Left rail | Prototype and case-study pages; opens by its button | DNA `Sidebar`, collapsed |
 | Month header | The demo's date and clock, plan version | Bloc |
 | Month strip | Below minimum, no spare, below target, rules touched, extra shifts, agency shifts; a change since the published plan shows the old value struck through. Each box explains itself on hover and is a switch: on, it takes its own muted colour and lights its shifts on the roster (day header, staffing count and shift tiles) | Bloc `MonthStrip`, computed by `figures()` and `figureShifts()` |
 | Filters | Everyone, or by rotating, nights only, mornings only, new graduates, students, agency: the same icons as the nurse column | Bloc `Filters` |
 | Roster | February with staffing on top (morning, afternoon, night against minimum and target; under target orange, under minimum red; collapsible), then 30 nurses and 2 students. Shifts and leave as coloured icon tiles: leave hatched, training dashed. Each nurse's contract and restrictions as icons with a hint. Every cell has a hover state. Uncovered cells marked; a cover marks both ends, Replaced on the nurse who can't work (no longer assigned) and Covering on the nurse who covers, and clicking either opens the cover's details. Clicking a shift reports an incident, Shift-click extends it to a period, clicking the selected cell again lets it go. Clicking a day's header opens day mode: the nurse column steps aside, the day's cells become cards with photo and name, and the rows restack softly in shift order (morning, afternoon, night, leave, off); the staffing counts name their shift and the rest of the month dims. Moving to another day only swaps the cards; click again or press Escape to return | Bloc `Roster` |
-| Side panel | One state of the flow at a time, with the step trail | DNA `Drawer`, inline; wider for the options |
+| Side panel | One state of the flow at a time, with the step trail | Bloc panel with a fixed action footer; wider for the options |
 
 ## Panel states
 
@@ -40,7 +40,7 @@ DNA has no component for these yet, so Bloc composes them from DNA primitives an
 
 - **Computed:** the plan versions (an absence removes a shift, a cover adds one), every figure, the gap and its priority, What it changes for each option, the roster and its coverage.
 - **Sample, from scenario A:** the option list, its order and reasons, the nurses' hours and fairness facts, the blocked counts and the re-check items. Cover ranking is not ported yet.
-- **Not built:** the demand-change path after the form, several gaps from one incident, the agency approval detail, scenario B.
+- **Not built:** demand changes (disabled with an explanation), cover for other nurses or periods, the agency approval detail, scenario B. The form can explore other nurses and periods, but progressing is limited to Sergi on 10 February so sample cover cannot be applied to an unrelated incident. Restart the demo before reporting a second incident.
 
 ## Incidents and alerts (round 4)
 

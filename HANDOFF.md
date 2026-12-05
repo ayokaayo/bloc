@@ -11,7 +11,7 @@ Each phase maps to a deliverable in [docs/brief.md](docs/brief.md).
 | 1 | Context: brief, domain, scenario | [CONTEXT.md](CONTEXT.md), [docs/brief.md](docs/brief.md) | Done |
 | 2 | Tooling: repo, deploy, DNA components, canvas, mock ward | This repo, [bloc.miguelangelo.tech](https://bloc.miguelangelo.tech) | Done; UI release approved in PR 12 |
 | 3 | Research and flow design: the rules of the game, how supervisors handle incidents today, then the re-planning flow with its branches and states | [docs/rules.md](docs/rules.md), [docs/workflow.md](docs/workflow.md), the canvas | Done; approved workflow, context and supporting docs reconciled on 5 December |
-| 4 | Prototype of three key moments: report an incident, choose cover, review and apply | `apps/prototype/src/screens`, [docs/prototype.md](docs/prototype.md) | Interface built, in review; scenarios next |
+| 4 | Prototype of three key moments: report an incident, choose cover, review and apply | `apps/prototype/src/screens`, [docs/prototype.md](docs/prototype.md) | Interface built and polished; integrity checked; scenarios next |
 | 5 | Two alternative directions, low fidelity | [docs/alternatives.md](docs/alternatives.md) | To do |
 | 6 | Assumptions and stakeholder questions, 3 to 5 | [docs/assumptions.md](docs/assumptions.md) | Started |
 | 7 | Walkthrough, 3 to 5 minutes, and the AI tools used and why | [docs/walkthrough.md](docs/walkthrough.md) | To do |
@@ -22,7 +22,7 @@ Navigation and release notes from the UI release: check routes with `pnpm test:r
 
 **Start here:**
 
-1. **Prototype interface first (owner, 5 December):** one thing at a time. The workspace at `/prototype` maps every panel state of the flow ([docs/prototype.md](docs/prototype.md)); get it right visually before the scenarios. Then wire the scenarios: port cover ranking for scenario A, then B's shortage, agency and started-short states.
+1. **Prototype interface first (owner, 5 December):** one thing at a time. The workspace at `/prototype` maps every panel state of the flow ([docs/prototype.md](docs/prototype.md)); review the small elevation and integrity pass, then wire the scenarios: port cover ranking for scenario A, then B's shortage, agency and started-short states.
 2. **Alternatives after the prototype:** sketch the guided worklist and object pages against scenario A, and the worklist against scenario B.
 3. **Walkthrough last.** The outline matches the approved flow and current implementation; replace placeholder demonstrations once the three moments are built.
 
@@ -33,6 +33,8 @@ The context and supporting docs now follow [docs/model.md](docs/model.md) and [d
 ## Last done
 
 Newest first. Entries record decisions at the time; the current model and workflow take precedence over older entries.
+
+- **2026-12-05** · Integrity and quick polish pass after PR 20: inset rounded decision panel, DNA shadows on the panel, roster and summary strip, and a quieter panel body. Covered gaps use a green staffing meter and identify their former kind. Fixed option-specific request and applied copy, the next candidate after a decline, and the open-gap summary. Unsupported demand reports and non-scenario cover flows are explicitly gated; a second incident cannot overwrite the current demo, and Cancel restores the sample draft. The interface remains scenario A with sample ranking and re-checks; no engine expansion. Typecheck, 24 domain tests and production build pass; existing bundle-size warning remains. Desktop states and accept, decline, leave-open, move, agency and form-boundary paths checked in Chrome; document links and deployed routes checked.
 
 - **2026-12-05** · The prototype's interface, as the owner asked: the main direction as one workspace at `/prototype`, with the February roster always visible, the incident panel beside it and a collapsed left rail. Every panel state of the flow renders: gaps, report incident, impact, which option to take (Best fit, What it changes, blocked counted, leave it open last), ask nurse, waiting for an answer, does it still fit the plan, change applied, and a gap left open. Plan versions, figures, the gap, its priority and What it changes are computed with the domain code; the option list and its reasons are scenario A samples. Bloc's own components fill DNA's gaps (step trail, month strip, option card, What it changes). The floating theme switch is hidden on the workspace, where it covered the panel's actions. Browser-checked every state at 1280, 1440 and 1920 wide with no console errors; typecheck passes. Functionality map in [docs/prototype.md](docs/prototype.md).
 - **2026-12-05** · The owner's first-impression pass on the workspace: Bloc's own roster replaces DNA's RosterGrid, with coloured icon tiles for shifts and leave (hatched leave, dashed training), staffing rows on top and collapsible with under-target counts in orange and under-minimum in red, nurse attributes as icons with hints, filters in the roster with the same icons, and the month's figures as switches that light their shifts in muted colours. Phosphor icons added, pinned to DNA's version. Filters live in the roster, not a separate table: the manager narrows the month while handling an incident; the Staff Sheet stays the place for detail.
