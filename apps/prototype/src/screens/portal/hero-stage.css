@@ -1,0 +1,119 @@
+/*
+ * The hero stage. One root carries the story's beat (data-beat) and the pointer's tilt (--hs-x, --hs-y, -0.5 to 0.5);
+ * every layer reads them, so the timeline lives in HeroStage.tsx and the look lives here.
+ */
+.hs { --hs-x: 0; --hs-y: 0; --hs-tile: calc(var(--dna-space-md) - var(--dna-space-3xs)); --hs-face: var(--dna-size-control-sm); --hs-ease: cubic-bezier(0.2, 0.8, 0.2, 1); position: relative; display: flex; flex-direction: column; gap: var(--dna-space-xl); font-size: var(--dna-text-label-sm-font-size); color: var(--dna-color-fg-default); }
+.hs-scene { position: relative; display: grid; align-items: center; justify-items: start; min-height: calc(var(--dna-size-dialog-sm) * 1.25); padding-block: calc(var(--dna-space-3xl) + var(--dna-space-lg)) var(--dna-space-3xl); }
+
+/* February in depth: one tile per person and day, from the published plan. */
+.hs-month { position: absolute; inset: calc(var(--dna-space-3xl) * -1) calc(var(--dna-space-3xl) * -1.5) calc(var(--dna-space-3xl) * -1) 20%; display: grid; place-items: center; perspective: calc(var(--dna-size-dialog-lg) * 1.5); pointer-events: none; mask-image: radial-gradient(closest-side, var(--dna-color-fg-default) 55%, transparent 100%); -webkit-mask-image: radial-gradient(closest-side, var(--dna-color-fg-default) 55%, transparent 100%); }
+.hs-plane { display: grid; grid-template-columns: repeat(var(--days), var(--hs-tile)); grid-auto-rows: var(--hs-tile); gap: var(--dna-space-3xs); transform: rotateX(calc(58deg + var(--hs-y) * 8deg)) rotateZ(calc(-34deg + var(--hs-x) * 10deg)) translateY(calc(var(--dna-space-lg) * -1)); transform-style: preserve-3d; transition: transform var(--dna-duration-slow) var(--hs-ease); animation: hs-drift calc(var(--dna-duration-slow) * 24) ease-in-out infinite alternate; }
+.hs-plane > i { display: block; border-radius: var(--dna-radius-sm); background: var(--dna-color-neutral-200); opacity: 0.45; transition: background var(--dna-duration-slow), box-shadow var(--dna-duration-slow), opacity var(--dna-duration-slow), transform var(--dna-duration-slow) var(--hs-ease); }
+.hs-plane > i[data-k="M"] { background: var(--dna-color-blue-200); opacity: 0.9; }
+.hs-plane > i[data-k="T"] { background: var(--dna-color-yellow-300); opacity: 0.9; }
+.hs-plane > i[data-k="N"] { background: var(--dna-color-blue-600); opacity: 0.9; }
+.hs-plane > i[data-k="A"] { background: var(--dna-color-neutral-400); opacity: 0.7; }
+.hs-plane > i[data-today] { opacity: 1; }
+.hs:not([data-beat="calm"]) .hs-plane > i[data-sick] { background: var(--dna-color-red-500); opacity: 1; transform: translateZ(var(--dna-space-sm)); box-shadow: 0 0 0 var(--dna-border-width-default) var(--dna-color-red-200), var(--dna-shadow-overlay); animation: hs-pulse calc(var(--dna-duration-slow) * 4) ease-in-out infinite; }
+.hs[data-beat="covered"] .hs-plane > i[data-cover] { background: var(--dna-color-teal-500); opacity: 1; transform: translateZ(var(--dna-space-md)); box-shadow: 0 0 0 var(--dna-border-width-default) var(--dna-color-teal-200), var(--dna-shadow-overlay); }
+.hs:not([data-beat="calm"]) .hs-plane > i[data-sick="off"] { background: var(--dna-color-red-200); opacity: 1; transform: none; box-shadow: none; animation: none; }
+.hs[data-beat="covered"] .hs-plane > i[data-sick][data-today] { background: var(--dna-color-teal-300); animation: none; transform: none; }
+/* While the plan is checked again, a light sweeps the month. */
+.hs-month::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 40%, color-mix(in srgb, var(--dna-color-teal-200) 70%, transparent) 50%, transparent 60%); opacity: 0; transform: translateX(-60%); }
+.hs[data-beat="check"] .hs-month::after { animation: hs-sweep calc(var(--dna-duration-slow) * 5) var(--hs-ease) forwards; }
+
+/* The shift in front: a glass card that leans against the pointer. */
+.hs-card { position: relative; z-index: 2; width: min(100%, calc(var(--dna-size-dialog-sm) * 0.85)); display: flex; flex-direction: column; gap: var(--dna-space-md); padding: var(--dna-space-lg); border: var(--dna-border-width-default) solid var(--dna-color-border-default); border-radius: var(--dna-radius-xl); background: color-mix(in srgb, var(--dna-color-bg-surface) 86%, transparent); backdrop-filter: blur(var(--dna-space-md)) saturate(1.4); -webkit-backdrop-filter: blur(var(--dna-space-md)) saturate(1.4); box-shadow: var(--dna-shadow-overlay); transform: translate3d(calc(var(--hs-x) * var(--dna-space-lg) * -1), calc(var(--hs-y) * var(--dna-space-lg) * -1), 0) rotateX(calc(var(--hs-y) * -4deg)) rotateY(calc(var(--hs-x) * 4deg)); transition: transform var(--dna-duration-slow) var(--hs-ease), border-color var(--dna-duration-slow); }
+.hs[data-beat="covered"] .hs-card { border-color: var(--dna-color-teal-300); }
+.hs-card-head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--dna-space-sm); }
+.hs-shift-icon { display: grid; place-items: center; width: var(--dna-size-control-md); height: var(--dna-size-control-md); border-radius: var(--dna-radius-md); background: var(--dna-color-yellow-100); color: var(--dna-color-yellow-700); border: var(--dna-border-width-default) solid var(--dna-color-yellow-300); }
+.hs-card-title { display: flex; flex-direction: column; }
+.hs-card-title strong, .hs strong { font-weight: var(--dna-font-weight-semibold); }
+.hs-card-title strong { font-size: var(--dna-text-label-md-font-size); }
+.hs small { color: var(--dna-color-fg-muted); }
+.hs-count { display: inline-flex; align-items: baseline; gap: var(--dna-space-3xs); font-family: var(--dna-font-family-heading); font-size: var(--dna-text-heading-lg-font-size); font-weight: var(--dna-font-weight-bold); transition: color var(--dna-duration-slow); }
+.hs-count[data-state="short"] { color: var(--dna-color-red-600); }
+.hs-count[data-state="ok"] { color: var(--dna-color-teal-700); }
+.hs-count small { font-size: var(--dna-text-label-md-font-size); font-weight: var(--dna-font-weight-regular); }
+.hs-count-roll { display: inline-flex; flex-direction: column; height: 1.2em; line-height: 1.2em; overflow: hidden; }
+.hs-count-roll > b { display: block; transform: translateY(calc(var(--n) * -1.2em)); transition: transform var(--dna-duration-slow) var(--hs-ease); }
+.hs-meter { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); grid-auto-flow: column; gap: var(--dna-space-2xs); }
+.hs-meter > i { height: var(--dna-space-2xs); border-radius: var(--dna-radius-full); background: var(--dna-color-red-300); transition: background var(--dna-duration-slow); }
+.hs-meter > i[data-on] { background: var(--dna-color-yellow-500); }
+.hs[data-beat="covered"] .hs-meter > i { background: var(--dna-color-teal-500); }
+.hs-team { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--dna-space-3xs); }
+.hs-team > li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--dna-space-sm); padding: var(--dna-space-2xs) var(--dna-space-xs); border: var(--dna-border-width-default) solid transparent; border-radius: var(--dna-radius-md); transition: background var(--dna-duration-slow), border-color var(--dna-duration-slow); }
+.hs-team > li[data-student] { opacity: 0.55; }
+.hs-team img { width: var(--hs-face); height: var(--hs-face); border-radius: var(--dna-radius-full); object-fit: cover; display: block; }
+.hs-who { display: flex; flex-direction: column; min-width: 0; }
+.hs-attr { color: var(--dna-color-fg-muted); }
+.hs:not([data-beat="calm"]) .hs-team > li[data-sergi] { background: var(--dna-color-red-100); border-color: var(--dna-color-red-300); border-style: dashed; }
+.hs[data-beat="accepted"] .hs-team > li[data-sergi], .hs[data-beat="check"] .hs-team > li[data-sergi], .hs[data-beat="covered"] .hs-team > li[data-sergi] { background: var(--dna-color-teal-100); border-color: var(--dna-color-teal-300); border-style: solid; }
+/* Name and status swap when Ainhoa takes the shift. */
+.hs-swap { display: grid; }
+.hs-swap > span { grid-area: 1 / 1; transition: opacity var(--dna-duration-normal), transform var(--dna-duration-normal) var(--hs-ease); }
+.hs-swap > span:last-child { opacity: 0; transform: translateY(var(--dna-space-xs)); }
+.hs[data-beat="calm"] .hs-who small .hs-swap > span:first-child { opacity: 0; }
+.hs[data-beat="accepted"] .hs-swap > span:first-child, .hs[data-beat="check"] .hs-swap > span:first-child, .hs[data-beat="covered"] .hs-swap > span:first-child { opacity: 0; transform: translateY(calc(var(--dna-space-xs) * -1)); }
+.hs[data-beat="accepted"] .hs-swap > span:last-child, .hs[data-beat="check"] .hs-swap > span:last-child, .hs[data-beat="covered"] .hs-swap > span:last-child { opacity: 1; transform: none; }
+.hs-team > li[data-sergi] small { color: var(--dna-color-red-600); }
+.hs[data-beat="accepted"] .hs-team > li[data-sergi] small, .hs[data-beat="check"] .hs-team > li[data-sergi] small, .hs[data-beat="covered"] .hs-team > li[data-sergi] small { color: var(--dna-color-teal-700); }
+
+/* The slot: Sergi's face, then a reel of candidates that lands on Ainhoa. */
+.hs-slot { position: relative; display: block; width: var(--hs-face); height: var(--hs-face); border-radius: var(--dna-radius-full); overflow: hidden; box-shadow: 0 0 0 var(--dna-border-width-default) transparent; transition: box-shadow var(--dna-duration-slow); }
+.hs-reel { display: flex; flex-direction: column; transform: translateY(0); }
+.hs-reel > img { flex-shrink: 0; transition: filter var(--dna-duration-slow); }
+.hs-slot:not([data-beat="calm"]) .hs-reel > img:first-child { filter: grayscale(1); opacity: 0.6; }
+.hs-slot[data-beat="spin"] .hs-reel { transform: translateY(calc(var(--hs-face) * -6)); transition: transform calc(var(--dna-duration-slow) * 4.5) cubic-bezier(0.3, 0, 0.2, 1.08); animation: hs-blur calc(var(--dna-duration-slow) * 4.5) ease-out; }
+.hs-slot[data-beat="accepted"] .hs-reel, .hs-slot[data-beat="check"] .hs-reel, .hs-slot[data-beat="covered"] .hs-reel { transform: translateY(calc(var(--hs-face) * -6)); }
+.hs-slot[data-beat="accepted"], .hs-slot[data-beat="check"], .hs-slot[data-beat="covered"] { box-shadow: 0 0 0 var(--dna-border-width-focus) var(--dna-color-teal-400); }
+.hs-away { position: absolute; inset: 0; display: grid; place-items: center; color: var(--dna-color-red-600); opacity: 0; transition: opacity var(--dna-duration-normal); }
+.hs-slot[data-beat="incident"] .hs-away, .hs-slot[data-beat="gap"] .hs-away, .hs-slot[data-beat="ranked"] .hs-away { opacity: 1; }
+
+/* Notices: two spots around the card; one notice at a time in each. */
+.hs-notice { position: absolute; z-index: 3; display: flex; align-items: center; gap: var(--dna-space-sm); padding: var(--dna-space-sm) var(--dna-space-md); border: var(--dna-border-width-default) solid var(--dna-color-border-default); border-radius: var(--dna-radius-lg); background: var(--dna-color-bg-surface); box-shadow: var(--dna-shadow-overlay); white-space: nowrap; opacity: 0; transform: translateY(var(--dna-space-sm)) scale(0.97); transition: opacity var(--dna-duration-normal) var(--hs-ease), transform var(--dna-duration-slow) var(--hs-ease); pointer-events: none; }
+.hs-notice[data-show] { opacity: 1; transform: none; transition-delay: var(--dna-duration-fast); }
+.hs-notice > span { display: flex; flex-direction: column; }
+.hs-notice img { width: var(--hs-face); height: var(--hs-face); border-radius: var(--dna-radius-full); object-fit: cover; flex-shrink: 0; }
+.hs-notice[data-spot="top"] { top: var(--dna-space-md); left: 0; }
+.hs-notice[data-spot="bottom"] { bottom: var(--dna-space-lg); right: calc(var(--dna-space-lg) * -1); }
+.hs-notice[data-tone="alert"] { border-color: var(--dna-color-red-300); }
+.hs-notice[data-tone="alert"] .hs-n-icon { color: var(--dna-color-red-600); }
+.hs-notice[data-tone="brand"] { border-color: var(--dna-color-teal-300); }
+.hs-notice[data-tone="brand"] .hs-n-icon { color: var(--dna-color-teal-700); }
+.hs-notice[data-wide] { flex-direction: column; align-items: stretch; gap: var(--dna-space-xs); padding: var(--dna-space-md); }
+.hs-rank-title { color: var(--dna-color-fg-muted); font-weight: var(--dna-font-weight-semibold); }
+.hs-rank { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--dna-space-2xs); }
+.hs-rank > li { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; align-items: center; gap: var(--dna-space-sm); padding: var(--dna-space-2xs) var(--dna-space-xs); border-radius: var(--dna-radius-md); opacity: 0; transform: translateX(var(--dna-space-sm)); transition: opacity var(--dna-duration-normal), transform var(--dna-duration-slow) var(--hs-ease); transition-delay: calc(var(--i) * var(--dna-duration-fast) + var(--dna-duration-normal)); }
+.hs-notice[data-show] .hs-rank > li { opacity: 1; transform: none; }
+.hs-rank > li:first-child { background: var(--dna-color-teal-100); }
+.hs-rank > li > span:not(.hs-rank-n) { display: flex; flex-direction: column; }
+.hs-rank-n { display: grid; place-items: center; width: var(--dna-size-icon-md); color: var(--dna-color-fg-muted); font-weight: var(--dna-font-weight-semibold); }
+.hs-rank em { display: inline-flex; align-items: center; gap: var(--dna-space-3xs); padding: var(--dna-space-3xs) var(--dna-space-xs); border-radius: var(--dna-radius-full); font-style: normal; font-weight: var(--dna-font-weight-semibold); background: var(--dna-color-bg-neutral); color: var(--dna-color-fg-muted); }
+.hs-rank em[data-best] { background: var(--dna-color-bg-surface); color: var(--dna-color-teal-700); }
+.hs-big { display: inline-flex; align-items: baseline; gap: var(--dna-space-xs); font-family: var(--dna-font-family-heading); font-size: var(--dna-text-heading-lg-font-size); }
+.hs-arrow { color: var(--dna-color-fg-muted); }
+.hs-after { color: var(--dna-color-teal-700); }
+
+/* The workflow's five steps, lit as the story reaches them. */
+.hs-steps { list-style: none; margin: 0; padding: 0; display: flex; justify-content: center; gap: var(--dna-space-xs); counter-reset: step; }
+.hs-steps > li { counter-increment: step; display: inline-flex; align-items: center; gap: var(--dna-space-xs); padding: var(--dna-space-2xs) var(--dna-space-sm); border: var(--dna-border-width-default) solid var(--dna-color-border-default); border-radius: var(--dna-radius-full); color: var(--dna-color-fg-muted); background: var(--dna-color-bg-surface); transition: color var(--dna-duration-slow), background var(--dna-duration-slow), border-color var(--dna-duration-slow); }
+.hs-steps > li::before { content: counter(step); display: grid; place-items: center; width: var(--dna-size-icon-md); height: var(--dna-size-icon-md); border-radius: var(--dna-radius-full); background: var(--dna-color-bg-neutral); font-weight: var(--dna-font-weight-semibold); transition: background var(--dna-duration-slow), color var(--dna-duration-slow); }
+.hs-steps > li[data-on] { color: var(--dna-color-teal-700); border-color: var(--dna-color-teal-300); background: var(--dna-color-teal-100); }
+.hs-steps > li[data-on]::before { background: var(--dna-color-teal-700); color: var(--dna-color-neutral-0); }
+
+@keyframes hs-drift { from { translate: 0 0; } to { translate: 0 calc(var(--dna-space-md) * -1); } }
+@keyframes hs-pulse { 50% { box-shadow: 0 0 0 var(--dna-border-width-focus) var(--dna-color-red-300), var(--dna-shadow-overlay); } }
+@keyframes hs-sweep { 0% { opacity: 0; transform: translateX(-60%); } 20% { opacity: 1; } 80% { opacity: 1; } 100% { opacity: 0; transform: translateX(60%); } }
+@keyframes hs-blur { 0% { filter: blur(0); } 25%, 70% { filter: blur(var(--dna-space-3xs)); } 100% { filter: blur(0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .hs *, .hs *::before, .hs *::after { animation: none !important; transition: none !important; }
+}
+@media (max-width: 800px) {
+  .hs-scene { min-height: auto; padding-block: var(--dna-space-3xl); }
+  .hs-notice[data-spot="top"] { left: 0; }
+  .hs-notice[data-spot="bottom"] { right: 0; }
+  .hs-notice { white-space: normal; max-width: 100%; }
+  .hs-steps { flex-wrap: wrap; }
+}

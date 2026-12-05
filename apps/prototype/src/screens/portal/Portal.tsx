@@ -1,7 +1,7 @@
 import { Badge, Card, Link } from "@dna/web"
 import { CalendarBlank, GitBranch, Play, Stack, UsersThree } from "@phosphor-icons/react"
 import { REFERENCE } from "../../routes.ts"
-import { HeroIllustration } from "./HeroIllustration.tsx"
+import { HeroStage } from "./HeroStage.tsx"
 import "./portal.css"
 
 /** The brief's five deliverables, in the brief's order. Everything else sits behind Reference. */
@@ -24,7 +24,7 @@ export function Portal() {
             <h1>Workforce planning tool<br />for hospitals</h1>
             <p>Managers plan nurses' schedules a month in advance. Then daily incidents, from sick leave to changes in demand and training days, disrupt the plan and must be handled under time pressure.</p>
           </div>
-          <HeroIllustration />
+          <HeroStage />
         </section>
         <section aria-label="Deliverables" className="bp-card-grid">
           {deliverables.map(({ title, type, text, href, Glyph, soon }, i) => (
