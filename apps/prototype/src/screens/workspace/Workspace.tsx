@@ -1,12 +1,12 @@
 import { publishedPlan, type IsoDate, type Plan } from "@bloc/domain"
-import { AppShell, Avatar, Button, Sidebar, TopNav } from "@dna/web"
+import { AppShell, Avatar, Button, IconStyle, Sidebar, TopNav } from "@dna/web"
 import { useEffect, useMemo, useRef, useState } from "react"
-import { dayLabel, figuresOf, person, shortName, withAbsence, type IncidentInput } from "./model.ts"
+import { dayLabel, figuresOf, gapsOf, person, shortName, SHIFT_NAME, withAbsence, type IncidentInput } from "./model.ts"
 import { applyOption, GAP, OPTIONS } from "./options.ts"
 import { attrsOf, ATTR_ORDER, type Attr, type FigureKey } from "./glyphs.tsx"
 import { figureShifts } from "./highlights.ts"
 import { Filters, MonthStrip } from "./parts.tsx"
-import { Panel, type Flow, type Step } from "./Panel.tsx"
+import { Panel, shiftsOf, type Flow, type Step } from "./Panel.tsx"
 import { Roster, rosterStaff, type CellRef } from "./Roster.tsx"
 import "./workspace.css"
 
@@ -17,7 +17,7 @@ const ROUTE_STEP: Record<string, Step> = {
   "/prototype/cover": "options",
   "/prototype/review": "recheck",
 }
-const STEPS: Step[] = ["overview", "report", "impact", "options", "ask", "waiting", "recheck", "applied"]
+const STEPS: Step[] = ["overview", "report", "impact", "options", "ask", "waiting", "recheck", "applied", "cover"]
 
 export const INCIDENT: IncidentInput = { staffId: "n12", date: GAP.date, shift: GAP.shift, reason: "absence" }
 
@@ -29,38 +29,77 @@ function initialFlow(): Flow {
   return {
     step,
     reported: past >= STEPS.indexOf("impact"),
+
     chosen: OPTIONS[0]!.id,
     declined: [],
-    outcome: step === "applied" ? "covered" : undefined,
-    draft: { staffId: INCIDENT.staffId, date: INCIDENT.date },
+    outcome: step === "applied" || step === "cover" ? "covered" : undefined,
+    draft: { staffId: INCIDENT.staffId, start: INCIDENT.date, end: INCIDENT.date, reason: "absence" },
   }
 }
 
 export function Workspace() {
   const [flow, setFlow] = useState<Flow>(initialFlow)
-  const incidentPlan = useMemo(() => withAbsence(publishedPlan, INCIDENT), [])
+  const { draft } = flow
+  // Every shift of the nurse in the reported period comes off the plan.
+  const incidentPlan = useMemo(() => {
+    let next = publishedPlan
+    for (const a of shiftsOf(draft)) {
+      const reason = draft.reason === "conflict" ? "absence" : draft.reason
+      next = withAbsence(next, { staffId: a.staffId, date: a.date, shift: a.shift, reason })
+    }
+    return next
+  }, [draft])
   const chosen = OPTIONS.find((o) => o.id === flow.chosen) ?? OPTIONS[0]!
-  const plan: Plan = flow.outcome === "covered" ? applyOption(incidentPlan, chosen) : flow.reported ? incidentPlan : publishedPlan
+  const covered = flow.outcome === "covered"
+  const plan: Plan = covered ? applyOption(incidentPlan, chosen) : flow.reported ? incidentPlan : publishedPlan
   const published = useMemo(() => figuresOf(publishedPlan), [])
   const now = useMemo(() => figuresOf(plan), [plan])
 
-  const sergi = person(INCIDENT.staffId)
+  const away = person(draft.staffId)
   const gaps = new Map<string, string>()
-  const changed = new Map<string, string>()
-  if (flow.reported && flow.outcome !== "covered") gaps.set(`${sergi.id}:${GAP.date}`, `Uncovered: ${shortName(sergi)} can't work this afternoon`)
-  if (flow.outcome === "covered" && chosen.staffId) changed.set(`${chosen.staffId}:${GAP.date}`, `Covers ${shortName(sergi)}'s afternoon`)
+  const covers = new Map<string, { role: "from" | "to"; note: string }>()
+  if (flow.reported) {
+    const before = gapsOf(publishedPlan)
+    const opened = gapsOf(plan).filter((g) => !before.some((b) => b.date === g.date && b.shift === g.shift))
+    for (const a of shiftsOf(draft)) {
+      if (opened.some((g) => g.date === a.date && g.shift === a.shift))
+        gaps.set(`${away.id}:${a.date}`, `Uncovered: ${shortName(away)} can't work, ${SHIFT_NAME[a.shift].toLowerCase()} ${dayLabel(a.date)}`)
+    }
+  }
+  // A cover marks both ends: the nurse who can't work, and the nurse who covers.
+  if (covered && chosen.staffId) {
+    const by = person(chosen.staffId)
+    covers.set(`${away.id}:${GAP.date}`, { role: "from", note: `Replaced: covered by ${shortName(by)}` })
+    covers.set(`${by.id}:${GAP.date}`, { role: "to", note: `Covering ${shortName(away)}'s ${SHIFT_NAME[GAP.shift].toLowerCase()}` })
+  }
 
-  // Picking an option shows who it is on the roster.
-  const selected: CellRef | undefined =
+  // The roster shows what the panel is about: the reported period, or the option being looked at.
+  const selected: CellRef[] =
     flow.step === "report"
-      ? { staffId: flow.draft.staffId, date: flow.draft.date }
+      ? daysBetween(draft.start, draft.end).map((date) => ({ staffId: draft.staffId, date }))
       : (flow.step === "options" || flow.step === "ask" || flow.step === "waiting") && chosen.staffId
-        ? { staffId: chosen.staffId, date: GAP.date }
-        : undefined
+        ? [{ staffId: chosen.staffId, date: GAP.date }]
+        : []
 
-  const onSelect = (cell: CellRef) => {
+  const onSelect = (cell: CellRef, extend: boolean) => {
+    const date = cell.date as IsoDate
+    if (covers.has(`${cell.staffId}:${date}`) && (flow.step === "overview" || flow.step === "cover")) {
+      setFlow((f) => ({ ...f, step: f.step === "cover" ? "overview" : "cover" }))
+      return
+    }
     if (!["overview", "report"].includes(flow.step)) return
-    setFlow((f) => ({ ...f, step: "report", draft: { staffId: cell.staffId, date: cell.date as IsoDate } }))
+    if (flow.step === "report" && extend && cell.staffId === draft.staffId) {
+      const start = date < draft.start ? date : draft.start
+      const end = date > draft.end ? date : draft.end
+      setFlow((f) => ({ ...f, draft: { ...f.draft, start, end } }))
+      return
+    }
+    // Clicking the one selected cell again lets it go.
+    if (flow.step === "report" && cell.staffId === draft.staffId && draft.start === date && draft.end === date) {
+      setFlow((f) => ({ ...f, step: "overview" }))
+      return
+    }
+    setFlow((f) => ({ ...f, step: "report", draft: { ...f.draft, staffId: cell.staffId, start: date, end: date } }))
   }
 
   const [lit, setLit] = useState<FigureKey[]>([])
@@ -99,8 +138,10 @@ export function Workspace() {
     setFlow({ ...initialFlow(), step: "overview", reported: false, outcome: undefined, declined: [] })
   }
 
-  const version = flow.outcome === "covered" ? 2 : 1
+  const version = covered ? 2 : 1
+  // Bloc draws every icon filled: easier to read at roster size than outlines.
   return (
+    <IconStyle weight="fill">
     <AppShell
       layout="across"
       inset="none"
@@ -164,7 +205,7 @@ export function Workspace() {
               plan={plan}
               today={GAP.date}
               gaps={gaps}
-              changed={changed}
+              covers={covers}
               selected={selected}
               onSelect={onSelect}
               lit={lit}
@@ -183,11 +224,19 @@ export function Workspace() {
         </div>
       </div>
     </AppShell>
+    </IconStyle>
   )
 }
 
 /** The demo's clock moves with the flow, as the morning would. */
 export function clockOf(step: Step, outcome?: Flow["outcome"]): string {
   if (step === "overview" && outcome) return outcome === "covered" ? "09:06" : "08:16"
-  return { overview: "06:40", report: "06:40", impact: "06:42", options: "08:15", ask: "08:18", waiting: "08:20", recheck: "09:04", applied: "09:05" }[step]
+  return { overview: "06:40", report: "06:40", impact: "06:42", options: "08:15", ask: "08:18", waiting: "08:20", recheck: "09:04", applied: "09:05", cover: "09:10" }[step]
+}
+
+function daysBetween(start: IsoDate, end: IsoDate): IsoDate[] {
+  const out: IsoDate[] = []
+  for (let d = new Date(`${start}T12:00:00Z`); d.toISOString().slice(0, 10) <= end; d.setUTCDate(d.getUTCDate() + 1))
+    out.push(d.toISOString().slice(0, 10) as IsoDate)
+  return out
 }

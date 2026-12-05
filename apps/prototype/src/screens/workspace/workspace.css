@@ -91,12 +91,11 @@ body,
   text-decoration: line-through;
 }
 
-/* The five steps of re-planning, as a trail at the top of the panel. */
+/* The five steps of re-planning, as milestones joined by a line. */
 .bw-trail {
   display: flex;
-  gap: var(--dna-space-3xs);
   list-style: none;
-  margin: 0;
+  margin: var(--dna-space-xs) 0 0;
   padding: 0;
 }
 .bw-trail li {
@@ -104,18 +103,48 @@ body,
   min-width: 0;
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: var(--dna-space-2xs);
+  position: relative;
 }
-.bw-trail-bar {
-  height: var(--dna-space-2xs);
+/* The line to the previous milestone. */
+.bw-trail li + li::before {
+  content: "";
+  position: absolute;
+  top: 11px;
+  right: calc(50% + 14px);
+  left: calc(-50% + 14px);
+  height: 2px;
   border-radius: var(--dna-radius-full);
-  background: var(--dna-color-bg-neutral);
+  background: var(--dna-color-border-default);
 }
-.bw-trail li[data-state="done"] .bw-trail-bar {
-  background: var(--dna-color-fg-success);
+.bw-trail li[data-state="done"]::before,
+.bw-trail li[data-state="current"]::before {
+  background: var(--bw-brand);
 }
-.bw-trail li[data-state="current"] .bw-trail-bar {
-  background: var(--dna-color-bg-accent);
+.bw-trail-dot {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--dna-radius-full);
+  font-family: var(--dna-text-label-sm-font-family);
+  font-size: var(--dna-text-label-sm-font-size);
+  font-weight: var(--dna-font-weight-semibold);
+  font-variant-numeric: tabular-nums;
+  color: var(--dna-color-fg-subtle);
+  background: var(--dna-color-bg-surface);
+  box-shadow: inset 0 0 0 1.5px var(--dna-color-border-strong);
+}
+.bw-trail li[data-state="done"] .bw-trail-dot {
+  background: var(--bw-brand);
+  color: var(--dna-color-neutral-0);
+  box-shadow: none;
+}
+.bw-trail li[data-state="current"] .bw-trail-dot {
+  background: var(--bw-brand-subtle);
+  color: var(--bw-brand-strong);
+  box-shadow: inset 0 0 0 2px var(--bw-brand), 0 0 0 3px var(--bw-brand-subtle);
 }
 .bw-trail-label {
   font-family: var(--dna-text-label-sm-font-family);
@@ -123,8 +152,6 @@ body,
   font-weight: var(--dna-text-label-sm-font-weight);
   color: var(--dna-color-fg-subtle);
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 .bw-trail li[data-state="current"] .bw-trail-label {
   color: var(--dna-color-fg-default);
@@ -690,7 +717,7 @@ button.bw-cell:focus-visible {
 .bw-legend {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--dna-space-xs) var(--dna-space-md);
+  gap: var(--dna-space-xs) var(--dna-space-sm);
   list-style: none;
   margin: 0;
   padding: 0;
@@ -703,8 +730,8 @@ button.bw-cell:focus-visible {
   color: var(--dna-color-fg-muted);
 }
 .bw-legend .bw-cell {
-  width: 24px;
-  height: 24px;
+  width: 22px;
+  height: 22px;
   cursor: default;
 }
 
@@ -949,4 +976,296 @@ button.bw-stat:last-child {
 .bw-grid thead [data-dim] {
   background-image: linear-gradient(color-mix(in srgb, var(--dna-color-bg-surface) 60%, transparent), color-mix(in srgb, var(--dna-color-bg-surface) 60%, transparent));
   color: var(--dna-color-fg-subtle);
+}
+
+
+/* ---------- Brand: surgical green, for actions and confirmation ---------- */
+.bw-body,
+.bw-shell {
+  --bw-brand: var(--dna-color-teal-600);
+  --bw-brand-strong: var(--dna-color-teal-700);
+  --bw-brand-subtle: var(--dna-color-teal-100);
+  --dna-color-bg-accent: var(--bw-brand);
+  --dna-color-bg-accent-hover: var(--bw-brand-strong);
+  --dna-color-bg-accent-active: var(--bw-brand-strong);
+  --dna-color-bg-accent-focus: var(--bw-brand);
+  --dna-color-bg-accent-subtle: var(--bw-brand-subtle);
+  --dna-color-fg-accent: var(--bw-brand-strong);
+  --dna-color-fg-on-accent: var(--dna-color-neutral-0);
+  --dna-color-border-accent: var(--bw-brand);
+  --dna-color-border-mark-accent: var(--bw-brand);
+}
+
+/* ---------- The side panel ---------- */
+.bw-side {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  width: var(--dna-size-dialog-md);
+  max-width: 100vw;
+  background: var(--dna-color-bg-surface);
+  border-inline-start: var(--dna-border-width-default) solid var(--dna-color-border-default);
+}
+.bw-side[data-wide] {
+  width: var(--dna-size-dialog-lg);
+}
+.bw-side-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--dna-space-2xs);
+  padding: var(--dna-space-lg) var(--dna-space-lg) var(--dna-space-md);
+  border-bottom: var(--dna-border-width-default) solid var(--dna-color-border-default);
+}
+.bw-side-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--dna-space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--dna-space-lg);
+}
+.bw-side-foot {
+  display: flex;
+  gap: var(--dna-space-xs);
+  padding: var(--dna-space-md) var(--dna-space-lg);
+  border-top: var(--dna-border-width-default) solid var(--dna-color-border-default);
+  background: var(--dna-color-bg-surface);
+}
+/* One wide action to move on; anything before it stays small. */
+.bw-side-foot > button:last-child {
+  flex: 1;
+  justify-content: center;
+  min-height: var(--dna-size-control-lg);
+  font-size: var(--dna-text-label-md-font-size);
+}
+.bw-side-foot > button:not(:last-child) {
+  min-height: var(--dna-size-control-lg);
+}
+
+/* ---------- Big radio areas ---------- */
+.bw-radios {
+  display: grid;
+  gap: var(--dna-space-xs);
+  border: none;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.bw-radios[data-cols="2"] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.bw-radios legend {
+  padding: 0;
+  margin-bottom: var(--dna-space-xs);
+  font-family: var(--dna-text-label-md-font-family);
+  font-size: var(--dna-text-label-md-font-size);
+  font-weight: var(--dna-text-label-md-font-weight);
+  color: var(--dna-color-fg-default);
+}
+.bw-radio {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--dna-space-sm);
+  padding: var(--dna-space-sm) var(--dna-space-md);
+  border-radius: var(--dna-radius-md);
+  border: var(--dna-border-width-default) solid var(--dna-color-border-default);
+  background: var(--dna-color-bg-surface);
+  cursor: pointer;
+  transition: border-color var(--dna-duration-fast) var(--dna-easing-standard), background var(--dna-duration-fast) var(--dna-easing-standard), box-shadow var(--dna-duration-fast) var(--dna-easing-standard);
+}
+.bw-radio input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.bw-radio:hover {
+  border-color: var(--dna-color-border-strong);
+  background: var(--dna-color-bg-neutral-hover);
+}
+.bw-radio:has(input:checked) {
+  border-color: var(--bw-brand);
+  background: var(--bw-brand-subtle);
+  box-shadow: inset 0 0 0 1px var(--bw-brand);
+}
+.bw-radio:has(input:focus-visible) {
+  outline: var(--dna-border-width-focus) solid var(--dna-color-border-focus);
+  outline-offset: 2px;
+}
+.bw-radio:has(input:disabled) {
+  cursor: not-allowed;
+  opacity: 0.5;
+  background: var(--dna-color-bg-sunken);
+  border-color: var(--dna-color-border-default);
+}
+.bw-radio-icon {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--dna-radius-sm);
+  background: var(--dna-color-bg-sunken);
+  color: var(--dna-color-fg-muted);
+}
+.bw-radio:has(input:checked) .bw-radio-icon {
+  background: var(--bw-brand);
+  color: var(--dna-color-neutral-0);
+}
+.bw-radio-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--dna-space-3xs);
+  min-width: 0;
+  flex: 1;
+}
+.bw-radio-title {
+  font-family: var(--dna-text-label-md-font-family);
+  font-size: var(--dna-text-label-md-font-size);
+  font-weight: var(--dna-text-label-md-font-weight);
+  color: var(--dna-color-fg-default);
+}
+.bw-radio-desc {
+  font-family: var(--dna-text-body-sm-font-family);
+  font-size: var(--dna-text-body-sm-font-size);
+  line-height: var(--dna-text-body-sm-line-height);
+  color: var(--dna-color-fg-muted);
+}
+.bw-radio-check {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  border-radius: var(--dna-radius-full);
+  box-shadow: inset 0 0 0 1.5px var(--dna-color-border-strong);
+  display: grid;
+  place-items: center;
+  color: var(--dna-color-neutral-0);
+  margin-top: 2px;
+}
+.bw-radio:has(input:checked) .bw-radio-check {
+  background: var(--bw-brand);
+  box-shadow: none;
+}
+
+/* ---------- Nurse picker ---------- */
+.bw-picker {
+  display: flex;
+  flex-direction: column;
+  gap: var(--dna-space-xs);
+}
+.bw-picker-label {
+  font-family: var(--dna-text-label-md-font-family);
+  font-size: var(--dna-text-label-md-font-size);
+  font-weight: var(--dna-text-label-md-font-weight);
+}
+.bw-person {
+  display: flex;
+  align-items: center;
+  gap: var(--dna-space-sm);
+  padding: var(--dna-space-xs) var(--dna-space-sm);
+  border: var(--dna-border-width-default) solid var(--dna-color-border-default);
+  border-radius: var(--dna-radius-md);
+  background: var(--dna-color-bg-surface);
+}
+.bw-person-name {
+  display: flex;
+  flex-direction: column;
+  gap: var(--dna-space-3xs);
+  flex: 1;
+  min-width: 0;
+}
+.bw-picker-search {
+  all: unset;
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--dna-size-control-md);
+  padding: 0 var(--dna-space-sm);
+  border: var(--dna-border-width-default) solid var(--dna-color-border-control);
+  border-radius: var(--dna-radius-md);
+  background: var(--dna-color-bg-field);
+  font-family: var(--dna-text-body-md-font-family);
+  font-size: var(--dna-text-body-md-font-size);
+  color: var(--dna-color-fg-default);
+}
+.bw-picker-search:focus-visible {
+  outline: var(--dna-border-width-focus) solid var(--dna-color-border-focus);
+}
+.bw-picker-list {
+  list-style: none;
+  margin: 0;
+  padding: var(--dna-space-3xs);
+  max-height: calc(var(--dna-size-control-lg) * 6);
+  overflow-y: auto;
+  border: var(--dna-border-width-default) solid var(--dna-color-border-default);
+  border-radius: var(--dna-radius-md);
+}
+.bw-picker-option {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--dna-space-sm);
+  width: 100%;
+  padding: var(--dna-space-2xs) var(--dna-space-xs);
+  border-radius: var(--dna-radius-sm);
+  cursor: pointer;
+  font-family: var(--dna-text-label-md-font-family);
+  font-size: var(--dna-text-label-md-font-size);
+}
+.bw-picker-option:hover,
+.bw-picker-option:focus-visible {
+  background: var(--dna-color-bg-neutral-hover);
+}
+.bw-picker-option[aria-selected="true"] {
+  background: var(--bw-brand-subtle);
+}
+
+/* ---------- Cell hover, and the cover marker ---------- */
+button.bw-cell:not(:disabled):hover {
+  box-shadow: inset 0 0 0 1.5px var(--dna-color-border-strong);
+}
+button.bw-cell:not([data-kind]):not(:disabled):hover {
+  background: color-mix(in srgb, var(--dna-color-bg-surface) 70%, var(--dna-color-neutral-300));
+}
+button.bw-cell[data-kind]:not(:disabled):hover {
+  filter: brightness(0.96) saturate(1.15);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 6px color-mix(in srgb, var(--dna-color-neutral-900) 18%, transparent), inset 0 0 0 1.5px var(--dna-color-border-strong);
+}
+button.bw-cell[data-kind="N"]:not(:disabled):hover {
+  filter: brightness(1.15);
+}
+button.bw-cell {
+  transition: transform var(--dna-duration-fast) var(--dna-easing-standard), box-shadow var(--dna-duration-fast) var(--dna-easing-standard), filter var(--dna-duration-fast) var(--dna-easing-standard);
+}
+.bw-cell[data-cover]::after {
+  content: none;
+}
+.bw-mark {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border-radius: var(--dna-radius-full);
+  background: var(--bw-brand);
+  color: var(--dna-color-neutral-0);
+  box-shadow: 0 0 0 2px var(--dna-color-bg-surface);
+  z-index: 1;
+}
+.bw-cell[data-cover] {
+  outline: 2px solid var(--bw-brand);
+  outline-offset: 1px;
+}
+.bw-cell[data-cover="from"] {
+  outline-style: dashed;
+}
+
+/* The cover badge stays inside its cell's layer, under the sticky names and day headers. */
+.bw-cell[data-cover] {
+  isolation: isolate;
 }

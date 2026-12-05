@@ -1,6 +1,6 @@
 import { history, minimumFor, SHIFTS, ward, weekday, type IsoDate, type Plan, type Shift, type StaffMember } from "@bloc/domain"
 import { timeline } from "@bloc/domain"
-import { CaretDown, CaretRight } from "@phosphor-icons/react"
+import { ArrowsLeftRight, CaretDown, CaretRight } from "@phosphor-icons/react"
 import { Avatar } from "@dna/web"
 import { useMemo, type CSSProperties } from "react"
 import { ABSENCE_KIND, ATTR, attrsOf, CELL, FIGURE_ORDER, LEGEND_ORDER, SHORT, Tip, type Attr, type CellKind, type FigureKey } from "./glyphs.tsx"
@@ -23,10 +23,11 @@ interface Props {
   today: IsoDate
   /** Uncovered cells, by "staffId:date", with their note. */
   gaps: Map<string, string>
-  /** Cells a re-plan changed, by "staffId:date". */
-  changed: Map<string, string>
-  selected: CellRef | undefined
-  onSelect: (cell: CellRef) => void
+  /** Cells a cover touched, by "staffId:date": the nurse it replaced ("from") and the one covering ("to"). */
+  covers: Map<string, { role: "from" | "to"; note: string }>
+  selected: CellRef[]
+  /** A press; with Shift held it extends the selection along the row. */
+  onSelect: (cell: CellRef, extend: boolean) => void
   /** The figures switched on, and the shifts behind each. */
   lit: FigureKey[]
   shifts: Record<FigureKey, Set<ShiftKey>>
@@ -125,7 +126,7 @@ export function Roster(p: Props) {
                     <th scope="row" className="bw-name">
                       <div className="bw-name-in">
                       <span className="bw-shift-mark" data-kind={s} aria-hidden>
-                        <Glyph size={14} weight="bold" />
+                        <Glyph size={14} weight="fill" />
                       </span>
                       <span className="bw-staffing-label">
                         <span>{SHIFT_LABEL[s]}</span>
@@ -173,7 +174,7 @@ export function Roster(p: Props) {
                       const { Glyph, hint } = ATTR[a]
                       return (
                         <Tip key={a} text={hint}>
-                          <Glyph size={14} />
+                          <Glyph size={14} weight="fill" />
                         </Tip>
                       )
                     })}
@@ -186,10 +187,10 @@ export function Roster(p: Props) {
                   const lit = kind && (kind === "M" || kind === "T" || kind === "N") ? shiftLit(d, kind) : undefined
                   const col = dayLit(d)[0]
                   const gap = p.gaps.get(key)
-                  const changed = p.changed.get(key)
-                  const selected = p.selected?.staffId === s.id && p.selected.date === d
+                  const cover = p.covers.get(key)
+                  const selected = p.selected.some((c) => c.staffId === s.id && c.date === d)
                   const clickable = s.role !== "student"
-                  const label = `${shortName(s)}, ${DAY_LONG[weekday(d)]} ${Number(d.slice(8))}: ${kind ? SHORT[kind] : "off"}${gap ? `. ${gap}` : ""}${changed ? `. ${changed}` : ""}`
+                  const label = `${shortName(s)}, ${DAY_LONG[weekday(d)]} ${Number(d.slice(8))}: ${kind ? SHORT[kind] : "off"}${gap ? `. ${gap}` : ""}${cover ? `. ${cover.note}` : ""}`
                   const style = (lit ? { "--lit": `var(--bw-edge-${lit})` } : {}) as CSSProperties
                   return (
                     <td
@@ -205,17 +206,18 @@ export function Roster(p: Props) {
                         aria-label={label}
                         aria-pressed={selected}
                         disabled={!clickable}
-                        onClick={() => p.onSelect({ staffId: s.id, date: d })}
+                        onClick={(e) => p.onSelect({ staffId: s.id, date: d }, e.shiftKey)}
                         style={style}
                         {...(kind ? { "data-kind": kind } : {})}
                         {...(gap ? { "data-gap": "" } : {})}
-                        {...(changed ? { "data-changed": "" } : {})}
+                        {...(cover ? { "data-cover": cover.role } : {})}
                         {...(selected ? { "data-selected": "" } : {})}
                         {...(lit ? { "data-lit": lit } : {})}
-                        title={gap ?? changed ?? (kind ? SHORT[kind] : undefined)}
+                        title={gap ?? cover?.note ?? (kind ? SHORT[kind] : undefined)}
                       >
                         {kind && <CellGlyph kind={kind} />}
                         {kind && p.focusDay === d && <span className="bw-cell-label">{SHORT[kind]}</span>}
+                        {cover && <CoverMark />}
                       </button>
                     </td>
                   )
@@ -239,7 +241,16 @@ export function Roster(p: Props) {
 
 function CellGlyph({ kind }: { kind: CellKind }) {
   const { Glyph } = CELL[kind]
-  return <Glyph size={14} weight={kind === "N" ? "fill" : "bold"} aria-hidden />
+  return <Glyph size={14} weight="fill" aria-hidden />
+}
+
+/** A cover's mark: on the nurse it replaced and on the one covering, so neither end is missed. */
+function CoverMark() {
+  return (
+    <span className="bw-mark" aria-hidden>
+      <ArrowsLeftRight size={10} weight="bold" />
+    </span>
+  )
 }
 
 export function Legend() {
@@ -260,10 +271,17 @@ export function Legend() {
         Uncovered
       </li>
       <li>
-        <span className="bw-cell" data-kind="T" data-changed aria-hidden>
-          <CellGlyph kind="T" />
+        <span className="bw-cell" data-kind="A" data-cover="from" aria-hidden>
+          <CellGlyph kind="A" />
+          <CoverMark />
         </span>
-        Changed
+        Replaced
+      </li>
+      <li>
+        <span className="bw-cell" data-cover="to" aria-hidden style={{ background: "var(--dna-color-bg-sunken)" }}>
+          <CoverMark />
+        </span>
+        Covering
       </li>
     </ul>
   )

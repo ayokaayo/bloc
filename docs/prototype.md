@@ -13,7 +13,7 @@ Open it at `/prototype`. Any state opens directly with `?step=`: `overview`, `re
 | Month header | The demo's date and clock, plan version | Bloc |
 | Month strip | Below minimum, no spare, below target, rules touched, extra shifts, agency shifts; a change since the published plan shows the old value struck through. Each box explains itself on hover and is a switch: on, it takes its own muted colour and lights its shifts on the roster (day header, staffing count and shift tiles) | Bloc `MonthStrip`, computed by `figures()` and `figureShifts()` |
 | Filters | Everyone, or by rotating, nights only, mornings only, new graduates, students, agency: the same icons as the nurse column | Bloc `Filters` |
-| Roster | February with staffing on top (morning, afternoon, night against minimum and target; under target orange, under minimum red; collapsible), then 30 nurses and 2 students. Shifts and leave as coloured icon tiles: leave hatched, training dashed. Each nurse's contract and restrictions as icons with a hint. Uncovered and changed cells marked; clicking a shift reports an incident. Clicking a day's header zooms in on it: the column widens and names each cell and staffing count, the rest of the month dims; click again or press Escape to return | Bloc `Roster` |
+| Roster | February with staffing on top (morning, afternoon, night against minimum and target; under target orange, under minimum red; collapsible), then 30 nurses and 2 students. Shifts and leave as coloured icon tiles: leave hatched, training dashed. Each nurse's contract and restrictions as icons with a hint. Every cell has a hover state. Uncovered cells marked; a cover marks both ends, Replaced on the nurse who can't work (no longer assigned) and Covering on the nurse who covers, and clicking either opens the cover's details. Clicking a shift reports an incident, Shift-click extends it to a period, clicking the selected cell again lets it go. Clicking a day's header zooms in on it: the column widens and names each cell and staffing count, the rest of the month dims; click again or press Escape to return | Bloc `Roster` |
 | Side panel | One state of the flow at a time, with the step trail | DNA `Drawer`, inline; wider for the options |
 
 ## Panel states
@@ -21,7 +21,8 @@ Open it at `/prototype`. Any state opens directly with `?step=`: `overview`, `re
 | State | Step | Gap state | What it shows | Leads to |
 | --- | --- | --- | --- | --- |
 | Gaps | | none, or left open | Plan up to date, or the open gaps with kind, priority and state | Report incident, Find cover |
-| Report incident | 1 | | What changed (a nurse can't work, or a shift's need changes), nurse, day, their shift, reason; no diagnosis | See impact |
+| Report incident | 1 | | What changed (a nurse can't work, or a shift's need changes) as large radio cards, nurse with photo and icons, a period (one day or more) and the shifts in it, reason; no diagnosis. Milestone steps on top, one wide action at the bottom | See impact |
+| Cover | | covered | Who can't work, who covers, when it was reported, asked, answered and applied | Back to gaps |
 | Impact | 2 | Open | Gaps opened, with kind, priority and hours to start; the month's change; shifts at risk | Find cover |
 | Which option to take? | 3 | Open | Ranked options, ward and agency in one list; Best fit with its reason; the picked option opens with what it needs, its facts and **What it changes**; if the best fit says no; blocked counted, not shown; how options are ranked; Leave it open last | Ask, Approve cost and ask, Leave it open |
 | Ask nurse | 4 | Open | The request as sent: shift, why them, what they're owed, deadline, the message | Send request |

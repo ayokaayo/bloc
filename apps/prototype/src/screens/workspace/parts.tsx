@@ -1,5 +1,6 @@
 import type { Figures, Priority } from "@bloc/domain"
 import { Avatar, Badge, Icon, Text } from "@dna/web"
+import { Check } from "@phosphor-icons/react"
 import type { ReactNode } from "react"
 import { ATTR, ATTR_ORDER, FIGURE, FIGURE_ORDER, type Attr, type FigureKey } from "./glyphs.tsx"
 import { ruleCount } from "./model.ts"
@@ -34,7 +35,7 @@ export function KindBadge({ kind }: { kind: "shortage" | "fit" | "margin" }) {
   return <Badge label={label} tone={kind === "margin" ? "warning" : "danger"} />
 }
 
-/** The five steps of re-planning, with the current one lit. */
+/** The five steps of re-planning, as milestones: done ones checked, the current one ringed. */
 export const STEPS = ["Report", "Impact", "Options", "Ask", "Apply"] as const
 export function StepTrail({ current }: { current: number }) {
   return (
@@ -43,10 +44,11 @@ export function StepTrail({ current }: { current: number }) {
         const state = i < current ? "done" : i === current ? "current" : "todo"
         return (
           <li key={s} data-state={state} {...(state === "current" ? { "aria-current": "step" as const } : {})}>
-            <span className="bw-trail-bar" />
-            <span className="bw-trail-label">
-              {i + 1} · {s}
+            <span className="bw-trail-dot" aria-hidden>
+              {state === "done" ? <Check size={12} weight="bold" /> : i + 1}
             </span>
+            <span className="bw-trail-label">{s}</span>
+            {state === "done" && <span className="sr-only">, done</span>}
           </li>
         )
       })}
@@ -97,7 +99,7 @@ export function MonthStrip({ now, published, lit, onToggle }: { now: Figures; pu
               )}
             </span>
             <span className="bw-stat-icon" aria-hidden>
-              <Glyph size={12} weight="bold" />
+              <Glyph size={12} weight="fill" />
             </span>
           </button>
         )
@@ -117,7 +119,7 @@ export function Filters({ counts, on, onToggle, onClear }: { counts: Record<Attr
         const { label, Glyph } = ATTR[a]
         return (
           <button key={a} type="button" className="bw-chip" aria-pressed={on.has(a)} onClick={() => onToggle(a)}>
-            <Glyph size={14} aria-hidden />
+            <Glyph size={14} weight="fill" aria-hidden />
             {label}
             <span className="bw-chip-count">{counts[a]}</span>
           </button>
