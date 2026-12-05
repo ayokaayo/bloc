@@ -15,6 +15,7 @@ flowchart TD
   O --> S{Which option to take?}
   S -- "Leave it" --> L([GAP LEFT OPEN<br/>logged; a shortage needs a reason])
   L -- "Its shift nears,<br/>or the manager reopens it" --> O
+  L -- "Shift begins,<br/>still below minimum" --> SS
   S -- "Ask a nurse" --> W[4 · Ask nurse<br/>gap is WAITING FOR AN ANSWER<br/>shift, why them, what they are owed, deadline]
   W --> Q{What did the nurse answer?}
   Q -- "No, or none<br/>by the deadline" --> O
@@ -56,7 +57,7 @@ Priority (Now, Soon, This week, Later) adds no branches: it sets how many nurses
 | **Open** | The shift has fewer nurses than it needs now. Options are ranked and waiting for the manager. | A nurse is asked, the gap is left, or the shift starts. |
 | **Waiting for an answer** | A nurse has a request with a deadline. Still open on the roster. | A yes that still fits; otherwise back to open. |
 | **Covered** | The change is applied as a new version of the plan; the nurse and the team know. | Final for the gap. When no gap is left, the plan is up to date. |
-| **Gap left open** | The manager chose not to cover it. A margin gap is only logged; a shortage needs a reason. | Its priority rises as the shift nears and it returns to open; or the shift passes. |
-| **Shift started short** | A shortage with no cover applied 1 h before the start. Logged with what was tried. What the team does on the floor is clinical and out of scope. | The shift passes. |
+| **Gap left open** | The manager chose not to cover it. A margin gap is only logged; a shortage needs a reason. | Its priority rises as the shift nears and it returns to open. If it is a shortage when the shift begins, the shift started short; a margin gap simply passes. |
+| **Shift started short** | A shortage with no cover applied 1 h before the start, whether nobody was found or the gap was left open. Logged with what was tried. What the team does on the floor is clinical and out of scope. | The shift passes. |
 
 The plan itself has two states: **published** (the frozen baseline every change is compared with) and, at any moment after, **up to date** (every shift has what it needs) or **with open gaps**. Both ways out of the flow end in "Plan up to date": the change opened no gap, or every gap it opened was covered. The next incident starts the flow again.

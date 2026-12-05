@@ -288,6 +288,7 @@ export const edges: GraphEdge[] = [
   { id: "options-short", source: "options", target: "short", label: "No cover 1 h before", labelTone: "danger", from: "bottom", to: "top" },
   { id: "pick-request", source: "pick", target: "request", label: "Ask a nurse", style: "main" },
   { id: "pick-left", source: "pick", target: "left", label: "Leave it", from: "bottom", to: "top" },
+  { id: "left-short", source: "left", target: "short", label: "Shift begins, still short", labelTone: "danger", from: "left", to: "right" },
   { id: "request-answer", source: "request", target: "answer", style: "main", from: "bottom", to: "top" },
   { id: "answer-recheck", source: "answer", target: "recheck", label: "Yes", style: "main", from: "bottom", to: "top" },
   { id: "answer-options", source: "answer", target: "options", label: "No, or no answer", labelTone: "danger", style: "alternative", from: "right", to: "top", route: "outside" },
