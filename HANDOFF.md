@@ -12,7 +12,7 @@ Each phase maps to a deliverable in [docs/brief.md](docs/brief.md).
 | 2 | Tooling: repo, deploy, DNA components, canvas, mock ward | This repo, [bloc.miguelangelo.tech](https://bloc.miguelangelo.tech) | Done; UI release approved in PR 12 |
 | 3 | Research and flow design: the rules of the game, how supervisors handle incidents today, then the re-planning flow with its branches and states | [docs/rules.md](docs/rules.md), [docs/workflow.md](docs/workflow.md), the canvas | Done; approved workflow, context and supporting docs reconciled on 5 December |
 | 4 | Prototype of three key moments: report an incident, choose cover, review and apply | `apps/prototype/src/screens`, [docs/prototype.md](docs/prototype.md) | Interface polished; supporting nurse app built; scenario logic next |
-| 5 | Two alternative directions, low fidelity | [docs/alternatives.md](docs/alternatives.md) | Built: Codex guided worklist and Claude Plan futures |
+| 5 | Two alternative directions, low fidelity | [docs/alternatives.md](docs/alternatives.md) | Rebuilt and verified in PR 22: Coverage board and Open-shift offers; owner review next |
 | 6 | Assumptions and stakeholder questions, 3 to 5 | [docs/assumptions.md](docs/assumptions.md) | Five design assumptions documented; validation pending |
 | 7 | Walkthrough, 3 to 5 minutes, and the AI tools used and why | [docs/walkthrough.md](docs/walkthrough.md) | Presenter mode built; rehearsal next |
 
@@ -20,15 +20,13 @@ Each phase maps to a deliverable in [docs/brief.md](docs/brief.md).
 
 Navigation and release notes from the UI release: check routes with `pnpm test:routes` against Wrangler or a deployment, since Vite alone does not reproduce Cloudflare redirects. `/` is the case-study portal, `/walkthrough` is presenter mode, `/flow` is the workflow canvas and `/index` is the secondary reference library.
 
-**Owner feedback on PR 22 (Miguel, 5 December). Fix these in this same PR before it merges:**
+**Agreed rethink for PR 22 (5 December):** Coverage board replaces the single-incident worklist; Open-shift offers replaces Plan futures. The manager reviews respondents rather than automatically awarding the first yes. This supersedes the earlier alternatives feedback. Explain the roster as the selected hypothesis for monthly consequences, with an honest retrospective comparison.
 
-1. **Keep A · Guided worklist, and build out its scenario B flow.** Scenario B is the Sunday-night shortage on 21 February: only the agency nurses Ángela and Irene are free, and the shift can start short. Today it is only a collapsed annotation. It is where a worklist beats the roster, so make it a clickable flow in the same storyboard.
-2. **Replace B · Plan futures.** It reads too close to the main prototype's Options step. Use a distinct direction instead: **nurses claim open shifts.** The gap goes out to eligible nurses, the first qualified yes wins, and the manager approves it. Same format as A: 3 grayscale screens, plus what it makes easier, the tradeoff and what we would test. Update `docs/alternatives.md` and the comparison copy to match.
-3. **Reconcile navigation before merging.** The portal at `/`, the `/walkthrough` presenter and the canvas moving to `/flow` clash with the round 6 decision: one roof, every page inside `/prototype/<page>`, with rail groups Prototype (Roster, Incidents, Staff) and Case study (Flow, Alternatives, Assumptions, Documents) in walkthrough order.
+**Navigation reconciliation:** the later owner request establishes `/` as the case-study portal and `/walkthrough` as presentation mode. Their resource destinations open inside `/prototype/<page>` with the existing Prototype / Case study rail. `/flow`, `/index` and `/documents/...` remain legacy direct routes; they are not the primary presentation links.
 
 **Start here:**
 
-1. **Review the opening experience and alternatives:** the portal at `/` links every deliverable, with Prototype and Start walkthrough first. `/prototype/alternatives` holds three low-fidelity screens per direction, independently authored by Codex and Claude. PR 21's workspace and nurse app are merged.
+1. **Review PR 22:** the portal leads into the workspace and presenter. `/prototype/alternatives` now compares the roster with Codex’s Coverage board (two needs, timeout and resumption) and Claude’s Open-shift offers (multiple respondents and manager approval). PR 21 is merged; PR 22 awaits approval.
 2. **Rehearse the presentation:** `/walkthrough` moves through the brief, flow, live prototype, alternatives, five assumptions and reflection. Optional notes follow the 4–5-minute script; moving between stops preserves a running demo, refreshing does not.
 3. **Validate before expanding:** test the assumptions and interaction tradeoffs with a manager. The main prototype still uses sampled ranking and re-check explanations. Broader scenarios and general staffing edits remain outside this delivery slice.
 
@@ -39,6 +37,8 @@ The context and supporting docs now follow [docs/model.md](docs/model.md) and [d
 ## Last done
 
 Newest first. Entries record decisions at the time; the current model and workflow take precedence over older entries.
+
+- **2026-12-05** · Owner-approved alternatives rethink in [PR 22](https://github.com/ayokaayo/bloc/pull/22): Codex’s Coverage board manages scenario B alongside a labelled illustrative next-morning training conflict; waiting requests remain separate from coverage, timeouts return for attention and a shift can start short. Claude’s Open-shift offers replaces Plan futures with publication, nurse responses and manager review/application. Roster rationale now leads the comparison and walkthrough: monthly consequences remain visible; this is a retrospective hypothesis, not a user-tested winner. Portal/presenter resource links now enter the workspace rail. Claude review findings addressed: offer deadlines, reply/closure states, keyboard focus and continued in-shift requests. Typecheck, 24 domain tests and production build pass; browser checks cover both alternatives, pending versus applied coverage, task recovery, deadlines, remaining-hour costs, responsive layout and presenter state preservation.
 
 - **2026-12-05** · PR 21 merged with owner approval. Built the requested case-study portal at `/`, a 4–5-minute presenter at `/walkthrough`, and two independent low-fidelity alternatives under Case study → Alternatives. Codex authored Guided worklist; Claude conceived, built and browser-checked Plan futures. Three rough screens each compare the same incident; request acceptance remains separate from Apply, and decline recovery is illustrated. Portal leads with prototype/walkthrough and all six review destinations; research and supporting notes stay in the reference library. Workflow moved to `/flow`; links reconciled, model/scenario readers added, five design assumptions separated from data notes. Presenter keeps visited resources mounted so the live demo survives chapter changes. Claude reviewed the opening experience; corrected worklist reopen/focus findings and timing/accessibility wording. Production build and 24 domain tests pass; browser checks cover both alternatives, portal responsiveness and presenter state preservation. Direct day-focus staffing edits remain parked.
 

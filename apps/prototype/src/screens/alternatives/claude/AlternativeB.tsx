@@ -1,206 +1,310 @@
-import { useState } from "react"
+import { useEffect, useRef, useState, type Ref } from "react"
 import { Button } from "@dna/web"
 import "./alternative-b.css"
 
 export const alternativeB = {
-  title: "Plan futures",
+  title: "Open-shift offers",
   premise:
-    "An incident forks the month into draft futures, one per way out, compared side by side on the same month figures. The manager pursues a future; it carries its own request and only merges into the live plan as a new version after a re-check.",
+    "The manager publishes the gap as an extra shift to the eligible ward volunteers at once, with a response deadline. A nurse's \"I can take it\" agrees to the stated terms if chosen; the manager reviews the ranked respondents with their month effect and assigns one. The first yes does not win automatically.",
   strength:
-    "The cost of each choice is visible as a whole month, so the move from the morning loses on screen rather than in a reason line, and the live plan never pretends a pending ask is cover.",
+    "No ask, wait, decline, ask-again chain: several nurses can answer in parallel, the manager can act on a suitable yes as soon as it arrives, and responses reveal willingness the manager could not have guessed.",
   tradeoff:
-    "Comparing futures is slower than following one suggestion, and the drafts and merge vocabulary may feel abstract to a manager on a ward at 07:00.",
+    "It only covers an extra shift: moving Sofia stays a separate manager option. Turning down volunteers has a social cost, and if managers approve the first yes instead of the best-ranked one, speed beats fairness.",
   test:
-    "Give managers scenario A: do they reject the morning move without being told, read the live afternoon as still at minimum with no spare while the ask waits, and pursue Jordi unprompted after a no?",
+    "With scenario A: when Jordi answers before Ainhoa, does the manager still read the ranking and choose deliberately? Do enough nurses answer before the 10:20 deadline? Does a posted offer plus manager assignment count as the nurse's yes for a short-notice extra shift?",
 }
 
-type FutureId = "open" | "sofia" | "ainhoa" | "jordi"
-type Status = "draft" | "waiting" | "yes" | "checked" | "applied" | "declined" | "left"
+type Name = "Ainhoa" | "Jordi" | "Amara" | "Gemma"
+type Reply = "none" | "interested" | "declined"
+type FocusTarget = "publish" | "deadline" | "responses" | "review" | "applied" | `phone-${Name}`
 
-interface Future {
-  id: FutureId
-  name: string
-  action: string
-  afternoon: number
-  morning: number
-  noSpare: number
-  note: string
+interface Recipient {
+  name: Name
+  full: string
+  hoursAfter: number
+  extraThisYear: number
+  reason: string
+  illustrated: boolean
 }
 
-const LIVE = { afternoon: 4, morning: 6, noSpare: 6 }
-const FUTURES: Record<FutureId, Future> = {
-  open: { id: "open", name: "Leave it open", action: "No one asked", ...LIVE, note: "Logged as open; priority rises as 15:00 nears." },
-  sofia: { id: "sofia", name: "Move Sofia", action: "Sofia, morning to afternoon", afternoon: 5, morning: 5, noSpare: 6, note: "This morning loses its spare. No hours cost." },
-  ainhoa: { id: "ainhoa", name: "Ainhoa extra shift", action: "Ask Ainhoa, +8 h", afternoon: 5, morning: 6, noSpare: 5, note: "Best fit: furthest behind on hours (112 of 132 h), 1 extra shift this year." },
-  jordi: { id: "jordi", name: "Jordi extra shift", action: "Ask Jordi, +8 h", afternoon: 5, morning: 6, noSpare: 5, note: "Same month effect. 120 of 132 h, 1 extra shift this year." },
-}
-const FIRST_FORK: FutureId[] = ["open", "sofia", "ainhoa"]
-const NEXT_AFTER_NO: Partial<Record<FutureId, FutureId>> = { ainhoa: "jordi" }
+/** Scenario A sample facts (docs/scenarios.md). Ranked by the model's comparison order; not computed here. */
+const RECIPIENTS: Recipient[] = [
+  { name: "Ainhoa", full: "Ainhoa Larrañaga", hoursAfter: 112, extraThisYear: 1, reason: "Furthest behind on her hours, 1 extra shift this year.", illustrated: true },
+  { name: "Jordi", full: "Jordi Casals", hoursAfter: 120, extraThisYear: 1, reason: "Same month effect; 8 h less behind than Ainhoa.", illustrated: true },
+  { name: "Amara", full: "Amara Okafor", hoursAfter: 128, extraThisYear: 1, reason: "Same month effect; closest to pace of the three.", illustrated: false },
+  { name: "Gemma", full: "Gemma Batlle", hoursAfter: 112, extraThisYear: 2, reason: "Same month effect; already 2 extra shifts this year.", illustrated: false },
+]
+const PACE = 132
+/** Scenario A: offer sent 08:20; a Soon gap gets a two-hour deadline (docs/model.md, section 6). */
+const SENT = "08:20"
+const DEADLINE = "10:20"
+const NO_REPLY: Record<Name, Reply> = { Ainhoa: "none", Jordi: "none", Amara: "none", Gemma: "none" }
+const ordinal = ["1st", "2nd", "3rd", "4th"]
+const list = (names: string[]) => names.length < 2 ? names.join("") : `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`
 
-function Figures({ f, base }: { f: { afternoon: number; morning: number; noSpare: number }; base?: boolean }) {
-  const delta = (v: number, live: number) => (base || v === live ? "" : v > live ? " ↑" : " ↓")
+export function AlternativeB() {
+  const [published, setPublished] = useState(false)
+  const [replies, setReplies] = useState<Record<Name, Reply>>(NO_REPLY)
+  const [arrivals, setArrivals] = useState<Name[]>([])
+  const [selected, setSelected] = useState<Name | null>(null)
+  const [applied, setApplied] = useState<Name | null>(null)
+  const [deadlinePassed, setDeadlinePassed] = useState(false)
+  // Controls that disappear hand focus to a persistent heading or status in the same frame.
+  const [focusNext, setFocusNext] = useState<FocusTarget | null>(null)
+  const targets = useRef(new Map<FocusTarget, HTMLElement>())
+  const target = (key: FocusTarget) => (el: HTMLElement | null) => { if (el) targets.current.set(key, el); else targets.current.delete(key) }
+  useEffect(() => {
+    if (!focusNext) return
+    targets.current.get(focusNext)?.focus({ preventScroll: true })
+    setFocusNext(null)
+  }, [focusNext])
+
+  const reset = () => {
+    setPublished(false); setReplies(NO_REPLY); setArrivals([]); setSelected(null); setApplied(null); setDeadlinePassed(false)
+  }
+  const publish = () => { setPublished(true); setFocusNext("publish") }
+  const answer = (name: Name, reply: Reply) => {
+    // Answers are accepted only while the offer is open and before the deadline.
+    if (!published || applied || deadlinePassed || replies[name] !== "none") return
+    setReplies((r) => ({ ...r, [name]: reply }))
+    setArrivals((a) => [...a, name])
+    setFocusNext(`phone-${name}`)
+  }
+  const advance = () => {
+    if (!published || applied || deadlinePassed) return
+    setDeadlinePassed(true)
+    setFocusNext("deadline")
+  }
+  const review = (name: Name) => { setSelected(name); setFocusNext("review") }
+  const apply = () => {
+    // Exactly once, and only for a yes given before the deadline.
+    if (applied || !selected || replies[selected] !== "interested") return
+    setApplied(selected)
+    setFocusNext("applied")
+  }
+
+  const interested = RECIPIENTS.filter((r) => replies[r.name] === "interested")
+  const declined = RECIPIENTS.filter((r) => replies[r.name] === "declined")
+  const pending = RECIPIENTS.filter((r) => replies[r.name] === "none")
+  /** Deadline reached with no yes to review: the offer is over and the gap stays open. */
+  const fallback = published && !applied && deadlinePassed && interested.length === 0
+  /** The manager can still choose among valid yeses, before or after the deadline. */
+  const reviewable = published && !applied && interested.length > 0
+  const chosen = selected ? RECIPIENTS.find((r) => r.name === selected) : undefined
+  const topInterested = interested[0]
+  const firstInterested = arrivals.find((n) => replies[n] === "interested")
+
+  const tag = (reply: Reply) => {
+    if (!published) return "Not sent"
+    if (reply === "declined") return "Declined"
+    if (reply === "none") return deadlinePassed ? "No reply · expired" : applied ? "Withdrawn" : "No reply yet"
+    return applied ? "Not selected" : "Interested"
+  }
+  const offerStatus = !published
+    ? "Not published. No nurse has been asked."
+    : applied
+      ? `Offer closed: ${applied} assigned.`
+      : deadlinePassed
+        ? interested.length
+          ? `Deadline ${DEADLINE} passed. No new answers; yeses given before it can still be assigned.`
+          : `Deadline ${DEADLINE} passed with no yes. Offer closed; the gap stays open.`
+        : `Published ${SENT} to 4 nurses · answers by ${DEADLINE}. A yes is not an assignment: you choose and apply.`
+  const replyStatus = !published
+    ? "Waiting for the manager to publish."
+    : applied
+      ? deadlinePassed
+        ? `Closed at ${DEADLINE}; assigned afterwards from a yes given before it.${pending.length ? ` ${list(pending.map((r) => r.name))} did not reply.` : ""}`
+        : `Offer closed at assignment. ${pending.length ? `${list(pending.map((r) => r.name))} see it withdrawn.` : "Every nurse had answered."}`
+      : deadlinePassed
+        ? `${DEADLINE} · ${pending.length ? `${list(pending.map((r) => r.name))} did not reply; their offer expired.` : "Every nurse answered."}`
+        : declined.length && !interested.length && pending.length
+          ? `${list(declined.map((r) => r.name))} declined. ${list(pending.map((r) => r.name))} can still answer until ${DEADLINE}.`
+          : `${4 - pending.length} of 4 answered · open until ${DEADLINE}.`
+
   return (
-    <dl className="ac-figs">
-      <div><dt>Wed afternoon</dt><dd>{f.afternoon} / 5{delta(f.afternoon, LIVE.afternoon)}</dd></div>
-      <div><dt>Wed morning</dt><dd>{f.morning} / 6{delta(f.morning, LIVE.morning)}</dd></div>
-      <div><dt>No-spare shifts, Feb</dt><dd>{f.noSpare}{delta(f.noSpare, LIVE.noSpare)}</dd></div>
+    <section className="ao-direction" aria-labelledby="ao-title">
+      <header className="ao-head">
+        <h2 id="ao-title">Alternative B · {alternativeB.title}</h2>
+        <p className="ao-note">{alternativeB.premise}</p>
+        <div className="ao-row">
+          <Button label="Reset storyboard" variant="tertiary" size="sm" onPress={reset} />
+          <span className="ao-small">Read left to right. Try Jordi answering before Ainhoa, two declines, or advancing to the {DEADLINE} response deadline.</span>
+        </div>
+      </header>
+
+      <ol className="ao-board">
+        {/* Frame 1 · Manager publishes */}
+        <li className="ao-stage">
+          <h3>1 · Manager publishes the offer</h3>
+          <p className="ao-note">Rationale: one action reaches every eligible volunteer at once, instead of asking one nurse and waiting.</p>
+          <div className="ao-frame">
+            <h4>Sergi out · Wed 10 Feb afternoon, 15:00–23:00</h4>
+            <p className="ao-small">Margin gap, priority Soon. Afternoon 4 of 5: at minimum, no spare. Now {SENT}.</p>
+            <div className="ao-card">
+              <h5>Offer as an extra shift (+8 h, paid as hours still due) to</h5>
+              <ul className="ao-list">
+                {RECIPIENTS.map((r) => <li key={r.name}>{r.full}</li>)}
+              </ul>
+              <p className="ao-small">Answers by {DEADLINE}: the two-hour deadline of a Soon request.</p>
+              <p className="ao-sample">Sample subset · the call-list ward nurses free that afternoon in scenario A. Eligibility checks are sampled explanations, not computed.</p>
+            </div>
+            <div className="ao-card" data-quiet>
+              <h5>Not in this offer</h5>
+              <p className="ao-small">Nurses the rules block that afternoon (rest between shifts, leave, night pattern) never receive it.</p>
+              <p className="ao-small">Moving Sofia is not an offer: it stays a separate manager option, because it takes this morning's spare.</p>
+            </div>
+            <p className="ao-status" role="status" tabIndex={-1} ref={target("publish")}>{offerStatus}</p>
+            {!published && <Button label="Publish offer to 4 nurses" variant="primary" size="sm" onPress={publish} />}
+          </div>
+        </li>
+
+        {/* Frame 2 · Nurses respond */}
+        <li className="ao-stage">
+          <h3>2 · Nurses respond on their phone</h3>
+          <p className="ao-note">Rationale: "I can take it" agrees to the stated terms if the manager chooses this nurse; nothing is assigned until the manager applies it. Two of the four phones are illustrated.</p>
+          <div className="ao-frame">
+            <div className="ao-phones">
+              {RECIPIENTS.filter((r) => r.illustrated).map((r) => (
+                <Phone key={r.name} r={r} published={published} reply={replies[r.name]} applied={applied} expired={deadlinePassed}
+                  bodyRef={target(`phone-${r.name}`)} onAnswer={(reply) => answer(r.name, reply)} />
+              ))}
+            </div>
+            <p className="ao-sample">Sketch only · these buttons simulate the nurse, not the manager. Amara and Gemma also received the offer; this sketch never answers for them.</p>
+            <p className="ao-status" role="status" tabIndex={-1} ref={target("deadline")}>{replyStatus}</p>
+            {published && !applied && !deadlinePassed && (
+              <Button label={`Advance to response deadline (${DEADLINE})`} variant="tertiary" size="sm" onPress={advance} />
+            )}
+          </div>
+        </li>
+
+        {/* Frame 3 · Manager reviews and applies */}
+        <li className="ao-stage">
+          <h3>3 · Manager reviews and applies</h3>
+          <p className="ao-note">Rationale: responses are ranked, not queued. The manager can take a suitable yes now, or the better-ranked one, then applies once.</p>
+          <div className="ao-frame" aria-live="polite">
+            <h4 tabIndex={-1} ref={target("responses")}>Responses · ranked</h4>
+            <p className="ao-sample">Sample ranking · the model's comparison order: same month effect for all four, then fairness (extra shifts this year, hours behind pace).</p>
+            <ol className="ao-ranked">
+              {RECIPIENTS.map((r, i) => {
+                const reply = replies[r.name]
+                const order = arrivals.indexOf(r.name)
+                return (
+                  <li key={r.name} className="ao-resp" data-selected={selected === r.name || undefined} data-reply={reply}>
+                    <div className="ao-resp-head">
+                      <strong>{i + 1}. {r.full}</strong>
+                      <span className="ao-tag">{applied === r.name ? "Assigned" : tag(reply)}</span>
+                      {order >= 0 && <span className="ao-tag" data-quiet>{ordinal[order]} reply</span>}
+                    </div>
+                    <p className="ao-small">{r.reason}</p>
+                    {reply === "interested" && (
+                      <>
+                        <MonthEffect r={r} />
+                        {reviewable && selected !== r.name && (
+                          <Button label={`Review ${r.name}`} variant="secondary" size="sm" onPress={() => review(r.name)} />
+                        )}
+                      </>
+                    )}
+                  </li>
+                )
+              })}
+            </ol>
+
+            {published && !applied && !deadlinePassed && interested.length === 0 && (
+              <p className="ao-small">No yes yet. Nothing changes on the plan while you wait for answers until {DEADLINE}.</p>
+            )}
+            {reviewable && !selected && topInterested && (
+              <p className="ao-small">
+                {firstInterested && firstInterested !== topInterested.name
+                  ? `${firstInterested} answered first, but ${topInterested.name} ranks higher among those interested. Nothing is assigned until you choose.`
+                  : "Nothing is assigned until you choose."}
+              </p>
+            )}
+
+            {reviewable && chosen && (
+              <div className="ao-card" data-review>
+                <h5 tabIndex={-1} ref={target("review")}>Review · {chosen.full}</h5>
+                <p className="ao-small">Re-check against the plan as it stands (sample): rest, pattern and leave still allow it; afternoon still 4 of 5.</p>
+                {interested.length > 1 && interested[0]?.name !== chosen.name && (
+                  <p className="ao-small">{interested[0]?.name} is ranked higher and also interested. You may still choose {chosen.name}.</p>
+                )}
+                <div className="ao-row">
+                  <Button label={`Apply ${chosen.name} to Wed afternoon`} variant="primary" size="sm" onPress={apply} />
+                  <Button label="Back to responses" variant="tertiary" size="sm" onPress={() => { setSelected(null); setFocusNext("responses") }} />
+                </div>
+              </div>
+            )}
+
+            {applied && (
+              <div className="ao-card" data-review>
+                <h5 tabIndex={-1} ref={target("applied")}>Applied · {applied} on Wed afternoon</h5>
+                <p className="ao-small">New plan version. Afternoon back to 5 of 5; shifts with no spare in February 6 → 5. +8 h logged as hours still due to {applied}. {applied} is told the shift is confirmed.</p>
+                <p className="ao-small">Offer closed. {list(RECIPIENTS.filter((r) => r.name !== applied && replies[r.name] === "interested").map((r) => r.name)) || "No one else"} told "Filled, thanks".{pending.length > 0 && !deadlinePassed ? ` ${list(pending.map((r) => r.name))} see the offer withdrawn.` : ""}</p>
+              </div>
+            )}
+
+            {fallback && (
+              <div className="ao-card" data-review>
+                <h5>No yes by {DEADLINE} · offer closed</h5>
+                <p className="ao-small">The gap is still open and goes back to the manager's other options. A late yes is thanked, not applied; asking again needs a fresh request with a new deadline. Bloc does not invent cover:</p>
+                <ul className="ao-list">
+                  <li><strong>Move Sofia</strong>, morning to afternoon: afternoon back to 5, but this morning drops 6 → 5 with no spare; shifts with no spare stay at 6.</li>
+                  <li><strong>Agency nurse</strong>: listed below reachable ward options for a Soon gap; you approve the cost.</li>
+                  <li><strong>Leave it open</strong>: a margin gap is logged, no reason needed, and passes when the shift ends.</li>
+                </ul>
+              </div>
+            )}
+            {!published && <p className="ao-small">Nothing to review until the offer is published.</p>}
+          </div>
+        </li>
+      </ol>
+    </section>
+  )
+}
+
+function MonthEffect({ r }: { r: Recipient }) {
+  return (
+    <dl className="ao-figs">
+      <div><dt>Wed afternoon</dt><dd>4 → 5</dd></div>
+      <div><dt>No-spare shifts, Feb</dt><dd>6 → 5</dd></div>
+      <div><dt>Hours after (pace {PACE})</dt><dd>{r.hoursAfter} h</dd></div>
     </dl>
   )
 }
 
-const STATUS_COPY: Record<Status, string> = {
-  draft: "Draft, nothing sent",
-  waiting: "Waiting for an answer until 10:20. Not cover yet.",
-  yes: "Said yes. Not applied: the plan may have changed since 08:20.",
-  checked: "Re-checked against the live plan: still fits.",
-  applied: "Merged. Live plan is now version 2.",
-  declined: "Declined. This future is closed.",
-  left: "Gap logged as open on the live plan.",
+interface PhoneProps {
+  r: Recipient
+  published: boolean
+  reply: Reply
+  applied: Name | null
+  expired: boolean
+  bodyRef: Ref<HTMLDivElement>
+  onAnswer: (reply: Reply) => void
 }
 
-// What the step 1 button says for the future currently pursued: the actual outcome, not "Pursuing".
-const OUTCOME_LABEL: Record<Status, string> = {
-  draft: "Draft",
-  waiting: "Asked, waiting",
-  yes: "Said yes, not applied",
-  checked: "Re-checked, not applied",
-  applied: "Applied as version 2",
-  declined: "Closed",
-  left: "Left open, logged",
-}
-
-const firstName = (f: Future) => (f.id === "open" ? "" : f.name.split(" ")[f.id === "sofia" ? 1 : 0])
-
-function AppliedSummary({ f }: { f: Future }) {
-  if (f.id === "sofia") {
+function Phone({ r, published, reply, applied, expired, bodyRef, onAnswer }: PhoneProps) {
+  const body = () => {
+    if (!published) return <p className="ao-small">No offers right now.</p>
+    if (applied === r.name) return <p><strong>Confirmed by your manager.</strong> You work Wed 10 Feb, 15:00–23:00. +8 h recorded as hours still due.</p>
+    if (applied && reply === "interested") return <p>Filled, thanks. You were not assigned this shift.</p>
+    if (reply === "declined") return <p className="ao-small">You said not this time. Nothing changes.</p>
+    if (reply === "interested") return <p>You agreed to these terms if chosen. <strong>Waiting for your manager to assign it.</strong></p>
+    if (expired) return <p className="ao-small">This offer closed at {DEADLINE}. No answer needed.</p>
+    if (applied) return <p className="ao-small">This offer has been withdrawn.</p>
     return (
       <>
-        <p className="ac-small">Version 2 applied: Sofia moved from Wed morning to Wed afternoon. Team told. A move, not an extra shift: no hours added or owed.</p>
-        <div className="ac-lane" data-open-gap>
-          <p><strong>Still open: Wed morning margin gap</strong></p>
-          <p className="ac-small">The move took this morning's spare. Wed morning is now 5 of 6, at minimum with no spare. This is a new gap on the live plan, not solved by this future.</p>
-          <p className="ac-small">Next task: fork futures for Wed morning (extra shift or leave open).</p>
+        <p><strong>Extra shift offered</strong></p>
+        <p className="ao-small">Wed 10 Feb, 15:00–23:00 · 8 h, counts toward hours still due. Answer by {DEADLINE}.</p>
+        <div className="ao-row">
+          <Button label="I can take it" variant="primary" size="sm" onPress={() => onAnswer("interested")} />
+          <Button label="Not this time" variant="secondary" size="sm" onPress={() => onAnswer("declined")} />
         </div>
       </>
     )
   }
   return (
-    <p className="ac-small">Version 2 applied: {firstName(f)} works Wed afternoon as an extra shift. Team told; +8 h logged as hours still due to {firstName(f)}.</p>
-  )
-}
-
-export function AlternativeB() {
-  const [forks, setForks] = useState<FutureId[]>(FIRST_FORK)
-  const [pursued, setPursued] = useState<FutureId | null>(null)
-  const [status, setStatus] = useState<Status>("draft")
-  const [closed, setClosed] = useState<FutureId[]>([])
-
-  const reset = () => { setForks(FIRST_FORK); setPursued(null); setStatus("draft"); setClosed([]) }
-  const pursue = (id: FutureId) => { setPursued(id); setStatus(id === "open" ? "left" : "waiting") }
-  const decline = () => {
-    if (!pursued) return
-    setClosed([...closed, pursued])
-    setStatus("declined")
-    const next = NEXT_AFTER_NO[pursued]
-    if (next && !forks.includes(next)) setForks([...forks, next])
-  }
-  const current = pursued ? FUTURES[pursued] : null
-  const live = status === "applied" && current ? current : LIVE
-  const nextFork = pursued ? NEXT_AFTER_NO[pursued] : undefined
-
-  return (
-    <section className="ac-direction" aria-labelledby="ac-title">
-      <header className="ac-head">
-        <h2 id="ac-title">Alternative B · {alternativeB.title}</h2>
-        <p className="ac-note">{alternativeB.premise}</p>
-        <Button label="Reset storyboard" variant="tertiary" size="sm" onPress={reset} />
-      </header>
-
-      <ol className="ac-board">
-        <li className="ac-stage">
-          <h3>1 · The incident forks the month</h3>
-          <p className="ac-note">Rationale: no ranked list and no single next step. Every way out is a whole-month draft with the same three figures, so the morning cost of moving Sofia shows as a number.</p>
-          <div className="ac-frame">
-            <h4>Sergi out · Wed 10 Feb afternoon · margin gap, Soon</h4>
-            <div className="ac-futures">
-              {forks.map((id) => {
-                const f = FUTURES[id]
-                const isClosed = closed.includes(id)
-                return (
-                  <article key={id} className="ac-future" data-closed={isClosed || undefined}>
-                    <h5>{f.name}{id === "ainhoa" && <span className="ac-tag">Best fit</span>}{id === "jordi" && <span className="ac-tag">Next</span>}</h5>
-                    <p className="ac-small">{f.action}</p>
-                    <Figures f={f} />
-                    <p className="ac-small">{f.note}</p>
-                    <Button
-                      label={isClosed ? "Closed" : pursued === id && status !== "declined" ? OUTCOME_LABEL[status] : id === "open" ? "Keep live plan" : "Pursue this future"}
-                      variant={id === "ainhoa" || id === "jordi" ? "primary" : "secondary"}
-                      size="sm"
-                      isDisabled={isClosed || (pursued !== null && status !== "declined")}
-                      onPress={() => pursue(id)}
-                    />
-                  </article>
-                )
-              })}
-            </div>
-          </div>
-        </li>
-
-        <li className="ac-stage">
-          <h3>2 · Live plan and the pursued future, apart</h3>
-          <p className="ac-note">Rationale: a sent ask lives on the draft, never on the live plan. Waiting is drawn as a separate lane, so it cannot be read as covered.</p>
-          <div className="ac-frame" aria-live="polite">
-            <h4>Live plan · version {status === "applied" ? 2 : 1}</h4>
-            <Figures f={live} base />
-            <p className="ac-small">
-              {status !== "applied"
-                ? "Wed afternoon still 4 of 5: at minimum, no spare. Margin gap open."
-                : pursued === "sofia"
-                  ? "Wed afternoon back to 5 of 5. Wed morning now 5 of 6: at minimum, no spare. New margin gap open."
-                  : "Wed afternoon back to 5 of 5, spare restored."}
-            </p>
-            <h4>Pursued future</h4>
-            {current ? (
-              <div className="ac-lane">
-                <p><strong>{current.name}</strong></p>
-                <p className="ac-small">{STATUS_COPY[status]}</p>
-                {status === "waiting" && (
-                  <div className="ac-sketch" role="group" aria-label="Sketch only: simulated nurse reply">
-                    <p className="ac-sketch-label">Sketch only · simulates {firstName(current)}'s reply. Not a manager action.</p>
-                    <div className="ac-row">
-                      <Button label={`Simulate ${firstName(current)}'s yes`} variant="tertiary" size="sm" onPress={() => setStatus("yes")} />
-                      <Button label={`Simulate ${firstName(current)}'s no`} variant="tertiary" size="sm" onPress={decline} />
-                    </div>
-                  </div>
-                )}
-              </div>
-            ) : (
-              <p className="ac-small">None yet. Pursue a future in step 1.</p>
-            )}
-          </div>
-        </li>
-
-        <li className="ac-stage">
-          <h3>3 · Merge, or fork again</h3>
-          <p className="ac-note">Rationale: a yes is not a change. Merging re-checks the draft against the plan as it is now, then writes a version. A no closes the draft and forks the next one, with nothing lost.</p>
-          <div className="ac-frame" aria-live="polite">
-            <h4>Resolve the future</h4>
-            {status === "yes" && <Button label="Re-check against live plan" size="sm" onPress={() => setStatus("checked")} />}
-            {status === "checked" && <Button label="Apply as version 2" variant="primary" size="sm" onPress={() => setStatus("applied")} />}
-            {status === "applied" && current && <AppliedSummary f={current} />}
-            {status === "declined" && (
-              nextFork ? (
-                <div className="ac-lane">
-                  <p className="ac-small">New fork: <strong>{FUTURES[nextFork].name}</strong>, same month effect.</p>
-                  <Button label={`Pursue ${FUTURES[nextFork].name}`} variant="primary" size="sm" onPress={() => pursue(nextFork)} />
-                </div>
-              ) : <p className="ac-small">Pick another future in step 1.</p>
-            )}
-            {status === "left" && <p className="ac-small">Nothing to merge. The gap stays visible on the live plan.</p>}
-            {(status === "draft" || status === "waiting") && <p className="ac-small">Nothing to resolve until there is an answer.</p>}
-          </div>
-        </li>
-      </ol>
-    </section>
+    <article className="ao-phone" aria-label={`${r.name}'s phone`}>
+      <div className="ao-phone-bar"><span>Bloc · {r.name}</span></div>
+      <div className="ao-phone-body" tabIndex={-1} ref={bodyRef} aria-live="polite">{body()}</div>
+    </article>
   )
 }

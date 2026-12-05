@@ -1,59 +1,76 @@
 # Alternatives
 
-[Open the two interactive storyboards](/prototype/alternatives).
+[Explore the two storyboards](/prototype/alternatives).
 
-The brief asks for **two alternative directions at low fidelity**. We interpret that as rough screens that make a different interaction model tangible: real scenario content, a few clickable transitions and visible decision states, without a complete product or production styling. Both have three grayscale screens. Their local sketch state is separate from the main prototype.
+The brief asks for two alternative directions at low fidelity. Each exploration has three grayscale frames and a few working transitions that demonstrate a different way of working. They use isolated sample state, not the main prototype's plan. Eligibility, ranking and re-check explanations are illustrative.
 
-Codex and Claude each conceived, implemented and checked one direction. The comparison is about where the manager starts and how the work is organised, not a visual reskin. Strengths and weaknesses are hypotheses, not user-research findings.
+## Why the roster is the main direction
 
-| | Chosen · Roster workspace | A · Guided worklist (Codex) | B · Plan futures (Claude) |
+We chose the roster as the strongest starting hypothesis for this brief. The task emphasises understanding an incident's monthly impact and adjusting the plan without creating problems elsewhere. Keeping surrounding assignments visible gives the manager context for the recommendation and its consequences.
+
+Sofia is the clearest example: moving her to cover Sergi's afternoon restores that shift from 4 to 5 nurses, but takes the morning from 6 to 5 and removes its spare. The roster keeps both shifts visible; the impact preview explains the consequence. It also provides a common starting point for absences, training conflicts and demand changes.
+
+This is a retrospective assessment. The roster was built before the alternatives were fully developed. We have not tested three concepts with managers and selected a winner. Dense information and tracking unfinished requests remain real weaknesses of the roster.
+
+| | Roster workspace | Coverage board · Codex | Open-shift offers · Claude |
 | --- | --- | --- | --- |
-| Starts from | The month and its shifts | The next incident requiring a decision | Alternative outcomes of the incident |
-| Main interaction | Explore the roster beside a decision panel | Follow a suggested action, then return to the queue | Compare draft outcomes, pursue one, then apply it to the live plan |
-| Month impact | The surrounding roster and computed figures remain visible | Compact figures; a comparison opens on demand | The same figures appear on every draft |
-| Likely strength | Connect the local incident with its neighbours | Resume quickly after interruption | Compare consequences before committing |
-| Likely weakness | More to scan | Anchoring on the suggestion; wider effects are less visible | More comparison effort; draft/version language may feel abstract |
-| Deliverable | Clickable scenario prototype | Three rough screens and response recovery | Three rough screens and response recovery |
+| Main question | How should I change the plan? | What still needs my attention? | Who is willing and eligible to help? |
+| Organising object | Nurse assignments across the month | Unresolved staffing needs and response deadlines | An open shift and its respondents |
+| Manager's work | Inspect, compare and adjust assignments | Prioritise, act, switch tasks and resume | Publish, review willing candidates and approve |
+| Strongest hypothesis | Understanding consequences is the main difficulty | Tracking unfinished work is the main difficulty | Finding willing cover is the main difficulty |
+| Tradeoff | Dense information; requests can be harder to track | Individual working patterns are less visible | Depends on timely participation; extra notifications and rejected volunteers |
+| Monthly consequences | Roster plus impact preview | Dated effects on affected shifts | Impact shown against each respondent before application |
 
-## Shared task
+All three use the published monthly plan. None guarantees cover when no suitable nurse is available. The two alternatives could become the primary direction if research supports their hypotheses; they are not deliberately weaker demonstrations.
 
-Both explore [scenario A](scenarios.md): Sergi cannot work the afternoon of 10 February. Staffing falls from 5 to 4, minimum 4, target 5. This is a margin gap, not a shortage. February's no-spare shifts rise from 5 to 6.
+## A · Coverage board
 
-- Ainhoa's extra shift restores afternoon coverage to 5 and no-spare shifts to 5, with 8 h paid as hours still due.
-- Moving Sofia restores the afternoon but drops the morning from 6 to 5; no-spare shifts stay at 6.
-- A nurse's yes is an agreement. Only a reviewed, applied change updates the live plan.
-- Ainhoa declining leads to Jordi as the next illustrated option.
+Conceived and implemented by Codex. The original guided worklist contained a useful idea, but showing one incident and one recommendation did not prove its value. This version demonstrates managing unfinished work across disruptions.
 
-Figures and checks in the sketches are scenario illustrations, not a second planning engine.
+### Three frames
 
-## A · Guided worklist
+1. **Which shift needs me?** A board of staffing needs, with urgency, remaining coverage, pending requests and deadlines. Waiting describes the request, not the safety of the shift. Needs are grouped by shift: several incidents may affect one shift; one absence may affect several shifts.
+2. **What changes if I act?** Inspect a need, the suggested cover and dated consequences. Send requests, then work on another need without erasing the first.
+3. **What comes back to me?** Replies and missed deadlines require attention. Re-check and apply accepted cover; a timeout returns the need to the action list. The work history preserves what has already been tried.
 
-**Author: Codex.** The manager starts with a queue of decisions. One incident becomes one action card.
+### Illustrated scenario
 
-1. **What needs me next?** A worklist card states the gap, priority and shift. Pending requests remain visible but leave the action queue.
-2. **What should I do?** One suggested action leads: ask Ainhoa. Coverage, monthly no-spare shifts and extra hours explain the impact. A comparison reveals why moving Sofia costs a spare elsewhere.
-3. **What happens next?** The request waits; a yes opens the apply step. A no returns the gap to the queue with Jordi suggested. Leaving the margin gap open stays a recorded, visible decision.
+Scenario B: Sunday 21 February, 19:00. Montserrat's absence takes tonight's night shift from its published minimum of 3 to 2. No ward option is allowed. Ángela (€38/h, €304 for 8 h) and Irene (€34/h, €272 for 8 h) are the two eligible agency options. Familiarity with the ward ranks Ángela first. The manager approves both rates and asks both; only one cover is needed.
 
-**Try:** Review next action → Compare with moving Sofia → Send request → Simulate decline → Send to Jordi → Simulate yes → Apply accepted cover. Reset also lets the reviewer try leaving the gap open.
+An **additional illustrative training conflict** on Monday 22 February morning takes 6 nurses to 5, still at its minimum. This is a new storyboard assumption, not another incident from the generated plan. Its purpose is to make switching tasks observable.
 
-**What we would test:** after an interruption and a decline, can a manager resume correctly and explain why the morning move is worse for the month?
+Try: **Review night shortage → Approve costs and ask both → Review morning margin → Leave morning margin open → Advance to deadline → Review night shortage.** The 19:15 timeout brings tonight back for attention while preserving the other decision. Ask again, or advance to 23:00 to see the unresolved shortage recorded at shift start. The same eligible nurses can be asked again during the shift with a fresh 15-minute deadline. A later request covers only the remaining hours, with its cost adjusted; applying it never removes the earlier shortage from the record. Other sourcing options are outside this sketch.
 
-**Stress case:** the storyboard includes an annotation for scenario B. A Sunday-night shortage starts with agency choices after ward options are ruled out; unanswered requests remain actionable through shift start. This is an annotated variation, not another implemented flow.
+Alternatively simulate either nurse's yes and apply it: the night returns to minimum, still with no spare. The morning remains unresolved at 5. Acceptance alone never changes staffing.
 
-## B · Plan futures
+**What we would test:** with two disruptions, an interruption and a timeout, does the board reduce missed follow-ups? Can managers still explain the consequences for other shifts? A single-incident comparison would not adequately test its premise.
 
-**Author: Claude.** The manager compares possible outcomes before pursuing one. Requests sit on drafts, visually separated from the live plan.
+## B · Open-shift offers
 
-1. **Compare futures:** leave the gap open, move Sofia or add Ainhoa. Every draft shows afternoon staffing, morning staffing and February's no-spare shifts.
-2. **Pursue one:** the request waits on its draft. The live plan still has 4 afternoon nurses, at minimum with no spare.
-3. **Apply or try another:** a yes requires re-check and apply. A no closes Ainhoa's draft and introduces Jordi. Applying Sofia explicitly leaves the new morning margin gap visible.
+Conceived and implemented by Claude. The manager publishes an extra shift to an explicit eligible group; nurses initiate the response. The manager reviews the best fit among willing respondents and applies the change. There is no automatic first-response allocation. This deliberately changes the main design’s sequential requests for a Soon gap; eligibility, monthly consequences and manager application remain shared constraints.
 
-**Try:** pursue Ainhoa → simulate no → pursue Jordi → simulate yes → re-check → apply. Reset and pursue Sofia to see the remaining morning gap.
+### Three frames
 
-**What we would test:** do managers notice the morning consequence without prompting, distinguish drafts from the live plan and recover after a decline? Does the draft/version language help or slow them down?
+1. **Manager publishes:** Sergi's 10 February afternoon absence leaves 4 nurses against minimum 4 and target 5. Publish the extra shift, with hours and compensation, to the four eligible ward volunteers in this sample: Ainhoa, Jordi, Amara and Gemma.
+2. **Nurses respond:** Ainhoa and Jordi are the illustrated phone respondents. They can agree to the stated terms if chosen, or decline. A timely yes awaits manager assignment; it is not itself a confirmed shift.
+3. **Manager reviews:** compare respondents in the sample model order, including monthly hours and the effect on coverage. Ainhoa remains the best fit if both respond. The manager can choose a suitable respondent without waiting for everyone, review and apply once, then close the other responses.
 
-## Why keep the roster workspace?
+Try Jordi responding before Ainhoa. His earlier response does not automatically award him the shift. After either cover is applied, the afternoon returns to 5, February's no-spare shifts return from 6 to 5 and 8 hours are added, paid as hours still due. Ainhoa would have 112 monthly hours, Jordi 120, against a pace of 132.
 
-The worklist makes the next action clear. Plan futures makes comparisons explicit. The chosen design keeps the incident and the surrounding month together while the manager decides. It combines a recommendation and its impact with direct roster inspection, without requiring the manager to track several drafts.
+The four recipients are a bounded demonstration, not a new rule that agency must always be contacted later. The offer is published at 08:20 with the existing Soon deadline of 10:20. Two declines leave Amara and Gemma pending; only reaching the deadline closes their unanswered invitations. A yes received on time remains reviewable, while a late answer cannot be applied without a fresh request. No-reply fallback keeps the gap open and points to targeted requests, moving Sofia or agency options. Moving Sofia would still remove the morning's spare; offers for extra shifts do not solve that separate decision. A complete sourcing engine is not implemented.
 
-That choice still needs validation with managers. The alternatives are credible tradeoffs, not deliberately weaker examples.
+**What we would test:** do enough eligible nurses respond in time, do managers choose deliberately rather than simply taking the first reply, and do nurses understand interest versus assignment? Observe notification burden and how unsuccessful volunteers experience the outcome.
+
+## Evidence and limits
+
+- [UKG Staffing Dashboard](https://communityfiles.ukg.com/support/KOL/OnlineHelp-WorkforceDimensions/en-us/Content/Scheduling_Manager/ManageStaffingDashboard.htm) explicitly separates daily staffing operations from its Schedule Planner. This supports an operational home alongside the underlying roster.
+- [RLDatix SafeCare](https://www.rldatix.com/en-uki/solution/safecare/) describes daily staffing views, staffing needs and redeployment impact. Bloc borrows the visibility principle, not hospital-wide command structures or an acuity engine.
+- [Quinyx shift booking approval](https://help.quinyx.com/help-centre/docs/mobile-approve-a-shift-booking) describes manager selection among applicants, relevance ordering and rule checks. Open shifts need not mean first come, first served.
+
+These are first-party product descriptions checked during the rethink, not observed usability results. They establish that the approaches exist, not that they benefit this ward. Compare all three with comparable incidents before changing the main direction.
+
+## What we rejected
+
+- **Plan futures:** mainly another arrangement of the existing Options comparison, rather than a different primary workflow.
+- **Advance cover pledges:** Claude explored gathering availability when publishing the month. Confirmation would still be needed, making the mechanism close to a call list while adding preparation and uncertain reserve counts.
+- **Automatic plan repair:** materially different, but a credible version needs researched optimisation priorities, consent handling and trust that this lean exercise does not establish.

@@ -23,3 +23,7 @@
 .ba-choice { display: flex; flex-direction: column; gap: var(--dna-space-sm); max-width: var(--dna-size-content-md); }
 .ba-choice a { color: var(--dna-color-fg-default); font-weight: var(--dna-font-weight-bold); }
 @media (max-width: 700px) { .ba-page { padding: var(--dna-space-md); } .ba-picker, .ba-assessment { grid-template-columns: 1fr; } }
+.ba-choice-lead { max-width: none; padding: var(--dna-space-lg); background: var(--dna-color-bg-surface); border: var(--dna-border-width-default) solid var(--dna-color-border-default); border-radius: var(--dna-radius-md); }
+.ba-choice details { font-size: var(--dna-text-body-sm-font-size); line-height: var(--dna-text-body-sm-line-height); }
+.ba-choice summary { cursor: pointer; font-weight: var(--dna-font-weight-bold); }
+.ba-choice details p { margin-top: var(--dna-space-sm); }

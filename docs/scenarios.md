@@ -1,10 +1,10 @@
 # Scenarios
 
-The two incidents the prototype and the alternatives are built on, chosen by the owner. Every fact below comes from the February 2027 plan in `packages/domain`, run through `checkPlan`, `figures` and `gapsAt`, not written by hand. If the data is rebuilt, check them again.
+The two core incidents were chosen by the owner. Scenario A and B facts come from the February 2027 plan in `packages/domain`, run through `checkPlan`, `figures` and `gapsAt`. If the data is rebuilt, check them again. The additional low-fidelity fixture at the end is explicitly an illustrative assumption.
 
 | | A · Sergi's afternoon | B · Sunday night with no spare |
 | --- | --- | --- |
-| **Used for** | The prototype's three moments, and both alternatives | The stress case for the guided worklist alternative |
+| **Used for** | The prototype's three moments and Open-shift offers | The Coverage board alternative |
 | **Gap** | Margin, priority Soon | Shortage, priority Now |
 | **Shows** | Cover it or leave it open, Best fit against the intuitive choice, the request loop, review | Every ward option blocked, outside cover as the best fit, several nurses asked at once |
 
@@ -63,3 +63,7 @@ Blocked, and only counted: 4 rotating nurses who would break their 12 h rest (L-
 **Best fit: the agency**, as a group. Among agency nurses, knowing the ward ranks before rate ([model.md](model.md), section 4), so Ángela comes first, although Irene is cheaper. A Now gap asks up to 3 at once, so both are asked together. At 19:00, their 15-minute request deadline is 19:15. Later requests follow the final-hour and in-shift exception in [model.md](model.md), section 6. This shift needs one nurse: the first suitable yes applied fills that need, and the other is thanked. There is nobody else on the current list to ask. If no cover is applied by the actual start at 23:00, the shift is **running with an unresolved gap**, logged with what was tried. A newly available option can still be asked and applied during the shift. That branch is how the prototype tests outside sourcing and the contingency.
 
 **What it shows that A does not:** the cost of a rule decision (blocking Sundays empties the ward's options on a Sunday), outside cover as the best fit, and several nurses asked at once.
+
+## Additional low-fidelity fixture
+
+Coverage board adds an explicitly illustrative training conflict on Monday 22 February morning: 6 nurses become 5, still at minimum 5. This is a storyboard assumption, not an incident computed from the generated plan. It lets the manager handle a second need while the Sunday-night request waits, then resume after a timeout. No named nurse assignment or production plan data is changed.

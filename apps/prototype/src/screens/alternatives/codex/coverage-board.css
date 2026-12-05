@@ -31,3 +31,7 @@
 .aw-stress summary { cursor: pointer; font-size: var(--dna-text-label-md-font-size); font-weight: var(--dna-font-weight-bold); }
 .aw-stress p { margin-top: var(--dna-space-sm); max-width: var(--dna-size-content-md); }
 @media (max-width: 1100px) { .aw-storyboard { grid-template-columns: 1fr; } .aw-wireframe { min-height: 0; } }
+.aw-card[data-selected] { border-color: var(--dna-color-border-strong); background: var(--dna-color-bg-neutral); }
+.aw-history { display: flex; flex-direction: column; gap: var(--dna-space-sm); }
+.aw-history ol { margin: 0; padding-left: var(--dna-space-md); font-size: var(--dna-text-body-sm-font-size); line-height: var(--dna-text-body-sm-line-height); }
+.aw-history li + li { margin-top: var(--dna-space-xs); }

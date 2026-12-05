@@ -18,7 +18,7 @@ For the live demonstration, open [the manager workspace](/prototype) and click *
 | 1:20–2:10 | Find cover → Ainhoa → Ask | Compare the recommendation, what changes and the alternatives. Ainhoa adds 8 h; moving Sofia would cost the morning its spare. Leaving this margin gap open remains a conscious option. Send Ainhoa the request. |
 | 2:10–2:30 | Waiting → Open Ainhoa's phone | Show her personal week and day off. Open the request: the shift, hours, compensation and right to decline. Accept. Her schedule stays unchanged while the manager checks and applies. |
 | 2:30–3:10 | Back to manager → Check and apply → Apply change | The answer is an alert. Review the sample re-checks, apply, and show plan version 2 and the cover on the roster. If useful, reopen Nurse app to show the now-confirmed shift. |
-| 3:10–3:35 | Two alternatives | Compare Codex’s guided worklist with Claude’s Plan futures. Explain why direct visibility of the surrounding roster kept the workspace as the main direction. |
+| 3:10–3:35 | Two alternatives | The roster keeps monthly consequences in context. Coverage board tests tracking unfinished work; open-shift offers test finding willing cover. This is a retrospective comparison, not a user-tested winner. |
 | 3:35–3:55 | Assumptions | Pick one or two of the five questions to validate with a hospital. |
 | 3:55–4:20 | Reflection | Figures and gaps are computed; ranking and re-check explanations are samples. Explain what AI helped with, what changed, and what time left out. |
 
@@ -52,7 +52,7 @@ For the live demonstration, open [the manager workspace](/prototype) and click *
 
 ## What I got wrong
 
-Found by the two reviews before prototyping, and fixed:
+Found through reviews and iteration:
 
 - **The first data broke its own rules.** A 7-day streak, Sundays worked against the agreement, and a night-only nurse on day shifts. The data is now generated, and a whole-plan check finds nothing broken.
 - **Three answers to one question.** The canvas, the incident taxonomy and the journey each treated "down to the minimum" differently. The model now has one rule: a lost margin is a gap that can be covered or left open; a shift published at its minimum is tight, not a new gap.
@@ -61,6 +61,16 @@ Found by the two reviews before prototyping, and fixed:
 - **Weights that looked precise.** The cover ranking had percentages nobody could defend. It is now a fixed order, with fairness spelled out.
 
 - **The workflow became too elaborate.** The approved version keeps one manager, five steps and four decisions. Agency and leave-open choices share the options list. Review caught premature completion: a single applied nurse may leave a gap, and an unresolved shift still needs actionable cover requests.
+
+- **The first alternatives were superficial.** Plan futures restyled the Options step; a single-incident worklist did not demonstrate managing interruptions. We reconsidered the problem, checked competitor patterns and rebuilt the alternatives around unresolved staffing needs and nurses offering cover.
+
+## Why the roster
+
+“I chose the roster because the exercise centres on changing a monthly plan without creating problems elsewhere. Keeping the plan visible lets the manager inspect the surrounding shifts while reviewing suggested cover and its consequences. Moving Sofia solves the afternoon but removes the morning spare.
+
+The alternatives optimise for different problems: a coverage board helps manage competing disruptions, while open-shift offers help find willing staff. I would test whether managers struggle most with understanding consequences, tracking outstanding work or finding volunteers. That could change which direction should lead.”
+
+The roster was built before the alternatives were fully developed. Present this as a retrospective assessment, not a claim that testing chose the winner.
 
 ## Reflection
 
