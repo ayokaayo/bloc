@@ -5,17 +5,16 @@ The two incidents the prototype and the alternatives are built on, chosen by the
 | | A · Sergi's afternoon | B · Sunday night with no spare |
 | --- | --- | --- |
 | **Used for** | The prototype's three moments, and both alternatives | The stress case for the guided worklist alternative |
-| **Who handles it** | Carme, ward supervisor, office hours | The duty supervisor, out of hours |
-| **Gap** | Margin, P2 | Shortage, P1 |
-| **Shows** | Restore or monitor, Best fit against the intuitive choice, the request loop, review | Every ward option blocked, outside cover as the best fit, several nurses asked at once |
+| **Gap** | Margin, priority Soon | Shortage, priority Now |
+| **Shows** | Cover it or leave it open, Best fit against the intuitive choice, the request loop, review | Every ward option blocked, outside cover as the best fit, several nurses asked at once |
 
 ## A · Sergi's afternoon
 
 **Wednesday 10 February 2027, 06:40.** Sergi Moreno (n12) texts that his child is ill and he cannot do the afternoon shift (15:00 to 23:00).
 
-**The gap.** The afternoon drops from 5 counted nurses to 4. The minimum is 4 and the target 5, so it is a **margin gap**: still safe, but the spare nurse is gone. It starts in 8 h, so **P2**. Across February, shifts with no spare go from 5 to 6.
+**The gap.** The afternoon drops from 5 counted nurses to 4. The minimum is 4 and the target 5, so it is a **margin gap**: still safe, but the spare nurse is gone. It starts in 8 h, so its priority is **Soon**. Across February, shifts with no spare go from 5 to 6.
 
-**The choice the supervisor makes first: restore or monitor.** In the prototype, Carme restores it. Monitoring is the other branch: logged, and it rises in priority as the shift nears.
+**Cover it or leave it open.** "Leave it open" is the last of the options below. In the prototype, Carme, the ward's manager, covers it. Left open, it would be logged with no reason needed, and rise in priority as the shift nears.
 
 **The options, after the checks.** Ward nurses who are free that afternoon and on the call list, plus the one move the rules allow:
 
@@ -41,15 +40,15 @@ Blocked, and only counted: 4 rotating nurses who would break their 12 h rest (L-
 
 **The three moments in this scenario:**
 
-1. **Report and see the impact** (06:40 to 08:00): Sergi's absence logged in a few taps; the month view shows the afternoon as a margin gap, P2, and the count of shifts with no spare going from 5 to 6.
-2. **Choose cover** (08:15): restore; the options above, Ainhoa marked Best fit, "What it changes" against leaving it and against the move; the request sent with a deadline of 14:00 at the latest; then a decline or a yes.
+1. **Report and see the impact** (06:40 to 08:00): Sergi's absence logged in a few taps; the month view shows the afternoon as a margin gap, priority Soon, and the count of shifts with no spare going from 5 to 6.
+2. **Choose cover** (08:15): the options above, Ainhoa marked Best fit, "What it changes" against leaving it and against the move; the request sent with a deadline of 14:00 at the latest; then a decline or a yes.
 3. **Review and apply** (on her yes): re-checked against the plan as it stands, applied as a new version, the gap closed, Ainhoa and the afternoon team told, the extra shift logged as hours still due.
 
 ## B · Sunday night with no spare
 
 **Sunday 21 February 2027, 19:00.** Montserrat Vila (n26), a night nurse, calls in sick for tonight (23:00 to 07:00).
 
-**The gap.** The night was published at its minimum of 3, because Biel is on vacation that week. Without Montserrat it has 2: a **shortage**, starting in 4 h, so **P1**. The ward supervisor is off; the **duty supervisor** owns it.
+**The gap.** The night was published at its minimum of 3, because Biel is on vacation that week. Without Montserrat it has 2: a **shortage**, starting in 4 h, so its priority is **Now**.
 
 **Every ward option is blocked:**
 
@@ -59,10 +58,8 @@ Blocked, and only counted: 4 rotating nurses who would break their 12 h rest (L-
 | Biel | On vacation (L-UNAVAILABLE) |
 | Rotating nurses | Nights are outside their pattern (H-PATTERN), and each would also break the Sunday rule or their rest after today's shift (C-SUNDAYS, L-REST-12H); the restricted nurses cannot work after 22:00 (L-PREGNANCY) |
 
-**What is left:** 4 of the 12 agency nurses are free tonight, and 2 of those work days only (Pilar Romero, Oriol Camps: H-PATTERN). That leaves **Ángela Ramos** (f1: 14 shifts on this ward in the last 12 months, confirms in about 15 min, €38/h) and **Irene Navarro** (f9: never worked here, about 10 min, €34/h). Bloc says so before showing them: there is no clean ward option. Either restores the night to its minimum of 3, and every agency request needs management's approval (H-AGENCY-APPROVAL).
+**What is left:** 4 of the 12 agency nurses are free tonight, and 2 of those work days only (Pilar Romero, Oriol Camps: H-PATTERN). That leaves **Ángela Ramos** (f1: 14 shifts on this ward in the last 12 months, confirms in about 15 min, €38/h) and **Irene Navarro** (f9: never worked here, about 10 min, €34/h). Bloc says so before showing them: there is no clean ward option. Either restores the night to its minimum of 3. An agency nurse needs the manager's approval of the cost, given on the spot (H-AGENCY-APPROVAL).
 
-**Best fit: the agency**, as a group. Management approves the request first. Among agency nurses, knowing the ward ranks before rate ([model.md](model.md), section 4), so Ángela comes first, although Irene is cheaper. P1 asks up to 3 at once, so both are asked together, with a 15-minute deadline, never later than 22:00. The first yes that is applied wins; the other is thanked. There is nobody else to ask: if neither says yes by 22:00, the shift **starts short**, management is told and what was tried is logged. That branch is how the prototype tests outside sourcing and the contingency.
+**Best fit: the agency**, as a group. Among agency nurses, knowing the ward ranks before rate ([model.md](model.md), section 4), so Ángela comes first, although Irene is cheaper. A Now gap asks up to 3 at once, so both are asked together, with a 15-minute deadline, never later than 22:00. The first yes that is applied wins; the other is thanked. There is nobody else on the current list to ask. If no cover is applied by the actual start at 23:00, the shift is **running with an unresolved gap**, logged with what was tried. A newly available option can still be asked and applied during the shift. That branch is how the prototype tests outside sourcing and the contingency.
 
-**In the morning**, Carme sees the handover: the shortage, who covered, what is owed, and that a Sunday rule kept every ward nurse out.
-
-**What it shows that A does not:** the cost of a rule decision (blocking Sundays empties the ward's options on a Sunday), outside cover as the best fit, several nurses asked at once, and a supervisor who does not know the ward's nurses.
+**What it shows that A does not:** the cost of a rule decision (blocking Sundays empties the ward's options on a Sunday), outside cover as the best fit, and several nurses asked at once.

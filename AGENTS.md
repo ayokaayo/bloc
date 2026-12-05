@@ -4,7 +4,7 @@ The single source of instructions for any coding agent working in this repo. Sta
 
 ## What this is
 
-Bloc is a prototype of a workforce re-planning tool for hospital nurse supervisors. It is a hiring exercise: the repo is public and shared with reviewers, so keep it lean and organised. Never use the name of the company the exercise is for anywhere in the repo.
+Bloc is a prototype of a workforce re-planning tool for hospital nurse managers. It is a hiring exercise: the repo is public and shared with reviewers, so keep it lean and organised. Never use the name of the company the exercise is for anywhere in the repo.
 
 ## Layout
 

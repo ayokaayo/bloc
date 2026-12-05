@@ -51,7 +51,7 @@ export interface StaffProfile {
 export interface AgencyTerms {
   /** What the agency charges per hour, in euros. */
   hourlyRate: number
-  /** How long they usually take to confirm a request, in minutes. A P1 request waits 15. */
+  /** How long they usually take to confirm a request, in minutes. A Now request waits 15. */
   confirmsInMinutes: number
   /** Shifts worked on this ward in the last 12 months: how well they know it. */
   shiftsOnWard: number

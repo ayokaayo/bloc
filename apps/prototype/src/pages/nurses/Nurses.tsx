@@ -54,10 +54,10 @@ const AGENCY_COLUMNS = [
   { id: "rate", header: "Rate", icon: "briefcase", kind: "badge", isSecondary: true },
 ] satisfies Columns
 
-/** A P1 request waits 15 minutes; someone who usually takes longer is unlikely to answer in time. */
-const P1_MINUTES = 15
+/** A Now request waits 15 minutes; someone who usually takes longer is unlikely to answer in time. */
+const NOW_MINUTES = 15
 const knowsWard = (n: number): Cell => (n === 0 ? { label: "Never worked here", tone: "warning" } : { label: `${n} shift${n === 1 ? "" : "s"}`, ...(n >= 10 ? { tone: "success" as const } : {}) })
-const confirms = (m: number): Cell => ({ label: `~${m} min`, ...(m > P1_MINUTES ? { tone: "warning" as const } : {}) })
+const confirms = (m: number): Cell => ({ label: `~${m} min`, ...(m > NOW_MINUTES ? { tone: "warning" as const } : {}) })
 
 /** Portraits exist for the ward, the students and the first 6 agency nurses (public/portraits/manifest.json); the rest show initials. */
 const PORTRAITS = new Set(manifest.portraits.map((p) => p.id))
@@ -334,8 +334,8 @@ function AgencyDetails({ person, terms, cells, at }: { person: StaffMember; term
       <Section title="Terms" level={3}>
         <List label="Terms" boxed={false}>
           <ListItem icon="briefcase" title={`€${terms.hourlyRate} an hour, €${terms.hourlyRate * 8} a shift`} description="Rate charged by the agency. Illustrative figures." />
-          <ListItem icon="hourglass" title={`Usually confirms in ~${terms.confirmsInMinutes} min`} description={`A P1 request waits ${P1_MINUTES} min, so slower nurses are less likely to answer in time.`} />
-          <ListItem icon="shield" title="Needs nursing management's approval" description="Every agency request waits for approval before it is sent (H-AGENCY-APPROVAL)." />
+          <ListItem icon="hourglass" title={`Usually confirms in ~${terms.confirmsInMinutes} min`} description={`A Now request waits ${NOW_MINUTES} min, so slower nurses are less likely to answer in time.`} />
+          <ListItem icon="shield" title="Needs the manager's approval" description="The manager approves the cost on the spot, when choosing this nurse (H-AGENCY-APPROVAL)." />
           <ListItem icon="alert-circle" title="Cannot be a new graduate's senior" description="They do not know the ward well enough to supervise (H-SENIOR-NEWGRAD)." />
         </List>
       </Section>

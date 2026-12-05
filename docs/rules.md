@@ -9,12 +9,12 @@ This is the input for the incident taxonomy, the cover ranking and the rules eng
 | Tier | Source | Priority | What the system does | Who can override |
 | --- | --- | --- | --- | --- |
 | **1 · Law** | Spanish and EU law | Must | Blocks. The option is never shown as valid. | Nobody, not even with the nurse's consent. |
-| **2 · Agreement** | Catalan private health agreement | Must, unless agreed | Warns, and asks for the nurse's recorded consent and the compensation owed. Logged. | The nurse, by consenting. The supervisor records it. |
-| **3 · Policy** | The hospital's own rules | Should | Warns, and asks for a reason. Logged. | The supervisor, with a reason. Going below a minimum also notifies nursing management. |
+| **2 · Agreement** | Catalan private health agreement | Must, unless agreed | Warns, and asks for the nurse's recorded consent and the compensation owed. Logged. | The nurse, by consenting. The manager records it. |
+| **3 · Policy** | The hospital's own rules | Should | Warns, and asks for a reason. Logged. | The manager, with a reason. |
 | **4 · Fairness** | Equity between nurses | Could | Ranks options. Never blocks. | Not needed. |
 | **5 · Preferences** | What each nurse asked for | Nice to have | Ranks options, below fairness. | Not needed. |
 
-The tier says where a rule comes from and how strong it usually is. What Bloc actually does with each rule (block it, ask the nurse, ask for a reason or an approval, or rank by it) is set per rule in [model.md](model.md), section 3: a source does not decide it, because a nurse cannot sign away a legal or agreement right just by saying yes (ET art. 3.5).
+The tier says where a rule comes from and how strong it usually is. What Bloc actually does with each rule (block it, ask the nurse, ask the manager to confirm, or rank by it) is set per rule in [model.md](model.md), section 3: a source does not decide it, because a nurse cannot sign away a legal or agreement right just by saying yes (ET art. 3.5).
 
 When two rules collide, the higher tier wins. Inside a tier, the rule that protects the nurse more wins: the agreement can improve on the law but never go below it ([ET art. 3](https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430#a3)).
 
@@ -74,23 +74,23 @@ These protect the nurse. The tool warns, asks for the nurse's consent, records w
 | C-SHIFT-SENIORITY | When two nurses want the same shift change, the more senior one gets it, unless the law gives someone priority (e.g. studies). | Seniority, request | None | Agreement art. 51 | Verified (applying it to one-off swaps: Assumed) |
 | C-CALENDAR | Each centre sets an annual work calendar, after consulting staff representatives, in the first quarter. Each nurse's yearly calendar sets their hours. | Annual calendar | n/a | Agreement arts. 31.5, 74.a | Verified |
 
-## Tier 3 · Hospital policy (supervisor can override with a reason)
+## Tier 3 · Hospital policy (manager can override with a reason)
 
 All assumed: no hospital is named, so these are the policies a well-run private ward would plausibly have. We found no binding nurse-to-patient ratio that applies to this ward; a national [ratio bill](https://www.congreso.es/public_oficiales/L15/CONG/BOCG/B/BOCG-15-B-10-1.PDF) is still in Congress. To confirm with the hospital.
 
 | ID | Rule | Checks | Override | Status |
 | --- | --- | --- | --- | --- |
-| H-MIN-STAFF | Every shift has at least 5 nurses on mornings, 4 on afternoons and 3 on nights. | Counted nurses per shift | Supervisor with reason, and nursing management is notified | Assumed |
-| H-TARGET-STAFF | The plan aims for 6 / 5 / 4, one above the minimum, so one absence does not drop a shift below it. | Counted nurses per shift | Supervisor, no reason needed | Assumed |
-| H-SENIOR-NEWGRAD | A new graduate always has a senior nurse on the same shift. An agency nurse cannot be that senior, since they do not know the ward. | Roles on the shift | Supervisor with reason | Assumed |
+| H-MIN-STAFF | Every shift has at least 5 nurses on mornings, 4 on afternoons and 3 on nights. | Counted nurses per shift | Manager with reason | Assumed |
+| H-TARGET-STAFF | The plan aims for 6 / 5 / 4, one above the minimum, so one absence does not drop a shift below it. | Counted nurses per shift | Manager, no reason needed | Assumed |
+| H-SENIOR-NEWGRAD | A new graduate always has a senior nurse on the same shift. An agency nurse cannot be that senior, since they do not know the ward. | Roles on the shift | Manager with reason | Assumed |
 | H-STUDENTS | Nursing students never count towards minimums: they are on placement, not employed ([RD 592/2014 art. 2.3](https://www.boe.es/buscar/act.php?id=BOE-A-2014-8138)). | Role | None | Verified basis, policy Assumed |
-| H-COVER-ORDER | Cover is sought in this order: reshuffle the ward plan without extra hours, then a ward nurse who volunteers an extra shift, then an agency nurse. | Option type | Supervisor with reason (e.g. skills) | Assumed |
+| H-COVER-ORDER | Cover is sought in this order: reshuffle the ward plan without extra hours, then a ward nurse who volunteers an extra shift, then an agency nurse. | Option type | Manager with reason (e.g. skills) | Assumed |
 | H-NO-DOUBLE | No double shifts. Also follows from L-REST-12H and L-DAY-MAX. | Consecutive shifts | None | Assumed |
-| H-PATTERN | Nurses work their contract's shifts: rotating nurses mornings and afternoons, night-only nurses nights. A one-off shift outside the pattern is a request the nurse can refuse. | Shift against the contract pattern | The nurse agrees, and the supervisor gives a reason | Assumed |
-| H-MAX-STREAK | No more than 6 working days in a row. | Consecutive working days | Supervisor with reason | Assumed |
-| H-AGENCY-APPROVAL | Booking an agency nurse needs nursing management's approval, because of cost. | Option type | Nursing management | Assumed |
-| H-SICK-NOTICE | A nurse who falls ill calls the supervisor as early as possible, at least 2 h before the shift. The law has no self-certified sick days, so HR later settles an absence without a certificate as paid leave, a personal day or unjustified. Bloc records the absence, not that judgement. | Call time against shift start | None | Assumed |
-| H-SICK-HORIZON | Cover is planned up to the estimated end on the certificate. Shifts after it are marked at risk until the next confirmation or the discharge. | Estimated end, confirmations | Supervisor | Assumed |
+| H-PATTERN | Nurses work their contract's shifts: rotating nurses mornings and afternoons, night-only nurses nights. A one-off shift outside the pattern is a request the nurse can refuse. | Shift against the contract pattern | The nurse agrees, and the manager gives a reason | Assumed |
+| H-MAX-STREAK | No more than 6 working days in a row. | Consecutive working days | Manager with reason | Assumed |
+| H-AGENCY-APPROVAL | Booking an agency nurse needs the manager's approval, because of cost. The manager gives it on the spot, when choosing the option. | Option type | Manager | Assumed |
+| H-SICK-NOTICE | A nurse who falls ill calls the manager as early as possible, at least 2 h before the shift. The law has no self-certified sick days, so HR later settles an absence without a certificate as paid leave, a personal day or unjustified. Bloc records the absence, not that judgement. | Call time against shift start | None | Assumed |
+| H-SICK-HORIZON | Cover is planned up to the estimated end on the certificate. Shifts after it are marked at risk until the next confirmation or the discharge. | Estimated end, confirmations | Manager | Assumed |
 | H-SICK-HOURS | Days on sick leave reduce the hours due, since the contract is suspended, so a sick nurse never ends the year in debt. | Leave days, hours due | None | Assumed (basis [ET 45](https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430#a45)) |
 
 ## Tier 4 · Fairness (ranks options, never blocks)
@@ -140,6 +140,6 @@ New constraints that will shape the design:
 
 - Will the XIII agreement change annual hours or vacation for 2027?
 - Does RDL 42/2026 survive its vote in Congress, and when can the 20th week of birth leave be taken?
-- Does the hospital have its own rules on minimums, cover order and agency approval, or does each supervisor decide?
+- Does the hospital have its own rules on minimums and cover order, or does each manager decide? Can a manager approve an agency nurse alone, or does someone above them sign it off?
 - Is overtime paid or rested by default, and is there an internal cap below 80 h?
-- How does occupational health flag pregnant nurses, and how soon does the supervisor know?
+- How does occupational health flag pregnant nurses, and how soon does the manager know?
