@@ -2,10 +2,10 @@ import { history, minimumFor, SHIFTS, ward, weekday, type IsoDate, type Plan, ty
 import { timeline } from "@bloc/domain"
 import { ArrowsLeftRight, CaretDown, CaretRight, Hourglass } from "@phosphor-icons/react"
 import { Avatar } from "@dna/web"
-import { useLayoutEffect, useMemo, useRef, type CSSProperties } from "react"
+import { Fragment, useLayoutEffect, useMemo, useRef, type CSSProperties } from "react"
 import { ABSENCE_KIND, ATTR, attrsOf, CELL, FIGURE_ORDER, LEGEND_ORDER, SHORT, Tip, type Attr, type CellKind, type FigureKey } from "./glyphs.tsx"
 import type { ShiftKey } from "./highlights.ts"
-import { firstName, people, portrait, shortName, staffedOn } from "./model.ts"
+import { firstName, people, portrait, shiftHours, shortName, staffedOn } from "./model.ts"
 
 /**
  * Bloc's month roster. DNA's RosterGrid draws codes as letters, keeps coverage under the grid and cannot tint
@@ -61,7 +61,7 @@ export function Roster(p: Props) {
   }, [plan])
   const filtered = rosterStaff(plan).filter((s) => p.filters.size === 0 || attrsOf(s).some((a) => p.filters.has(a)))
   // Day mode: the day's shifts in sequence, morning, afternoon, night, then leave, then whoever is off.
-  const staff = p.focusDay === undefined ? filtered : [...filtered].sort((a, b) => rankOn(byCell.get(`${a.id}:${p.focusDay}`)) - rankOn(byCell.get(`${b.id}:${p.focusDay}`)))
+  const staff = p.focusDay === undefined ? filtered : [...filtered].filter((s) => rankOn(byCell.get(`${s.id}:${p.focusDay}`)) !== 3).sort((a, b) => rankOn(byCell.get(`${a.id}:${p.focusDay}`)) - rankOn(byCell.get(`${b.id}:${p.focusDay}`)))
   const dayMode = p.focusDay !== undefined
 
   // Rows glide to their new place when the order changes (FLIP), unless motion is reduced.
@@ -204,9 +204,12 @@ export function Roster(p: Props) {
               })}
           </thead>
           <tbody>
-            {staff.map((s) => (
+            {staff.map((s, i) => (
+              <Fragment key={s.id}>
+              {dayMode && rankOn(byCell.get(`${s.id}:${p.focusDay}`)) !== rankOn(i === 0 ? undefined : byCell.get(`${staff[i - 1]!.id}:${p.focusDay}`)) || (dayMode && i === 0) ? (
+                <GroupRow days={plan.days} focusDay={p.focusDay!} rank={rankOn(byCell.get(`${s.id}:${p.focusDay}`))} weekend={weekend} />
+              ) : null}
               <tr
-                key={s.id}
                 ref={(el) => {
                   if (el) rows.current.set(s.id, el)
                   else rows.current.delete(s.id)
@@ -268,9 +271,11 @@ export function Roster(p: Props) {
                           <span className="bw-day-card">
                             <img src={portrait(s.id)} alt="" className="bw-day-photo" />
                             <span className="bw-day-who">{firstName(s)}</span>
-                            <span className="bw-day-shift">
-                              <CellGlyph kind={kind} />
-                              <span className="bw-cell-label">{SHORT[kind]}</span>
+                            <span className="bw-day-attrs">
+                              {attrsOf(s).map((a) => {
+                                const { Glyph } = ATTR[a]
+                                return <Glyph key={a} size={13} weight="fill" aria-label={ATTR[a].hint} />
+                              })}
                             </span>
                           </span>
                         ) : (
@@ -283,6 +288,7 @@ export function Roster(p: Props) {
                   )
                 })}
               </tr>
+              </Fragment>
             ))}
             {staff.length === 0 && (
               <tr>
@@ -314,6 +320,24 @@ function CoverMark() {
 }
 
 const RANK: Partial<Record<CellKind, number>> = { M: 0, T: 1, N: 2 }
+
+/** Day mode: a divider naming the time of day above its nurses. */
+function GroupRow({ days, focusDay, rank, weekend }: { days: IsoDate[]; focusDay: IsoDate; rank: number; weekend: (d: IsoDate) => object }) {
+  const shift = (["M", "T", "N"] as const)[rank]
+  return (
+    <tr className="bw-group-row">
+      {days.map((d) => (
+        <td key={d} {...weekend(d)} {...(d === focusDay ? { "data-focus": "" } : { "data-dim": "" })}>
+          {d === focusDay && (
+            <span className="bw-group-label">
+              {shift ? `${SHIFT_LABEL[shift]} · ${shiftHours(shift)}` : "Off"}
+            </span>
+          )}
+        </td>
+      ))}
+    </tr>
+  )
+}
 function rankOn(kind: CellKind | undefined): number {
   return kind === undefined ? 4 : (RANK[kind] ?? 3)
 }

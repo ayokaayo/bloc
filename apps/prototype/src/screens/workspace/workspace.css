@@ -1616,3 +1616,22 @@ button.bw-cell {
 }
 /* The canvas fills the panel, not the window. */
 .bw-embed[data-view="flow"] > div { height: 100% !important; }
+
+/* Day mode: dividers name the time of day; chips carry the nurse's icons on the right. */
+.bw-day-card { grid-template-columns: 20px minmax(0, 1fr) auto; }
+.bw-day-attrs { display: inline-flex; gap: 3px; justify-self: end; opacity: 0.8; }
+.bw-cell[data-kind="N"] .bw-day-attrs { color: var(--dna-color-neutral-0); }
+.bw-grid tbody tr.bw-group-row td { height: auto; padding: var(--dna-space-xs) 2px 2px; }
+.bw-group-label {
+  display: flex;
+  align-items: center;
+  gap: var(--dna-space-xs);
+  padding-inline: var(--dna-space-xs);
+  font-family: var(--dna-text-label-sm-font-family);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--dna-color-fg-muted);
+  white-space: nowrap;
+}
+.bw-group-label::after { content: ""; flex: 1; height: 1px; background: var(--dna-color-border-default); }
