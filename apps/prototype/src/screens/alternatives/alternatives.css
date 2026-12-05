@@ -27,3 +27,4 @@
 .ba-choice details { font-size: var(--dna-text-body-sm-font-size); line-height: var(--dna-text-body-sm-line-height); }
 .ba-choice summary { cursor: pointer; font-weight: var(--dna-font-weight-bold); }
 .ba-choice details p { margin-top: var(--dna-space-sm); }
+.ba-back { max-width: calc(var(--dna-size-content-md) * 2); margin: 0 auto; padding: var(--dna-space-lg) var(--dna-space-xl) 0; }

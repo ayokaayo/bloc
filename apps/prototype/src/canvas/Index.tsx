@@ -1,33 +1,33 @@
 import { Badge, Card, Grid, Link, List, ListItem, PageHeader, Section, Stack, Text } from "@dna/web"
 import { documents } from "../pages/documents/catalog.ts"
-import { nodes, REPO_URL } from "./graph.ts"
+import { OVERVIEW } from "../routes.ts"
+import { REPO_URL } from "./graph.ts"
 
-const staff = nodes.find(node => node.id === "nurses")!
-const references = documents.filter(doc => doc.category === "Project")
+// Assumptions and alternatives are deliverables, opened from the overview; their written notes stay here.
+const references = documents.filter(doc => doc.category === "Project" && doc.slug !== "assumptions")
 const research = documents.filter(doc => doc.category === "Research")
 
-/** A project overview: useful destinations first, then the material that supports them. */
+/** Reference: the material behind the five deliverables, out of their way. */
 export function Index() {
   return (
     <main style={{ maxWidth: "calc(var(--dna-size-dialog-lg) * 2)", marginInline: "auto", paddingBottom: "calc(var(--dna-space-3xl) * 2)" }}>
       <Stack padding="lg" gap="xl">
         <PageHeader
-          title="Reference library"
-          back={{ label: "Case study portal", href: "/" }}
-          eyebrow="Bloc / Supporting material"
-          description="The brief, domain assumptions and desk research behind the proposal. Main deliverables and presenter mode are on the portal."
+          title="Reference"
+          back={{ label: "Overview", href: OVERVIEW }}
+          description="The brief, the domain, the staff data and the desk research behind the five deliverables."
         />
         <Section title="Explore">
           <Grid columns={2} gap="lg">
             <Card
-              title={staff.title} href={staff.route!} eyebrow="44 people · February 2027 demo"
+              title="Staff Sheet" href="/prototype/staff" eyebrow="44 people · February 2027 demo"
               description="Browse the ward and the agency list. Open a person to see their profile, availability and workload."
               meta={<Badge label="Interactive" tone="accent" />}
             />
             <Card
-              title="Re-planning flow" href="/flow" eyebrow="Canvas"
-              description="Follow the process from a reported incident to an updated roster, with its decisions and branches."
-              meta={<Badge label="Diagram" />}
+              title="Presenter mode" href="/walkthrough/present" eyebrow="Rehearsal"
+              description="The guided route used to rehearse the walkthrough, with speaker notes."
+              meta={<Badge label="Tool" />}
             />
           </Grid>
         </Section>

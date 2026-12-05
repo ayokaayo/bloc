@@ -6,8 +6,8 @@ Bloc is a React prototype with mock data and no backend. The main canvas, Staff 
 
 | Location | Responsibility |
 | --- | --- |
-| `apps/prototype/src/canvas` | Home canvas and index. `graph.ts` defines the flow, links and routes. |
-| `apps/prototype/src/screens` | Entry points for the three prototype moments. Currently placeholders. |
+| `apps/prototype/src/canvas` | The workflow canvas (`/flow`) and the Reference page. `graph.ts` defines the flow and its links. |
+| `apps/prototype/src/screens` | The prototype workspace, the two alternatives, the overview, the walkthrough page and presenter mode. |
 | `apps/prototype/src/pages` | Staff Sheet and supporting reference pages. |
 | `apps/prototype/src/theme` | Light, dark and system appearance; DNA theme selection. |
 | `packages/domain` | Staff, ward, the February 2027 plan with January as history, the rule check, headline figures, gaps and status counts. |
@@ -25,7 +25,7 @@ pnpm dna:build
 pnpm dev
 ```
 
-Open [the local portal](http://localhost:5173). It links to the prototype (`/prototype`), presenter mode (`/walkthrough`), workflow (`/flow`), alternatives (`/prototype/alternatives`) and reference library (`/index`).
+Open [the local overview](http://localhost:5173). It links to the five deliverables: workflow (`/flow`), prototype (`/prototype`), alternatives (`/alternatives`), assumptions (`/assumptions`) and the walkthrough video (`/walkthrough`), plus Reference (`/reference`), which holds the documents, the Staff Sheet, presenter mode (`/walkthrough/present`) and the source.
 
 ## Quality checks
 

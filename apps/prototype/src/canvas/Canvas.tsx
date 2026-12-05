@@ -1,3 +1,4 @@
+import { OVERVIEW } from "../routes.ts"
 import { CanvasEdgeLabel, CanvasNode, canvasClass, Link, Stack, Surface, Text } from "@dna/web"
 import {
   BaseEdge,
@@ -13,7 +14,7 @@ import {
   type Node,
   type NodeProps,
 } from "@xyflow/react"
-import { edges as graphEdges, linksOf, nodes as graphNodes, phases, REPO_URL, type GraphNode, type GraphEdge, type Side } from "./graph.ts"
+import { edges as graphEdges, linksOf, nodes as graphNodes, phases, type GraphNode, type GraphEdge, type Side } from "./graph.ts"
 
 type TargetPort = { side: Side; offset: number }
 type DnaNodeData = { node: GraphNode; sources: Side[]; targets: TargetPort[] }
@@ -55,7 +56,7 @@ function PhaseNode({ data }: NodeProps<PhaseFlowNode>) {
     <Stack gap="xs">
       <Text style="heading.md" level={2}>{data.title}</Text>
       {linksOf(data.prototype).map((link) => (
-        <Link key={link.href} label={`Prototype: ${data.prototype.title}`} href={link.href} external style="label.sm" />
+        <Link key={link.href} label={`Prototype: ${data.prototype.title}`} href={link.href} style="label.sm" />
       ))}
     </Stack>
   )
@@ -160,15 +161,11 @@ export function Canvas() {
     <div style={{ height: "100dvh", display: "flex", flexDirection: "column" }}>
       <Surface border radius="none" padding="sm">
         <Stack direction="row" align="center" justify="between" gap="md" wrap>
-          <Stack direction="row" align="baseline" gap="md" wrap>
-            <Text style="heading.md" level={1}>Bloc</Text>
-            <Text style="body.sm">Re-planning flow · Fixed layout · Drag the background to pan, scroll to zoom</Text>
+          <Stack direction="row" align="baseline" gap="lg" wrap>
+            <Link label="Overview" href={OVERVIEW} iconStart="arrow-left" style="label.md" />
+            <Text style="heading.md" level={1}>Workflow</Text>
           </Stack>
-          <Stack direction="row" gap="md" wrap>
-            <Link label="Case study portal" href="/" style="label.sm" />
-            <Link label="Staff Sheet" href="/nurses" style="label.sm" />
-            <Link label="Repository" href={REPO_URL} external style="label.sm" />
-          </Stack>
+          <Text style="body.sm" color="muted">Drag the background to pan, scroll to zoom</Text>
         </Stack>
       </Surface>
       <div className={canvasClass.pane} style={{ flex: 1, minHeight: 0 }}>

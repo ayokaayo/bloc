@@ -2,7 +2,7 @@
 
 The main direction, built: the roster always visible, the incident panel beside it and a slim left rail. This page maps what the interface delivers. The flow it follows is [workflow.md](workflow.md); the sample content is scenario A in [scenarios.md](scenarios.md).
 
-Open it at `/prototype`. Any state opens directly with `?step=`: `overview`, `report`, `impact`, `options`, `ask`, `waiting`, `recheck`, `applied`. The canvas links open it at its three moments: `/prototype/incident`, `/prototype/cover` and `/prototype/review`.
+Open it at `/prototype`. Any state opens directly with `?step=`: `overview`, `report`, `impact`, `options`, `ask`, `waiting`, `recheck`, `applied`. The workflow canvas links open it at its three moments: `?step=report`, `?step=options` and `?step=recheck` (the older `/prototype/incident`, `/prototype/cover` and `/prototype/review` redirect there).
 
 ## Layout
 
@@ -67,9 +67,11 @@ Decision panels share one language: a gap card (shift, staffing meter, labelled 
 
 Milestones: a done step can be reopened with a click while nothing is sent; steps that can't change (reported from the app, request out, applied) look disabled and say why on hover. Across the platform, component edges use DNA’s default border width (1 px in Zero) in every state. Selection changes colour or fill, with no doubled inset stroke; focus alone gets DNA’s focus width (2 px in Zero): the built-in edge on DNA controls, an outline on custom controls. Elevation uses DNA shadows. The panel body uses the surface token (white in light mode); secondary buttons have a grey fill.
 
-## One roof (round 6)
+## Navigation
 
-The rail holds every page in two groups. **Prototype:** Roster, Incidents, Staff. **Case study**, in walkthrough order: Flow (the canvas), Alternatives, Assumptions, Documents. All open in the main panel at `/prototype/<page>` (documents at `/prototype/documents/<slug>`); the incident panel stays beside Roster and Incidents only. Links inside these pages stay in the app, and canvas links open the prototype at their moment. The standalone site pages still exist for opening documentation on its own. The rail opens by its button only.
+The site follows the brief (sitemap in `apps/prototype/src/routes.ts`). The overview at `/` has one card per deliverable: Workflow (`/flow`), Clickable prototype (`/prototype`), Alternatives (`/alternatives`), Assumptions (`/assumptions`) and Walkthrough (`/walkthrough`). Everything else is under Reference (`/reference`, documents at `/documents/<slug>`). Every deliverable page starts with the same "← Overview" link; a reference document goes back to Reference.
+
+The rail exists only inside the prototype: Roster, Incidents, Nurse app, Staff. The incident panel stays beside Roster and Incidents. The top bar and the browser tab name the page. Browser Back walks the pages, and coming back to the roster returns the panel to the step it was at, unless the incident changed in between. Only Restart demo restarts the demo. Older addresses (`/index`, `/nurses`, `/prototype/flow`, `/prototype/documents/...` and so on) redirect to their current page, replacing the history entry so Back never lands on them. The rail opens by its button only.
 
 
 ## Supporting nurse app
