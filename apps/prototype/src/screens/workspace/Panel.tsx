@@ -42,7 +42,7 @@ import { followUpFor, gapKey, gapLabel, pending, type FollowUp } from "./follow-
 export type Step = "overview" | "report" | "impact" | "options" | "ask" | "waiting" | "recheck" | "applied" | "cover" | "incident"
 
 /** Every page the app holds: the prototype's, then the case study's, all under one roof. */
-export type View = "nurse" | "roster" | "incidents" | "staff" | "flow" | "alternatives" | "assumptions" | "documents"
+export type View = "nurse" | "roster" | "incidents" | "staff"
 
 export interface Flow {
   followUps: FollowUp[]
@@ -70,7 +70,6 @@ export interface Flow {
   /** The main area: a product page, or a case-study page. */
   view: View
   /** In Documents: the document open, or the library. */
-  doc: string | undefined
   /** The incident open in its profile. */
   profile: string
 }

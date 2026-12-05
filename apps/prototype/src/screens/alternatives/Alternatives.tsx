@@ -1,8 +1,14 @@
-import { Button } from "@dna/web"
+import { Button, Link } from "@dna/web"
+import { OVERVIEW } from "../../routes.ts"
 import { useState } from "react"
 import { alternativeA, CoverageBoard } from "./codex/CoverageBoard.tsx"
 import { alternativeB, AlternativeB } from "./claude/AlternativeB.tsx"
 import "./alternatives.css"
+
+/** Deliverable 3, on its own page. */
+export function AlternativesPage() {
+  return <><nav className="ba-back" aria-label="Back"><Link label="Overview" href={OVERVIEW} iconStart="arrow-left" style="label.md" /></nav><Alternatives /></>
+}
 
 export function Alternatives() {
   const [direction, setDirection] = useState<"a" | "b">("a")
@@ -21,7 +27,7 @@ export function Alternatives() {
         {direction === "a" ? <CoverageBoard /> : <AlternativeB />}
       </section>
       <section className="ba-assessment" aria-label="Design assessment"><div><h2>What it makes easier</h2><p>{current.strength}</p></div><div><h2>The tradeoff</h2><p>{current.tradeoff}</p></div><div><h2>What we would test</h2><p>{current.test}</p></div></section>
-      <section className="ba-choice"><h2>Different priorities. The same monthly plan.</h2><p>The coverage board prioritises follow-up; offers change how willingness is discovered. The roster prioritises direct inspection of assignments. Each needs a way to understand monthly consequences before applying a change.</p><a href="/prototype/documents/alternatives">Read the comparison, evidence and design decisions →</a><a href="/prototype">Return to the chosen prototype →</a></section>
+      <section className="ba-choice"><h2>Different priorities. The same monthly plan.</h2><p>The coverage board prioritises follow-up; offers change how willingness is discovered. The roster prioritises direct inspection of assignments. Each needs a way to understand monthly consequences before applying a change.</p><a href="/documents/alternatives">Read the comparison, evidence and design decisions →</a><a href="/prototype">Return to the chosen prototype →</a></section>
     </main>
   )
 }

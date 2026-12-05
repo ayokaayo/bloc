@@ -9,7 +9,7 @@ import type { Flow } from "../src/screens/workspace/Panel.tsx"
 const incident = { ...publishedPlan, assignments: publishedPlan.assignments.filter(a => !(a.staffId === "n12" && a.date >= SCENARIO.start && a.date <= SCENARIO.end)), absences: [...publishedPlan.absences, ...publishedPlan.days.filter(date => date >= SCENARIO.start && date <= SCENARIO.end).map(date => ({ staffId: "n12", date, reason: "sick-leave" as const }))] }
 const base = applyOption(incident, OPTIONS[0]!)
 const gap = { date: "2027-02-12", shift: "T" as const }
-const flow = (): Flow => ({ followUps: [], activeFollowUp: undefined, step: "overview", reported: true, chosen: "n13", declined: [], outcome: "covered", draft: { ...SCENARIO }, source: "app", seen: true, asked: false, answer: undefined, withdrawn: false, view: "roster", doc: undefined, profile: "feb-01" })
+const flow = (): Flow => ({ followUps: [], activeFollowUp: undefined, step: "overview", reported: true, chosen: "n13", declined: [], outcome: "covered", draft: { ...SCENARIO }, source: "app", seen: true, asked: false, answer: undefined, withdrawn: false, view: "roster", profile: "feb-01" })
 const ask = () => {
   const selected = transitionFollowUp(startFollowUp(gap), { type: "select", staffId: extraCoverOptions(base, gap, history)[0]!.staffId }, base)
   return transitionFollowUp(selected, { type: "send" }, base)
