@@ -37,12 +37,16 @@ import { Deltas, FacetTag, GapCard, INCIDENT_STATUS, Notice, PersonRow, Section,
 import { PREVIEW_NURSE } from "./nurse-request.ts"
 import { REASON, STATUS_LABEL, type IncidentRow } from "./incidents.ts"
 
+import { followUpFor, gapKey, gapLabel, pending, type FollowUp } from "./follow-up.ts"
+
 export type Step = "overview" | "report" | "impact" | "options" | "ask" | "waiting" | "recheck" | "applied" | "cover" | "incident"
 
 /** Every page the app holds: the prototype's, then the case study's, all under one roof. */
 export type View = "nurse" | "roster" | "incidents" | "staff" | "flow" | "alternatives" | "assumptions" | "documents"
 
 export interface Flow {
+  followUps: FollowUp[]
+  activeFollowUp: string | undefined
   step: Step
   /** Sergi's absence is in the plan. */
   reported: boolean
@@ -84,6 +88,7 @@ interface Props {
   setFlow: Dispatch<SetStateAction<Flow>>
   incidentPlan: Plan
   plan: Plan
+  onManageGap: (gap: Gap) => void
 }
 
 const TRAIL: Partial<Record<Step, number>> = { report: 0, impact: 1, options: 2, ask: 3, waiting: 3, recheck: 4, applied: 4 }
@@ -176,8 +181,8 @@ function Overview(p: PanelProps): PanelContent {
   const open = flow.reported && !flow.outcome && !flow.withdrawn
   const alerts = Number(arrived) + Number(yes)
   // Gaps further ahead: the rest of the leave, and any knock-on of the cover chosen.
-  const later = flow.reported && !flow.withdrawn ? laterGaps(p.plan) : []
-  const toFollow = Number(open || flow.outcome === "left") + later.length
+  const later = flow.reported && !flow.withdrawn ? newGaps(p.plan).filter(g => gapKey(g) !== gapKey(GAP) || !!followUpFor(flow.followUps, g)) : []
+  const toFollow = live.gaps.filter(g => g.state === "open" || g.state === "waiting").length
   const openIncident = () => go("incident", { view: "incidents", profile: live.id, seen: true })
   return {
     title: "Today",
@@ -227,11 +232,11 @@ function Overview(p: PanelProps): PanelContent {
             </ScenarioGap>
           </Section>
         )}
-        {flow.outcome === "left" && (
+        {flow.outcome === "left" && !followUpFor(flow.followUps, GAP) && (
           <Section label="Left open" aside="1">
             <ScenarioGap state="left" step="overview" note="Left open at 08:16, no reason needed for a gap with no spare. Its priority rises as the shift nears.">
               <div>
-                <Button label="Find cover" size="sm" onPress={() => go("options", { outcome: undefined })} />
+                <Button label="Review left-open gap" size="sm" onPress={() => { const gap = newGaps(p.plan).find(g => gapKey(g) === gapKey(GAP)); if (gap) p.onManageGap(gap) }} />
               </div>
             </ScenarioGap>
           </Section>
@@ -239,15 +244,16 @@ function Overview(p: PanelProps): PanelContent {
         {later.length > 0 && (
           <Section label="Coming up" aside={String(later.length)}>
             {later.map((g) => (
-              <GapOf key={`${g.date}${g.shift}`} gap={g} note={laterNote(g, flow)} />
+              <FollowUpGap key={gapKey(g)} gap={g} p={p} />
             ))}
           </Section>
         )}
-        {!open && !arrived && flow.outcome !== "left" && later.length === 0 && (
-          <Notice tone="success" Glyph={CheckCircle} title="Plan up to date">
-            {flow.outcome === "covered" ? "Every shift has what it needs." : "Every shift has what it needs. 5 shifts sit at their minimum, all on Sundays: tight, not gaps."}
+        {!arrived && live.status === "settled" && (
+          <Notice tone="success" Glyph={CheckCircle} title="All gaps reviewed">
+            {live.gaps.some(g => g.state === "left") ? "Each gap is covered or deliberately left open. Left-open shifts still have no spare; you can reopen them." : "All gaps from this incident are covered. The five shifts originally published at minimum remain unchanged."}
           </Notice>
         )}
+        {flow.followUps.some(d => d.phase === "covered") && <Section label="Further cover applied">{flow.followUps.filter(d => d.phase === "covered").map(d => <div className="bw-box" key={gapKey(d.gap)}><Text style="label.md">{person(d.staffId!).name}</Text><Text style="body.sm" color="muted">{gapLabel(d.gap)} · plan version {d.version}</Text><Text style="body.sm">Confirmed · +8 h, paid as hours still due</Text></div>)}</Section>}
         {flow.outcome === "covered" && (
           <Section label="Changes today">
             <button type="button" className="bw-option-head bw-box" style={{ padding: "var(--dna-space-sm) var(--dna-space-md)" }} onClick={() => go("cover")}>
@@ -596,7 +602,7 @@ const startsIn = (hours: number) => {
 }
 
 /** A gap the domain computed, as a card. */
-function GapOf({ gap: g, note }: { gap: Gap; note: ReactNode }) {
+function GapOf({ gap: g, note, state = "open", children }: { gap: Gap; note: ReactNode; state?: GapState; children?: ReactNode }) {
   return (
     <GapCard
       date={`${SHIFT_NAME[g.shift]}, ${dayLabel(g.date)}`}
@@ -608,10 +614,25 @@ function GapOf({ gap: g, note }: { gap: Gap; note: ReactNode }) {
       target={g.target}
       kind={g.kind}
       priority={g.priority}
-      state="open"
+      state={state}
       note={note}
-    />
+    >{children}</GapCard>
   )
+}
+
+function FollowUpGap({ gap, p }: { gap: Gap; p: PanelProps }) {
+  const decision = followUpFor(p.flow.followUps, gap)
+  const outstanding = pending(p.flow.followUps)
+  const otherRequest = outstanding && gapKey(outstanding.gap) !== gapKey(gap)
+  const state = decision?.phase === "left" ? "left" : decision?.phase === "waiting" || decision?.phase === "review" ? "waiting" : "open"
+  const label = decision?.phase === "left" ? "Review left-open gap" : decision?.phase === "waiting" ? "View request" : decision?.phase === "review" ? "Review agreement" : "Find cover"
+  const note = decision?.phase === "left" ? "Deliberately left open at minimum staffing. You can reopen this decision."
+    : decision?.phase === "waiting" ? `Waiting for ${firstName(person(decision.staffId!))}. The roster is unchanged.`
+    : decision?.phase === "review" ? `${firstName(person(decision.staffId!))} agreed. Review and apply to confirm cover.` : laterNote(gap, p.flow)
+  return <GapOf gap={gap} state={state} note={note}>
+    {!p.flow.outcome && <Text style="body.sm" color="muted">Handle 10 February first in this demo, then continue with the other shifts.</Text>}
+    <Button label={otherRequest ? "Resume pending request" : label} size="sm" variant="primary" isDisabled={!p.flow.outcome} onPress={() => p.onManageGap(gap)} />
+  </GapOf>
 }
 
 /** Open gaps after today's: the rest of the leave, and any knock-on of the cover. */
@@ -623,7 +644,9 @@ function laterNote(g: Gap, flow: Flow): string {
   const o = chosenOf(flow)
   if (flow.outcome === "covered" && o.gives && o.gives.date === g.date && o.gives.shift === g.shift)
     return `Knock-on of today's cover: ${firstName(person(o.staffId!))} gave up her morning to keep 12 h rest.`
-  return `${shortName(person(flow.draft.staffId))}'s sick leave. No need to act today: its priority rises as the shift nears.`
+  if (flow.outcome === "covered" && o.from && g.date === GAP.date && g.shift === o.from)
+    return `Knock-on of today's cover: ${firstName(person(o.staffId!))} moved from this morning to the afternoon, removing the morning's spare.`
+  return `${shortName(person(flow.draft.staffId))}'s sick leave. Minimum staffing met. You can arrange cover now or leave this gap open.`
 }
 
 /* ---------- A cover, from either end on the roster ---------- */
@@ -968,7 +991,8 @@ function Recheck({ flow, go }: PanelProps): PanelContent {
   }
 }
 
-function Applied({ flow, plan, go }: PanelProps): PanelContent {
+function Applied(p: PanelProps): PanelContent {
+  const { flow, plan, go } = p
   const o = chosenOf(flow)
   const name = firstName(person(o.staffId!))
   const later = laterGaps(plan)
@@ -984,7 +1008,7 @@ function Applied({ flow, plan, go }: PanelProps): PanelContent {
         {later.length > 0 && (
           <Section label="Still open" aside={String(later.length)}>
             {later.map((g) => (
-              <GapOf key={`${g.date}${g.shift}`} gap={g} note={laterNote(g, flow)} />
+              <FollowUpGap key={gapKey(g)} gap={g} p={p} />
             ))}
           </Section>
         )}
@@ -1012,10 +1036,13 @@ function IncidentProfile(p: PanelProps): PanelContent {
   const nurse = person(row.staffId)
   const live = row.live === true
   const o = chosenOf(flow)
-  const asked = o.staffId ? firstName(person(o.staffId)) : ""
+  const laterRequest = pending(flow.followUps)
+  const asked = laterRequest?.staffId ? firstName(person(laterRequest.staffId)) : o.staffId ? firstName(person(o.staffId)) : ""
   const toRoster = (step: Step, patch: Partial<Flow> = {}) => go(step, { view: "roster", seen: true, ...patch })
   let actions: ReactNode = <Button label="Back to today" variant="primary" onPress={() => toRoster("overview")} />
-  if (live && row.status === "opened" && !flow.outcome) {
+  if (live && laterRequest) {
+    actions = <Button label="Resume request" variant="primary" onPress={() => { const gap = newGaps(p.plan).find(g => gapKey(g) === gapKey(laterRequest.gap)); if (gap) p.onManageGap(gap) }} />
+  } else if (live && row.status === "opened" && !flow.outcome) {
     actions = (
       <>
         <Button label="Withdraw" onPress={() => go("incident", { withdrawn: true, reported: false, asked: false, answer: undefined, seen: true })} />
@@ -1062,6 +1089,7 @@ function IncidentProfile(p: PanelProps): PanelContent {
                   </Text>
                 </span>
                 <FacetTag name="State" facet={STATE[g.state]} />
+                {live && flow.outcome && g.state !== "covered" && <Button label={g.state === "left" ? "Review gap" : "Manage gap"} size="sm" onPress={() => { const gap = newGaps(p.plan).find(x => gapKey(x) === gapKey(g)); if (gap) p.onManageGap(gap) }} />}
               </div>
             ))}
           </Section>
@@ -1076,7 +1104,7 @@ function IncidentProfile(p: PanelProps): PanelContent {
             ))}
           </ol>
         </Section>
-        {live && row.status === "waiting" && (o.id === PREVIEW_NURSE ? (
+        {live && !laterRequest && row.status === "waiting" && (o.id === PREVIEW_NURSE ? (
           <NursePreviewLink onOpen={() => go(flow.step, { view: "nurse" })} />
         ) : (
           <DemoAnswers

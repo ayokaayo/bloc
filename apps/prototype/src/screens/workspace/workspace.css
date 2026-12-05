@@ -1697,3 +1697,6 @@ button.bw-cell {
   inset-block-start: var(--dna-space-3xs);
   inset-inline-start: calc(var(--sidebar-row-pad) + var(--dna-size-icon-md) / 2);
 }
+
+/* Follow-up options use one framed person row, with its action directly below. */
+.bw-followup-option { display: flex; flex-direction: column; gap: var(--dna-space-2xs); }

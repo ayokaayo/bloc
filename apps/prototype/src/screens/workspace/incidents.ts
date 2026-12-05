@@ -1,7 +1,8 @@
-import { history, incidentLog, publishedPlan, type Gap, type Incident, type IsoDate, type Plan } from "@bloc/domain"
+import { history, incidentLog, publishedPlan, type Gap, type Incident, type IsoDate, type Plan, type Shift } from "@bloc/domain"
 import { dayLabel, firstName, newGaps, person, shiftHours, shortName, SHIFT_NAME } from "./model.ts"
-import { GAP, OPTIONS } from "./options.ts"
+import { applyOption, GAP, OPTIONS } from "./options.ts"
 import type { Flow } from "./Panel.tsx"
+import { followUpFor, gapKey, pending, gapLabel } from "./follow-up.ts"
 import type { GapState } from "./parts.tsx"
 
 /**
@@ -31,7 +32,7 @@ export interface IncidentRow {
   status: IncidentStatus
   /** Unread: arrived and not opened yet. */
   isNew: boolean
-  gaps: { label: string; state: GapState; detail: string }[]
+  gaps: { date: IsoDate; shift: Shift; label: string; state: GapState; detail: string }[]
   /** One line on where it stands. */
   outcome: string
   timeline: TimelineStep[]
@@ -97,9 +98,10 @@ function withdrawn(): IncidentRow {
 
 const PRIORITY_LABEL: Record<Gap["priority"], string> = { now: "Now", soon: "Soon", "this-week": "This week", later: "Later" }
 const gapRow = (g: Gap, state: GapState) => ({
+  date: g.date, shift: g.shift,
   label: `${SHIFT_NAME[g.shift]}, ${dayLabel(g.date)}`,
   state,
-  detail: `${shiftHours(g.shift)} · ${g.kind === "shortage" ? "below minimum" : "no spare"} · priority ${PRIORITY_LABEL[g.priority]}`,
+  detail: `${shiftHours(g.shift)} · ${state === "covered" ? "cover applied" : g.kind === "shortage" ? "below minimum" : "no spare"} · priority ${PRIORITY_LABEL[g.priority]}`,
 })
 
 /**
@@ -115,11 +117,16 @@ export function liveIncident(flow: Flow, incidentPlan: Plan, plan: Plan): Incide
   const gapState: GapState = flow.outcome === "covered" ? "covered" : flow.outcome === "left" ? "left" : waitingNow ? "waiting" : "open"
   const isToday = (g: Gap) => g.date === GAP.date && g.shift === GAP.shift
   const opened = newGaps(incidentPlan)
-  const knockOn = newGaps(plan).filter((g) => !opened.some((x) => x.date === g.date && x.shift === g.shift))
-  const gaps = flow.withdrawn ? [] : [...opened.map((g) => gapRow(g, isToday(g) ? gapState : "open")), ...knockOn.map((g) => gapRow(g, "open"))]
+  const knockOn = newGaps(flow.outcome === "covered" ? applyOption(incidentPlan, o) : plan).filter((g) => !opened.some((x) => x.date === g.date && x.shift === g.shift))
+  const laterRequest = pending(flow.followUps)
+  const gaps = flow.withdrawn ? [] : [...opened, ...knockOn].map(g => {
+    const d = followUpFor(flow.followUps, g)
+    const state: GapState = d?.phase === "covered" ? "covered" : d?.phase === "left" ? "left" : d?.phase === "waiting" || d?.phase === "review" ? "waiting" : d ? "open" : isToday(g) ? gapState : "open"
+    return gapRow(g, state)
+  })
   const stillOpen = gaps.filter((g) => g.state === "open").length
   // A request out wins while it waits; then any gap open with nobody asked; settled once none is left.
-  const status: IncidentStatus = flow.withdrawn ? "withdrawn" : waitingNow ? "waiting" : stillOpen > 0 || flow.answer === "yes" ? "opened" : "settled"
+  const status: IncidentStatus = flow.withdrawn ? "withdrawn" : waitingNow || laterRequest?.phase === "waiting" ? "waiting" : stillOpen > 0 || flow.answer === "yes" || laterRequest?.phase === "review" ? "opened" : "settled"
   const timeline: TimelineStep[] = [{ time: app ? "06:38" : "06:40", text: app ? `Reported from ${firstName(nurse)}'s app` : "Reported by you", tone: "brand" }]
   if (flow.seen) timeline.push({ time: "06:42", text: `Impact seen: ${opened.length} gaps opened this week, the first priority Soon`, tone: "neutral" })
   if (flow.asked) timeline.push({ time: "08:20", text: `${asked} asked, answer by 10:20`, tone: "info" })
@@ -129,8 +136,9 @@ export function liveIncident(flow: Flow, incidentPlan: Plan, plan: Plan): Incide
   if (flow.outcome === "covered" && knockOn.length > 0) timeline.push({ time: "09:05", text: `Knock-on: ${knockOn.map((g) => `${SHIFT_NAME[g.shift].toLowerCase()} ${dayLabel(g.date)}`).join(", ")} lost its spare`, tone: "danger" })
   if (flow.outcome === "left") timeline.push({ time: "08:16", text: "Left open: the afternoon stays at its minimum", tone: "neutral" })
   if (flow.withdrawn) timeline.push({ time: "07:05", text: `${firstName(nurse)} withdrew it: can work after all`, tone: "neutral" })
+  for (const d of flow.followUps) for (const text of d.log) timeline.push({ time: "—", text, tone: d.phase === "covered" ? "success" : "neutral" })
   const ahead = stillOpen - Number(gapState === "open")
-  const outcome = flow.withdrawn
+  const firstOutcome = flow.withdrawn
     ? "Withdrawn: the plan is as it was"
     : flow.outcome === "covered"
       ? `This afternoon covered by ${shortName(person(o.staffId!))}${ahead > 0 ? ` · ${ahead} ${ahead === 1 ? "gap" : "gaps"} still open` : ""}`
@@ -141,6 +149,9 @@ export function liveIncident(flow: Flow, incidentPlan: Plan, plan: Plan): Incide
           : flow.asked
             ? `Waiting for ${asked}, answer by 10:20${ahead > 0 ? ` · +${ahead} coming up` : ""}`
             : `${stillOpen} gaps open, nobody asked yet`
+  const outcome = flow.followUps.length === 0 || flow.withdrawn ? firstOutcome : laterRequest
+    ? `${person(laterRequest.staffId!).name} ${laterRequest.phase === "review" ? "agreed: review and apply" : "asked: waiting for an answer"} · ${gapLabel(laterRequest.gap)}`
+    : `${gaps.filter(g => g.state === "covered").length} covered · ${gaps.filter(g => g.state === "left").length} deliberately left open · ${stillOpen} awaiting a decision`
   return {
     id: "feb-01",
     staffId: nurse.id,

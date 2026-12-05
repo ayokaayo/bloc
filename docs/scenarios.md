@@ -55,6 +55,8 @@ Blocked, and only counted: 3 more rotating nurses who would break their 12 h res
 2. **Choose cover** (08:15): the options above, Ainhoa marked Best fit, "What it changes" against leaving it and against the move; the request sent at 08:20 with a two-hour deadline of 10:20; then a decline or a yes.
 3. **Review and apply** (on her yes): re-checked against the plan as it stands, applied as a new version, the gap closed while the two later ones stay open (and, had Carme picked Meritxell, Thursday's morning joins them), Ainhoa and the afternoon team told, the extra shift logged as hours still due.
 
+**Continue with the later gaps.** After the first decision, Find cover opens date-specific extra-shift candidates for 12 and 15 February. Applied assignments accumulate: with all three covered, shifts with no spare go 8 → 7 → 6 → 5. Leaving a margin open changes its decision state, not its staffing. Reopening it makes the incident actionable again. Meritxell's Thursday knock-on can also be handled. The continuation is intentionally limited to checked ward volunteers within paced hours, rather than copying the first gap's sampled candidate list.
+
 ## B · Sunday night with no spare
 
 **Sunday 21 February 2027, 19:00.** Montserrat Vila (n26), a night nurse, calls in sick for tonight (23:00 to 07:00).

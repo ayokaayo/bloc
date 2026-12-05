@@ -122,6 +122,7 @@ export function Roster(p: Props) {
                     key={d}
                     scope="col"
                     className="bw-day"
+                    data-date={d}
                     {...weekend(d)}
                     {...zoom(d)}
                     {...(d === p.today ? { "data-today": "" } : {})}

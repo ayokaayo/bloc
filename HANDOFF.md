@@ -11,8 +11,8 @@ Each phase maps to a deliverable in [docs/brief.md](docs/brief.md).
 | 1 | Context: brief, domain, scenario | [CONTEXT.md](CONTEXT.md), [docs/brief.md](docs/brief.md) | Done |
 | 2 | Tooling: repo, deploy, DNA components, canvas, mock ward | This repo, [bloc.miguelangelo.tech](https://bloc.miguelangelo.tech) | Done; UI release approved in PR 12 |
 | 3 | Research and flow design: the rules of the game, how supervisors handle incidents today, then the re-planning flow with its branches and states | [docs/rules.md](docs/rules.md), [docs/workflow.md](docs/workflow.md), the canvas | Done; approved workflow, context and supporting docs reconciled on 5 December |
-| 4 | Prototype of three key moments: report an incident, choose cover, review and apply | `apps/prototype/src/screens`, [docs/prototype.md](docs/prototype.md) | Interface polished; supporting nurse app built; scenario logic next |
-| 5 | Two alternative directions, low fidelity | [docs/alternatives.md](docs/alternatives.md) | Rebuilt and verified in PR 22: Coverage board and Open-shift offers; owner review next |
+| 4 | Prototype of three key moments: report an incident, choose cover, review and apply | `apps/prototype/src/screens`, [docs/prototype.md](docs/prototype.md) | Three-gap incident resolution built; bounded extra-shift sourcing; review next |
+| 5 | Two alternative directions, low fidelity | [docs/alternatives.md](docs/alternatives.md) | Merged in PR 22: Coverage board and Open-shift offers |
 | 6 | Assumptions and stakeholder questions, 3 to 5 | [docs/assumptions.md](docs/assumptions.md) | Five design assumptions documented; validation pending |
 | 7 | Walkthrough, 3 to 5 minutes, and the AI tools used and why | [docs/walkthrough.md](docs/walkthrough.md) | Presenter mode built; rehearsal next |
 
@@ -26,9 +26,9 @@ Navigation and release notes from the UI release: check routes with `pnpm test:r
 
 **Start here:**
 
-1. **Review PR 22:** the portal leads into the workspace and presenter. `/prototype/alternatives` now compares the roster with Codex’s Coverage board (two needs, timeout and resumption) and Claude’s Open-shift offers (multiple respondents and manager approval). PR 21 is merged; PR 22 awaits approval.
+1. **Review remaining-gap continuation:** PR 22 is merged. The new branch `codex/resolve-remaining-gaps` lets the manager resolve the later shifts, retain previous covers, leave a margin open and reopen it. The original first-shift phone demo stays intact. Bulk coverage packages for longer absences are explicitly deferred and discussed in the presenter.
 2. **Rehearse the presentation:** `/walkthrough` moves through the brief, flow, live prototype, alternatives, five assumptions and reflection. Optional notes follow the 4–5-minute script; moving between stops preserves a running demo, refreshing does not.
-3. **Validate before expanding:** test the assumptions and interaction tradeoffs with a manager. The main prototype still uses sampled ranking and re-check explanations. Broader scenarios and general staffing edits remain outside this delivery slice.
+3. **Validate before expanding:** test the assumptions and interaction tradeoffs with a manager. The first-shift flow still uses sampled ranking and re-check explanations; follow-up eligibility and application use current-plan checks within a bounded set of ward volunteers. Broader scenarios and general staffing edits remain outside this delivery slice.
 
 **Frozen until the three moments are built:** the Staff Sheet (`/nurses`), the project overview (`/index`), the document readers (`/documents`), the theme switch and DNA theme picker, portraits, and canvas styling. Bug fixes only; no new features, views or polish. New UI work goes into `apps/prototype/src/screens`.
 
@@ -37,6 +37,8 @@ The context and supporting docs now follow [docs/model.md](docs/model.md) and [d
 ## Last done
 
 Newest first. Entries record decisions at the time; the current model and workflow take precedence over older entries.
+
+- **2026-12-05** · Fixed the remaining-gap dead end after owner review of PR 23. After the first shift, 12 and 15 February (and Meritxell’s next-day knock-on) can be covered through date-specific ward-volunteer requests or deliberately left open and reopened. Covers accumulate, plan versions increment, and incident status follows every gap. Candidate checks use the updated plan and January history; the bounded list excludes moves, agency and overtime. Full-period sick leave blocks offers on unscheduled absence days too. The first Ainhoa phone walkthrough is preserved. Added explicit request resumption, disabled the incident-list report action that could overwrite an existing demo, and made day focus follow the selected gap. Claude’s read-only review found no domain/state blockers; corrected its first-gap review/reopen inconsistency and small selection/progress/navigation findings. Typecheck, 27 domain tests, 7 workspace-state tests and production build pass; browser checks cover all three assignments (no-spare 8 → 7 → 6 → 5), declines/timeouts, leave-open/reopen, request/incident navigation, retained covers, the original phone flow and 1280/1440 layouts. Bulk cover for long absences is deliberately deferred, with the coverage-package direction in prototype docs and presenter reflection. Awaiting owner review; not merged.
 
 - **2026-12-05** · Reviewed merged PR 23 and integrated it into PR 22 before release. Preserved Sergi’s sick week and Meritxell’s next-day knock-on; reconciled portal, presenter, Open-shift offers and delivery docs to three initial gaps (no-spare 5 → 8), then two remaining after Ainhoa (8 → 7). Corrected stale scenario-table totals and the claim that an extra shift restores the whole month. The roster rationale now includes the next-day consequence. Typecheck, 24 domain tests and production build pass; independent calculations verify Ainhoa, Meritxell and Sofia’s counts with no rule breaks, and Meritxell’s unchanged hours. Production browser checks pass for the presenter/phone/apply path, Meritxell’s three remaining gaps, alternatives, navigation and responsive layouts. Later-gap resolution remains outside the connected demo. PR 22 remains unmerged for owner review.
 
