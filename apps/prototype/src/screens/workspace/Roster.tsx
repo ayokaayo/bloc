@@ -268,8 +268,10 @@ export function Roster(p: Props) {
                           <span className="bw-day-card">
                             <img src={portrait(s.id)} alt="" className="bw-day-photo" />
                             <span className="bw-day-who">{firstName(s)}</span>
-                            <CellGlyph kind={kind} />
-                            <span className="bw-cell-label">{SHORT[kind]}</span>
+                            <span className="bw-day-shift">
+                              <CellGlyph kind={kind} />
+                              <span className="bw-cell-label">{SHORT[kind]}</span>
+                            </span>
                           </span>
                         ) : (
                           kind && <CellGlyph kind={kind} />

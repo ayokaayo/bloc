@@ -164,6 +164,7 @@ export function Workspace() {
   // Bloc draws every icon filled: easier to read at roster size than outlines.
   return (
     <IconStyle weight="fill">
+    <div className="bw-app">
     <AppShell
       layout="across"
       inset="none"
@@ -186,7 +187,6 @@ export function Workspace() {
           current={flow.view}
           onNavigate={navigate}
           defaultCollapsed
-          peek
           groups={[
             {
               items: [
@@ -258,6 +258,7 @@ export function Workspace() {
         </div>
       </div>
     </AppShell>
+    </div>
     </IconStyle>
   )
 }

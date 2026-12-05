@@ -1564,7 +1564,8 @@ button.bw-cell {
 }
 .bw-focus-staffing .bw-shift-mark { width: 18px; height: 18px; }
 .bw-day-card {
-  display: flex;
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) 92px;
   align-items: center;
   gap: var(--dna-space-2xs);
   width: 100%;
@@ -1593,3 +1594,14 @@ button.bw-cell {
 .bw-day-card .bw-cell-label { color: var(--dna-color-fg-muted); font-weight: var(--dna-text-label-sm-font-weight); }
 @keyframes bw-card-in { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .bw-day-card { animation: none; } }
+
+.bw-day-shift { display: inline-flex; align-items: center; gap: var(--dna-space-3xs); min-width: 0; justify-self: start; }
+.bw-day-shift .bw-cell-label { overflow: hidden; text-overflow: ellipsis; }
+.bw-grid td[data-focus] .bw-cell { justify-content: stretch; }
+/* Night cards are dark: their text and labels turn light. */
+.bw-cell[data-kind="N"] .bw-day-who,
+.bw-cell[data-kind="N"] .bw-cell-label { color: var(--dna-color-neutral-0); }
+.bw-cell[data-kind="N"] .bw-day-photo { box-shadow: 0 0 0 1.5px var(--dna-color-blue-700); }
+
+/* A narrower rail panel: its labels are short. */
+.bw-app { display: contents; --dna-size-sidebar-md: 184px; }
