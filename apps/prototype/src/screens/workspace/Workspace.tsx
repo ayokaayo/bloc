@@ -183,7 +183,7 @@ export function Workspace() {
   }, [flow.step])
 
   const incidents = incidentsOf(flow)
-  const alerts = Number(flow.source === "app" && !flow.seen && !flow.withdrawn) + Number(flow.answer === "yes" && !flow.outcome)
+  const alerts = Number(flow.source === "app" && !flow.reported && !flow.withdrawn) + Number(flow.answer === "yes" && !flow.outcome)
   const open = (view: View, doc?: string) =>
     setFlow((f) => ({
       ...f,

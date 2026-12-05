@@ -22,7 +22,7 @@ Navigation and release notes from the UI release: check routes with `pnpm test:r
 
 **Start here:**
 
-1. **Prototype interface first (owner, 5 December):** one thing at a time. The workspace at `/prototype` maps every panel state of the flow ([docs/prototype.md](docs/prototype.md)); review the small elevation and integrity pass, then wire the scenarios: port cover ranking for scenario A, then B's shortage, agency and started-short states.
+1. **Prototype interface first (owner, 5 December):** one thing at a time. The workspace at `/prototype` maps every panel state of the flow ([docs/prototype.md](docs/prototype.md)); review PR 21’s corrected day focus, white panel and consistent borders, then wire the scenarios: port cover ranking for scenario A, then B's shortage, agency and started-short states.
 2. **Alternatives after the prototype:** sketch the guided worklist and object pages against scenario A, and the worklist against scenario B.
 3. **Walkthrough last.** The outline matches the approved flow and current implementation; replace placeholder demonstrations once the three moments are built.
 
@@ -33,6 +33,8 @@ The context and supporting docs now follow [docs/model.md](docs/model.md) and [d
 ## Last done
 
 Newest first. Entries record decisions at the time; the current model and workflow take precedence over older entries.
+
+- **2026-12-05** · Owner’s preview fixes in [Bloc PR 21](https://github.com/ayokaayo/bloc/pull/21): day focus now disables background dates and cells for pointer and keyboard input; the active date or Escape returns to the month. Panel body restored to the white surface token. One default-width component edge in all states, selection by colour/fill, focus-width treatment reserved for focus; removed double selection strokes and kept DNA elevation. Claude independently reviewed source and five screenshots: confirmed these fixes and found hidden affected absences, a premature “Plan up to date”, misleading request/history copy and an uneven summary grid. Corrected each within the existing demo: affected nurses stay visible while unrelated leave remains hidden; pending app incidents remain actionable; non-confirmation history avoids inventing a refusal/time; report source/reason and agency cost labels are accurate; four summary values form two rows. Typecheck, 24 domain tests and production build pass; desktop flow and targeted day-focus/border checks pass. No domain-engine expansion.
 
 - **2026-12-05** · Integrity and quick polish pass after PR 20, in [Bloc PR 21](https://github.com/ayokaayo/bloc/pull/21): inset rounded decision panel, DNA shadows on the panel, roster and summary strip, and a quieter panel body. Covered gaps use a green staffing meter and identify their former kind. Fixed option-specific request and applied copy, the next candidate after a decline, and the open-gap summary. Unsupported demand reports and non-scenario cover flows are explicitly gated; a second incident cannot overwrite the current demo, and Cancel restores the sample draft. The interface remains scenario A with sample ranking and re-checks; no engine expansion. Typecheck, 24 domain tests and production build pass; existing bundle-size warning remains. Desktop states and accept, decline, leave-open, move, agency and form-boundary paths checked in Chrome; document links and deployed routes checked.
 

@@ -1,6 +1,7 @@
 /*
  * Bloc's own pieces for the workspace, where DNA has no component yet: the step trail, the month strip,
  * option cards and the "What it changes" table. DNA tokens only: no raw colours, fonts or spacing.
+ * One default-width edge in every state; selection changes colour/fill. Only keyboard focus gets a focus-width outline.
  */
 
 html,
@@ -116,7 +117,7 @@ body,
   top: 11px;
   right: calc(50% + 14px);
   left: calc(-50% + 14px);
-  height: 2px;
+  height: var(--dna-border-width-default);
   border-radius: var(--dna-radius-full);
   background: var(--dna-color-border-default);
 }
@@ -136,7 +137,7 @@ body,
   font-variant-numeric: tabular-nums;
   color: var(--dna-color-fg-subtle);
   background: var(--dna-color-bg-surface);
-  box-shadow: inset 0 0 0 1.5px var(--dna-color-border-strong);
+  box-shadow: inset 0 0 0 var(--dna-border-width-default) var(--dna-color-border-strong);
 }
 .bw-trail li[data-state="done"] .bw-trail-dot {
   background: var(--bw-brand);
@@ -146,7 +147,7 @@ body,
 .bw-trail li[data-state="current"] .bw-trail-dot {
   background: var(--bw-brand-subtle);
   color: var(--bw-brand-strong);
-  box-shadow: inset 0 0 0 2px var(--bw-brand), 0 0 0 3px var(--bw-brand-subtle);
+  box-shadow: inset 0 0 0 var(--dna-border-width-default) var(--bw-brand);
 }
 .bw-trail-label {
   font-family: var(--dna-text-label-sm-font-family);
@@ -561,7 +562,7 @@ details.bw-more > ul {
   background: var(--bw-weekend);
 }
 .bw-grid thead .bw-day[data-today] {
-  box-shadow: inset 0 calc(var(--dna-space-3xs) * -1.5) 0 var(--dna-color-fg-default);
+  box-shadow: inset 0 calc(-1 * var(--dna-border-width-default)) 0 var(--dna-color-fg-default);
 }
 .bw-grid thead .bw-day[data-lit] {
   background: var(--bw-lit);
@@ -614,7 +615,7 @@ details.bw-more > ul {
   background: var(--dna-color-red-100);
 }
 .bw-grid thead .bw-staffing > td[data-lit] {
-  box-shadow: inset 0 0 0 2px var(--bw-edge);
+  box-shadow: inset 0 0 0 var(--dna-border-width-default) var(--bw-edge);
 }
 .bw-grid thead .bw-staffing > td[data-lit]:not([data-flag]) {
   background: var(--bw-lit);
@@ -658,7 +659,7 @@ details.bw-more > ul {
   font-size: var(--dna-text-body-sm-font-size);
 }
 
-/* A cell: a shift as a coloured tile with its icon; leave hatched; training dashed. */
+/* A cell: one edge for shift, selection and status; a separate outline for keyboard focus. */
 .bw-cell {
   all: unset;
   box-sizing: border-box;
@@ -666,12 +667,13 @@ details.bw-more > ul {
   place-items: center;
   width: var(--dna-size-control-sm);
   height: var(--dna-size-control-sm);
+  border: var(--dna-border-width-default) solid transparent;
   border-radius: var(--dna-radius-sm);
   position: relative;
   cursor: pointer;
   vertical-align: middle;
 }
-button.bw-cell:not([data-kind]):hover {
+button.bw-cell:not([data-kind]):not(:disabled):hover {
   background: var(--dna-color-bg-neutral-hover);
 }
 button.bw-cell:disabled {
@@ -681,17 +683,17 @@ button.bw-cell:focus-visible {
   outline: var(--dna-border-width-focus) solid var(--dna-color-border-focus);
   outline-offset: 1px;
 }
-.bw-cell[data-kind="M"], .bw-shift-mark[data-kind="M"] { background: var(--dna-color-blue-100); color: var(--dna-color-blue-700); box-shadow: inset 0 0 0 1px var(--dna-color-blue-200); }
-.bw-cell[data-kind="T"], .bw-shift-mark[data-kind="T"] { background: color-mix(in srgb, var(--dna-color-yellow-100) 60%, var(--dna-color-neutral-0)); color: var(--dna-color-yellow-700); box-shadow: inset 0 0 0 1px var(--dna-color-yellow-200); }
+.bw-cell[data-kind="M"], .bw-shift-mark[data-kind="M"] { background: var(--dna-color-blue-100); color: var(--dna-color-blue-700); border: var(--dna-border-width-default) solid var(--dna-color-blue-200); }
+.bw-cell[data-kind="T"], .bw-shift-mark[data-kind="T"] { background: color-mix(in srgb, var(--dna-color-yellow-100) 60%, var(--dna-color-neutral-0)); color: var(--dna-color-yellow-700); border: var(--dna-border-width-default) solid var(--dna-color-yellow-200); }
 .bw-cell[data-kind="N"], .bw-shift-mark[data-kind="N"] { background: var(--dna-color-blue-700); color: var(--dna-color-neutral-0); }
 .bw-cell[data-kind="V"] { background: repeating-linear-gradient(135deg, var(--dna-color-teal-100) 0 3px, var(--dna-color-teal-200) 3px 6px); color: var(--dna-color-teal-700); }
 .bw-cell[data-kind="P"] { background: repeating-linear-gradient(135deg, var(--dna-color-pink-100) 0 3px, var(--dna-color-pink-200) 3px 6px); color: var(--dna-color-pink-700); }
 .bw-cell[data-kind="A"] { background: repeating-linear-gradient(135deg, var(--dna-color-neutral-100) 0 3px, var(--dna-color-neutral-200) 3px 6px); color: var(--dna-color-neutral-700); }
-.bw-cell[data-kind="F"] { background: var(--dna-color-bg-surface); color: var(--dna-color-purple-700); border: 1.5px dashed var(--dna-color-purple-400); }
+.bw-cell[data-kind="F"] { background: var(--dna-color-bg-surface); color: var(--dna-color-purple-700); border: var(--dna-border-width-default) dashed var(--dna-color-purple-400); }
 
 .bw-cell[data-gap] {
-  outline: 2px dashed var(--dna-color-fg-danger);
-  outline-offset: 1px;
+  border-color: var(--dna-color-fg-danger);
+  border-style: dashed;
   color: var(--dna-color-fg-danger);
 }
 .bw-cell[data-changed]::after {
@@ -703,18 +705,17 @@ button.bw-cell:focus-visible {
   height: 8px;
   border-radius: var(--dna-radius-full);
   background: var(--dna-color-fg-success);
-  border: 1.5px solid var(--dna-color-bg-surface);
+  border: var(--dna-border-width-default) solid var(--dna-color-bg-surface);
 }
 .bw-cell[data-lit] {
-  box-shadow: 0 0 0 2px var(--lit);
+  border-color: var(--lit);
 }
 .bw-cell[data-selected] {
-  outline: 2px solid var(--dna-color-border-focus);
-  outline-offset: 2px;
+  border-color: var(--dna-color-border-focus);
 }
 .bw-cell[data-selected][data-gap] {
-  outline-style: dashed;
-  outline-color: var(--dna-color-fg-danger);
+  border-style: dashed;
+  border-color: var(--dna-color-fg-danger);
 }
 
 .bw-legend {
@@ -848,7 +849,7 @@ button.bw-stat:focus-visible {
 }
 button.bw-stat[aria-pressed="true"] {
   background: var(--bw-lit);
-  box-shadow: inset 0 calc(var(--dna-space-3xs) * -1.5) 0 var(--bw-edge);
+  box-shadow: inset 0 calc(-1 * var(--dna-border-width-default)) 0 var(--bw-edge);
 }
 .bw-stat-icon {
   position: absolute;
@@ -935,12 +936,15 @@ button.bw-stat:last-child {
   cursor: zoom-in;
   border-radius: var(--dna-radius-sm);
 }
-.bw-day-button:hover {
+.bw-day-button:not(:disabled):hover {
   background: var(--dna-color-bg-neutral-hover);
 }
 .bw-day-button:focus-visible {
   outline: var(--dna-border-width-focus) solid var(--dna-color-border-focus);
   outline-offset: -2px;
+}
+.bw-day-button:disabled {
+  cursor: default;
 }
 .bw-day-button[aria-pressed="true"] {
   cursor: zoom-out;
@@ -954,17 +958,17 @@ button.bw-stat:last-child {
 }
 .bw-grid [data-focus] {
   --bw-focus-line: color-mix(in srgb, var(--bw-brand) 35%, var(--dna-color-border-default));
-  box-shadow: inset 2px 0 0 var(--bw-focus-line), inset -2px 0 0 var(--bw-focus-line);
+  box-shadow: inset var(--dna-border-width-default) 0 0 var(--bw-focus-line), inset calc(-1 * var(--dna-border-width-default)) 0 0 var(--bw-focus-line);
 }
 .bw-grid thead .bw-day[data-focus][data-today] {
-  box-shadow: inset 2px 0 0 var(--bw-focus-line), inset -2px 0 0 var(--bw-focus-line), inset 0 calc(var(--dna-space-3xs) * -1.5) 0 var(--dna-color-fg-default);
+  box-shadow: inset var(--dna-border-width-default) 0 0 var(--bw-focus-line), inset calc(-1 * var(--dna-border-width-default)) 0 0 var(--bw-focus-line), inset 0 calc(-1 * var(--dna-border-width-default)) 0 var(--dna-color-fg-default);
 }
 /* The header's hover stays inside the column's lines, and shows on weekends too. */
 .bw-grid .bw-day[data-focus] .bw-day-button {
   width: calc(100% - 8px);
   margin: 0 4px;
 }
-.bw-day-button:hover {
+.bw-day-button:not(:disabled):hover {
   background: color-mix(in srgb, var(--dna-color-fg-default) 7%, transparent);
 }
 .bw-grid td[data-focus] .bw-cell {
@@ -1040,7 +1044,7 @@ button.bw-stat:last-child {
   display: flex;
   flex-direction: column;
   gap: var(--dna-space-lg);
-  background: var(--dna-color-bg-sunken);
+  background: var(--dna-color-bg-surface);
   scrollbar-gutter: stable;
 }
 .bw-side-foot {
@@ -1116,7 +1120,6 @@ button.bw-stat:last-child {
 .bw-radio:has(input:checked) {
   border-color: var(--bw-brand);
   background: var(--bw-brand-subtle);
-  box-shadow: inset 0 0 0 1px var(--bw-brand);
 }
 .bw-radio:has(input:focus-visible) {
   outline: var(--dna-border-width-focus) solid var(--dna-color-border-focus);
@@ -1166,7 +1169,7 @@ button.bw-stat:last-child {
   width: 18px;
   height: 18px;
   border-radius: var(--dna-radius-full);
-  box-shadow: inset 0 0 0 1.5px var(--dna-color-border-strong);
+  box-shadow: inset 0 0 0 var(--dna-border-width-default) var(--dna-color-border-strong);
   display: grid;
   place-items: center;
   color: var(--dna-color-neutral-0);
@@ -1251,8 +1254,8 @@ button.bw-stat:last-child {
 }
 
 /* ---------- Cell hover, and the cover marker ---------- */
-button.bw-cell:not(:disabled):hover {
-  box-shadow: inset 0 0 0 1.5px var(--dna-color-border-strong);
+button.bw-cell:not(:disabled):not([data-gap]):not([data-cover]):not([data-waiting]):not([data-selected]):not([data-lit]):hover {
+  border-color: var(--dna-color-border-strong);
 }
 button.bw-cell:not([data-kind]):not(:disabled):hover {
   background: color-mix(in srgb, var(--dna-color-bg-surface) 70%, var(--dna-color-neutral-300));
@@ -1260,7 +1263,7 @@ button.bw-cell:not([data-kind]):not(:disabled):hover {
 button.bw-cell[data-kind]:not(:disabled):hover {
   filter: brightness(0.96) saturate(1.15);
   transform: translateY(-1px);
-  box-shadow: 0 2px 6px color-mix(in srgb, var(--dna-color-neutral-900) 18%, transparent), inset 0 0 0 1.5px var(--dna-color-border-strong);
+  box-shadow: var(--dna-shadow-raised);
 }
 button.bw-cell[data-kind="N"]:not(:disabled):hover {
   filter: brightness(1.15);
@@ -1282,15 +1285,14 @@ button.bw-cell {
   border-radius: var(--dna-radius-full);
   background: var(--bw-brand);
   color: var(--dna-color-neutral-0);
-  box-shadow: 0 0 0 2px var(--dna-color-bg-surface);
+  box-shadow: 0 0 0 var(--dna-border-width-default) var(--dna-color-bg-surface);
   z-index: 1;
 }
 .bw-cell[data-cover] {
-  outline: 2px solid var(--bw-brand);
-  outline-offset: 1px;
+  border-color: var(--bw-brand);
 }
 .bw-cell[data-cover="from"] {
-  outline-style: dashed;
+  border-style: dashed;
 }
 
 /* The cover badge stays inside its cell's layer, under the sticky names and day headers. */
@@ -1403,7 +1405,7 @@ button.bw-cell {
 .bw-gap-count { display: inline-flex; align-items: baseline; gap: 2px; font-variant-numeric: tabular-nums; color: var(--dna-color-fg-muted); font-family: var(--dna-text-label-md-font-family); }
 .bw-gap-count strong { font-size: 24px; line-height: 1; color: var(--bw-gap-edge); }
 .bw-meter { display: flex; gap: 3px; }
-.bw-meter span { position: relative; flex: 1; height: 6px; border-radius: 3px; background: var(--dna-color-bg-sunken); box-shadow: inset 0 0 0 1px var(--dna-color-border-default); }
+.bw-meter span { position: relative; flex: 1; height: 6px; border-radius: 3px; background: var(--dna-color-bg-sunken); box-shadow: inset 0 0 0 var(--dna-border-width-default) var(--dna-color-border-default); }
 .bw-meter span[data-on] { background: var(--bw-gap-edge); box-shadow: none; }
 .bw-meter span[data-min]::after { content: ""; position: absolute; right: -3px; top: -4px; bottom: -4px; width: 2px; background: var(--dna-color-fg-default); border-radius: 1px; }
 .bw-gap-note { margin: 0; font-family: var(--dna-text-body-sm-font-family); font-size: var(--dna-text-body-sm-font-size); line-height: var(--dna-text-body-sm-line-height); color: var(--dna-color-fg-default); }
@@ -1461,12 +1463,12 @@ button.bw-cell {
 .bw-need svg { color: var(--bw-t-fg); }
 .bw-fallback { display: flex; align-items: center; gap: var(--dna-space-2xs); margin: 0; padding-top: var(--dna-space-xs); border-top: var(--dna-border-width-default) solid var(--dna-color-border-default); font-family: var(--dna-text-body-sm-font-family); font-size: var(--dna-text-body-sm-font-size); color: var(--dna-color-fg-muted); }
 .bw-fallback strong { color: var(--dna-color-fg-default); font-weight: var(--dna-font-weight-semibold); }
-.bw-option[data-selected] { border-color: var(--bw-brand); box-shadow: inset 0 0 0 1px var(--bw-brand), var(--dna-shadow-raised); }
+.bw-option[data-selected] { border-color: var(--bw-brand); box-shadow: var(--dna-shadow-raised); }
 .bw-option[data-best] .bw-rank { color: var(--bw-brand-strong); }
 
 /* A gap whose nurse has been asked: still open, with a clock so nobody asks twice. */
 .bw-mark[data-tone="info"] { background: var(--dna-color-fg-info); }
-.bw-cell[data-waiting] { isolation: isolate; outline-color: var(--dna-color-fg-info); color: var(--dna-color-fg-info); }
+.bw-cell[data-waiting] { isolation: isolate; border-color: var(--dna-color-fg-info); color: var(--dna-color-fg-info); }
 
 /* ---------- Alerts ---------- */
 .bw-alert {
@@ -1490,7 +1492,7 @@ button.bw-cell {
 .bw-timeline { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
 .bw-timeline li { position: relative; display: grid; grid-template-columns: 52px 1fr; gap: var(--dna-space-sm); padding: 0 0 var(--dna-space-sm) 20px; }
 .bw-timeline li::before { content: ""; position: absolute; left: 4px; top: 5px; width: 10px; height: 10px; border-radius: var(--dna-radius-full); background: var(--bw-t-solid); box-shadow: 0 0 0 3px var(--bw-t-bg); }
-.bw-timeline li:not(:last-child)::after { content: ""; position: absolute; left: 8px; top: 18px; bottom: 0; width: 2px; background: var(--dna-color-border-default); }
+.bw-timeline li:not(:last-child)::after { content: ""; position: absolute; left: 8px; top: 18px; bottom: 0; width: var(--dna-border-width-default); background: var(--dna-color-border-default); }
 .bw-timeline-time { font-family: var(--dna-text-label-sm-font-family); font-size: var(--dna-text-label-sm-font-size); color: var(--dna-color-fg-muted); font-variant-numeric: tabular-nums; }
 .bw-timeline-text { font-family: var(--dna-text-body-sm-font-family); font-size: var(--dna-text-body-sm-font-size); line-height: var(--dna-text-body-sm-line-height); color: var(--dna-color-fg-default); }
 
@@ -1560,7 +1562,7 @@ button.bw-cell {
   cursor: pointer;
 }
 .bw-trail-step:focus-visible { outline: var(--dna-border-width-focus) solid var(--dna-color-border-focus); outline-offset: 2px; }
-.bw-trail-step:hover .bw-trail-dot { box-shadow: 0 0 0 4px var(--bw-brand-subtle); }
+.bw-trail-step:hover .bw-trail-dot { box-shadow: inset 0 0 0 var(--dna-border-width-default) var(--bw-brand); }
 .bw-trail-step:hover .bw-trail-label { color: var(--bw-brand-strong); text-decoration: underline; }
 .bw-trail li[data-locked] .bw-trail-dot { opacity: 0.55; }
 .bw-trail li[data-locked] { cursor: not-allowed; }
@@ -1598,7 +1600,7 @@ button.bw-cell {
   border-radius: var(--dna-radius-full);
   object-fit: cover;
   flex-shrink: 0;
-  box-shadow: 0 0 0 1.5px var(--dna-color-bg-surface);
+  box-shadow: 0 0 0 var(--dna-border-width-default) var(--dna-color-bg-surface);
 }
 .bw-day-who {
   flex: 1;
@@ -1621,7 +1623,7 @@ button.bw-cell {
 /* Night cards are dark: their text and labels turn light. */
 .bw-cell[data-kind="N"] .bw-day-who,
 .bw-cell[data-kind="N"] .bw-cell-label { color: var(--dna-color-neutral-0); }
-.bw-cell[data-kind="N"] .bw-day-photo { box-shadow: 0 0 0 1.5px var(--dna-color-blue-700); }
+.bw-cell[data-kind="N"] .bw-day-photo { box-shadow: 0 0 0 var(--dna-border-width-default) var(--dna-color-blue-700); }
 
 /* A narrower rail panel: its labels are short. */
 .bw-app { display: contents; --dna-size-sidebar-md: 184px; }
@@ -1654,4 +1656,7 @@ button.bw-cell {
   color: var(--dna-color-fg-muted);
   white-space: nowrap;
 }
-.bw-group-label::after { content: ""; flex: 1; height: 1px; background: var(--dna-color-border-default); }
+.bw-group-label::after { content: ""; flex: 1; height: var(--dna-border-width-default); background: var(--dna-color-border-default); }
+
+/* Four summary values form two balanced rows rather than leaving an orphan cell. */
+.bw-kpis[data-cols="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }

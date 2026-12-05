@@ -41,7 +41,7 @@ export interface IncidentRow {
 
 export const STATUS_LABEL: Record<IncidentStatus, string> = { opened: "Opened", waiting: "Waiting answer", settled: "Settled", withdrawn: "Withdrawn" }
 
-const REASON: Record<string, string> = { "sick-leave": "Sick leave", absence: "Absence", training: "Training", conflict: "Schedule conflict", "demand-change": "Need changed" }
+export const REASON: Record<string, string> = { "sick-leave": "Sick leave", absence: "Absence", training: "Training", conflict: "Schedule conflict", "demand-change": "Need changed" }
 
 /** January, as it was worked: every incident settled, with the cover the history recorded. */
 function january(i: Incident): IncidentRow {
@@ -106,7 +106,7 @@ export function liveIncident(flow: Flow): IncidentRow {
   const timeline: TimelineStep[] = [{ time: app ? "06:38" : "06:40", text: app ? `Reported from ${firstName(nurse)}'s app` : "Reported by you", tone: "brand" }]
   if (flow.seen) timeline.push({ time: "06:42", text: "Impact seen: 1 gap opened, priority Soon", tone: "neutral" })
   if (flow.asked) timeline.push({ time: "08:20", text: `${asked} asked, answer by 10:20`, tone: "info" })
-  for (const id of flow.declined) timeline.push({ time: "08:52", text: `${firstName(person(id))} said no`, tone: "neutral" })
+  for (const id of flow.declined) timeline.push({ time: "—", text: `${firstName(person(id))} did not confirm cover`, tone: "neutral" })
   if (flow.answer === "yes" || flow.outcome === "covered") timeline.push({ time: "09:04", text: `${asked} said yes`, tone: "success" })
   if (flow.outcome === "covered") timeline.push({ time: "09:05", text: `Applied: ${o.title} covers, plan version 2`, tone: "success" })
   if (flow.outcome === "left") timeline.push({ time: "08:16", text: "Left open: the afternoon stays at its minimum", tone: "neutral" })

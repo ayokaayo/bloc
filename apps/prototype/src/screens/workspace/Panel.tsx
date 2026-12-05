@@ -34,7 +34,7 @@ import { dayLabel, figuresOf, firstName, gapsOf, person, people, portrait, ruleC
 import { BLOCKED, blockedTotal, changesOf, GAP, OPTIONS, type Change, type CoverOption } from "./options.ts"
 import { Checks, Facts, More, OptionFace, StepTrail, type GapState } from "./parts.tsx"
 import { Deltas, FacetTag, GapCard, INCIDENT_STATUS, Notice, PersonRow, Section, STATE, Stats } from "./cards.tsx"
-import { STATUS_LABEL, type IncidentRow } from "./incidents.ts"
+import { REASON, STATUS_LABEL, type IncidentRow } from "./incidents.ts"
 
 export type Step = "overview" | "report" | "impact" | "options" | "ask" | "waiting" | "recheck" | "applied" | "cover" | "incident"
 
@@ -169,7 +169,7 @@ function Overview(p: PanelProps): PanelContent {
   const nurse = person(flow.draft.staffId)
   const o = chosenOf(flow)
   const asked = o.staffId ? firstName(person(o.staffId)) : ""
-  const arrived = flow.source === "app" && !flow.seen && !flow.withdrawn
+  const arrived = flow.source === "app" && !flow.reported && !flow.withdrawn
   const yes = flow.answer === "yes" && !flow.outcome
   const waiting = flow.asked && !flow.answer && !flow.outcome
   const open = flow.reported && !flow.outcome && !flow.withdrawn
@@ -186,7 +186,7 @@ function Overview(p: PanelProps): PanelContent {
               <Alert
                 tone="danger"
                 Glyph={DeviceMobile}
-                kicker="New incident · 06:38"
+                kicker={`${flow.seen ? "Needs review" : "New incident"} · 06:38`}
                 title={`${shortName(nurse)} can't work this afternoon`}
                 text={`Reported from ${firstName(nurse)}'s app. Absence, no reason needed.`}
                 actions={
@@ -232,7 +232,7 @@ function Overview(p: PanelProps): PanelContent {
             </ScenarioGap>
           </Section>
         )}
-        {!open && flow.outcome !== "left" && (
+        {!open && !arrived && flow.outcome !== "left" && (
           <Notice tone="success" Glyph={CheckCircle} title="Plan up to date">
             {flow.outcome === "covered" ? "Every shift has what it needs." : "Every shift has what it needs. 5 shifts sit at their minimum, all on Sundays: tight, not gaps."}
           </Notice>
@@ -629,7 +629,7 @@ function Cover({ flow, go }: PanelProps): PanelContent {
         </div>
         <Facts
           items={[
-            { label: "Reported", value: "06:40, absence" },
+            { label: "Reported", value: `${flow.source === "app" ? "06:38" : "06:40"}, ${REASON[flow.draft.reason]}` },
             { label: "Asked", value: "08:20, answer by 10:20" },
             { label: "Said yes", value: "09:04" },
             { label: "Applied", value: "09:05, plan version 2" },
@@ -666,8 +666,8 @@ function Options(p: PanelProps): PanelContent {
       <>
         <ScenarioGap state="open" step="options" />
         {declined.map((d) => (
-          <Notice key={d.id} tone="info" Glyph={ChatCircleText} title={`${firstName(d)} said no at 08:52`}>
-            Options recalculated without this nurse. The gap is still open.
+          <Notice key={d.id} tone="info" Glyph={ChatCircleText} title={`${firstName(d)} did not confirm cover`}>
+            Remaining options are shown without this nurse. The gap is still open.
           </Notice>
         ))}
         <Section label="Which option to take?" aside={`${list.length - 1} options · ${blockedTotal} can't`}>
@@ -832,7 +832,7 @@ function Ask({ flow, go }: PanelProps): PanelContent {
           <Stats
               items={[
                 { label: "Shift", value: shiftHours(GAP.shift) },
-                { label: "Owed", value: o.owed?.split(",")[0] ?? o.cost ?? "" },
+                { label: o.kind === "agency" ? "Cost approved" : "Owed", value: o.owed?.split(",")[0] ?? o.cost ?? "" },
                 { label: "Answer by", value: "10:20", hint: "2 h · priority Soon" },
               ]}
             />
@@ -840,7 +840,7 @@ function Ask({ flow, go }: PanelProps): PanelContent {
         <Section label={`What ${name} will read`}>
           <div className="bw-message">
             <Text style="body.sm">
-              Hi {name}, could you {o.kind === "move" ? "move from the morning to the afternoon shift" : "cover the afternoon shift"} today, Wed 10 Feb, 15:00 to 23:00? {o.kind === "move" ? "Your total hours stay the same; this changes your schedule at short notice." : o.kind === "agency" ? `The approved agency rate is ${o.cost}.` : "It would be an extra shift, paid as hours still due."} Please answer by 10:20. You can say no without a reason. Carme
+              Hi {name}, could you {o.kind === "move" ? "move from the morning to the afternoon shift" : "cover the afternoon shift"} today, Wed 10 Feb, 15:00 to 23:00? {o.kind === "move" ? "Your total hours stay the same; this changes your schedule at short notice." : o.kind === "agency" ? `The approved agency cost is ${o.cost}.` : "It would be an extra shift, paid as hours still due."} Please answer by 10:20. You can say no without a reason. Carme
             </Text>
           </div>
         </Section>

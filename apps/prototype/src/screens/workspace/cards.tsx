@@ -150,7 +150,7 @@ export function Section({ label, aside, children }: { label: string; aside?: Rea
 /** Big numbers for the facts a choice rests on. */
 export function Stats({ items }: { items: { label: string; value: ReactNode; hint?: string }[] }) {
   return (
-    <dl className="bw-kpis">
+    <dl className="bw-kpis" data-cols={items.length === 4 ? "2" : undefined}>
       {items.map((s) => (
         <div key={s.label} className="bw-kpi">
           <dt>{s.label}</dt>

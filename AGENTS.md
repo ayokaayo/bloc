@@ -36,6 +36,7 @@ Node 22+, pnpm 10.28.0.
 - Build screens in plain React from `@dna/web` components. Do not use DNA JSON specs or `dna validate`.
 - Do not edit `vendor/dna` from Bloc. A missing component (roster grid, date picker, side panel, app nav, charts) is added to DNA as a new contract in the DNA repo, then the submodule is bumped.
 - Styling comes from DNA tokens only. No ad hoc colours, fonts or spacing.
+- Component borders use `--dna-border-width-default` in every state. Selection changes colour or fill, never adds a second stroke. Focus uses `--dna-border-width-focus` (DNA’s built-in focus edge or an outline on custom controls); elevation uses DNA shadow tokens.
 - TypeScript is strict with `exactOptionalPropertyTypes`: use conditional spreads, not `prop={maybeUndefined}`.
 - Domain rule evidence lives in `docs/rules.md`, each with an ID, source tier and research status. `docs/model.md` defines per-rule enforcement, gaps, ranking and requests; `docs/workflow.md` defines branches and states. `CONTEXT.md` is the short version. Encode them in data and logic, never only in copy.
 - English only in the UI and docs.
