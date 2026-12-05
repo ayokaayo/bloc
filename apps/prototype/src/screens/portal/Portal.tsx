@@ -21,8 +21,8 @@ export function Portal() {
         <section className="bp-hero">
           <div className="bp-hero-copy">
             <span className="bp-eyebrow">A design exercise · surgical ward, February 2027</span>
-            <h1>Nurse scheduling and re-planning tool</h1>
-            <p>Ward managers plan nurses' shifts a month ahead, then adjust the plan as absences and changes in demand arrive. Below are the five deliverables the brief asks for.</p>
+            <h1>Workforce planning tool for hospitals</h1>
+            <p>Nurse managers plan the month's shifts ahead, then adjust the plan as absences and changes in demand arrive. Below are the five deliverables the brief asks for.</p>
           </div>
           <HeroIllustration />
         </section>
