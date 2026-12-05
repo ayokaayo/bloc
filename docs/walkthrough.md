@@ -6,11 +6,11 @@ Draft review outline for the current prototype. Allow about four minutes. The th
 
 | Time | Show | Explain |
 | --- | --- | --- |
-| 0:00–0:40 | Brief and domain context | A nurse supervisor needs to handle daily incidents without losing sight of the monthly roster. The mock setting is one surgical ward, with 32 beds. |
+| 0:00–0:40 | Brief and domain context | A nurse manager needs to handle daily incidents without losing sight of the monthly roster. The mock setting is one surgical ward, with 32 beds. |
 | 0:40–1:30 | Main canvas | Follow the existing report, assess, find-cover and review path. Show the no-cover-needed branch and the re-rank loop. The diagram describes a proposed product, not an operating rules engine. |
 | 1:30–2:30 | Staff Sheet | Change the date and time, switch between ward and agency staff, and open a person. Explain availability, rest, February hours, extra shifts and weekends from the published February plan, with January as the month already worked. |
 | 2:30–3:20 | Reference library | Review the assumptions register and the research tables. Separate sourced constraints from local policy assumptions and unvalidated workflow hypotheses. |
-| 3:20–4:00 | Next steps | Build and test the three key moments with realistic incidents. Validate the rules and workflow with a supervisor before presenting suggestions as safe or operational. |
+| 3:20–4:00 | Next steps | Build and test the three key moments with realistic incidents. Validate the rules and workflow with a manager before presenting suggestions as safe or operational. |
 
 ## What works today
 
@@ -26,7 +26,7 @@ Draft review outline for the current prototype. Allow about four minutes. The th
 | --- | --- | --- |
 | Scenario screens | Report incident, choose cover and review/apply are placeholders. | Implement the three moments against a concrete incident. |
 | Planning logic | Status counts exist; the planning and rule-checking engine is deferred. | Validate the assumptions before restoring and refining the engine draft. |
-| Research | Desk research; no supervisor interviews yet. | Observe an incident end to end and test the decision points. |
+| Research | Desk research; no manager interviews yet. | Observe an incident end to end and test the decision points. |
 | Alternatives | The two alternative directions are not developed. | Explore distinct interaction approaches and compare them using the same task. |
 
 ## AI-assisted work
@@ -50,4 +50,4 @@ Found by the two reviews before prototyping, and fixed:
 
 ## Reflection
 
-With more time, prioritise realistic interactions, supervisor feedback and validated rules. Judge improvements through concrete incidents: time to find cover, interruptions, clarity of consequences and recovery when a response is declined.
+With more time, prioritise realistic interactions, manager feedback and validated rules. Judge improvements through concrete incidents: time to find cover, interruptions, clarity of consequences and recovery when a response is declined.

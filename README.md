@@ -1,6 +1,6 @@
 # Bloc
 
-A prototype for hospital nurse supervisors to keep a monthly roster covered when daily incidents disrupt it.
+A prototype for hospital nurse managers to keep a monthly roster covered when daily incidents disrupt it.
 
 Built as a design exercise: workflow, clickable prototype, alternative directions, assumptions and a walkthrough. Domain context is in [CONTEXT.md](CONTEXT.md); progress and what's next are in [HANDOFF.md](HANDOFF.md).
 
@@ -26,7 +26,7 @@ Node 22+ and pnpm 10.28.0.
 - [Brief](docs/brief.md)
 - [Re-planning model](docs/model.md): gaps, priority, how each rule is enforced, how cover is ordered
 
-Desk research behind the design: [rules](docs/rules.md), [incidents](docs/incidents.md), [competitors](docs/competitors.md), [cover ranking](docs/cover-ranking.md) and [supervisor journey](docs/journey.md).
+Desk research behind the design: [rules](docs/rules.md), [incidents](docs/incidents.md), [competitors](docs/competitors.md), [cover ranking](docs/cover-ranking.md) and [manager journey](docs/journey.md).
 
 ## Built with
 

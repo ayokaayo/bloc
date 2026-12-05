@@ -1,6 +1,6 @@
 # Brief
 
-Design a solution that helps nurse supervisors handle daily incidents while planning a monthly workforce schedule. It should help them:
+Design a solution that helps nurse managers handle daily incidents while planning a monthly workforce schedule. It should help them:
 
 - Always keep every shift covered, even when incidents happen.
 - Understand how an incident impacts the monthly plan.
