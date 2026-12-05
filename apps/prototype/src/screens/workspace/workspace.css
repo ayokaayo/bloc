@@ -1,0 +1,386 @@
+/*
+ * Bloc's own pieces for the workspace, where DNA has no component yet: the step trail, the month strip,
+ * option cards and the "What it changes" table. DNA tokens only: no raw colours, fonts or spacing.
+ */
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+.bw-body {
+  display: flex;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+}
+
+.bw-main {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  gap: var(--dna-space-md);
+  padding: var(--dna-space-lg);
+  overflow: hidden;
+}
+
+.bw-roster {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.bw-panel {
+  display: flex;
+  flex-shrink: 0;
+  height: 100%;
+  min-height: 0;
+}
+
+/* The header above the roster: where we are, the plan's version and its state. */
+.bw-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--dna-space-md);
+  flex-wrap: wrap;
+}
+
+/* The month's figures, one row. */
+.bw-strip {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  border: var(--dna-border-width-default) solid var(--dna-color-border-default);
+  border-radius: var(--dna-radius-md);
+  background: var(--dna-color-bg-surface);
+  overflow: hidden;
+}
+
+.bw-stat {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--dna-space-3xs);
+  padding: var(--dna-space-xs) var(--dna-space-sm);
+  border-inline-start: var(--dna-border-width-default) solid var(--dna-color-border-default);
+  min-width: 0;
+}
+.bw-stat:first-child {
+  border-inline-start: none;
+}
+.bw-stat[data-changed] {
+  background: var(--dna-color-bg-warning-subtle);
+}
+.bw-stat[data-improved] {
+  background: var(--dna-color-bg-success-subtle);
+}
+
+.bw-num {
+  font-family: var(--dna-text-heading-md-font-family);
+  font-size: var(--dna-text-heading-md-font-size);
+  font-weight: var(--dna-text-heading-md-font-weight);
+  line-height: var(--dna-text-heading-md-line-height);
+  font-variant-numeric: tabular-nums;
+  color: var(--dna-color-fg-default);
+  display: flex;
+  align-items: baseline;
+  gap: var(--dna-space-2xs);
+}
+.bw-was {
+  font-family: var(--dna-text-label-sm-font-family);
+  font-size: var(--dna-text-label-sm-font-size);
+  font-weight: var(--dna-text-label-sm-font-weight);
+  color: var(--dna-color-fg-subtle);
+  text-decoration: line-through;
+}
+
+/* The five steps of re-planning, as a trail at the top of the panel. */
+.bw-trail {
+  display: flex;
+  gap: var(--dna-space-3xs);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.bw-trail li {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--dna-space-2xs);
+}
+.bw-trail-bar {
+  height: var(--dna-space-2xs);
+  border-radius: var(--dna-radius-full);
+  background: var(--dna-color-bg-neutral);
+}
+.bw-trail li[data-state="done"] .bw-trail-bar {
+  background: var(--dna-color-fg-success);
+}
+.bw-trail li[data-state="current"] .bw-trail-bar {
+  background: var(--dna-color-bg-accent);
+}
+.bw-trail-label {
+  font-family: var(--dna-text-label-sm-font-family);
+  font-size: var(--dna-text-label-sm-font-size);
+  font-weight: var(--dna-text-label-sm-font-weight);
+  color: var(--dna-color-fg-subtle);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.bw-trail li[data-state="current"] .bw-trail-label {
+  color: var(--dna-color-fg-default);
+}
+.bw-trail li[data-state="done"] .bw-trail-label {
+  color: var(--dna-color-fg-muted);
+}
+
+/* A boxed group inside the panel. */
+.bw-box {
+  border: var(--dna-border-width-default) solid var(--dna-color-border-default);
+  border-radius: var(--dna-radius-md);
+  background: var(--dna-color-bg-surface);
+  padding: var(--dna-space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--dna-space-sm);
+}
+.bw-box[data-tone="accent"] {
+  border-color: var(--dna-color-border-accent);
+  box-shadow: var(--dna-shadow-raised);
+}
+.bw-box[data-tone="sunken"] {
+  background: var(--dna-color-bg-sunken);
+  border-style: dashed;
+}
+
+.bw-row {
+  display: flex;
+  align-items: center;
+  gap: var(--dna-space-xs);
+  min-width: 0;
+}
+.bw-row[data-wrap] {
+  flex-wrap: wrap;
+}
+.bw-grow {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Key and value pairs: a request, a nurse's facts. */
+.bw-facts {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: var(--dna-space-md);
+  row-gap: var(--dna-space-2xs);
+  margin: 0;
+}
+.bw-facts dt {
+  font-family: var(--dna-text-body-sm-font-family);
+  font-size: var(--dna-text-body-sm-font-size);
+  line-height: var(--dna-text-body-sm-line-height);
+  color: var(--dna-color-fg-muted);
+}
+.bw-facts dd {
+  margin: 0;
+  font-family: var(--dna-text-label-md-font-family);
+  font-size: var(--dna-text-label-md-font-size);
+  font-weight: var(--dna-text-label-md-font-weight);
+  line-height: var(--dna-text-body-sm-line-height);
+  color: var(--dna-color-fg-default);
+  font-variant-numeric: tabular-nums;
+}
+
+/* What it changes: the month now and with the option, row by row. */
+.bw-changes {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.bw-changes th,
+.bw-changes td {
+  padding: var(--dna-space-2xs) 0;
+  border-bottom: var(--dna-border-width-default) solid var(--dna-color-border-default);
+  font-family: var(--dna-text-body-sm-font-family);
+  font-size: var(--dna-text-body-sm-font-size);
+  line-height: var(--dna-text-body-sm-line-height);
+  color: var(--dna-color-fg-default);
+  text-align: end;
+}
+.bw-changes tr:last-child > * {
+  border-bottom: none;
+}
+.bw-changes th {
+  font-family: var(--dna-text-label-sm-font-family);
+  font-size: var(--dna-text-label-sm-font-size);
+  font-weight: var(--dna-text-label-sm-font-weight);
+  color: var(--dna-color-fg-muted);
+}
+.bw-changes th:first-child,
+.bw-changes td:first-child {
+  text-align: start;
+}
+.bw-changes td[data-better] {
+  color: var(--dna-color-fg-success);
+  font-weight: var(--dna-font-weight-semibold);
+}
+.bw-changes td[data-worse] {
+  color: var(--dna-color-fg-danger);
+  font-weight: var(--dna-font-weight-semibold);
+}
+.bw-changes td[data-same] {
+  color: var(--dna-color-fg-subtle);
+}
+
+/* The ranked list. Each option is a button row; the chosen one opens into a card. */
+.bw-options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--dna-space-xs);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.bw-option {
+  border: var(--dna-border-width-default) solid var(--dna-color-border-default);
+  border-radius: var(--dna-radius-md);
+  background: var(--dna-color-bg-surface);
+  transition: border-color var(--dna-duration-fast) var(--dna-easing-standard), box-shadow var(--dna-duration-fast) var(--dna-easing-standard);
+}
+.bw-option[data-selected] {
+  border-color: var(--dna-color-border-accent);
+  box-shadow: var(--dna-shadow-raised);
+}
+.bw-option[data-muted] {
+  background: var(--dna-color-bg-sunken);
+}
+.bw-option-head {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--dna-space-sm);
+  width: 100%;
+  padding: var(--dna-space-sm) var(--dna-space-md);
+  cursor: pointer;
+  border-radius: var(--dna-radius-md);
+}
+.bw-option-head:hover {
+  background: var(--dna-color-bg-neutral-hover);
+}
+.bw-option[data-selected] .bw-option-head:hover {
+  background: transparent;
+}
+.bw-option-head:focus-visible {
+  outline: var(--dna-border-width-focus) solid var(--dna-color-border-focus);
+  outline-offset: var(--dna-space-3xs);
+}
+.bw-option-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--dna-space-md);
+  padding: 0 var(--dna-space-md) var(--dna-space-md);
+}
+.bw-rank {
+  flex-shrink: 0;
+  width: var(--dna-size-control-sm);
+  text-align: center;
+  font-family: var(--dna-text-label-sm-font-family);
+  font-size: var(--dna-text-label-sm-font-size);
+  font-weight: var(--dna-text-label-sm-font-weight);
+  color: var(--dna-color-fg-subtle);
+  font-variant-numeric: tabular-nums;
+}
+.bw-icon-tile {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: var(--dna-size-control-md);
+  height: var(--dna-size-control-md);
+  border-radius: var(--dna-radius-full);
+  background: var(--dna-color-bg-neutral);
+  color: var(--dna-color-fg-muted);
+}
+
+/* A short check, passed or not. */
+.bw-checks {
+  display: flex;
+  flex-direction: column;
+  gap: var(--dna-space-xs);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.bw-checks li {
+  display: flex;
+  gap: var(--dna-space-xs);
+  align-items: flex-start;
+  color: var(--dna-color-fg-success);
+}
+
+/* The request as the nurse will read it. */
+.bw-message {
+  border-inline-start: var(--dna-space-3xs) solid var(--dna-color-border-accent);
+  padding: var(--dna-space-xs) var(--dna-space-sm);
+  background: var(--dna-color-bg-sunken);
+  border-radius: 0 var(--dna-radius-sm) var(--dna-radius-sm) 0;
+}
+
+/* The prototype's own controls, set apart from the product. */
+.bw-demo {
+  border: var(--dna-border-width-default) dashed var(--dna-color-border-strong);
+  border-radius: var(--dna-radius-md);
+  padding: var(--dna-space-sm) var(--dna-space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--dna-space-xs);
+}
+
+details.bw-more > summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: var(--dna-space-xs);
+  font-family: var(--dna-text-label-md-font-family);
+  font-size: var(--dna-text-label-md-font-size);
+  font-weight: var(--dna-text-label-md-font-weight);
+  color: var(--dna-color-fg-muted);
+}
+details.bw-more > summary::-webkit-details-marker {
+  display: none;
+}
+details.bw-more[open] > summary .bw-chev {
+  transform: rotate(90deg);
+}
+.bw-chev {
+  display: inline-flex;
+  transition: transform var(--dna-duration-fast) var(--dna-easing-standard);
+}
+details.bw-more > ul {
+  margin: var(--dna-space-xs) 0 0;
+  padding-inline-start: var(--dna-space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--dna-space-2xs);
+}
+
+/*
+ * On wide screens the month fits: the header, figures and grid hug the grid's 28 days instead of trailing
+ * empty space; on narrow ones the grid scrolls.
+ */
+.bw-month {
+  display: flex;
+  flex-direction: column;
+  gap: var(--dna-space-md);
+  flex: 1;
+  min-height: 0;
+  width: fit-content;
+  max-width: 100%;
+}

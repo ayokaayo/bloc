@@ -11,7 +11,7 @@ Each phase maps to a deliverable in [docs/brief.md](docs/brief.md).
 | 1 | Context: brief, domain, scenario | [CONTEXT.md](CONTEXT.md), [docs/brief.md](docs/brief.md) | Done |
 | 2 | Tooling: repo, deploy, DNA components, canvas, mock ward | This repo, [bloc.miguelangelo.tech](https://bloc.miguelangelo.tech) | Done; UI release approved in PR 12 |
 | 3 | Research and flow design: the rules of the game, how supervisors handle incidents today, then the re-planning flow with its branches and states | [docs/rules.md](docs/rules.md), [docs/workflow.md](docs/workflow.md), the canvas | Done; approved workflow, context and supporting docs reconciled on 5 December |
-| 4 | Prototype of three key moments: report an incident, choose cover, review and apply | `apps/prototype/src/screens` | To do |
+| 4 | Prototype of three key moments: report an incident, choose cover, review and apply | `apps/prototype/src/screens`, [docs/prototype.md](docs/prototype.md) | Interface built, in review; scenarios next |
 | 5 | Two alternative directions, low fidelity | [docs/alternatives.md](docs/alternatives.md) | To do |
 | 6 | Assumptions and stakeholder questions, 3 to 5 | [docs/assumptions.md](docs/assumptions.md) | Started |
 | 7 | Walkthrough, 3 to 5 minutes, and the AI tools used and why | [docs/walkthrough.md](docs/walkthrough.md) | To do |
@@ -22,8 +22,8 @@ Navigation and release notes from the UI release: check routes with `pnpm test:r
 
 **Start here:**
 
-1. **Alternatives before the main design hardens:** the workspace with a side panel is the lead direction. Sketch the guided worklist and object pages against scenario A, and the worklist against scenario B.
-2. **Prototype (phase 4):** the three moments in [docs/scenarios.md](docs/scenarios.md), scenario A, built on the five steps and gap states in [docs/workflow.md](docs/workflow.md). Port only the engine functions the scenario needs; the draft is a rewrite, not a restore (see Deferred).
+1. **Prototype interface first (owner, 5 December):** one thing at a time. The workspace at `/prototype` maps every panel state of the flow ([docs/prototype.md](docs/prototype.md)); get it right visually before the scenarios. Then wire the scenarios: port cover ranking for scenario A, then B's shortage, agency and started-short states.
+2. **Alternatives after the prototype:** sketch the guided worklist and object pages against scenario A, and the worklist against scenario B.
 3. **Walkthrough last.** The outline matches the approved flow and current implementation; replace placeholder demonstrations once the three moments are built.
 
 **Frozen until the three moments are built:** the Staff Sheet (`/nurses`), the project overview (`/index`), the document readers (`/documents`), the theme switch and DNA theme picker, portraits, and canvas styling. Bug fixes only; no new features, views or polish. New UI work goes into `apps/prototype/src/screens`.
@@ -33,6 +33,8 @@ The context and supporting docs now follow [docs/model.md](docs/model.md) and [d
 ## Last done
 
 Newest first. Entries record decisions at the time; the current model and workflow take precedence over older entries.
+
+- **2026-12-05** · The prototype's interface, as the owner asked: the main direction as one workspace at `/prototype`, with the February roster always visible, the incident panel beside it and a collapsed left rail. Every panel state of the flow renders: gaps, report incident, impact, which option to take (Best fit, What it changes, blocked counted, leave it open last), ask nurse, waiting for an answer, does it still fit the plan, change applied, and a gap left open. Plan versions, figures, the gap, its priority and What it changes are computed with the domain code; the option list and its reasons are scenario A samples. Bloc's own components fill DNA's gaps (step trail, month strip, option card, What it changes). The floating theme switch is hidden on the workspace, where it covered the panel's actions. Browser-checked every state at 1280, 1440 and 1920 wide with no console errors; typecheck passes. Functionality map in [docs/prototype.md](docs/prototype.md).
 
 - **2026-12-05** · The cuts the owner agreed, to focus on the brief's deliverables: the four research docs (incidents, journey, cover ranking, competitors) moved to an appendix in `docs/research`, each marked as background that `model.md` and `workflow.md` override; and the UI extras are frozen (see Next up). The 18 branches of merged PRs are still to be deleted by the owner (Claude's access cannot delete branches); each is exactly at its PR's head, so it can be restored from its PR page. Keep `claude/domain-engine-draft`. In [Bloc PR 19](https://github.com/ayokaayo/bloc/pull/19).
 

@@ -26,7 +26,8 @@ export function App() {
   return (
     <IconStyle weight={theme.iconWeight}>
       <Page themeName={theme.theme} />
-      <ThemeSwitch {...theme} />
+      {/* The workspace fills the screen and its panel's actions sit where the switch floats. */}
+      {!window.location.pathname.startsWith("/prototype") && <ThemeSwitch {...theme} />}
     </IconStyle>
   )
 }

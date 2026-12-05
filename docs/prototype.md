@@ -1,0 +1,41 @@
+# Prototype: the workspace
+
+The main direction, built: the roster always visible, the incident panel beside it and a slim left rail. This page maps what the interface delivers. The flow it follows is [workflow.md](workflow.md); the sample content is scenario A in [scenarios.md](scenarios.md).
+
+Open it at `/prototype`. Any state opens directly with `?step=`: `overview`, `report`, `impact`, `options`, `ask`, `waiting`, `recheck`, `applied`. The canvas links open it at its three moments: `/prototype/incident`, `/prototype/cover` and `/prototype/review`.
+
+## Layout
+
+| Area | What it holds | Built from |
+| --- | --- | --- |
+| Top bar | Product, ward, Restart demo, the manager | DNA `TopNav`, `Button`, `Avatar` |
+| Left rail | Roster, Staff, Flow, Documents; opens on hover | DNA `Sidebar`, collapsed |
+| Month header | The demo's date and clock, plan version | Bloc |
+| Month strip | Below minimum, no spare, below target, rules touched, extra shifts, agency shifts; a change since the published plan shows the old value struck through, and a worse one is tinted | Bloc `MonthStrip`, computed by `figures()` |
+| Roster | February, 30 nurses and 2 students, coverage per shift, gap and changed cells; clicking a shift reports an incident | DNA `RosterGrid` |
+| Side panel | One state of the flow at a time, with the step trail | DNA `Drawer`, inline; wider for the options |
+
+## Panel states
+
+| State | Step | Gap state | What it shows | Leads to |
+| --- | --- | --- | --- | --- |
+| Gaps | | none, or left open | Plan up to date, or the open gaps with kind, priority and state | Report incident, Find cover |
+| Report incident | 1 | | What changed (a nurse can't work, or a shift's need changes), nurse, day, their shift, reason; no diagnosis | See impact |
+| Impact | 2 | Open | Gaps opened, with kind, priority and hours to start; the month's change; shifts at risk | Find cover |
+| Which option to take? | 3 | Open | Ranked options, ward and agency in one list; Best fit with its reason; the picked option opens with what it needs, its facts and **What it changes**; if the best fit says no; blocked counted, not shown; how options are ranked; Leave it open last | Ask, Approve cost and ask, Leave it open |
+| Ask nurse | 4 | Open | The request as sent: shift, why them, what they're owed, deadline, the message | Send request |
+| Waiting for an answer | 4 | Waiting for an answer | Who was asked, sent, deadline, what happens with no answer; prototype buttons for the answer | Yes: re-check. No or no answer: back to options, recalculated |
+| Does it still fit the plan? | 5 | Waiting for an answer | The yes re-checked against the plan as it stands | Apply change |
+| Change applied | 5 | Covered | Plan up to date, version 2, what was logged, who was told | Done |
+
+Started short is drawn by the state badge but has no screen yet: it belongs to scenario B.
+
+## Bloc's own components
+
+DNA has no component for these yet, so Bloc composes them from DNA primitives and tokens (`src/screens/workspace/parts.tsx`, `workspace.css`): the step trail, the month strip, the option card with Best fit, the What it changes table, gap state and priority badges, key-value facts and the prototype-only answer box. Candidates for DNA once the design settles.
+
+## What is real and what is sample
+
+- **Computed:** the plan versions (an absence removes a shift, a cover adds one), every figure, the gap and its priority, What it changes for each option, the roster and its coverage.
+- **Sample, from scenario A:** the option list, its order and reasons, the nurses' hours and fairness facts, the blocked counts and the re-check items. Cover ranking is not ported yet.
+- **Not built:** the demand-change path after the form, several gaps from one incident, the agency approval detail, scenario B.
