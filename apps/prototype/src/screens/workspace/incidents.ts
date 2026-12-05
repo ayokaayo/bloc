@@ -139,7 +139,7 @@ export function liveIncident(flow: Flow, incidentPlan: Plan, plan: Plan): Incide
         : flow.answer === "yes"
           ? `${asked} said yes: check and apply`
           : flow.asked
-            ? `Waiting for ${asked}, answer by 10:20`
+            ? `Waiting for ${asked}, answer by 10:20${ahead > 0 ? ` · +${ahead} coming up` : ""}`
             : `${stillOpen} gaps open, nobody asked yet`
   return {
     id: "feb-01",

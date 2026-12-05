@@ -897,8 +897,9 @@ function Ask({ flow, go }: PanelProps): PanelContent {
 
 /* ---------- Waiting for an answer ---------- */
 
-function Waiting({ flow, go }: PanelProps): PanelContent {
+function Waiting({ flow, plan, go }: PanelProps): PanelContent {
   const o = chosenOf(flow)
+  const ahead = laterGaps(plan).length
   const name = firstName(person(o.staffId!))
   const next = OPTIONS.find((x) => x.id !== o.id && !flow.declined.includes(x.id))!
   const no = () => go("options", { asked: false, declined: [...flow.declined, o.id], chosen: OPTIONS.find((x) => x.id !== o.id && !flow.declined.includes(x.id))!.id })
@@ -912,7 +913,7 @@ function Waiting({ flow, go }: PanelProps): PanelContent {
           <PersonRow name={o.title} src={portrait(o.staffId!)} line={o.how} aside={<span className="bw-time" data-tone="info"><Hourglass size={12} weight="fill" aria-hidden /> Answer by 10:20</span>} />
         </Section>
         <Notice tone="info" Glyph={BellRinging} title={`You’ll get an alert when ${name} answers`}>
-          A yes comes back to be checked and applied. {next.kind === "leave" ? "If this request does not work out, no sampled cover options remain; the gap stays open." : `A no, or no answer by 10:20, returns to the options, with ${next.title} next.`}
+          A yes comes back to be checked and applied.{ahead > 0 ? ` Meanwhile, ${ahead} more ${ahead === 1 ? "gap" : "gaps"} of this incident ${ahead === 1 ? "is" : "are"} coming up later this week.` : ""} {next.kind === "leave" ? "If this request does not work out, no sampled cover options remain; the gap stays open." : `A no, or no answer by 10:20, returns to the options, with ${next.title} next.`}
         </Notice>
         {o.id === PREVIEW_NURSE ? (
           <NursePreviewLink onOpen={() => go(flow.step, { view: "nurse" })} onTimeout={no} />
