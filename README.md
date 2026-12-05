@@ -18,10 +18,10 @@ Node 22+ and pnpm 10.28.0.
 
 ## Deliverables
 
-- [Workflow](docs/workflow.md)
-- [Case-study portal](https://bloc.miguelangelo.tech): the opening page for every deliverable
-- [Interactive prototype](https://bloc.miguelangelo.tech/prototype) (`apps/prototype`)
-- [Presenter mode](https://bloc.miguelangelo.tech/walkthrough): the live resources and optional speaker notes
+[bloc.miguelangelo.tech](https://bloc.miguelangelo.tech) opens on an overview of the five deliverables, in the brief's order; everything else is under Reference.
+
+- [Workflow](https://bloc.miguelangelo.tech/flow) ([docs/workflow.md](docs/workflow.md))
+- [Clickable prototype](https://bloc.miguelangelo.tech/prototype) (`apps/prototype`)
 - [Alternative directions](docs/alternatives.md)
 - [Assumptions and questions](docs/assumptions.md)
 - [Walkthrough](docs/walkthrough.md)

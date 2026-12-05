@@ -1,0 +1,72 @@
+/* The hero illustration: a small roster with notices around it, on one loop (timeline below). */
+.bh { --bh-loop: calc(var(--dna-duration-slow) * 40); --bh-row: var(--dna-size-control-md); display: flex; flex-direction: column; gap: var(--dna-space-md); font-size: var(--dna-text-label-sm-font-size); }
+.bh-card { display: flex; flex-direction: column; gap: var(--dna-space-md); padding: var(--dna-space-lg); border: var(--dna-border-width-default) solid var(--dna-color-border-default); border-radius: var(--dna-radius-xl); background: var(--dna-color-bg-surface); box-shadow: var(--dna-shadow-overlay); }
+.bh-head { display: flex; justify-content: space-between; align-items: center; color: var(--dna-color-fg-muted); }
+.bh-status { display: grid; }
+.bh-status > span { grid-area: 1 / 1; justify-self: end; padding: var(--dna-space-3xs) var(--dna-space-xs); border-radius: var(--dna-radius-full); font-weight: var(--dna-font-weight-semibold); white-space: nowrap; }
+.bh-gap { color: var(--dna-color-red-700); background: var(--dna-color-red-100); animation: bh-gap var(--bh-loop) infinite; }
+.bh-ok { color: var(--dna-color-teal-700); background: var(--dna-color-teal-100); animation: bh-ok var(--bh-loop) infinite; }
+.bh-grid { display: grid; grid-template-columns: auto repeat(5, minmax(0, 1fr)); gap: var(--dna-space-2xs); align-items: center; }
+.bh-day { display: flex; flex-direction: column; align-items: center; color: var(--dna-color-fg-muted); padding-block: var(--dna-space-2xs); border-radius: var(--dna-radius-md); }
+.bh-day b { color: var(--dna-color-fg-default); font-weight: var(--dna-font-weight-semibold); }
+.bh-day[data-today] { background: var(--dna-color-teal-100); }
+.bh-day[data-today] b { color: var(--dna-color-teal-700); }
+.bh-name { display: flex; align-items: center; gap: var(--dna-space-xs); padding-inline-end: var(--dna-space-sm); color: var(--dna-color-fg-default); white-space: nowrap; }
+.bh img { width: var(--dna-size-control-sm); height: var(--dna-size-control-sm); border-radius: var(--dna-radius-full); object-fit: cover; flex-shrink: 0; }
+.bh-attr { color: var(--dna-color-fg-muted); }
+.bh-cell { display: grid; place-items: center; height: var(--bh-row); border-radius: var(--dna-radius-md); }
+.bh-cell[data-today] { background: var(--dna-color-bg-canvas); }
+.bh-shift { position: relative; overflow: hidden; display: grid; place-items: center; width: 100%; height: 100%; border-radius: var(--dna-radius-md); border: var(--dna-border-width-default) solid transparent; }
+.bh-shift[data-kind="M"] { background: var(--dna-color-blue-100); color: var(--dna-color-blue-700); border-color: var(--dna-color-blue-200); }
+.bh-shift[data-kind="T"] { background: var(--dna-color-yellow-100); color: var(--dna-color-yellow-700); border-color: var(--dna-color-yellow-300); }
+.bh-shift[data-kind="N"] { background: var(--dna-color-blue-700); color: var(--dna-color-neutral-0); border-color: var(--dna-color-blue-700); }
+/* Sergi's afternoon: absent, then a reel of candidates that lands on Ainhoa. */
+.bh-out { animation: bh-out var(--bh-loop) infinite; }
+.bh-out-face { grid-area: 1 / 1; display: grid; place-items: center; animation: bh-out-face var(--bh-loop) infinite; }
+.bh-reel { position: absolute; inset-inline: 0; top: 0; display: flex; flex-direction: column; align-items: center; animation: bh-reel var(--bh-loop) infinite; }
+.bh-reel > img { margin-block: calc((var(--bh-row) - var(--dna-size-control-sm)) / 2); box-shadow: 0 0 0 var(--dna-border-width-default) var(--dna-color-teal-400); }
+.bh-in { animation: bh-in var(--bh-loop) infinite; }
+/* Shifts that re-roll while the rules are checked, like a slot machine landing on the same symbol. */
+.bh-roll-strip { position: absolute; inset-inline: 0; top: 0; display: flex; flex-direction: column; align-items: center; animation: bh-roll var(--bh-loop) infinite; }
+.bh-roll-strip > svg { height: var(--bh-row); width: var(--dna-size-icon-sm); flex-shrink: 0; }
+.bh-roll { color: inherit; }
+/* Notices around the roster. */
+.bh-notices { display: grid; justify-items: end; }
+.bh-pop { grid-area: 1 / 1; display: flex; align-items: center; gap: var(--dna-space-sm); padding: var(--dna-space-sm) var(--dna-space-md); border: var(--dna-border-width-default) solid var(--dna-color-border-default); border-radius: var(--dna-radius-lg); background: var(--dna-color-bg-surface); box-shadow: var(--dna-shadow-overlay); white-space: nowrap; opacity: 0; }
+.bh-pop > span { display: flex; flex-direction: column; }
+.bh-pop small { color: var(--dna-color-fg-muted); }
+.bh-pop strong { font-weight: var(--dna-font-weight-semibold); }
+.bh-pop-icon { flex-shrink: 0; }
+.bh-alert { border-color: var(--dna-color-red-300); animation: bh-alert var(--bh-loop) infinite; }
+.bh-alert .bh-pop-icon { color: var(--dna-color-red-600); }
+.bh-best { border-color: var(--dna-color-teal-300); animation: bh-best var(--bh-loop) infinite; }
+.bh-tag { display: inline-flex; flex-direction: row !important; align-items: center; gap: var(--dna-space-3xs); padding: var(--dna-space-3xs) var(--dna-space-xs); border-radius: var(--dna-radius-full); background: var(--dna-color-teal-100); color: var(--dna-color-teal-700); font-weight: var(--dna-font-weight-semibold); }
+.bh-rules { animation: bh-rules var(--bh-loop) infinite; }
+.bh-rules .bh-pop-icon { color: var(--dna-color-teal-700); }
+.bh-metric { animation: bh-metric var(--bh-loop) infinite; }
+.bh-metric strong { font-size: var(--dna-text-heading-sm-font-size); }
+.bh-after { color: var(--dna-color-teal-700); }
+/*
+ * Timeline, as a share of the loop. Notices take turns in one place: each slides up in, then up and out.
+ *  8% the sick call arrives · 13% the afternoon opens a gap · 18–32% candidates spin and land on Ainhoa · 32% best fit
+ *  52–60% other shifts re-roll while the plan is checked · 66% cover applied · 68% the month's figure · 92% reset.
+ */
+@keyframes bh-alert { 0%, 8% { opacity: 0; transform: translateY(var(--dna-space-sm)); } 11%, 26% { opacity: 1; transform: none; } 29%, 100% { opacity: 0; transform: translateY(calc(var(--dna-space-sm) * -1)); } }
+@keyframes bh-best { 0%, 30% { opacity: 0; transform: translateY(var(--dna-space-sm)); } 33%, 48% { opacity: 1; transform: none; } 51%, 100% { opacity: 0; transform: translateY(calc(var(--dna-space-sm) * -1)); } }
+@keyframes bh-rules { 0%, 50% { opacity: 0; transform: translateY(var(--dna-space-sm)); } 53%, 64% { opacity: 1; transform: none; } 67%, 100% { opacity: 0; transform: translateY(calc(var(--dna-space-sm) * -1)); } }
+@keyframes bh-metric { 0%, 66% { opacity: 0; transform: translateY(var(--dna-space-sm)); } 69%, 91% { opacity: 1; transform: none; } 95%, 100% { opacity: 0; transform: translateY(calc(var(--dna-space-sm) * -1)); } }
+@keyframes bh-out { 0%, 12% { } 14%, 65% { background: var(--dna-color-red-100); border-color: var(--dna-color-red-400); border-style: dashed; color: var(--dna-color-red-600); } 67%, 92% { background: var(--dna-color-teal-100); border-color: var(--dna-color-teal-400); border-style: solid; color: var(--dna-color-teal-700); } 100% { } }
+@keyframes bh-out-face { 0%, 12% { opacity: 0; } 14%, 17% { opacity: 1; } 19%, 100% { opacity: 0; } }
+@keyframes bh-reel { 0%, 17% { opacity: 0; transform: translateY(var(--bh-row)); } 18% { opacity: 1; transform: translateY(var(--bh-row)); } 32%, 92% { opacity: 1; transform: translateY(calc(var(--bh-row) * -4)); } 96%, 100% { opacity: 0; transform: translateY(calc(var(--bh-row) * -4)); } }
+@keyframes bh-in { 0%, 65% { opacity: 0; transform: scale(0.6); } 69%, 92% { opacity: 1; transform: scale(1); background: var(--dna-color-teal-100); border-color: var(--dna-color-teal-400); border-style: solid; color: var(--dna-color-teal-700); } 96%, 100% { opacity: 0; } }
+@keyframes bh-roll { 0%, 52% { transform: translateY(0); } 60%, 100% { transform: translateY(calc(var(--bh-row) * -3)); } }
+@keyframes bh-gap { 0%, 12% { opacity: 0; } 14%, 65% { opacity: 1; } 67%, 100% { opacity: 0; } }
+@keyframes bh-ok { 0%, 65% { opacity: 0; } 67%, 92% { opacity: 1; } 96%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .bh, .bh * { animation: none !important; }
+  .bh-in, .bh-reel, .bh-metric { opacity: 1; }
+  .bh-reel { transform: translateY(calc(var(--bh-row) * -4)); }
+  .bh-roll-strip { transform: translateY(calc(var(--bh-row) * -3)); }
+  .bh-out, .bh-in { background: var(--dna-color-teal-100); border-color: var(--dna-color-teal-400); color: var(--dna-color-teal-700); }
+}
+@media (max-width: 800px) { .bh-notices { justify-items: start; } .bh-pop { white-space: normal; } }

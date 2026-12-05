@@ -6,7 +6,7 @@ import { applyOption, OPTIONS, SCENARIO } from "../src/screens/workspace/options
 import { staffedOn } from "../src/screens/workspace/model.ts"
 import type { Flow } from "../src/screens/workspace/Panel.tsx"
 const plan = { ...publishedPlan, assignments: publishedPlan.assignments.filter(a => !(a.staffId === "n12" && a.date >= SCENARIO.start && a.date <= SCENARIO.end)) }
-const flow = (chosen = "n13"): Flow => ({ followUps: [], activeFollowUp: undefined, step: "options", reported: true, chosen, declined: [], outcome: undefined, draft: { ...SCENARIO }, source: "app", seen: true, asked: false, answer: undefined, withdrawn: false, view: "roster", doc: undefined, profile: "feb-01" })
+const flow = (chosen = "n13"): Flow => ({ followUps: [], activeFollowUp: undefined, step: "options", reported: true, chosen, declined: [], outcome: undefined, draft: { ...SCENARIO }, source: "app", seen: true, asked: false, answer: undefined, withdrawn: false, view: "roster", profile: "feb-01" })
 test("preview adds cover without changing the actual plan", () => {
   const before = JSON.stringify(plan), preview = coverPreview(flow(), plan)!
   assert.equal(preview.affectedId, "n12"); assert.equal(preview.candidateId, "n13")

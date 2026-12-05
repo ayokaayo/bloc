@@ -1743,3 +1743,8 @@ button.bw-cell {
 .bw-preview-count[data-worse] { color: var(--dna-color-fg-danger); }
 
 .bw-staffing-toggle:disabled { cursor: default; }
+
+/* The top bar's lead is a way back to the overview, so it reads as a link; the page name carries the weight. */
+.bw-app .top-nav-brand { font-family: var(--dna-font-family-text); font-size: var(--dna-text-label-md-font-size); font-weight: var(--dna-font-weight-regular); color: var(--dna-color-fg-muted); margin-inline-end: var(--dna-space-sm); }
+.bw-app .top-nav-brand:hover { color: var(--dna-color-fg-default); }
+.bw-app .top-nav-lead > span:last-child { font-weight: var(--dna-font-weight-semibold); }

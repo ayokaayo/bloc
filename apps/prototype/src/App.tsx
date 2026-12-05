@@ -4,55 +4,65 @@ import { useEffect, type ReactNode } from "react"
 import { Documents } from "./pages/documents/Documents.tsx"
 import { documents } from "./pages/documents/catalog.ts"
 import { Canvas } from "./canvas/Canvas.tsx"
-import { nodes } from "./canvas/graph.ts"
 import { Index } from "./canvas/Index.tsx"
-import { Nurses } from "./pages/nurses/Nurses.tsx"
+import { AlternativesPage } from "./screens/alternatives/Alternatives.tsx"
 import { screens } from "./screens/index.ts"
-import { Placeholder } from "./screens/Placeholder.tsx"
 import { Portal } from "./screens/portal/Portal.tsx"
 import { Presentation } from "./screens/portal/Presentation.tsx"
+import { Walkthrough } from "./screens/portal/Walkthrough.tsx"
+import { OVERVIEW, setTitle } from "./routes.ts"
 import { ThemeSwitch } from "./theme/ThemeSwitch.tsx"
 import { useTheme } from "./theme/theme.ts"
 
 /**
- * A path router: the app is a handful of pages, opened in new tabs from the canvas, with no in-app navigation.
- * The Worker serves index.html for every path (single-page-application fallback in wrangler.jsonc).
+ * A path router: each address is one page, and links between pages are plain links, so Back always works.
+ * The sitemap is in routes.ts. The Worker serves index.html for every path (single-page-application fallback in wrangler.jsonc).
  */
 export function App() {
   const theme = useTheme()
-  // The target does not exist until React mounts on a direct /index#doc visit.
+  // The target does not exist until React mounts on a direct /reference#doc visit.
   useEffect(() => {
     const id = decodeURIComponent(window.location.hash.slice(1))
     if (id) document.getElementById(id)?.scrollIntoView()
   }, [])
+  const path = currentPath()
   return (
     <IconStyle weight={theme.iconWeight}>
       <Page themeName={theme.theme} />
-      {/* The workspace fills the screen and its panel's actions sit where the switch floats. */}
-      {window.self === window.top && !["/", "/walkthrough"].includes(window.location.pathname.replace(/\/+$/, "") || "/") && !window.location.pathname.startsWith("/prototype") && <ThemeSwitch {...theme} />}
+      {/* An extra for reference reading only: on the deliverables it would cover their content and actions. */}
+      {window.self === window.top && (path === "/reference" || path.startsWith("/documents/")) && <ThemeSwitch {...theme} />}
     </IconStyle>
   )
 }
 
+const currentPath = () => window.location.pathname.replace(/\/+$/, "") || "/"
+
 function Page({ themeName }: { themeName: ThemeName }): ReactNode {
-  const path = window.location.pathname.replace(/\/+$/, "") || "/"
+  const path = currentPath()
+  if (path === "/") return <Titled><Portal /></Titled>
   // Themes change card dimensions. Fit the canvas again using the new measurements.
-  if (path === "/") return <Portal />
-  if (path === "/walkthrough") return <Presentation />
-  if (path === "/flow") return <Canvas key={themeName} />
-  if (path === "/index") return <Index />
-  if (path === "/nurses") return <Nurses />
+  if (path === "/flow") return <Titled page="Workflow"><Canvas key={themeName} /></Titled>
+  if (path === "/alternatives") return <Titled page="Alternatives"><AlternativesPage /></Titled>
+  if (path === "/assumptions") return <Titled page="Assumptions"><Documents document={documents.find(d => d.slug === "assumptions")!} deliverable /></Titled>
+  if (path === "/walkthrough") return <Titled page="Walkthrough"><Walkthrough /></Titled>
+  if (path === "/walkthrough/present") return <Titled page="Presenter"><Presentation /></Titled>
+  if (path === "/reference") return <Titled page="Reference"><Index /></Titled>
   const document = documents.find(d => path === `/documents/${d.slug}`)
-  if (document) return <Documents document={document} />
-  // Every page under /prototype lives in the workspace: its rail opens them in the main panel.
-  const Screen = screens[path] ?? (path.startsWith("/prototype/") ? screens["/prototype"] : undefined)
+  if (document) return <Titled page={document.title}><Documents document={document} /></Titled>
+  // The prototype's pages are one workspace; it names its own pages.
+  const Screen = screens[path]
   if (Screen) return <Screen />
-  const node = nodes.find((n) => n.route === path)
-  if (node) return <Placeholder node={node} />
   return (
-    <Stack padding="xl" gap="lg" align="center">
-      <EmptyState title="Page not found" description={`Nothing lives at ${path}.`} />
-      <Link label="Back to the portal" href="/" />
-    </Stack>
+    <Titled page="Not found">
+      <Stack padding="xl" gap="lg" align="center">
+        <EmptyState title="Page not found" description={`Nothing lives at ${path}.`} />
+        <Link label="Overview" href={OVERVIEW} iconStart="arrow-left" style="label.md" />
+      </Stack>
+    </Titled>
   )
+}
+
+function Titled({ page, children }: { page?: string; children: ReactNode }) {
+  useEffect(() => setTitle(page), [page])
+  return children
 }

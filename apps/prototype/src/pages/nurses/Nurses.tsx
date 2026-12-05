@@ -186,7 +186,6 @@ export function Nurses() {
     <main style={{ paddingBottom: "calc(var(--dna-space-3xl) * 2)" }}>
       <Stack padding="lg" gap="lg">
         <PageHeader
-          back={{ label: "Project overview", href: "/index" }}
           title="Staff Sheet"
           description={`${everyone.length} people · ${ward.name}. Profiles, availability and workload. Select a person for details.`}
         />

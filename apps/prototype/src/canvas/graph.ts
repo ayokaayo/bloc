@@ -15,7 +15,7 @@ export interface GraphNode {
   eyebrow?: string
   description?: string
   status?: { label: string; tone: Tone }
-  /** An app route, such as /prototype/incident. It becomes the node's first link. */
+  /** An app route, such as /prototype?step=report. It becomes the node's first link. */
   route?: string
   /** More links, such as a doc on GitHub. At most 3 links in all. */
   links?: { label: string; href: string }[]
@@ -166,7 +166,7 @@ export const nodes: GraphNode[] = [
     title: "Report an incident",
     description: "Log what changed and see at once which shifts it leaves open across the month.",
     status: draft,
-    route: "/prototype/incident",
+    route: "/prototype?step=report",
     position: { x: col(1), y: row(0) - 60 },
   },
   {
@@ -177,7 +177,7 @@ export const nodes: GraphNode[] = [
     title: "Choose cover",
     description: "Ranked cover options, each with why it is safe and what it costs the rest of the plan.",
     status: draft,
-    route: "/prototype/cover",
+    route: "/prototype?step=options",
     position: { x: col(4), y: row(0) - 60 },
   },
   {
@@ -188,7 +188,7 @@ export const nodes: GraphNode[] = [
     title: "Review and apply",
     description: "Preview the change on the roster, check nothing else breaks, then apply.",
     status: draft,
-    route: "/prototype/review",
+    route: "/prototype?step=recheck",
     position: { x: col(6), y: row(0) - 60 },
   },
 
@@ -201,7 +201,7 @@ export const nodes: GraphNode[] = [
     title: "Coverage board · Codex",
     description: "Low fidelity: manage several staffing needs, replies and follow-up deadlines.",
     status: draft,
-    links: [{ label: "Explore", href: "/prototype/alternatives" }],
+    links: [{ label: "Explore", href: "/alternatives" }],
     position: { x: col(0), y: row(3) },
   },
   {
@@ -212,7 +212,7 @@ export const nodes: GraphNode[] = [
     title: "Open-shift offers · Claude",
     description: "Low fidelity: nurses respond to an extra shift; the manager reviews and applies cover.",
     status: draft,
-    links: [{ label: "Explore", href: "/prototype/alternatives" }],
+    links: [{ label: "Explore", href: "/alternatives" }],
     position: { x: col(1), y: row(3) },
   },
   {
@@ -221,7 +221,7 @@ export const nodes: GraphNode[] = [
     group: "doc",
     title: "Staff Sheet",
     description: "The 30 nurses, students and agency nurses, with rest, hours and weekends at any moment of the February plan.",
-    route: "/nurses",
+    route: "/prototype/staff",
     position: { x: col(2), y: row(3) },
   },
   {
@@ -248,7 +248,7 @@ export const nodes: GraphNode[] = [
     group: "doc",
     title: "Assumptions and questions",
     description: "What we assumed for lack of context, and what we would ask stakeholders.",
-    route: "/documents/assumptions",
+    route: "/assumptions",
     position: { x: col(5), y: row(3) },
   },
   {
