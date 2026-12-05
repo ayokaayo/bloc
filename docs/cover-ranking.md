@@ -1,29 +1,29 @@
 # Cover ranking
 
-How Bloc turns a gap into a short, explained list of cover options, and how it asks for cover until the gap is filled. This is research track 3. It builds on [rules.md](rules.md) (what is allowed), [incidents.md](incidents.md) (what happens and how urgent it is) and [competitors.md](competitors.md) (what to copy and where to stand out). Weights and timeouts are assumptions, to tune with a supervisor.
+How Bloc turns a gap into a short, explained list of cover options, and how it asks for cover until the gap is filled. This is research track 3. It builds on [rules.md](rules.md) (what is allowed), [incidents.md](incidents.md) (what happens and how urgent it is) and [competitors.md](competitors.md) (what to copy and where to stand out). The fixed ranking order and request timeouts are assumptions to validate with a manager. [model.md](model.md) defines them; this page explains their rationale and examples.
 
 ## The job
 
-**Input:** a gap, meaning a shift on a date that is short by one or more nurses, with its priority (P1 to P4) and notice class (N0 to N3) from [incidents.md](incidents.md).
+**Input:** a shift with a shortage, fit or margin gap, and its priority (Now, Soon, This week or Later) from [model.md](model.md). A gap may need more than one nurse. Notice classes in [incidents.md](incidents.md) describe the circumstances, not additional workflow branches.
 
-**Output:** three to five options, best first. Each says who would cover, what it costs, what it uses up later in the month, and whether the nurse has to agree. Then a request loop that runs until someone says yes, or the supervisor decides to leave the gap.
+**Output:** three to five options, best first. Each says who would cover, what it costs, what it uses up later in the month, and whether the nurse has to agree. Then a request loop that keeps the remaining need visible until cover is applied, the need changes or the manager leaves it open.
 
-Ranking alone is not enough. Under 5 days' notice nobody can be ordered in (L-NOTICE-5D), so the best option on paper is worthless if that nurse will not say yes. The ranking has to weigh what the rules allow, who is likely to agree, and what each choice does to the rest of the month.
+Ranking alone is not enough. Under 5 days' notice nobody can be ordered in (L-NOTICE-5D), so the best option on paper is worthless if that nurse will not say yes. The ranking compares what the rules allow, who has declared that they can be reached, and what each choice does to the rest of the month.
 
 ## 1 · Candidate sources
 
-Options are generated from four sources, in the order H-COVER-ORDER sets. The bands are a cost order, not a hard rule: an outside option comes first when every ward option does more damage to the rest of the month ([model.md](model.md), section 4).
+Ward moves, ward extra shifts and agency nurses appear in one ranked list, with leave open last. These bands describe option types and cost, not successive stages: an outside option comes first when every ward option does more damage to the rest of the month ([model.md](model.md), section 4).
 
 | Band | Source | What happens | Typical cost |
 | --- | --- | --- | --- |
-| **A · Reshuffle** | **Move**: a nurse on the same day, on a shift above its target, moves to the short shift. **Swap**: a nurse working another day swaps with a nurse who is off today. | No extra hours. Uses up margin elsewhere. | € (none) |
-| **B · Ward extra** | A ward nurse who is off works an extra shift: as hours still due if they are behind their target (F-HOURS-BALANCE), as flexibility hours (C-FLEX-BAG), or as paid overtime (L-OT-80H). | Extra hours for someone who knows the ward. | €€ (overtime +25 %, holiday +75 % or +100 %) |
-| **C · Agency** | An agency nurse from the short list. A hand-off: Bloc posts the need and tracks the answer. Needs approval (H-AGENCY-APPROVAL). | Fast, dearest, cannot supervise a new graduate. | €€€ |
-| **D · Leave it** | Run the shift as it is: below target is fine; below minimum needs a reason and notifies management (H-MIN-STAFF). | Always shown, last, so leaving the gap is a decision, not an accident. | Risk, not money |
+| **A · Reshuffle** | **Move**: a nurse moves from another shift to the affected one; the preview shows any margin or coverage lost at the source. **Swap**: a nurse working another day swaps with a nurse who is off today. | No extra hours. Uses up margin elsewhere. | € (none) |
+| **B · Ward extra** | A ward nurse who is off works an extra shift: as hours still due if they are behind their target (F-HOURS-BALANCE), as flexibility hours (C-FLEX-BAG), or as paid overtime (L-OT-80H). | Extra hours for someone who knows the ward. | €€ (extra-hours and holiday terms in rules.md) |
+| **C · Agency** | An agency nurse from the short list. Ranked alongside ward nurses; the manager approves the displayed cost when choosing one (H-AGENCY-APPROVAL). | Finite availability; cannot supervise a new graduate. | €€€ |
+| **D · Leave it** | Run the shift as it is: a lost margin is logged; a shortage or fit gap needs the manager's reason (H-MIN-STAFF, H-SENIOR-NEWGRAD). | Always shown, last, so leaving the gap is a decision, not an accident. | Risk, not money |
 
 ## 2 · Filters and 3 · Order
 
-Replaced by [model.md](model.md): what each rule does to an option (blocked, ask the nurse, supervisor's reason, management approval, rank) is in section 3, and the order options are compared in, without weights, is in section 4. The checks that catch most options:
+Defined in [model.md](model.md): what each rule does to an option (blocked, needs the nurse's yes, needs the manager's confirmation, ranks) is in section 3, and the order options are compared in, without weights, is in section 4. The checks that catch most options:
 
 | Check | Rule IDs | Typical catch |
 | --- | --- | --- |
@@ -53,37 +53,27 @@ Each option reads in plain words, with the reasons that ranked it and what it ch
 > Asks Sofia to agree (under 5 days' notice).
 
 > **Agency · Wed 10, afternoon**
-> Not asked first: four ward nurses on the call list can cover.
+> Ranks below reachable ward call-list options for this Soon gap.
 
-Blocked nurses are summarised, not listed, such as "9 can't: 4 would break their rest, 4 night nurses outside their pattern, 1 on leave". That answers the supervisor's "what about...?" without a long list.
+Blocked nurses are summarised, not listed, such as "9 can't: 4 would break their rest, 4 night nurses who would also break rest, 1 on leave". That answers the manager's "what about...?" without a long list.
 
 ## 5 · The request loop
 
-Once the supervisor picks an option, Bloc asks the nurse and tracks the answer.
+Once the manager picks an option, Bloc asks the nurse and tracks the answer.
 
-**States:** Draft, Sent, then Accepted, Declined, Expired or Withdrawn; an acceptance is re-checked against the plan as it stands, then applied and notified. The gap closes only when the change is applied. Deadlines, two yeses at once and late answers are in [model.md](model.md), section 6.
+**Request states:** Sent, Answered and Applied. Yes, no, timeout and withdrawal are outcomes within that lifecycle. A yes is re-checked before applying; only meeting the shift's need closes the gap. Several suitable acceptances may be needed. Once the need is met, remaining requests are withdrawn and surplus respondents thanked.
 
-**How many to ask at once** depends on priority:
+**How many to ask at once** depends on the gap's priority, not the incident's type. Now can ask a group of up to 3; other priorities ask one at a time, repeating for the remaining need after each apply. Priority thresholds, response deadlines, quiet hours and the final-hour/in-shift exception are defined in [model.md](model.md), sections 2 and 6. A deadline must still be in the future when a late incident is reported.
 
-| Priority | Mode | Timeout | Why |
-| --- | --- | --- | --- |
-| **P1** (under 12 h) | Ask the top 3 at once; first yes wins, the others get "covered, thanks" | 15 min | Speed beats fairness; the fairness debt is recorded |
-| **P2** (under 72 h) | One at a time, in rank order | 2 h | Fair and calm, with time to spare |
-| **P3** (later) | One at a time | 12 h, never at night | No rush; respects quiet hours |
+**The message** says the shift, the date, why they were asked (in one line), the compensation and the deadline. A nurse can say no without giving a reason.
 
-**The message** says the shift, the date, why they were asked (in one line), the compensation, and the deadline. A nurse can answer yes, no, or "not this time" without giving a reason.
-
-**Fallbacks**, in order, when the list runs out:
-
-1. Re-rank with the options that needed a reason, if the supervisor allows.
-2. Ask the agency, with management's approval. Its list is short, so it can run out.
-3. Leave the gap: below target with a note, below minimum with a reason and a notice to management (H-MIN-STAFF).
+**When cover falls through:** recalculate the same list. Agency and options needing the manager's confirmation are already in it. The manager may pick another option or leave the gap open. A left-open gap can be reopened; if a shortage or fit gap remains at the actual shift start, log it and continue seeking cover during the shift. Clinical responses are outside scope.
 
 **Everything is logged** (L-RECORD): who was asked, when, the answer, who applied the change and why. That log is also the fairness ledger for the next ranking.
 
 ## 6 · Long absences
 
-A sick leave of weeks makes many gaps from one incident. Bloc ranks the first gap as usual, then offers to extend the chosen cover to the next days if the same nurse stays valid (continuity), and marks shifts past the estimated end as at risk (H-SICK-HORIZON). Each extension is its own request: one yes does not commit a nurse to a week.
+A sick leave of weeks makes many gaps from one incident. Each affected shift goes through the same flow, with its own remaining need. Shifts past the estimated end are marked at risk (H-SICK-HORIZON), then reassessed when the incident is updated. One yes does not commit a nurse to a week. Offering the same nurse across several dates is a possible later enhancement, not a requirement of the approved workflow.
 
 ## Best fit, and what it changes
 
@@ -91,21 +81,13 @@ The parked "recommended pick with a prognosis" idea is now part of the model: th
 
 ## What the parked engine draft can reuse
 
-The pushed branch `claude/domain-engine-draft` already has:
+The branch `claude/domain-engine-draft` is a reference for candidate-generation ideas, not an engine to restore wholesale. The current domain package already has a whole-plan check, figures, gaps and priorities. Cover ranking and request handling are still to be built.
 
-- **`checkPlan` and `compareChecks`**: re-check the whole month and diff violations before and after. This is the filter and the month impact factor.
-- **`coverOptions`**: candidate generation for move, extra shift and agency (the draft also had float), each placed into a copy of the plan. A good base for bands A to C.
-- **Tests** for rest, nights, weekly rest, pregnancy, minimums, new graduates and demand changes.
+Port only functions needed by the chosen scenarios, checking them against [model.md](model.md). The draft used old annual hours, omitted Sunday, streak, consent and margin rules, and could describe a change as safe when it worsened an existing breach. The fixed comparison order replaces its cost score. Each applied option must reassess all affected shifts and preserve any remaining need.
 
-What it needs before it is restored:
-
-- Rule IDs and tiers from [rules.md](rules.md) instead of a hard or soft flag, and 1,726 h instead of 1,688 h.
-- Weekly rest averaged over 14 days, not per calendar week; drop the 4-night cap, which no source supports.
-- Swaps, band D, the notice and consent check, the overtime and flexibility split, and the factor scores above, in place of a single cost number.
-
-## Open questions for a supervisor
+## Open questions for a manager
 
 - Who do you ask first today, and why them?
 - Would nurses accept being asked by message from a tool, and how fast do they answer?
 - Is it fair to ask three nurses at once when the shift is tonight?
-- Should fairness be visible to nurses, or only to the supervisor?
+- Should fairness be visible to nurses, or only to the manager?

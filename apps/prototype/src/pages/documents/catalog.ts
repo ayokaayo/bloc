@@ -28,7 +28,7 @@ const phaseIds = [
 const titleOf = (id: string) => nodes.find(n => n.id === id)?.title ?? id
 const workflow = `# Workflow
 
-The existing main canvas, presented as a readable reference. Steps and branches below come directly from the same graph configuration. This documents the current prototype flow; it does not replace it or implement a planning engine.
+The existing main canvas, presented as a readable reference. Steps and branches below come directly from the same graph configuration. The approved workflow has five steps and four decisions. New incidents or updates can enter at any time. At shift start, an unresolved shortage or fit gap is recorded regardless of which request step it is in; cover can still be sought during the shift. See [the workflow details](workflow.md) and [the model](model.md) for the full definitions. Prototype screens remain placeholders.
 
 ${phaseIds.map(phase => `## ${phase.title}\n\n| Step or state | What happens |\n| --- | --- |\n${phase.ids.map(id => { const n = nodes.find(n => n.id === id)!; return `| **${n.title}** | ${n.description ?? "Decision: follow the matching branch below."} |` }).join("\n")}`).join("\n\n")}
 
@@ -46,7 +46,7 @@ ${edges.filter(e => e.label).map(e => `| ${titleOf(e.source)} | ${e.label} | ${t
 | Choose cover | [Open screen](/prototype/cover) | Placeholder |
 | Review and apply | [Open screen](/prototype/review) | Placeholder |
 
-[Open the canvas](/) · [Read the supervisor journey](/documents/journey)
+[Open the canvas](/) · [Read the manager journey](/documents/journey)
 `
 
 // Keep the full source wording; only organise its bullet list into a table.
@@ -55,20 +55,20 @@ const assumptionRows = [...assumptions.matchAll(/^- \*\*(.+?)\*\* (.+)$/gm)].map
   const basis = question ? body!.slice(0, question.index).trim() : body!
   return `| **${topic}** | ${basis} | ${question?.[1] ?? "Not specified in this note."} |`
 })
-const assumptionTable = `# Assumptions and questions\n\nWorking assumptions behind the mock ward and its February plan. The final stakeholder question set is still being refined. Statements marked verified below retain the wording of the source research; 2027 carry-over and local policies remain assumptions.\n\n## Assumption register\n\n| Topic | Current basis | Open question |\n| --- | --- | --- |\n${assumptionRows.join("\n")}\n\n## Related research\n\n[Rules and evidence](/documents/rules) · [Supervisor journey](/documents/journey) · [Cover ranking](/documents/cover-ranking)`
+const assumptionTable = `# Assumptions and questions\n\nWorking assumptions behind the mock ward and its February plan. The final stakeholder question set is still being refined. Statements marked verified below retain the wording of the source research; 2027 carry-over and local policies remain assumptions.\n\n## Assumption register\n\n| Topic | Current basis | Open question |\n| --- | --- | --- |\n${assumptionRows.join("\n")}\n\n## Related research\n\n[Rules and evidence](/documents/rules) · [Manager journey](/documents/journey) · [Cover ranking](/documents/cover-ranking)`
 
 export const documents: Document[] = [
   { slug: "brief", title: "Brief and context", description: "The problem, the expected delivery and the ward we are designing for.", category: "Project", status: "Reference", source: "docs/brief.md", text: brief + "\n\n## Ward context\n\n[Read the domain context](/documents/context) for staffing, shift minimums, rules and scope." },
   { slug: "context", title: "Domain context", description: "The surgical ward, staffing patterns and constraints used by the prototype.", category: "Project", status: "Working assumptions", source: "CONTEXT.md", text: context },
-  { slug: "workflow", title: "Workflow", description: "The current canvas as steps, states and decision tables.", category: "Project", status: "Draft", source: "apps/prototype/src/canvas/graph.ts", text: workflow },
+  { slug: "workflow", title: "Workflow", description: "The current canvas as steps, states and decision tables.", category: "Project", status: "Reference", source: "apps/prototype/src/canvas/graph.ts", text: workflow },
   { slug: "assumptions", title: "Assumptions and questions", description: "What the mock data assumes, what the research supports and what still needs an answer.", category: "Project", status: "Working assumptions", source: "docs/assumptions.md", text: assumptionTable },
   { slug: "walkthrough", title: "Walkthrough", description: "A four-minute review outline, grounded in what the prototype currently shows.", category: "Project", status: "Draft", source: "docs/walkthrough.md", text: walkthrough },
   { slug: "repository", title: "Repository", description: "How the prototype is organised, how to run it and what is implemented.", category: "Project", status: "Reference", source: "docs/repository.md", text: repository },
   { slug: "rules", title: "Rules and evidence", description: "Five rule tiers, with source references and verified or assumed status.", category: "Research", status: "Desk research", source: "docs/rules.md", text: rules },
   { slug: "incidents", title: "Incident taxonomy", description: "Incident types, timing and their effects on the roster.", category: "Research", status: "Desk research", source: "docs/incidents.md", text: incidents },
-  { slug: "competitors", title: "Competitor research", description: "Existing approaches compared against the supervisor’s work.", category: "Research", status: "Desk research", source: "docs/competitors.md", text: competitors },
+  { slug: "competitors", title: "Competitor research", description: "Existing approaches compared against the manager’s work.", category: "Research", status: "Desk research", source: "docs/competitors.md", text: competitors },
   { slug: "cover-ranking", title: "Cover ranking", description: "Candidate bands, rule checks, ranking factors and request handling.", category: "Research", status: "Desk research", source: "docs/cover-ranking.md", text: ranking },
-  { slug: "journey", title: "Supervisor journey", description: "Personas, a morning with an incident and the decisions that shape the prototype.", category: "Research", status: "Desk research", source: "docs/journey.md", text: journey },
+  { slug: "journey", title: "Manager journey", description: "The manager’s morning, the approved decisions and the three prototype moments.", category: "Research", status: "Desk research", source: "docs/journey.md", text: journey },
 ]
 
 /** Resolve repository-relative document links without losing external source citations. */

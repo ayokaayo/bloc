@@ -1,12 +1,14 @@
 # Competitor scan
 
-How ten workforce tools handle same-day re-planning, scored against what a supervisor needs to do when an incident hits. This is research track 2, from desk research only: public product pages, help centres, press and reviews. No trials or demos, so every score is a judgement from what vendors publish, and vendors publish their best side.
+How ten workforce tools handle same-day re-planning, scored against what a manager needs to do when an incident hits. This is research track 2, from desk research only: public product pages, help centres, press and reviews. No trials or demos, so every score is a judgement from what vendors publish, and vendors publish their best side.
+
+Product descriptions and source links are retained as desk research. The recommendations for Bloc below follow the approved [model](model.md) and [workflow](workflow.md); a vendor's roles or routing are not requirements for this prototype.
 
 ## Method
 
 Three quick frameworks, picked because each answers a different question:
 
-1. **Jobs to be done**: what does the supervisor have to get done when an incident hits? Six job steps, each tool scored per step. This shows where tools are strong and where nobody helps.
+1. **Jobs to be done**: what does the manager have to get done when an incident hits? Six research job steps, each tool scored per step. Bloc's five-step workflow includes communication and logging within apply. This shows where tools are strong and where nobody helps.
 2. **Strategy canvas** (Blue Ocean): the factors the market competes on, scored 0 to 5 per tool, with Bloc's target profile. It shows at a glance where to match and where to stand out.
 3. **ERRC grid and Kano**: what Bloc should eliminate, reduce, raise and create, and which features are basics to copy, which compete on performance, and which delight.
 
@@ -57,7 +59,7 @@ Evidence per tool:
 - **Quinyx**: every action, including mobile swaps, checked against configured labour rules, with warnings and manager override; open shifts go to bidding with suggestions by skills, contract, hours and availability ([compliance for mobile actions](https://quinyx.helpdocs.io/l/en/article/iad0r7a1yv-schedule-compliance-for-mobile-actions), [healthcare](https://www.quinyx.com/healthcare)).
 - **Factorial**: automatic planning by contract, availability, skills and rest, with a preview to catch errors before publishing ([shift management](https://factorial.es/gestion-turnos), [launch](https://factorial.es/product-launches/improved-shifts-experience)).
 - **Kenjo**: rotating and open shifts in its HR suite; little published on swaps or rule checks ([Capterra](https://www.capterra.es/software/165837/kenjo)).
-- **Employer product**: absences and sick leave tracked with traceability, open shifts published to the internal team who apply and the manager approves, a swap pool, a choice of hours bank, overtime or day off per shift, and an external verified pool with a published, requested, approved, completed lifecycle and under 24 h average cover. Where Bloc would plug in: the month impact and rule checks before an open shift is published, with the external pool as the hand-off when the ward runs out of options.
+- **Employer product**: absences and sick leave tracked with traceability, open shifts published to the internal team who apply and the manager approves, a swap pool, a choice of hours bank, overtime or day off per shift, and an external verified pool with a published, requested, approved, completed lifecycle and under 24 h average cover. Where Bloc would plug in: the month impact and rule checks before an open shift is published, with external sourcing kept outside Bloc's scope. In the prototype, agency nurses are a finite set of ranked options alongside ward cover.
 
 ## 2 · Strategy canvas
 
@@ -72,11 +74,11 @@ Scores from 0 to 5: my reading of what each tool publishes, not a measurement. *
 | Request, waiting and fallback loop | 4 | 4 | 4 | 4 | 2 | **4** |
 | Labour rule checks, explained | 4 | 4 | 5 | 1 | 3 | **5** |
 | Fairness made visible | 2 | 3 | 3 | 1 | 1 | **4** |
-| External pool on tap | 2 | 4 | 2 | 4 | 0 | **1** (hand-off) |
+| External pool on tap | 2 | 4 | 2 | 4 | 0 | **1** (finite agency list) |
 | Spanish and Catalan rules built in | 1 | 0 | 2 | 0 | 4 | **5** |
 | Ease of adoption | 1 | 1 | 2 | 4 | 4 | **4** |
 
-The shape: enterprise tools are strong but heavy and blind to the month; gig and pool tools fill shifts fast but ignore rules and fairness. Bloc's line rises where both are low: the month, the margin and explained rules, and stays modest on the external pool, which it hands off to rather than rebuilds.
+The shape: enterprise tools are strong but heavy and blind to the month; gig and pool tools fill shifts fast but ignore rules and fairness. Bloc's line rises where both are low: the month, the margin and explained rules, and stays modest on outside sourcing: Bloc models a finite agency list without building a marketplace.
 
 ## 3 · ERRC grid
 
@@ -84,14 +86,14 @@ The shape: enterprise tools are strong but heavy and blind to the month; gig and
 | --- | --- |
 | Building a base-plan optimiser: the plan exists, re-planning is the job. | Phone calls and messages to find cover. |
 | Payroll, timekeeping and HR records. | Screens: stay in the month view, handle incidents in a side panel. |
-| An own external marketplace: hand off to existing pools. | Admin configuration: ship the Catalan rules ready. |
+| An own external marketplace: use a finite agency list. | Admin configuration: ship the Catalan rules ready. |
 | Staff attendance scores and penalties: they clash with F-NO-SICK-PENALTY. | Free-text logging: incident types and reasons from the taxonomy. |
 
 | Raise | Create |
 | --- | --- |
 | Rule checks, in plain language, with their tier and source. | **Month impact preview**: what a cover choice breaks or uses up later in the month. |
 | Priority from the gap and the clock, not the incident type. | **Margin map**: which shifts have no spare nurse left. |
-| Fairness, visible in each option's reasons. | **Consent-aware ranking**: under 5 days' notice cover is a request, so rank by who is allowed and likely to say yes. |
+| Fairness, visible in each option's reasons. | **Consent-aware ranking**: under 5 days' notice cover is a request, so rank allowed options by declared reachability and their effect on the month. |
 | Speed: from incident to request in a few taps. | **At-risk shifts**: sick leave past its estimated end shown as uncertain, not covered or open. |
 
 ## 4 · Kano
@@ -104,26 +106,26 @@ The shape: enterprise tools are strong but heavy and blind to the month; gig and
 
 ## Borrow
 
-1. **Rule warnings with override and reason** (Quinyx): check every action, warn clearly, let the manager override and log it. Maps to tiers 2 and 3 in [rules.md](rules.md).
-2. **Internal first, then pool, then agency** (ShiftMed): the routing order is H-COVER-ORDER.
+1. **Explain rule checks** (Quinyx): check every action and explain the result. In Bloc, only rules mapped to manager confirmation can be overridden with a reason; blocked rules remain blocked ([model.md](model.md), section 3).
+2. **Compare internal and external cover** (ShiftMed): keep the cost distinction, but rank ward and agency nurses together. In Bloc, month impact comes before cost; there is no float-pool stage.
 3. **Live gap view** (SafeCare): hours short or over and missing skills on one screen, the start of the margin map.
-4. **A visible request lifecycle** (Employer product): published, requested, approved, done, with waiting time, which is the "waiting for an answer" state from [incidents.md](incidents.md).
-5. **Auto re-post on a decline** (Clipboard Health): when cover falls through, the next option goes out without starting over.
+4. **A visible request lifecycle** (Employer product): make waiting and outcomes visible. Bloc uses Sent, Answered and Applied for requests, with gap states defined in [workflow.md](workflow.md).
+5. **Auto re-post on a decline** (Clipboard Health): when cover falls through, recalculate options without losing context. In Bloc, the manager chooses the next request.
 
 ## Avoid
 
-1. **First come, first served.** Fast, but it ignores fairness and the knock-on on the rest of the month.
+1. **Unranked first come, first served.** Bloc first ranks eligible options. For Now gaps it may ask a small group together, re-checking each yes before applying only the cover still needed.
 2. **Configuration-heavy setup.** Enterprise suites take months to implement and need an admin to encode rules.
 3. **Scores and penalties on staff.** Attendance scores punish sick leave and erode the trust cover depends on.
-4. **Heavy acuity data entry.** This ward plans by fixed minimums, with no binding ratio found; acuity scoring is out of scope.
+4. **Heavy acuity data entry.** The manager records staffing need directly, including demand changes; a separate acuity-scoring system is out of scope.
 5. **Alert floods.** Broadcasting every open shift to everyone trains nurses to ignore them.
 
 ## Gaps Bloc can own
 
 1. **See the month before you change it.** No tool we found publishes the knock-on of a cover choice on rest, Sundays, hours and fairness later in the month.
 2. **The margin.** Few tools show which shifts have already spent their spare nurse.
-3. **Cover that respects the law of notice.** Ranking by legality and likelihood of a yes, under the 5-day notice rule.
+3. **Cover that respects the law of notice.** Requests respect notice and consent; ranking uses declared reachability, not a prediction that a nurse will say yes.
 4. **Rules that explain themselves.** Catalan agreement rules built in, each warning naming its tier and source.
 5. **Uncertain sick leave.** Shifts past an estimated end shown as at risk, not assumed.
 
-These gaps sit on job step 2 (assess impact) and step 5 (apply safely), exactly where [incidents.md](incidents.md) says the supervisor works by memory today. Steps 3 and 4 should feel familiar: copy the best patterns there.
+These gaps sit on job step 2 (assess impact) and step 5 (apply safely), exactly where [incidents.md](incidents.md) says the manager works by memory today. Steps 3 and 4 should feel familiar: copy the best patterns there.

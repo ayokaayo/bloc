@@ -25,7 +25,7 @@ The two incidents the prototype and the alternatives are built on, chosen by the
 | Amara Okafor (n10), extra shift | Ask her | 128 h | 1 | 4 | The same |
 | Gemma Batlle (n16), extra shift | Ask her | 112 h | 2 | 4 | The same |
 | Sofia Rossi (n17), moved from this morning to the afternoon | Ask her | unchanged | | | Afternoon back to 5, but **this morning drops from 6 to 5: no spare.** Shifts with no spare stay at 6 |
-| Nurses not on the call list, the agency | Not asked first | | | | Reachable later, if the call list runs out |
+| Nurses not on the call list, the agency | Not asked first | | | | In the same list, below reachable call-list options for this Soon gap |
 
 Blocked, and only counted: 4 rotating nurses who would break their 12 h rest (L-REST-12H), Lucía on birth leave (L-UNAVAILABLE), and the night nurses free that afternoon, who would break both their pattern and their rest (H-PATTERN, L-REST-12H).
 
@@ -41,7 +41,7 @@ Blocked, and only counted: 4 rotating nurses who would break their 12 h rest (L-
 **The three moments in this scenario:**
 
 1. **Report and see the impact** (06:40 to 08:00): Sergi's absence logged in a few taps; the month view shows the afternoon as a margin gap, priority Soon, and the count of shifts with no spare going from 5 to 6.
-2. **Choose cover** (08:15): the options above, Ainhoa marked Best fit, "What it changes" against leaving it and against the move; the request sent with a deadline of 14:00 at the latest; then a decline or a yes.
+2. **Choose cover** (08:15): the options above, Ainhoa marked Best fit, "What it changes" against leaving it and against the move; the request sent at 08:20 with a two-hour deadline of 10:20; then a decline or a yes.
 3. **Review and apply** (on her yes): re-checked against the plan as it stands, applied as a new version, the gap closed, Ainhoa and the afternoon team told, the extra shift logged as hours still due.
 
 ## B · Sunday night with no spare
@@ -58,8 +58,8 @@ Blocked, and only counted: 4 rotating nurses who would break their 12 h rest (L-
 | Biel | On vacation (L-UNAVAILABLE) |
 | Rotating nurses | Nights are outside their pattern (H-PATTERN), and each would also break the Sunday rule or their rest after today's shift (C-SUNDAYS, L-REST-12H); the restricted nurses cannot work after 22:00 (L-PREGNANCY) |
 
-**What is left:** 4 of the 12 agency nurses are free tonight, and 2 of those work days only (Pilar Romero, Oriol Camps: H-PATTERN). That leaves **Ángela Ramos** (f1: 14 shifts on this ward in the last 12 months, confirms in about 15 min, €38/h) and **Irene Navarro** (f9: never worked here, about 10 min, €34/h). Bloc says so before showing them: there is no clean ward option. Either restores the night to its minimum of 3. An agency nurse needs the manager's approval of the cost, given on the spot (H-AGENCY-APPROVAL).
+**What is left:** 4 of the 12 agency nurses are free tonight, and 2 offer days only under their agency terms (Pilar Romero, Oriol Camps: H-PATTERN, agency availability). That leaves **Ángela Ramos** (f1: 14 shifts on this ward in the last 12 months, confirms in about 15 min, €38/h) and **Irene Navarro** (f9: never worked here, about 10 min, €34/h). Bloc says so before showing them: there is no clean ward option. Either restores the night to its minimum of 3. An agency nurse needs the manager's approval of the cost, given on the spot (H-AGENCY-APPROVAL).
 
-**Best fit: the agency**, as a group. Among agency nurses, knowing the ward ranks before rate ([model.md](model.md), section 4), so Ángela comes first, although Irene is cheaper. A Now gap asks up to 3 at once, so both are asked together, with a 15-minute deadline, never later than 22:00. The first yes that is applied wins; the other is thanked. There is nobody else on the current list to ask. If no cover is applied by the actual start at 23:00, the shift is **running with an unresolved gap**, logged with what was tried. A newly available option can still be asked and applied during the shift. That branch is how the prototype tests outside sourcing and the contingency.
+**Best fit: the agency**, as a group. Among agency nurses, knowing the ward ranks before rate ([model.md](model.md), section 4), so Ángela comes first, although Irene is cheaper. A Now gap asks up to 3 at once, so both are asked together. At 19:00, their 15-minute request deadline is 19:15. Later requests follow the final-hour and in-shift exception in [model.md](model.md), section 6. This shift needs one nurse: the first suitable yes applied fills that need, and the other is thanked. There is nobody else on the current list to ask. If no cover is applied by the actual start at 23:00, the shift is **running with an unresolved gap**, logged with what was tried. A newly available option can still be asked and applied during the shift. That branch is how the prototype tests outside sourcing and the contingency.
 
 **What it shows that A does not:** the cost of a rule decision (blocking Sundays empties the ward's options on a Sunday), outside cover as the best fit, and several nurses asked at once.

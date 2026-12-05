@@ -59,7 +59,7 @@ const NOW_MINUTES = 15
 const knowsWard = (n: number): Cell => (n === 0 ? { label: "Never worked here", tone: "warning" } : { label: `${n} shift${n === 1 ? "" : "s"}`, ...(n >= 10 ? { tone: "success" as const } : {}) })
 const confirms = (m: number): Cell => ({ label: `~${m} min`, ...(m > NOW_MINUTES ? { tone: "warning" as const } : {}) })
 
-/** Portraits exist for the ward, the students and the first 6 agency nurses (public/portraits/manifest.json); the rest show initials. */
+/** Fictional portraits for all staff are registered in public/portraits/manifest.json. */
 const PORTRAITS = new Set(manifest.portraits.map((p) => p.id))
 const hasPortrait = (id: string) => PORTRAITS.has(id)
 

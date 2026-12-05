@@ -1,6 +1,6 @@
 # Re-planning model
 
-The decisions the workflow, the canvas and the prototype are built on. **Status: confirmed by the owner on 4 December 2026, tightened on 5 December.** Where this page and the earlier research ([incidents.md](incidents.md), [journey.md](journey.md), [cover-ranking.md](cover-ranking.md)) disagree, this page wins. The research still says supervisor, duty supervisor, nursing management and P1 to P4: read manager, and Now to Later.
+The decisions the workflow, the canvas and the prototype are built on. **Status: confirmed by the owner on 4 December 2026, tightened on 5 December.** This page defines the product rules; [workflow.md](workflow.md) defines the branches and states. Supporting research explains the evidence and assumptions behind those decisions and is reconciled to them.
 
 Gaps and priority are code: `packages/domain/src/gaps.ts`, with tests. The rest is specification for the prototype.
 
@@ -44,14 +44,14 @@ A gap's priority rises as its shift gets closer, also when it was left open. Shi
 
 | Enforcement | What Bloc does | Rules |
 | --- | --- | --- |
-| **Blocked** | The option is never offered. Counted in the "can't" summary with its reason. | L-REST-12H, L-WEEKLY-REST, L-DAY-MAX, L-WEEK-48H, L-NIGHT-8H, L-NIGHT-NO-OT, L-NIGHT-ROTATION, L-NIGHT-HEALTH, L-PREGNANCY, L-UNAVAILABLE, L-BIRTH-20W, L-LEAVE-PAID, L-BREASTFEED, L-CARE-REDUCED, L-OT-80H (at the cap), L-SUBSTANTIAL, L-AGENCY-STRIKE, C-REST-12H, C-SUNDAYS, C-VACATION, C-LEAVE-CONFIRMED, H-NO-DOUBLE, H-STUDENTS |
-| **Needs the nurse's yes** | Offered as a request the nurse can refuse without a reason. Their yes is recorded with what they are owed. | L-NOTICE-5D (any change inside 5 days), L-OT-80H (overtime below the cap is voluntary), C-HOURS-YEAR (hours beyond the year are overtime), C-FLEX-BAG (only with 5 days' notice; inside it, a request), H-PATTERN (a shift outside their contract pattern) |
+| **Blocked** | The option is never offered. Counted in the "can't" summary with its reason. | L-REST-12H, L-WEEKLY-REST, L-DAY-MAX, L-WEEK-48H, L-NIGHT-8H, L-NIGHT-NO-OT, L-NIGHT-ROTATION, L-NIGHT-HEALTH, L-PREGNANCY, L-UNAVAILABLE, L-BIRTH-20W, L-LEAVE-PAID, L-BREASTFEED, L-CARE-REDUCED, L-OT-80H (at the cap), L-SUBSTANTIAL, L-AGENCY-STRIKE, C-REST-12H, C-SUNDAYS, C-VACATION, C-LEAVE-CONFIRMED, H-NO-DOUBLE, H-STUDENTS, H-PATTERN (agency terms exclude the shift) |
+| **Needs the nurse's yes** | Offered as a request the nurse can refuse without a reason. Their yes is recorded with what they are owed. | L-NOTICE-5D (any change inside 5 days), L-OT-80H (overtime below the cap is voluntary), C-HOURS-YEAR (hours beyond the year are overtime), C-FLEX-BAG (only with 5 days' notice; inside it, a request), H-PATTERN (a ward nurse's shift outside their contract pattern) |
 | **Needs the manager's confirmation** | Offered, marked with the rule. The manager confirms on the spot, before the request goes out: a reason, or for an agency nurse the cost shown. Nothing waits for anyone else. | H-MAX-STREAK, H-SENIOR-NEWGRAD (when no senior can be found), H-COVER-ORDER, H-AGENCY-APPROVAL, H-MIN-STAFF (leaving a shortage) |
 | **Ranks** | Never blocks. Orders the options and explains them. | F-WEEKENDS, F-EXTRA-SPREAD, F-HOURS-BALANCE, F-HOLIDAYS, F-NIGHTS, F-DISRUPTION, P-DAYS-OFF, P-SHIFT |
 
 - **Never used to rank anyone:** sick leave, pregnancy, age or attendance (F-NO-SICK-PENALTY).
 - **Leaving a margin gap** needs no reason: it is logged (H-TARGET-STAFF).
-- **Rules that only shape data or cost** change no option and have no level here: L-SICK-CERT, L-RETURN-CHECK, L-RECORD, C-HOURS-55, C-HOLIDAY-PAY, C-SICK-VACATION, C-SICK-PAY, C-EXTRA-DAYS, C-SHIFT-SENIORITY, C-CALENDAR, H-SICK-NOTICE, H-SICK-HOURS, P-CALL-LIST, P-VACATION-SPLIT.
+- **Rules that only shape data or cost** change no option and have no level here: L-SICK-CERT, L-RETURN-CHECK, L-RECORD, C-HOURS-55, C-HOLIDAY-PAY, C-SICK-VACATION, C-SICK-PAY, C-EXTRA-DAYS, C-SHIFT-SENIORITY, C-CALENDAR, H-SICK-NOTICE, H-SICK-HORIZON, H-SICK-HOURS, P-CALL-LIST, P-VACATION-SPLIT.
 
 C-SUNDAYS and C-VACATION are blocked, not asked, because we could not verify that a nurse can waive them. If the hospital confirms they can, they move to "Needs the nurse's yes".
 
@@ -105,7 +105,7 @@ The first option is marked **Best fit**, with a panel titled **What it changes**
 - **Confirmed, 4 December:** Sundays and vacation are blocked until the hospital says nurses can waive them (section 3).
 - **Confirmed, 4 December:** the top option is marked "Best fit", always with its one-line reason, and its panel is titled "What it changes" (section 5).
 - **Confirmed, 5 December, the tightening:**
-  - One role, the manager. The split between a ward supervisor, a duty supervisor and nursing management was ours, not the brief's. The manager approves an agency nurse on the spot.
+  - One role, the manager, who handles every incident and approves an agency nurse on the spot.
   - Gaps are measured against what the shift needs now, so a change in demand opens gaps like an absence does.
   - A margin gap goes through the same options as any gap, with "leave it open" as one of them. This replaces "restore or monitor". Leaving a margin gap needs no reason.
   - Agency nurses are ranked options, not an escalation step.

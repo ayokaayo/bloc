@@ -7,7 +7,7 @@ Draft review outline for the current prototype. Allow about four minutes. The th
 | Time | Show | Explain |
 | --- | --- | --- |
 | 0:00–0:40 | Brief and domain context | A nurse manager needs to handle daily incidents without losing sight of the monthly roster. The mock setting is one surgical ward, with 32 beds. |
-| 0:40–1:30 | Main canvas | Follow the existing report, assess, find-cover and review path. Show the no-cover-needed branch and the re-rank loop. The diagram describes a proposed product, not an operating rules engine. |
+| 0:40–1:30 | Main canvas | Follow report, impact, options, ask and apply. Show leave open, the request loop and the return to affected shifts after applying partial cover. The diagram describes a proposed product, not an operating rules engine. |
 | 1:30–2:30 | Staff Sheet | Change the date and time, switch between ward and agency staff, and open a person. Explain availability, rest, February hours, extra shifts and weekends from the published February plan, with January as the month already worked. |
 | 2:30–3:20 | Reference library | Review the assumptions register and the research tables. Separate sourced constraints from local policy assumptions and unvalidated workflow hypotheses. |
 | 3:20–4:00 | Next steps | Build and test the three key moments with realistic incidents. Validate the rules and workflow with a manager before presenting suggestions as safe or operational. |
@@ -25,7 +25,7 @@ Draft review outline for the current prototype. Allow about four minutes. The th
 | Area | Current limitation | Next useful step |
 | --- | --- | --- |
 | Scenario screens | Report incident, choose cover and review/apply are placeholders. | Implement the three moments against a concrete incident. |
-| Planning logic | Status counts exist; the planning and rule-checking engine is deferred. | Validate the assumptions before restoring and refining the engine draft. |
+| Planning logic | Whole-plan checks, figures, gaps and priorities exist. Cover ranking, requests and apply are not implemented. | Build the scenario functions against the approved model; selectively port useful ideas from the parked draft. |
 | Research | Desk research; no manager interviews yet. | Observe an incident end to end and test the decision points. |
 | Alternatives | The two alternative directions are not developed. | Explore distinct interaction approaches and compare them using the same task. |
 
@@ -43,10 +43,12 @@ Draft review outline for the current prototype. Allow about four minutes. The th
 Found by the two reviews before prototyping, and fixed:
 
 - **The first data broke its own rules.** A 7-day streak, Sundays worked against the agreement, and a night-only nurse on day shifts. The data is now generated, and a whole-plan check finds nothing broken.
-- **Three answers to one question.** The canvas, the incident taxonomy and the journey each treated "down to the minimum" differently. The model now has one rule: a margin gap, optional to restore.
+- **Three answers to one question.** The canvas, the incident taxonomy and the journey each treated "down to the minimum" differently. The model now has one rule: a lost margin is a gap that can be covered or left open; a shift published at its minimum is tight, not a new gap.
 - **Where a rule comes from is not how it is enforced.** I let a nurse's consent override agreement rights; Spanish law does not allow that (ET art. 3.5). Enforcement is now set per rule.
 - **The law moved.** Birth leave went from 19 to 20 weeks in November 2026 (RDL 42/2026), after the research was written.
 - **Weights that looked precise.** The cover ranking had percentages nobody could defend. It is now a fixed order, with fairness spelled out.
+
+- **The workflow became too elaborate.** The approved version keeps one manager, five steps and four decisions. Agency and leave-open choices share the options list. Review caught premature completion: a single applied nurse may leave a gap, and an unresolved shift still needs actionable cover requests.
 
 ## Reflection
 
