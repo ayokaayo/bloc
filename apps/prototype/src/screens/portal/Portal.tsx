@@ -1,6 +1,7 @@
 import { Badge, Card, Link, Text } from "@dna/web"
 import { CalendarBlank, GitBranch, Play, Stack, UsersThree } from "@phosphor-icons/react"
 import { REFERENCE } from "../../routes.ts"
+import { HeroIllustration } from "./HeroIllustration.tsx"
 import "./portal.css"
 
 /** The brief's five deliverables, in the brief's order. Everything else sits behind Reference. */
@@ -18,9 +19,13 @@ export function Portal() {
       <header className="bp-nav"><a className="bp-brand" href="/" aria-label="Bloc overview"><span>B</span>Bloc</a></header>
       <main className="bp-main">
         <section className="bp-hero">
-          <span className="bp-eyebrow">A design exercise · hospital workforce planning</span>
-          <h1>Re-planning a nurse roster when incidents happen.</h1>
-          <p>A nurse manager on a surgical ward plans February a month ahead. Absences and changing needs arrive every day. These are the five deliverables the brief asks for.</p>
+          <div className="bp-hero-copy">
+            <span className="bp-eyebrow">Bloc · nurse workforce planning</span>
+            <h1>Every shift covered, whatever happens.</h1>
+            <p>Bloc helps a ward manager handle the day's absences without breaking the month's plan: see the impact, pick the best cover, apply it safely.</p>
+            <Link label="Open the prototype" href="/prototype" iconEnd="arrow-right" style="label.md" />
+          </div>
+          <HeroIllustration />
         </section>
         <section aria-label="Deliverables" className="bp-card-grid">
           {deliverables.map(({ title, type, text, href, Glyph, ai, soon }, i) => (
