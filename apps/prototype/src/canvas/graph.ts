@@ -65,7 +65,7 @@ export const nodes: GraphNode[] = [
     kind: "flow",
     group: "flow",
     title: "1 · Report incident",
-    description: "What changed: a nurse cannot work (sick, absent, training, a conflict), or a shift needs more or fewer nurses.",
+    description: "What changed: a nurse cannot work, or demand changed. Updates enter here too, even while other gaps are open.",
     position: { x: col(1), y: row(0) },
   },
   {
@@ -96,8 +96,8 @@ export const nodes: GraphNode[] = [
     id: "short",
     kind: "state",
     group: "flow",
-    title: "Shift started short",
-    description: "A shortage with no cover 1 h before the start. Logged with what was tried. Clinical measures are out of scope.",
+    title: "Shift running with a gap",
+    description: "At the start or during the shift: shortage or fit still unresolved. Logged; cover can still be sought and applied.",
     position: { x: col(2), y: row(1) },
   },
   {
@@ -113,7 +113,7 @@ export const nodes: GraphNode[] = [
     kind: "state",
     group: "flow",
     title: "Gap left open",
-    description: "Logged; a shortage needs a reason. Its priority rises as the shift nears, and it comes back to the options.",
+    description: "Logged; shortage or fit needs a reason. Reopen as the shift nears. A lost margin can remain until the shift ends.",
     position: { x: col(3), y: row(1) },
   },
   {
@@ -121,7 +121,7 @@ export const nodes: GraphNode[] = [
     kind: "flow",
     group: "flow",
     title: "4 · Ask nurse",
-    description: "Waiting for an answer: the shift, why them, what they are owed and a deadline. The gap is still open.",
+    description: "Ask for the cover still needed, with a future deadline. The gap stays open; apply suitable yeses only while cover is needed.",
     position: { x: col(4), y: row(0) },
   },
   {
@@ -145,15 +145,15 @@ export const nodes: GraphNode[] = [
     kind: "flow",
     group: "flow",
     title: "5 · Apply change",
-    description: "A new version of the plan; the nurse and the team are told. The gap is covered here, not when the nurse says yes.",
+    description: "Update the roster and tell the team. Re-check every affected shift: partial cover or a move may leave gaps to handle.",
     position: { x: col(4), y: row(3) },
   },
   {
     id: "whole",
     kind: "state",
     group: "flow",
-    title: "Plan up to date",
-    description: "Every shift has what it needs: nothing opened a gap, or each gap was covered. The next incident starts the flow again.",
+    title: "Shift has what it needs",
+    description: "This shift has no gap. Other gaps stay visible. New incidents or updates can enter at any time; unneeded requests are withdrawn.",
     position: { x: col(4), y: row(4) },
   },
 
@@ -285,16 +285,17 @@ export const edges: GraphEdge[] = [
   { id: "gap-whole", source: "gap", target: "whole", label: "No gap", from: "bottom", to: "left" },
   { id: "gap-options", source: "gap", target: "options", label: "Yes", style: "main", route: "ward" },
   { id: "options-pick", source: "options", target: "pick", style: "main" },
-  { id: "options-short", source: "options", target: "short", label: "No cover 1 h before", labelTone: "danger", from: "bottom", to: "top" },
+  { id: "options-short", source: "options", target: "short", label: "Shift under way, shortage or fit", labelTone: "danger", from: "bottom", to: "top" },
   { id: "pick-request", source: "pick", target: "request", label: "Ask a nurse", style: "main" },
   { id: "pick-left", source: "pick", target: "left", label: "Leave it", from: "bottom", to: "top" },
-  { id: "left-short", source: "left", target: "short", label: "Shift begins, still short", labelTone: "danger", from: "left", to: "right" },
+  { id: "left-short", source: "left", target: "short", label: "Shortage or fit", labelTone: "danger", from: "left", to: "right" },
+  { id: "left-options", source: "left", target: "options", label: "Reopen", style: "alternative", from: "right", to: "top", route: "outside", toOffset: 75 },
   { id: "request-answer", source: "request", target: "answer", style: "main", from: "bottom", to: "top" },
   { id: "answer-recheck", source: "answer", target: "recheck", label: "Yes", style: "main", from: "bottom", to: "top" },
   { id: "answer-options", source: "answer", target: "options", label: "No, or no answer", labelTone: "danger", style: "alternative", from: "right", to: "top", route: "outside" },
   { id: "recheck-applied", source: "recheck", target: "applied", label: "Yes", style: "main", from: "bottom", to: "top" },
   { id: "recheck-options", source: "recheck", target: "options", label: "No longer fits", labelTone: "danger", style: "alternative", from: "right", to: "top", route: "outside" },
-  { id: "applied-whole", source: "applied", target: "whole", label: "Covered", style: "main", from: "bottom", to: "top" },
+  { id: "applied-gap", source: "applied", target: "gap", label: "Re-check affected shifts", style: "alternative", from: "bottom", to: "left", toOffset: 75 },
 ]
 
 export const GROUPS: { id: NodeGroup; title: string }[] = [

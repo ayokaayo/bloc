@@ -10,7 +10,7 @@ Each phase maps to a deliverable in [docs/brief.md](docs/brief.md).
 | --- | --- | --- | --- |
 | 1 | Context: brief, domain, scenario | [CONTEXT.md](CONTEXT.md), [docs/brief.md](docs/brief.md) | Done |
 | 2 | Tooling: repo, deploy, DNA components, canvas, mock ward | This repo, [bloc.miguelangelo.tech](https://bloc.miguelangelo.tech) | Done; UI release approved in PR 12 |
-| 3 | Research and flow design: the rules of the game, how supervisors handle incidents today, then the re-planning flow with its branches and states | [docs/rules.md](docs/rules.md), [docs/workflow.md](docs/workflow.md), the canvas | Done; tightened on 5 December, canvas matches the workflow |
+| 3 | Research and flow design: the rules of the game, how supervisors handle incidents today, then the re-planning flow with its branches and states | [docs/rules.md](docs/rules.md), [docs/workflow.md](docs/workflow.md), the canvas | Done; owner approved the simplified flow and review fixes on 5 December; canvas matches the workflow |
 | 4 | Prototype of three key moments: report an incident, choose cover, review and apply | `apps/prototype/src/screens` | To do |
 | 5 | Two alternative directions, low fidelity | [docs/alternatives.md](docs/alternatives.md) | To do |
 | 6 | Assumptions and stakeholder questions, 3 to 5 | [docs/assumptions.md](docs/assumptions.md) | Started |
@@ -22,16 +22,19 @@ Navigation and release notes from the UI release: check routes with `pnpm test:r
 
 **Start here:**
 
-1. **Owner to confirm the remaining cuts:** move the research docs to an appendix, freeze the UI extras, and delete merged branches (keeping the engine draft). Nothing has been moved or deleted.
-2. **Alternatives before the main design hardens:** the workspace with a side panel is the lead direction. Sketch the guided worklist and object pages against scenario A, and the worklist against scenario B.
-3. **Prototype (phase 4):** the three moments in [docs/scenarios.md](docs/scenarios.md), scenario A, built on the five steps and five gap states in [docs/workflow.md](docs/workflow.md). Port only the engine functions the scenario needs; the draft is a rewrite, not a restore (see Deferred).
-4. **Walkthrough last.** It still describes the older flow.
+1. **Reconcile context with the approved workflow:** check `CONTEXT.md`, assumptions and older research against `docs/model.md` and `docs/workflow.md`. Preserve research evidence while making superseded product decisions explicit.
+2. **Owner to confirm the remaining cuts:** move the research docs to an appendix, freeze the UI extras, and delete merged branches (keeping the engine draft). Nothing has been moved or deleted.
+3. **Alternatives before the main design hardens:** the workspace with a side panel is the lead direction. Sketch the guided worklist and object pages against scenario A, and the worklist against scenario B.
+4. **Prototype (phase 4):** the three moments in [docs/scenarios.md](docs/scenarios.md), scenario A, built on the five steps and five gap states in [docs/workflow.md](docs/workflow.md). Port only the engine functions the scenario needs; the draft is a rewrite, not a restore (see Deferred).
+5. **Walkthrough last.** It still describes the older flow.
 
 The research docs (incidents, journey, cover ranking, competitors) were not rewritten: they still say supervisor, duty supervisor, nursing management and P1 to P4. [docs/model.md](docs/model.md) wins where they differ.
 
 ## Last done
 
 Newest first. One line per merged PR or decision, with a link.
+
+- **2026-12-05** · Owner approved the simplified workflow and its Codex/Claude review fixes in [Bloc PR 17](https://github.com/ayokaayo/bloc/pull/17): late and in-shift incidents stay actionable; apply re-checks all affected shifts and preserves partial cover; the canvas returns left-open gaps to options; unresolved fit gaps require a reason and remain visible during the shift. Incident updates withdraw requests when cover is no longer needed. Five steps and four decisions remain. Typecheck, 24 domain tests and production build pass; headless canvas rendering has no runtime errors and both return paths are present. Claude's final review recommends merge. The existing bundle-size warning remains. Context reconciliation follows this merge.
 
 - **2026-12-05** · The workflow tightened, as the owner asked, after two reviews against the brief. One role, the manager, who approves an agency nurse on the spot: the ward supervisor, duty supervisor and nursing management split is gone. An incident is now "a nurse cannot work, or a shift needs more or fewer nurses", so demand changes enter the flow, and one incident can open several gaps. Gaps are measured against what the shift needs now (`gaps.ts`: a demand change moves the target with the minimum, with a test). The flow is five steps (report, impact, options, ask, apply), four decisions and five gap states (open, waiting for an answer, covered, left open, started short), down from 7 decisions and 14 states. Escalation and "restore or monitor" are gone: agency nurses and "leave it open" are options in the one list. Enforcement has four levels, a request three states, and priorities are named Now, Soon, This week and Later, which closes the PR- rename question. Canvas redrawn to match. In [Bloc PR 17](https://github.com/ayokaayo/bloc/pull/17).
 - **2026-12-04** · The float pool is replaced by an agency, as the owner asked, so outside sourcing actually happens. A finite list of 12 agency nurses (6 new, shown with initials), each free about 1 day in 4, so 2 to 4 are free on a date. They carry their own terms instead of hours, weekends and extra shifts: rate, how fast they confirm, shifts on this ward in the last 12 months, and whether they take nights. Among agency nurses, knowing the ward ranks before rate. Approval is always needed, and an agency nurse is never a new graduate's senior (checked in code). The unlimited agency nurse on demand is gone, so cover can run out and the shift can start short. Staff Sheet has an Agency view and drawer with those terms. Scenario B: 4 free, 2 days-only, so Ángela and Irene are asked; if neither says yes, the shift starts short. Only one January agency cover changed in the regenerated data; ward data and scenario A are unchanged. In [Bloc PR 16](https://github.com/ayokaayo/bloc/pull/16).

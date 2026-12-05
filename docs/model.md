@@ -11,7 +11,7 @@ A shift has one of three problems, measured against **what the shift needs now**
 | Gap | When | What the manager must do |
 | --- | --- | --- |
 | **Shortage** | Fewer counted nurses than the minimum (H-MIN-STAFF). | Find cover. Leaving it needs a reason. |
-| **Fit** | Enough nurses, but a new graduate has no senior (H-SENIOR-NEWGRAD). | Find a senior, or move the graduate. |
+| **Fit** | Enough nurses, but a new graduate has no senior (H-SENIOR-NEWGRAD). | Find a senior, or move the graduate. Leaving it needs the manager's reason. |
 | **Margin** | At or above the minimum, but below target and with less spare than when the plan was published. | Cover it or leave it. Both are logged, so losing the spare is a decision, not an accident. |
 
 Two things open a gap:
@@ -19,7 +19,7 @@ Two things open a gap:
 - **A nurse cannot work a shift:** sick leave, an absence, a training day, a schedule conflict. The shift has one nurse fewer.
 - **The need on a shift changes:** more patients or heavier care raise its minimum, and its target moves with it, one above. The shift has the same nurses but needs more. When the need drops instead, nothing opens: the shift simply shows a spare.
 
-One incident can open several gaps, such as a week of sick leave. Each gap is handled on its own, and the effect of one cover on the others is part of "what it changes" (section 5).
+One incident can open several gaps, such as a week of sick leave. Each gap belongs to a shift and may need more than one nurse. Each is handled on its own, and the effect of one cover on the others is part of "what it changes" (section 5). After applying a change, reassess every affected shift, including a shift a nurse moved from. Partial cover leaves the remaining need open; one covered gap does not mean the whole month is covered. An incident update that removes the need withdraws outstanding requests for it.
 
 A shift published at its minimum (5 in February, all on Sundays) is **tight, not a gap**: nothing changed since the plan was made. It shows as having no spare.
 
@@ -92,13 +92,13 @@ The first option is marked **Best fit**, with a panel titled **What it changes**
 | --- | --- |
 | **Sent** | The nurse has the shift, the date, why they were asked, what they are owed and a deadline. |
 | **Answered** | Yes, no, or nothing by the deadline. A no needs no reason. A request the manager withdraws closes like a no. |
-| **Applied** | A yes is first re-checked against the plan as it stands now. If it still fits, the plan changes, as a new version, and the nurse and the shift's team are told. The gap closes only here, not when a nurse says yes. If it no longer fits, the nurse is told and the next option is offered. |
+| **Applied** | A yes is first re-checked against the plan as it stands now. If it still fits, the plan changes, as a new version, and the nurse and the shift's team are told. The gap closes only when the shift's need is met, not when a nurse says yes. Partial cover leaves the remaining need open and returns to options. If it no longer fits, the nurse is told and the next option is offered. |
 
-- **Deadline:** set by the priority (Now 15 min, Soon 2 h, This week 12 h, never at night), and never later than 1 h before the shift starts.
-- **Two yeses at once:** the first one applied wins; the other nurse is thanked and told the shift is covered.
+- **Deadline:** set by the priority (Now 15 min, Soon 2 h, This week 12 h; Later uses 12 h when the manager chooses to request cover), within contact hours. Before the final hour, cap it at 1 h before the start. In the final hour or during the shift, use an urgent deadline 15 min from now, capped at the shift's end. A new request never has a deadline already in the past; the start of the shift does not end the search.
+- **Several yeses:** re-check and apply each against the remaining need. If two nurses are needed, two suitable acceptances can be applied. Once the need is met, withdraw outstanding requests and thank surplus respondents without applying them. For a single vacancy, the first suitable acceptance applied wins.
 - **A yes after the deadline or after cover is found:** thanked, not applied.
 - **Contact hours:** no requests during a nurse's stated quiet hours, except Now requests to nurses who opted in for them.
-- **Starts short (contingency):** when a shortage has no cover applied by 1 h before the shift, the latest deadline, the shift starts short. It is logged with what was tried. What the team does on the floor, such as sharing out patients or closing beds, is clinical and out of scope.
+- **Unresolved during the shift (contingency):** at the actual start, record any unresolved shortage or fit gap as “Shift running with an unresolved gap”, including gaps waiting for an answer or deliberately left open. The same applies to a gap that arises during the shift. Log what was tried and continue seeking cover until the need is met or the shift ends. Clinical measures on the floor are out of scope.
 
 ## Decisions
 
