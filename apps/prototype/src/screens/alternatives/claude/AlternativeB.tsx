@@ -139,7 +139,7 @@ export function AlternativeB() {
           <p className="ao-note">Rationale: one action reaches every eligible volunteer at once, instead of asking one nurse and waiting.</p>
           <div className="ao-frame">
             <h4>Sergi out · Wed 10 Feb afternoon, 15:00–23:00</h4>
-            <p className="ao-small">Margin gap, priority Soon. Afternoon 4 of 5: at minimum, no spare. Now {SENT}.</p>
+            <p className="ao-small">First of three gaps from Sergi’s sick leave, 10–16 February. Priority Soon: afternoon 4 of 5, at minimum. Now {SENT}.</p>
             <div className="ao-card">
               <h5>Offer as an extra shift (+8 h, paid as hours still due) to</h5>
               <ul className="ao-list">
@@ -237,7 +237,7 @@ export function AlternativeB() {
             {applied && (
               <div className="ao-card" data-review>
                 <h5 tabIndex={-1} ref={target("applied")}>Applied · {applied} on Wed afternoon</h5>
-                <p className="ao-small">New plan version. Afternoon back to 5 of 5; shifts with no spare in February 6 → 5. +8 h logged as hours still due to {applied}. {applied} is told the shift is confirmed.</p>
+                <p className="ao-small">New plan version. Afternoon back to 5 of 5; shifts with no spare in February 8 → 7. The 12 Feb afternoon and 15 Feb morning gaps remain open. +8 h logged as hours still due to {applied}. {applied} is told the shift is confirmed.</p>
                 <p className="ao-small">Offer closed. {list(RECIPIENTS.filter((r) => r.name !== applied && replies[r.name] === "interested").map((r) => r.name)) || "No one else"} told "Filled, thanks".{pending.length > 0 && !deadlinePassed ? ` ${list(pending.map((r) => r.name))} see the offer withdrawn.` : ""}</p>
               </div>
             )}
@@ -247,7 +247,7 @@ export function AlternativeB() {
                 <h5>No yes by {DEADLINE} · offer closed</h5>
                 <p className="ao-small">The gap is still open and goes back to the manager's other options. A late yes is thanked, not applied; asking again needs a fresh request with a new deadline. Bloc does not invent cover:</p>
                 <ul className="ao-list">
-                  <li><strong>Move Sofia</strong>, morning to afternoon: afternoon back to 5, but this morning drops 6 → 5 with no spare; shifts with no spare stay at 6.</li>
+                  <li><strong>Move Sofia</strong>, morning to afternoon: afternoon back to 5, but this morning drops 6 → 5 with no spare; shifts with no spare stay at 8.</li>
                   <li><strong>Agency nurse</strong>: listed below reachable ward options for a Soon gap; you approve the cost.</li>
                   <li><strong>Leave it open</strong>: a margin gap is logged, no reason needed, and passes when the shift ends.</li>
                 </ul>
@@ -265,7 +265,7 @@ function MonthEffect({ r }: { r: Recipient }) {
   return (
     <dl className="ao-figs">
       <div><dt>Wed afternoon</dt><dd>4 → 5</dd></div>
-      <div><dt>No-spare shifts, Feb</dt><dd>6 → 5</dd></div>
+      <div><dt>No-spare shifts, Feb</dt><dd>8 → 7</dd></div>
       <div><dt>Hours after (pace {PACE})</dt><dd>{r.hoursAfter} h</dd></div>
     </dl>
   )

@@ -28,9 +28,11 @@ Open it at `/prototype`. Any state opens directly with `?step=`: `overview`, `re
 | Ask nurse | 4 | Open | The request as sent: shift, why them, what they're owed, deadline, the message | Send request |
 | Waiting for an answer | 4 | Waiting for an answer | Who was asked, sent, deadline, what happens with no answer; prototype buttons for the answer | Yes: re-check. No or no answer: back to options, recalculated |
 | Does it still fit the plan? | 5 | Waiting for an answer | The yes re-checked against the plan as it stands | Apply change |
-| Change applied | 5 | Covered | Plan up to date, version 2, what was logged, who was told | Done |
+| Change applied | 5 | Covered | This afternoon covered, version 2, the gaps still open later in February (the rest of the leave, and any knock-on of the cover), what was logged, who was told | Done |
 
 Started short is drawn by the state badge but has no screen yet: it belongs to scenario B.
+
+**Problems ahead.** Sergi's leave opens three gaps across the week (Soon, This week, Later); after today's is handled, the other two stay in Today's "Coming up" and on the roster. Meritxell's option covers today but gives up her Thursday morning to keep 12 h rest: its tag, a knock-on notice, a Thursday row in What it changes and both her cells lit on the roster show the cost before she is asked. The month's count of shifts with no spare does not move for it, which is why the per-day view matters.
 
 ## Bloc's own components
 
@@ -38,9 +40,9 @@ DNA has no component for these yet, so Bloc composes them from DNA primitives an
 
 ## What is real and what is sample
 
-- **Computed:** the plan versions (an absence removes a shift, a cover adds one), every figure, the gap and its priority, What it changes for each option, the roster and its coverage.
+- **Computed:** the plan versions (an absence removes the nurse's shifts in the period, a cover adds one, and a cover that would break 12 h rest gives up the nurse's next shift), every figure, every gap and its priority, including gaps ahead in the month and a cover's knock-on, What it changes for each option, the roster and its coverage.
 - **Sample, from scenario A:** the option list, its order and reasons, the nurses' hours and fairness facts, the blocked counts and the re-check items. Cover ranking is not ported yet.
-- **Not built:** demand changes (disabled with an explanation), cover for other nurses or periods, the agency approval detail, scenario B. The form can explore other nurses and periods, but progressing is limited to Sergi on 10 February so sample cover cannot be applied to an unrelated incident. Restart the demo before reporting a second incident.
+- **Not built:** demand changes (disabled with an explanation), cover for other nurses or periods, the agency approval detail, scenario B. The form can explore other nurses and periods, but progressing is limited to Sergi's sick leave from 10 to 16 February, with cover options for its first gap only, so sample cover cannot be applied to an unrelated incident. Restart the demo before reporting a second incident.
 
 **Deliberately deferred due to time constraints:** direct add/remove staffing actions in day focus. The current prototype demonstrates adjustments through a reported incident and reviewed cover. A general shift editor would need its own request and impact handling; it is outside this exercise slice.
 

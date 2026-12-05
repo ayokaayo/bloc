@@ -1675,3 +1675,25 @@ button.bw-cell {
 .bw-coverage-count[data-low] { border-color: var(--dna-color-fg-danger); }
 .bw-stat-tip strong,
 .bw-side strong { font-weight: var(--dna-font-weight-bold); }
+
+/*
+ * Incidents still to solve stay in sight on the rail. The count is red, for incidents that need the manager; a
+ * wait for an answer is a quiet Waiting tag. Collapsed, the count rides on the bell and the tag becomes a dot.
+ */
+.bw-app .sidebar a[href="/prototype/incidents"] { position: relative; }
+.bw-app .sidebar a[href="/prototype/incidents"] [data-counter] { background-color: var(--dna-color-bg-danger); color: var(--dna-color-fg-on-danger); }
+/* A wait is a dot, open or collapsed, so the label keeps its room; screen readers still hear Waiting. */
+.bw-app .sidebar a[href="/prototype/incidents"] .nav-badge {
+  font-size: 0;
+  padding: 0;
+  width: var(--dna-space-xs);
+  height: var(--dna-space-xs);
+  border-color: var(--dna-color-fg-info);
+  background-color: var(--dna-color-fg-info);
+}
+.bw-app .sidebar[data-collapsed]:not([data-peeking]) a[href="/prototype/incidents"] .sidebar-extra {
+  opacity: 1;
+  position: absolute;
+  inset-block-start: var(--dna-space-3xs);
+  inset-inline-start: calc(var(--sidebar-row-pad) + var(--dna-size-icon-md) / 2);
+}

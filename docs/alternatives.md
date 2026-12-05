@@ -8,7 +8,7 @@ The brief asks for two alternative directions at low fidelity. Each exploration 
 
 We chose the roster as the strongest starting hypothesis for this brief. The task emphasises understanding an incident's monthly impact and adjusting the plan without creating problems elsewhere. Keeping surrounding assignments visible gives the manager context for the recommendation and its consequences.
 
-Sofia is the clearest example: moving her to cover Sergi's afternoon restores that shift from 4 to 5 nurses, but takes the morning from 6 to 5 and removes its spare. The roster keeps both shifts visible; the impact preview explains the consequence. It also provides a common starting point for absences, training conflicts and demand changes.
+Sofia is the clearest example: moving her to cover Sergi's afternoon restores that shift from 4 to 5 nurses, but takes the morning from 6 to 5 and removes its spare. The roster keeps both shifts visible; the impact preview explains the consequence. PR 23 adds a consequence across days: Meritxell can cover today only by giving up tomorrow morning to keep her rest, creating another margin gap. It also provides a common starting point for absences, training conflicts and demand changes.
 
 This is a retrospective assessment. The roster was built before the alternatives were fully developed. We have not tested three concepts with managers and selected a winner. Dense information and tracking unfinished requests remain real weaknesses of the roster.
 
@@ -51,7 +51,7 @@ Conceived and implemented by Claude. The manager publishes an extra shift to an 
 
 ### Three frames
 
-1. **Manager publishes:** Sergi's 10 February afternoon absence leaves 4 nurses against minimum 4 and target 5. Publish the extra shift, with hours and compensation, to the four eligible ward volunteers in this sample: Ainhoa, Jordi, Amara and Gemma.
+1. **Manager publishes:** The first of three gaps from Sergi's 10–16 February sick leave has 4 nurses against minimum 4 and target 5. Applying today's extra-shift cover reduces February's no-spare count from 8 to 7; the 12 February afternoon and 15 February morning remain open. Publish the extra shift, with hours and compensation, to the four eligible ward volunteers in this sample: Ainhoa, Jordi, Amara and Gemma.
 2. **Nurses respond:** Ainhoa and Jordi are the illustrated phone respondents. They can agree to the stated terms if chosen, or decline. A timely yes awaits manager assignment; it is not itself a confirmed shift.
 3. **Manager reviews:** compare respondents in the sample model order, including monthly hours and the effect on coverage. Ainhoa remains the best fit if both respond. The manager can choose a suitable respondent without waiting for everyone, review and apply once, then close the other responses.
 
