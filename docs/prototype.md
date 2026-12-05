@@ -42,6 +42,8 @@ DNA has no component for these yet, so Bloc composes them from DNA primitives an
 - **Sample, from scenario A:** the option list, its order and reasons, the nurses' hours and fairness facts, the blocked counts and the re-check items. Cover ranking is not ported yet.
 - **Not built:** demand changes (disabled with an explanation), cover for other nurses or periods, the agency approval detail, scenario B. The form can explore other nurses and periods, but progressing is limited to Sergi on 10 February so sample cover cannot be applied to an unrelated incident. Restart the demo before reporting a second incident.
 
+**Deliberately deferred due to time constraints:** direct add/remove staffing actions in day focus. The current prototype demonstrates adjustments through a reported incident and reviewed cover. A general shift editor would need its own request and impact handling; it is outside this exercise slice.
+
 ## Incidents and alerts (round 4)
 
 | Part | What it shows |

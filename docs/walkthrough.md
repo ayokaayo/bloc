@@ -2,6 +2,10 @@
 
 Review outline for the current prototype. Allow about four minutes. The manager's workspace is the main story; the nurse's phone is a short supporting view during the request handoff.
 
+## Starting the demo
+
+Open [the manager workspace](/prototype) and click **Restart demo**. Start with the February roster and Sergi's incoming absence alert. Follow **See impact → Find cover → Ask Ainhoa → Send request → Open Ainhoa's phone → View request → Accept request → Back to manager → Check and apply → Apply change**. This is a live product walkthrough with the outline below, not a separate slideshow.
+
 ## Run of show
 
 | Time | Show | Explain |
@@ -27,6 +31,7 @@ Review outline for the current prototype. Allow about four minutes. The manager'
 | Area | Current limitation | Next useful step |
 | --- | --- | --- |
 | Scenario coverage | The connected demo follows Sergi's 10 February afternoon. Other reports and demand changes are gated. | Add focused scenarios, including shortage and unsuccessful cover. |
+| Direct staffing edits | Adding/removing nurses directly from day focus was deliberately left out due to time constraints. | Revisit after validating the incident-led flow; keep it outside this walkthrough. |
 | Planning logic | Ranking and re-check explanations are sample content. Request state and applying a sampled option work locally; no backend or persistence. | Implement the required scenario logic against the approved model. |
 | Nurse app | One nurse, February only, schedule and cover response. A direct visit or refresh seeds the waiting sample; internal navigation preserves the demo state. | Validate that nurses understand proposed versus confirmed shifts. Absence reporting is outside this slice. |
 | Research | Desk research; no manager interviews yet. | Observe an incident end to end and test the decision points. |

@@ -34,6 +34,8 @@ The context and supporting docs now follow [docs/model.md](docs/model.md) and [d
 
 Newest first. Entries record decisions at the time; the current model and workflow take precedence over older entries.
 
+- **2026-12-05** · Scope decision: direct add/remove staffing actions in day focus are parked due to time constraints. Investigation only; no implementation started. Keep the exercise focused on the incident-led re-planning flow and the supporting nurse-phone handoff. Recorded in prototype limitations and the walkthrough.
+
 - **2026-12-05** · Supporting nurse mobile concept in [Bloc PR 21](https://github.com/ayokaayo/bloc/pull/21): Ainhoa's February week selector, selected-day detail and upcoming shifts read the same live plan. Her cover request shows hours, compensation, deadline and accept/decline. Acceptance stays pending until the manager applies; decline returns to remaining options. The phone replaces Ainhoa's simulated Yes/No buttons and is also in the Case study rail. Internal navigation preserves state; direct visits/refresh seed the waiting sample. Lean plan reviewed by Claude before build; final review found no blockers. Verified at 375/390/1440 px, including accept/apply, decline, week bounds, withdrawal, timeout wording and browser Back; typecheck, 24 domain tests and production build pass. Walkthrough rewritten around the working scenario with a 20-second mobile handoff. Known minor: illustrative demo times remain tied to screen states and can move backwards after a decline. Shift-specific add/remove actions in day focus were discussed, not implemented in this slice.
 
 - **2026-12-05** · Final preview details in [Bloc PR 21](https://github.com/ayokaayo/bloc/pull/21): below-target staffing counts have red, single-width tile borders matching roster entries; shortcut instructions are bold; gap tags now say Gap type, Priority and Cover status with bold uppercase labels and explanatory hover/keyboard hints. Covered gaps say Previous gap. Production build passes; ten panel states across 1280 and 1440 px checked for count borders, text fit, shortcuts, tooltips and day-focus layout, with no runtime errors. All five findings from the earlier Claude audit are addressed.
@@ -105,6 +107,8 @@ Newest first. Entries record decisions at the time; the current model and workfl
 - None. The recommended pick with a prognosis became the best fit and what it changes, in [docs/model.md](docs/model.md), section 5.
 
 ## Deferred
+
+- **Direct staffing edits in day focus:** adding one or more nurses to a shift and removing an assigned nurse. Deliberately left out due to time constraints (owner, 5 December); revisit after validating the incident-led flow. No implementation started.
 
 - **Rules engine draft:** plan generator, rules checker, incident impact and cover ranking, with tests. It lives on the branch [`claude/domain-engine-draft`](https://github.com/ayokaayo/bloc/tree/claude/domain-engine-draft), pushed but not merged. It produced the first January data, since replaced. The review found it is a rewrite, not a restore: old annual hours (1,688 h), no Sunday, streak, consent or margin rules, and its comparison calls an option safe when it makes an existing break worse. The model is approved; port only individual functions needed by the scenarios, with tests.
 - **DNA follow-ups:** a Popover anchored to a roster cell, a segmented control, a marker cell for Table (the weekend dots are text today), and native parity for the new pieces.
