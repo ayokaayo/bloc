@@ -1,8 +1,10 @@
 # Incident taxonomy
 
-What disrupts a month's plan on a 32-bed private surgical ward in Catalonia, how much warning each disruption gives, how a manager handles it today, and which rules in [rules.md](rules.md) it triggers. This is research track 1, from desk research: no real managers were interviewed, so frequencies are estimates to check.
+> **Appendix: desk research.** Written before the workflow was settled and kept as background. Where it differs from [model.md](../model.md) or [workflow.md](../workflow.md), those win.
 
-The incident list and “handled today” descriptions are desk-research hypotheses, not extra product branches. Bloc uses one manager, a finite agency list and the flow in [workflow.md](workflow.md). The approved definitions and priorities are in [model.md](model.md).
+What disrupts a month's plan on a 32-bed private surgical ward in Catalonia, how much warning each disruption gives, how a manager handles it today, and which rules in [rules.md](../rules.md) it triggers. This is research track 1, from desk research: no real managers were interviewed, so frequencies are estimates to check.
+
+The incident list and “handled today” descriptions are desk-research hypotheses, not extra product branches. Bloc uses one manager, a finite agency list and the flow in [workflow.md](../workflow.md). The approved definitions and priorities are in [model.md](../model.md).
 
 ## Three axes, not one list
 
@@ -35,7 +37,7 @@ Priority comes from the gap and the clock, not from the incident's type. Losing 
 | **This week** | Shortage or fit later than 72 h, or the spare lost in more than 12 h and up to 72 h | A long sick leave leaves gaps next week |
 | **Later** | The spare lost later than 72 h | A lost spare on a shift next week |
 
-The full rule, with the three kinds of gap (shortage, fit, margin), is in [model.md](model.md) and in code in `packages/domain/src/gaps.ts`. Because the plan staffs one above the minimum where it can, most single losses are margin gaps at first and only become shortages when a second loss hits the same shift.
+The full rule, with the three kinds of gap (shortage, fit, margin), is in [model.md](../model.md) and in code in `packages/domain/src/gaps.ts`. Because the plan staffs one above the minimum where it can, most single losses are margin gaps at first and only become shortages when a second loss hits the same shift.
 
 ## Incident types
 

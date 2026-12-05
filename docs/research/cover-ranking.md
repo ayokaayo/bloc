@@ -1,10 +1,12 @@
 # Cover ranking
 
-How Bloc turns a gap into a short, explained list of cover options, and how it asks for cover until the gap is filled. This is research track 3. It builds on [rules.md](rules.md) (what is allowed), [incidents.md](incidents.md) (what happens and how urgent it is) and [competitors.md](competitors.md) (what to copy and where to stand out). The fixed ranking order and request timeouts are assumptions to validate with a manager. [model.md](model.md) defines them; this page explains their rationale and examples.
+> **Appendix: desk research.** Written before the workflow was settled and kept as background. Where it differs from [model.md](../model.md) or [workflow.md](../workflow.md), those win.
+
+How Bloc turns a gap into a short, explained list of cover options, and how it asks for cover until the gap is filled. This is research track 3. It builds on [rules.md](../rules.md) (what is allowed), [incidents.md](incidents.md) (what happens and how urgent it is) and [competitors.md](competitors.md) (what to copy and where to stand out). The fixed ranking order and request timeouts are assumptions to validate with a manager. [model.md](../model.md) defines them; this page explains their rationale and examples.
 
 ## The job
 
-**Input:** a shift with a shortage, fit or margin gap, and its priority (Now, Soon, This week or Later) from [model.md](model.md). A gap may need more than one nurse. Notice classes in [incidents.md](incidents.md) describe the circumstances, not additional workflow branches.
+**Input:** a shift with a shortage, fit or margin gap, and its priority (Now, Soon, This week or Later) from [model.md](../model.md). A gap may need more than one nurse. Notice classes in [incidents.md](incidents.md) describe the circumstances, not additional workflow branches.
 
 **Output:** three to five options, best first. Each says who would cover, what it costs, what it uses up later in the month, and whether the nurse has to agree. Then a request loop that keeps the remaining need visible until cover is applied, the need changes or the manager leaves it open.
 
@@ -12,7 +14,7 @@ Ranking alone is not enough. Under 5 days' notice nobody can be ordered in (L-NO
 
 ## 1 · Candidate sources
 
-Ward moves, ward extra shifts and agency nurses appear in one ranked list, with leave open last. These bands describe option types and cost, not successive stages: an outside option comes first when every ward option does more damage to the rest of the month ([model.md](model.md), section 4).
+Ward moves, ward extra shifts and agency nurses appear in one ranked list, with leave open last. These bands describe option types and cost, not successive stages: an outside option comes first when every ward option does more damage to the rest of the month ([model.md](../model.md), section 4).
 
 | Band | Source | What happens | Typical cost |
 | --- | --- | --- | --- |
@@ -23,7 +25,7 @@ Ward moves, ward extra shifts and agency nurses appear in one ranked list, with 
 
 ## 2 · Filters and 3 · Order
 
-Defined in [model.md](model.md): what each rule does to an option (blocked, needs the nurse's yes, needs the manager's confirmation, ranks) is in section 3, and the order options are compared in, without weights, is in section 4. The checks that catch most options:
+Defined in [model.md](../model.md): what each rule does to an option (blocked, needs the nurse's yes, needs the manager's confirmation, ranks) is in section 3, and the order options are compared in, without weights, is in section 4. The checks that catch most options:
 
 | Check | Rule IDs | Typical catch |
 | --- | --- | --- |
@@ -41,7 +43,7 @@ Defined in [model.md](model.md): what each rule does to an option (blocked, need
 
 ## 4 · Explaining each option
 
-Each option reads in plain words, with the reasons that ranked it and what it changes. From scenario A in [scenarios.md](scenarios.md), Wednesday 10 February, afternoon, computed from the data:
+Each option reads in plain words, with the reasons that ranked it and what it changes. From scenario A in [scenarios.md](../scenarios.md), Wednesday 10 February, afternoon, computed from the data:
 
 > **Ainhoa Larrañaga · extra shift · Wed 10, afternoon** · Best fit
 > Furthest behind on her hours (112 h of a 132 h pace this month), 1 extra shift this year.
@@ -63,7 +65,7 @@ Once the manager picks an option, Bloc asks the nurse and tracks the answer.
 
 **Request states:** Sent, Answered and Applied. Yes, no, timeout and withdrawal are outcomes within that lifecycle. A yes is re-checked before applying; only meeting the shift's need closes the gap. Several suitable acceptances may be needed. Once the need is met, remaining requests are withdrawn and surplus respondents thanked.
 
-**How many to ask at once** depends on the gap's priority, not the incident's type. Now can ask a group of up to 3; other priorities ask one at a time, repeating for the remaining need after each apply. Priority thresholds, response deadlines, quiet hours and the final-hour/in-shift exception are defined in [model.md](model.md), sections 2 and 6. A deadline must still be in the future when a late incident is reported.
+**How many to ask at once** depends on the gap's priority, not the incident's type. Now can ask a group of up to 3; other priorities ask one at a time, repeating for the remaining need after each apply. Priority thresholds, response deadlines, quiet hours and the final-hour/in-shift exception are defined in [model.md](../model.md), sections 2 and 6. A deadline must still be in the future when a late incident is reported.
 
 **The message** says the shift, the date, why they were asked (in one line), the compensation and the deadline. A nurse can say no without giving a reason.
 
@@ -77,13 +79,13 @@ A sick leave of weeks makes many gaps from one incident. Each affected shift goe
 
 ## Best fit, and what it changes
 
-The parked "recommended pick with a prognosis" idea is now part of the model: the first option is marked **Best fit**, with its reason in one line, and a **What it changes** panel that compares the plan's figures with and without it, and with the next option. See [model.md](model.md), section 5, for what it shows and what it never claims.
+The parked "recommended pick with a prognosis" idea is now part of the model: the first option is marked **Best fit**, with its reason in one line, and a **What it changes** panel that compares the plan's figures with and without it, and with the next option. See [model.md](../model.md), section 5, for what it shows and what it never claims.
 
 ## What the parked engine draft can reuse
 
 The branch `claude/domain-engine-draft` is a reference for candidate-generation ideas, not an engine to restore wholesale. The current domain package already has a whole-plan check, figures, gaps and priorities. Cover ranking and request handling are still to be built.
 
-Port only functions needed by the chosen scenarios, checking them against [model.md](model.md). The draft used old annual hours, omitted Sunday, streak, consent and margin rules, and could describe a change as safe when it worsened an existing breach. The fixed comparison order replaces its cost score. Each applied option must reassess all affected shifts and preserve any remaining need.
+Port only functions needed by the chosen scenarios, checking them against [model.md](../model.md). The draft used old annual hours, omitted Sunday, streak, consent and margin rules, and could describe a change as safe when it worsened an existing breach. The fixed comparison order replaces its cost score. Each applied option must reassess all affected shifts and preserve any remaining need.
 
 ## Open questions for a manager
 

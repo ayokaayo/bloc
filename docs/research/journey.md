@@ -1,6 +1,8 @@
 # Manager journey
 
-Who handles incidents on the ward, and what their day looks like when one hits. This is research track 4, the last one. It combines [rules.md](rules.md), [incidents.md](incidents.md), [competitors.md](competitors.md) and [cover-ranking.md](cover-ranking.md) into the rationale for the approved [workflow](workflow.md) and its three prototype moments. Like the rest of the research it comes from desk research, not interviews: treat it as a hypothesis to test with a real manager.
+> **Appendix: desk research.** Written before the workflow was settled and kept as background. Where it differs from [model.md](../model.md) or [workflow.md](../workflow.md), those win.
+
+Who handles incidents on the ward, and what their day looks like when one hits. This is research track 4, the last one. It combines [rules.md](../rules.md), [incidents.md](incidents.md), [competitors.md](competitors.md) and [cover-ranking.md](cover-ranking.md) into the rationale for the approved [workflow](../workflow.md) and its three prototype moments. Like the rest of the research it comes from desk research, not interviews: treat it as a hypothesis to test with a real manager.
 
 ## People
 
@@ -20,7 +22,7 @@ Who handles incidents on the ward, and what their day looks like when one hits. 
 
 ## A morning with an incident
 
-Scenario A in [scenarios.md](scenarios.md), on the February 2027 plan. The facts come from the data.
+Scenario A in [scenarios.md](../scenarios.md), on the February 2027 plan. The facts come from the data.
 
 **Wednesday 10 February 2027.** At 06:40 Sergi texts that his child is ill and he cannot come in this afternoon.
 
@@ -37,7 +39,7 @@ Scenario A in [scenarios.md](scenarios.md), on the February 2027 plan. The facts
 
 ## Decision points
 
-The four decisions in [workflow.md](workflow.md) are:
+The four decisions in [workflow.md](../workflow.md) are:
 
 1. **Is there a gap?** Assess each affected shift against current need. A shift can have a shortage, a fit gap or a lost margin. A shift published at its minimum is tight, not a new gap.
 2. **Which option to take?** The manager picks from ward and agency options, or leaves the gap open. Agency cost and permitted policy exceptions are confirmed here. A shortage or fit gap needs a reason to leave; a margin gap is simply logged.
@@ -48,13 +50,13 @@ Priority (Now, Soon, This week, Later) controls request timing without adding br
 
 ## System states
 
-A gap can be **open**, **waiting for an answer**, **covered**, **left open**, or **running with an unresolved gap** during its shift. One incident can open several gaps, and one gap can need several nurses. A yes is not cover until applied; partial cover leaves the remaining need visible. The full state table is in [workflow.md](workflow.md).
+A gap can be **open**, **waiting for an answer**, **covered**, **left open**, or **running with an unresolved gap** during its shift. One incident can open several gaps, and one gap can need several nurses. A yes is not cover until applied; partial cover leaves the remaining need visible. The full state table is in [workflow.md](../workflow.md).
 
-A request has three states: **sent**, **answered** and **applied**. Declines, timeouts and withdrawals are answer outcomes. Deadlines stay in the future for late and in-shift incidents; suitable acceptances are applied only while cover is still needed. See [model.md](model.md), section 6.
+A request has three states: **sent**, **answered** and **applied**. Declines, timeouts and withdrawals are answer outcomes. Deadlines stay in the future for late and in-shift incidents; suitable acceptances are applied only while cover is still needed. See [model.md](../model.md), section 6.
 
 ## The three moments to prototype
 
-The journey's biggest pains sit in stages 2, 3 and 5. They become the three key moments of the prototype ([HANDOFF.md](../HANDOFF.md), phase 4):
+The journey's biggest pains sit in stages 2, 3 and 5. They become the three key moments of the prototype ([HANDOFF.md](../../HANDOFF.md), phase 4):
 
 1. **Report an incident and see the impact** (stages 1 and 2): log Sergi's absence in a few taps and see the afternoon as a margin gap, Soon, with the month's shifts without a spare.
 2. **Choose cover** (stages 3 and 4): the ranked options with their reasons, the blocked summary, and the request loop with its waiting state.

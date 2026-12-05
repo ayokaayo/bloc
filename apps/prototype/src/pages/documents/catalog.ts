@@ -2,10 +2,10 @@ import brief from "../../../../../docs/brief.md?raw"
 import context from "../../../../../CONTEXT.md?raw"
 import assumptions from "../../../../../docs/assumptions.md?raw"
 import rules from "../../../../../docs/rules.md?raw"
-import incidents from "../../../../../docs/incidents.md?raw"
-import competitors from "../../../../../docs/competitors.md?raw"
-import ranking from "../../../../../docs/cover-ranking.md?raw"
-import journey from "../../../../../docs/journey.md?raw"
+import incidents from "../../../../../docs/research/incidents.md?raw"
+import competitors from "../../../../../docs/research/competitors.md?raw"
+import ranking from "../../../../../docs/research/cover-ranking.md?raw"
+import journey from "../../../../../docs/research/journey.md?raw"
 import walkthrough from "../../../../../docs/walkthrough.md?raw"
 import repository from "../../../../../docs/repository.md?raw"
 import { edges, nodes } from "../../canvas/graph.ts"
@@ -65,10 +65,10 @@ export const documents: Document[] = [
   { slug: "walkthrough", title: "Walkthrough", description: "A four-minute review outline, grounded in what the prototype currently shows.", category: "Project", status: "Draft", source: "docs/walkthrough.md", text: walkthrough },
   { slug: "repository", title: "Repository", description: "How the prototype is organised, how to run it and what is implemented.", category: "Project", status: "Reference", source: "docs/repository.md", text: repository },
   { slug: "rules", title: "Rules and evidence", description: "Five rule tiers, with source references and verified or assumed status.", category: "Research", status: "Desk research", source: "docs/rules.md", text: rules },
-  { slug: "incidents", title: "Incident taxonomy", description: "Incident types, timing and their effects on the roster.", category: "Research", status: "Desk research", source: "docs/incidents.md", text: incidents },
-  { slug: "competitors", title: "Competitor research", description: "Existing approaches compared against the manager’s work.", category: "Research", status: "Desk research", source: "docs/competitors.md", text: competitors },
-  { slug: "cover-ranking", title: "Cover ranking", description: "Candidate bands, rule checks, ranking factors and request handling.", category: "Research", status: "Desk research", source: "docs/cover-ranking.md", text: ranking },
-  { slug: "journey", title: "Manager journey", description: "The manager’s morning, the approved decisions and the three prototype moments.", category: "Research", status: "Desk research", source: "docs/journey.md", text: journey },
+  { slug: "incidents", title: "Incident taxonomy", description: "Incident types, timing and their effects on the roster.", category: "Research", status: "Desk research", source: "docs/research/incidents.md", text: incidents },
+  { slug: "competitors", title: "Competitor research", description: "Existing approaches compared against the manager’s work.", category: "Research", status: "Desk research", source: "docs/research/competitors.md", text: competitors },
+  { slug: "cover-ranking", title: "Cover ranking", description: "Candidate bands, rule checks, ranking factors and request handling.", category: "Research", status: "Desk research", source: "docs/research/cover-ranking.md", text: ranking },
+  { slug: "journey", title: "Manager journey", description: "The manager’s morning, the approved decisions and the three prototype moments.", category: "Research", status: "Desk research", source: "docs/research/journey.md", text: journey },
 ]
 
 /** Resolve repository-relative document links without losing external source citations. */
