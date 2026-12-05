@@ -40,15 +40,15 @@
 .bh-pop-icon { flex-shrink: 0; }
 .bh-alert { top: calc(var(--dna-space-2xl) * -1); left: calc(var(--dna-space-xl) * -1); border-color: var(--dna-color-red-300); animation: bh-alert var(--bh-loop) infinite; }
 .bh-alert .bh-pop-icon { color: var(--dna-color-red-600); }
-.bh-best { top: 46%; right: calc(var(--dna-space-2xl) * -1); border-color: var(--dna-color-teal-300); animation: bh-best var(--bh-loop) infinite; }
+.bh-best { bottom: calc(var(--dna-space-2xl) * -1); right: calc(var(--dna-space-2xl) * -1); border-color: var(--dna-color-teal-300); animation: bh-best var(--bh-loop) infinite; }
 .bh-tag { display: inline-flex; flex-direction: row !important; align-items: center; gap: var(--dna-space-3xs); padding: var(--dna-space-3xs) var(--dna-space-xs); border-radius: var(--dna-radius-full); background: var(--dna-color-teal-100); color: var(--dna-color-teal-700); font-weight: var(--dna-font-weight-semibold); }
 .bh-rules { top: calc(var(--dna-space-2xl) * -1); left: calc(var(--dna-space-xl) * -1); animation: bh-rules var(--bh-loop) infinite; }
 .bh-rules .bh-pop-icon { color: var(--dna-color-teal-700); }
-.bh-metric { top: 46%; right: calc(var(--dna-space-2xl) * -1); animation: bh-metric var(--bh-loop) infinite; }
+.bh-metric { bottom: calc(var(--dna-space-2xl) * -1); right: calc(var(--dna-space-2xl) * -1); animation: bh-metric var(--bh-loop) infinite; }
 .bh-metric strong { font-size: var(--dna-text-heading-sm-font-size); }
 .bh-after { color: var(--dna-color-teal-700); }
 /*
- * Timeline, as a share of the loop. Top-left: the sick call, then the plan check. Right: best fit, then the month figure.
+ * Timeline, as a share of the loop. Top-left: the sick call, then the plan check. Bottom right: best fit, then the month figure.
  *  8% the sick call arrives · 13% the afternoon opens a gap · 18–32% candidates spin and land on Ainhoa · 32% best fit
  *  52–60% other shifts re-roll while the plan is checked · 66% cover applied · 68% the month's figure · 92% reset.
  */
@@ -65,7 +65,7 @@
 @keyframes bh-ok { 0%, 65% { opacity: 0; } 67%, 92% { opacity: 1; } 96%, 100% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
   .bh, .bh * { animation: none !important; }
-  .bh-in, .bh-reel, .bh-metric { top: 46%; right: calc(var(--dna-space-2xl) * -1); opacity: 1; }
+  .bh-in, .bh-reel, .bh-metric { opacity: 1; }
   .bh-reel { transform: translateY(calc(var(--bh-row) * -4)); }
   .bh-roll-strip { transform: translateY(calc(var(--bh-row) * -3)); }
   .bh-out, .bh-in { background: var(--dna-color-teal-100); border-color: var(--dna-color-teal-400); color: var(--dna-color-teal-700); }

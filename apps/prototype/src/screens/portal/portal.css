@@ -44,3 +44,7 @@
 .bp-hero-copy { display: flex; flex-direction: column; align-items: flex-start; gap: var(--dna-space-md); }
 .bp-hero-copy > p { margin: 0; font-size: var(--dna-text-body-md-font-size); line-height: var(--dna-text-body-md-line-height); color: var(--dna-color-fg-muted); }
 @media (max-width: 800px) { .bp-hero { grid-template-columns: 1fr; } }
+
+/* The hero title runs larger than the page headings: the overview opens on it. */
+.bp-hero h1 { font-size: calc(var(--dna-text-display-md-font-size) * 1.8); line-height: 1.05; text-wrap: initial; }
+@media (max-width: 480px) { .bp-hero h1 { font-size: calc(var(--dna-text-display-md-font-size) * 1.2); } }
