@@ -15,7 +15,7 @@ Bloc is a prototype of a workforce re-planning tool for hospital nurse managers.
 - `apps/prototype/src/theme`: the light, dark or system switch and the DNA theme picker. Themes come from `@dna/tokens` (`themeTokens`): a new DNA theme shows up without Bloc changes.
 - `apps/prototype/src/pages`: supporting pages that are not moments of the flow, such as `/nurses`.
 - `vendor/dna`: the DNA design system, a git submodule on branch `prototype/milestone-1`. Read-only from Bloc.
-- `docs`: delivery material (brief, workflow, alternatives, assumptions, walkthrough) and the desk research behind it (rules, incidents, competitors, cover ranking, journey).
+- `docs`: delivery material (brief, model, workflow, scenarios, alternatives, assumptions, walkthrough) and the rules (`rules.md`). `docs/research` is an appendix: the desk research behind them (incidents, competitors, cover ranking, journey), kept as background; `model.md` and `workflow.md` win where they differ.
 
 ## Commands
 
@@ -42,6 +42,7 @@ Node 22+, pnpm 10.28.0.
 - Pin dependency versions exactly.
 - Commit small, with clear messages. Do not push to `main` without the owner's OK.
 - Update `HANDOFF.md` in every PR, before it merges: roadmap status, a dated line in Last done, and a true Next up.
+- The UI extras listed as frozen in `HANDOFF.md` get bug fixes only until the three prototype moments are built.
 
 ## Deploy
 

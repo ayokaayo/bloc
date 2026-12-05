@@ -1,8 +1,10 @@
 # Competitor scan
 
+> **Appendix: desk research.** Written before the workflow was settled and kept as background. Where it differs from [model.md](../model.md) or [workflow.md](../workflow.md), those win.
+
 How ten workforce tools handle same-day re-planning, scored against what a manager needs to do when an incident hits. This is research track 2, from desk research only: public product pages, help centres, press and reviews. No trials or demos, so every score is a judgement from what vendors publish, and vendors publish their best side.
 
-Product descriptions and source links are retained as desk research. The recommendations for Bloc below follow the approved [model](model.md) and [workflow](workflow.md); a vendor's roles or routing are not requirements for this prototype.
+Product descriptions and source links are retained as desk research. The recommendations for Bloc below follow the approved [model](../model.md) and [workflow](../workflow.md); a vendor's roles or routing are not requirements for this prototype.
 
 ## Method
 
@@ -106,10 +108,10 @@ The shape: enterprise tools are strong but heavy and blind to the month; gig and
 
 ## Borrow
 
-1. **Explain rule checks** (Quinyx): check every action and explain the result. In Bloc, only rules mapped to manager confirmation can be overridden with a reason; blocked rules remain blocked ([model.md](model.md), section 3).
+1. **Explain rule checks** (Quinyx): check every action and explain the result. In Bloc, only rules mapped to manager confirmation can be overridden with a reason; blocked rules remain blocked ([model.md](../model.md), section 3).
 2. **Compare internal and external cover** (ShiftMed): keep the cost distinction, but rank ward and agency nurses together. In Bloc, month impact comes before cost; there is no float-pool stage.
 3. **Live gap view** (SafeCare): hours short or over and missing skills on one screen, the start of the margin map.
-4. **A visible request lifecycle** (Employer product): make waiting and outcomes visible. Bloc uses Sent, Answered and Applied for requests, with gap states defined in [workflow.md](workflow.md).
+4. **A visible request lifecycle** (Employer product): make waiting and outcomes visible. Bloc uses Sent, Answered and Applied for requests, with gap states defined in [workflow.md](../workflow.md).
 5. **Auto re-post on a decline** (Clipboard Health): when cover falls through, recalculate options without losing context. In Bloc, the manager chooses the next request.
 
 ## Avoid
