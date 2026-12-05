@@ -1,38 +1,59 @@
 # Alternatives
 
-The brief asks for two alternative directions at low fidelity. Bloc's main direction and the two alternatives differ in **what the manager starts from and how much the tool decides**, not only in page layout. All three use the same data, the same rules ([model.md](model.md)) and the same options, so the way the work is organised is the only thing that changes.
+[Open the two interactive storyboards](/prototype/alternatives).
 
-| | Main · Roster workspace | Alternative 1 · Guided worklist | Alternative 2 · Object pages |
+The brief asks for **two alternative directions at low fidelity**. We interpret that as rough screens that make a different interaction model tangible: real scenario content, a few clickable transitions and visible decision states, without a complete product or production styling. Both have three grayscale screens. Their local sketch state is separate from the main prototype.
+
+Codex and Claude each conceived, implemented and checked one direction. The comparison is about where the manager starts and how the work is organised, not a visual reskin. Strengths and weaknesses are hypotheses, not user-research findings.
+
+| | Chosen · Roster workspace | A · Guided worklist (Codex) | B · Plan futures (Claude) |
 | --- | --- | --- | --- |
-| **Starts from** | The month: the roster is always on screen | The next thing to do: one incident card at a time | A record: a nurse, a shift or an incident, each with its own page |
-| **The tool decides** | Ranks and suggests; the manager explores and picks | Proposes the next action; the manager confirms, changes or skips | Shows facts; the manager assembles the change |
-| **Incidents handled in** | A side panel beside the roster | A full-screen guided flow, returning to the worklist | A separate incident page, linked to the shift and nurse pages |
-| **Likely strength** | Seeing how incidents interact across the month | Speed for someone interrupted or new to the ward, such as a manager covering a ward that is not their own | Familiar to anyone who knows HR systems; deep detail per record |
-| **Likely weakness** | More to scan and interpret | Anchors on the suggestion and hides the wider month | Many screens; the month effect is easy to miss |
-| **Fidelity** | Prototype, three moments | Low: 3 frames | Low: 3 frames |
+| Starts from | The month and its shifts | The next incident requiring a decision | Alternative outcomes of the incident |
+| Main interaction | Explore the roster beside a decision panel | Follow a suggested action, then return to the queue | Compare draft outcomes, pursue one, then apply it to the live plan |
+| Month impact | The surrounding roster and computed figures remain visible | Compact figures; a comparison opens on demand | The same figures appear on every draft |
+| Likely strength | Connect the local incident with its neighbours | Resume quickly after interruption | Compare consequences before committing |
+| Likely weakness | More to scan | Anchoring on the suggestion; wider effects are less visible | More comparison effort; draft/version language may feel abstract |
+| Deliverable | Clickable scenario prototype | Three rough screens and response recovery | Three rough screens and response recovery |
 
-Strengths and weaknesses are hypotheses, not findings.
+## Shared task
 
-## How they are compared
+Both explore [scenario A](scenarios.md): Sergi cannot work the afternoon of 10 February. Staffing falls from 5 to 4, minimum 4, target 5. This is a margin gap, not a shortage. February's no-spare shifts rise from 5 to 6.
 
-- **Scenario A** ([scenarios.md](scenarios.md), Sergi's afternoon) in all three, so they are compared on the same task.
-- **Scenario B** (the Sunday night with no spare) as the stress case for the guided worklist, the direction built for speed.
-- **What to look for**, for each direction: can the manager tell what is wrong and how urgent; can they explain why the best fit beats the move from the morning; do they notice the request is still waiting; and do they recover when the nurse says no.
+- Ainhoa's extra shift restores afternoon coverage to 5 and no-spare shifts to 5, with 8 h paid as hours still due.
+- Moving Sofia restores the afternoon but drops the morning from 6 to 5; no-spare shifts stay at 6.
+- A nurse's yes is an agreement. Only a reviewed, applied change updates the live plan.
+- Ainhoa declining leads to Jordi as the next illustrated option.
 
-## Alternative 1 · Guided worklist
+Figures and checks in the sketches are scenario illustrations, not a second planning engine.
 
-Three frames:
+## A · Guided worklist
 
-1. **The worklist:** open gaps as cards, most urgent first: kind, priority, time to start. Scenario A's afternoon is one card, priority Soon.
-2. **The suggested next action:** one card full screen: "Ask Ainhoa, Best fit", the reason line, "What it changes" in three figures, and "If Ainhoa says no: Jordi". Buttons: send, see other options, leave it open. The roster opens on demand, focused on the dates that change.
-3. **Waiting and recovery:** the card returns to the list as "Waiting for Ainhoa, deadline 10:20". On a decline it comes back to the top with Jordi suggested. For scenario B, the same frame shows "No ward nurse can cover" and the agency group asked at once, after the manager confirms the cost.
+**Author: Codex.** The manager starts with a queue of decisions. One incident becomes one action card.
 
-## Alternative 2 · Object pages
+1. **What needs me next?** A worklist card states the gap, priority and shift. Pending requests remain visible but leave the action queue.
+2. **What should I do?** One suggested action leads: ask Ainhoa. Coverage, monthly no-spare shifts and extra hours explain the impact. A comparison reveals why moving Sofia costs a spare elsewhere.
+3. **What happens next?** The request waits; a yes opens the apply step. A no returns the gap to the queue with Jordi suggested. Leaving the margin gap open stays a recorded, visible decision.
 
-Three frames:
+**Try:** Review next action → Compare with moving Sofia → Send request → Simulate decline → Send to Jordi → Simulate yes → Apply accepted cover. Reset also lets the reviewer try leaving the gap open.
 
-1. **The incident page:** Sergi's absence, with the shifts it touches.
-2. **The shift page:** Wednesday afternoon, who is on, the gap, and the candidates, each linking to their nurse page.
-3. **The nurse page:** Ainhoa's month, hours and extra shifts, with "Ask to cover Wed 10 afternoon".
+**What we would test:** after an interruption and a decline, can a manager resume correctly and explain why the morning move is worse for the month?
 
-This was the original second direction. It stays because it shows the cost of losing the month view: the effect on the rest of the month has no natural home.
+**Stress case:** the storyboard includes an annotation for scenario B. A Sunday-night shortage starts with agency choices after ward options are ruled out; unanswered requests remain actionable through shift start. This is an annotated variation, not another implemented flow.
+
+## B · Plan futures
+
+**Author: Claude.** The manager compares possible outcomes before pursuing one. Requests sit on drafts, visually separated from the live plan.
+
+1. **Compare futures:** leave the gap open, move Sofia or add Ainhoa. Every draft shows afternoon staffing, morning staffing and February's no-spare shifts.
+2. **Pursue one:** the request waits on its draft. The live plan still has 4 afternoon nurses, at minimum with no spare.
+3. **Apply or try another:** a yes requires re-check and apply. A no closes Ainhoa's draft and introduces Jordi. Applying Sofia explicitly leaves the new morning margin gap visible.
+
+**Try:** pursue Ainhoa → simulate no → pursue Jordi → simulate yes → re-check → apply. Reset and pursue Sofia to see the remaining morning gap.
+
+**What we would test:** do managers notice the morning consequence without prompting, distinguish drafts from the live plan and recover after a decline? Does the draft/version language help or slow them down?
+
+## Why keep the roster workspace?
+
+The worklist makes the next action clear. Plan futures makes comparisons explicit. The chosen design keeps the incident and the surrounding month together while the manager decides. It combines a recommendation and its impact with direct roster inspection, without requiring the manager to track several drafts.
+
+That choice still needs validation with managers. The alternatives are credible tradeoffs, not deliberately weaker examples.

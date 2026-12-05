@@ -9,7 +9,7 @@ export function Documents({ document }: { document: Document }) {
     <main style={{ maxWidth: "calc(var(--dna-size-dialog-lg) * 2)", marginInline: "auto", paddingBottom: "calc(var(--dna-space-3xl) * 2)" }}>
       <Stack padding="lg" gap="lg">
         <PageHeader
-          back={{ label: "Project overview", href: "/index#doc" }}
+          back={{ label: "Reference library", href: "/index#doc" }}
           eyebrow={`${document.category} / Reference library`}
           title={document.title}
           description={document.description}
@@ -17,7 +17,8 @@ export function Documents({ document }: { document: Document }) {
         <Stack direction="row" justify="between" align="center" gap="md" wrap>
           <Badge label={document.status} tone={document.status === "Reference" ? "neutral" : "warning"} />
           <Stack direction="row" gap="md" wrap>
-            <Link label="Canvas" href="/" style="label.sm" />
+            <Link label="Portal" href="/" style="label.sm" />
+            <Link label="Workflow" href="/flow" style="label.sm" />
             <Link label="Source on GitHub" href={`${REPO_URL}/blob/main/${document.source}`} external style="label.sm" />
           </Stack>
         </Stack>

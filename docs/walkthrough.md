@@ -1,10 +1,12 @@
 # Walkthrough
 
-Review outline for the current prototype. Allow about four minutes. The manager's workspace is the main story; the nurse's phone is a short supporting view during the request handoff.
+Review outline for the current prototype. Allow four to five minutes. The manager's workspace is the main story; the nurse's phone is a short supporting view during the request handoff.
 
 ## Starting the demo
 
-Open [the manager workspace](/prototype) and click **Restart demo**. Start with the February roster and Sergi's incoming absence alert. Follow **See impact → Find cover → Ask Ainhoa → Send request → Open Ainhoa's phone → View request → Accept request → Back to manager → Check and apply → Apply change**. This is a live product walkthrough with the outline below, not a separate slideshow.
+Open [the case-study portal](/) and choose **Start walkthrough** for presenter mode. Use its chapter bar or Previous/Next to move between resources; **Speaker notes** reveals the script. Visited resources stay mounted, so moving away from the prototype and back preserves the demo. Refreshing resets the demo.
+
+For the live demonstration, open [the manager workspace](/prototype) and click **Restart demo**. Start with the February roster and Sergi's incoming absence alert. Follow **See impact → Find cover → Ask Ainhoa → Send request → Open Ainhoa's phone → View request → Accept request → Back to manager → Check and apply → Apply change**. Presenter mode embeds the working resources; the opening context and closing reflection are short presentation screens.
 
 ## Run of show
 
@@ -16,7 +18,9 @@ Open [the manager workspace](/prototype) and click **Restart demo**. Start with 
 | 1:20–2:10 | Find cover → Ainhoa → Ask | Compare the recommendation, what changes and the alternatives. Ainhoa adds 8 h; moving Sofia would cost the morning its spare. Leaving this margin gap open remains a conscious option. Send Ainhoa the request. |
 | 2:10–2:30 | Waiting → Open Ainhoa's phone | Show her personal week and day off. Open the request: the shift, hours, compensation and right to decline. Accept. Her schedule stays unchanged while the manager checks and applies. |
 | 2:30–3:10 | Back to manager → Check and apply → Apply change | The answer is an alert. Review the sample re-checks, apply, and show plan version 2 and the cover on the roster. If useful, reopen Nurse app to show the now-confirmed shift. |
-| 3:10–4:00 | Tradeoffs and next steps | The interfaces use one concrete scenario. Figures and gaps are computed; ranking and re-check explanations are samples. Discuss validation with a manager, the remaining scenarios and two alternative directions. |
+| 3:10–3:35 | Two alternatives | Compare Codex’s guided worklist with Claude’s Plan futures. Explain why direct visibility of the surrounding roster kept the workspace as the main direction. |
+| 3:35–3:55 | Assumptions | Pick one or two of the five questions to validate with a hospital. |
+| 3:55–4:20 | Reflection | Figures and gaps are computed; ranking and re-check explanations are samples. Explain what AI helped with, what changed, and what time left out. |
 
 ## What works today
 
@@ -35,7 +39,7 @@ Open [the manager workspace](/prototype) and click **Restart demo**. Start with 
 | Planning logic | Ranking and re-check explanations are sample content. Request state and applying a sampled option work locally; no backend or persistence. | Implement the required scenario logic against the approved model. |
 | Nurse app | One nurse, February only, schedule and cover response. A direct visit or refresh seeds the waiting sample; internal navigation preserves the demo state. | Validate that nurses understand proposed versus confirmed shifts. Absence reporting is outside this slice. |
 | Research | Desk research; no manager interviews yet. | Observe an incident end to end and test the decision points. |
-| Alternatives | The two alternative directions are not developed. | Compare distinct approaches using the same task. |
+| Alternatives | Two low-fidelity storyboards illustrate the key decisions; they are not user-tested or connected to the main roster state. | Compare task recovery and awareness of monthly consequences with managers. |
 
 ## AI-assisted work
 

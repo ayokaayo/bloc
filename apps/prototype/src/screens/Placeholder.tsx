@@ -6,7 +6,7 @@ export function Placeholder({ node }: { node: GraphNode }) {
   return (
     <Stack padding="xl" gap="lg" align="center">
       <EmptyState title={node.title} description={node.description ?? "This screen is not built yet."} />
-      <Link label="Back to the canvas" href="/" />
+      <Link label="Back to the canvas" href="/flow" />
     </Stack>
   )
 }

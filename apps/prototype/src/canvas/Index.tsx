@@ -12,9 +12,10 @@ export function Index() {
     <main style={{ maxWidth: "calc(var(--dna-size-dialog-lg) * 2)", marginInline: "auto", paddingBottom: "calc(var(--dna-space-3xl) * 2)" }}>
       <Stack padding="lg" gap="xl">
         <PageHeader
-          title="Bloc"
-          eyebrow="Project overview"
-          description="Nurse roster re-planning. Explore the working Staff Sheet, follow the process, or read the supporting material."
+          title="Reference library"
+          back={{ label: "Case study portal", href: "/" }}
+          eyebrow="Bloc / Supporting material"
+          description="The brief, domain assumptions and desk research behind the proposal. Main deliverables and presenter mode are on the portal."
         />
         <Section title="Explore">
           <Grid columns={2} gap="lg">
@@ -24,7 +25,7 @@ export function Index() {
               meta={<Badge label="Interactive" tone="accent" />}
             />
             <Card
-              title="Re-planning flow" href="/" eyebrow="Canvas"
+              title="Re-planning flow" href="/flow" eyebrow="Canvas"
               description="Follow the process from a reported incident to an updated roster, with its decisions and branches."
               meta={<Badge label="Diagram" />}
             />
@@ -45,7 +46,7 @@ export function Index() {
           </Grid>
         </div>
         <Stack direction="row" align="center" justify="between" gap="md" wrap>
-          <Text style="body.sm" color="muted">In progress: incident reporting, cover selection and review screens.</Text>
+          <Text style="body.sm" color="muted">Scenario A is interactive. Ranking and re-check explanations remain illustrative.</Text>
           <Link label="Source on GitHub" href={REPO_URL} external style="label.sm" />
         </Stack>
       </Stack>

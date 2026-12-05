@@ -12,19 +12,19 @@ Each phase maps to a deliverable in [docs/brief.md](docs/brief.md).
 | 2 | Tooling: repo, deploy, DNA components, canvas, mock ward | This repo, [bloc.miguelangelo.tech](https://bloc.miguelangelo.tech) | Done; UI release approved in PR 12 |
 | 3 | Research and flow design: the rules of the game, how supervisors handle incidents today, then the re-planning flow with its branches and states | [docs/rules.md](docs/rules.md), [docs/workflow.md](docs/workflow.md), the canvas | Done; approved workflow, context and supporting docs reconciled on 5 December |
 | 4 | Prototype of three key moments: report an incident, choose cover, review and apply | `apps/prototype/src/screens`, [docs/prototype.md](docs/prototype.md) | Interface polished; supporting nurse app built; scenario logic next |
-| 5 | Two alternative directions, low fidelity | [docs/alternatives.md](docs/alternatives.md) | To do |
-| 6 | Assumptions and stakeholder questions, 3 to 5 | [docs/assumptions.md](docs/assumptions.md) | Started |
-| 7 | Walkthrough, 3 to 5 minutes, and the AI tools used and why | [docs/walkthrough.md](docs/walkthrough.md) | To do |
+| 5 | Two alternative directions, low fidelity | [docs/alternatives.md](docs/alternatives.md) | Built: Codex guided worklist and Claude Plan futures |
+| 6 | Assumptions and stakeholder questions, 3 to 5 | [docs/assumptions.md](docs/assumptions.md) | Five design assumptions documented; validation pending |
+| 7 | Walkthrough, 3 to 5 minutes, and the AI tools used and why | [docs/walkthrough.md](docs/walkthrough.md) | Presenter mode built; rehearsal next |
 
 ## Next up
 
-Navigation and release notes from the UI release: check routes with `pnpm test:routes` against Wrangler or a deployment, since Vite alone does not reproduce Cloudflare redirects. `/index` is a compact project overview with two destinations, Staff Sheet and the flow canvas.
+Navigation and release notes from the UI release: check routes with `pnpm test:routes` against Wrangler or a deployment, since Vite alone does not reproduce Cloudflare redirects. `/` is the case-study portal, `/walkthrough` is presenter mode, `/flow` is the workflow canvas and `/index` is the secondary reference library.
 
 **Start here:**
 
-1. **Prototype interface first (owner, 5 December):** one thing at a time. The workspace at `/prototype` maps every panel state of the flow ([docs/prototype.md](docs/prototype.md)); review PR 21’s workspace fixes and supporting nurse app (`/prototype/nurse-app`), then wire the scenarios: port cover ranking for scenario A, then B's shortage, agency and started-short states.
-2. **Alternatives after the prototype:** sketch the guided worklist and object pages against scenario A, and the worklist against scenario B.
-3. **Walkthrough last.** The four-minute outline now follows the implemented manager scenario, with a 20-second nurse-phone handoff after Send request. Rehearse it after the remaining scenario logic is ready.
+1. **Review the opening experience and alternatives:** the portal at `/` links every deliverable, with Prototype and Start walkthrough first. `/prototype/alternatives` holds three low-fidelity screens per direction, independently authored by Codex and Claude. PR 21's workspace and nurse app are merged.
+2. **Rehearse the presentation:** `/walkthrough` moves through the brief, flow, live prototype, alternatives, five assumptions and reflection. Optional notes follow the 4–5-minute script; moving between stops preserves a running demo, refreshing does not.
+3. **Validate before expanding:** test the assumptions and interaction tradeoffs with a manager. The main prototype still uses sampled ranking and re-check explanations. Broader scenarios and general staffing edits remain outside this delivery slice.
 
 **Frozen until the three moments are built:** the Staff Sheet (`/nurses`), the project overview (`/index`), the document readers (`/documents`), the theme switch and DNA theme picker, portraits, and canvas styling. Bug fixes only; no new features, views or polish. New UI work goes into `apps/prototype/src/screens`.
 
@@ -33,6 +33,8 @@ The context and supporting docs now follow [docs/model.md](docs/model.md) and [d
 ## Last done
 
 Newest first. Entries record decisions at the time; the current model and workflow take precedence over older entries.
+
+- **2026-12-05** · PR 21 merged with owner approval. Built the requested case-study portal at `/`, a 4–5-minute presenter at `/walkthrough`, and two independent low-fidelity alternatives under Case study → Alternatives. Codex authored Guided worklist; Claude conceived, built and browser-checked Plan futures. Three rough screens each compare the same incident; request acceptance remains separate from Apply, and decline recovery is illustrated. Portal leads with prototype/walkthrough and all six review destinations; research and supporting notes stay in the reference library. Workflow moved to `/flow`; links reconciled, model/scenario readers added, five design assumptions separated from data notes. Presenter keeps visited resources mounted so the live demo survives chapter changes. Claude reviewed the opening experience; corrected worklist reopen/focus findings and timing/accessibility wording. Production build and 24 domain tests pass; browser checks cover both alternatives, portal responsiveness and presenter state preservation. Direct day-focus staffing edits remain parked.
 
 - **2026-12-05** · Scope decision: direct add/remove staffing actions in day focus are parked due to time constraints. Investigation only; no implementation started. Keep the exercise focused on the incident-led re-planning flow and the supporting nurse-phone handoff. Recorded in prototype limitations and the walkthrough.
 
