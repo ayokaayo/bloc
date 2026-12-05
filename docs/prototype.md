@@ -58,3 +58,12 @@ Milestones: a done step can be reopened with a click while nothing is sent; step
 ## One roof (round 6)
 
 The rail holds every page in two groups. **Prototype:** Roster, Incidents, Staff. **Case study**, in walkthrough order: Flow (the canvas), Alternatives, Assumptions, Documents. All open in the main panel at `/prototype/<page>` (documents at `/prototype/documents/<slug>`); the incident panel stays beside Roster and Incidents only. Links inside these pages stay in the app, and canvas links open the prototype at their moment. The standalone site pages still exist for opening documentation on its own. The rail opens by its button only.
+
+
+## Supporting nurse app
+
+`/prototype/nurse-app` translates Ainhoa's personal roster into a February week selector, selected-day detail and upcoming shifts. It is a supporting mobile concept, outside the manager shell, with a phone-width surface on desktop. It reads the same live plan as the roster.
+
+After sending Ainhoa's cover request, **Open Ainhoa's phone** replaces the simulated Yes/No buttons. The request explains the shift, deadline, extra hours and compensation; declining requires no reason. Acceptance remains pending until the manager applies, at which point the shift appears in the personal schedule. Timeout history is described as closed, without claiming she declined. Other candidates retain the existing simulated responses.
+
+**Back to manager** and browser Back preserve the shared in-memory flow. The Case study rail also opens Nurse app. A direct visit or refresh seeds the sample waiting request, as the other prototype entry points seed a scenario state. Internal navigation does not reset it. No backend, cross-device sync, absence-report form or wider nurse app is implied. The walkthrough uses this view for 15–20 seconds after Send request. [Lean plan and Claude review decisions](plans/nurse-mobile.md).

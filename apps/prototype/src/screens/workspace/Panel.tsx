@@ -34,12 +34,13 @@ import { dayLabel, figuresOf, firstName, gapsOf, person, people, portrait, ruleC
 import { BLOCKED, blockedTotal, changesOf, GAP, OPTIONS, type Change, type CoverOption } from "./options.ts"
 import { Checks, Facts, More, OptionFace, StepTrail, type GapState } from "./parts.tsx"
 import { Deltas, FacetTag, GapCard, INCIDENT_STATUS, Notice, PersonRow, Section, STATE, Stats } from "./cards.tsx"
+import { PREVIEW_NURSE } from "./nurse-request.ts"
 import { REASON, STATUS_LABEL, type IncidentRow } from "./incidents.ts"
 
 export type Step = "overview" | "report" | "impact" | "options" | "ask" | "waiting" | "recheck" | "applied" | "cover" | "incident"
 
 /** Every page the app holds: the prototype's, then the case study's, all under one roof. */
-export type View = "roster" | "incidents" | "staff" | "flow" | "alternatives" | "assumptions" | "documents"
+export type View = "nurse" | "roster" | "incidents" | "staff" | "flow" | "alternatives" | "assumptions" | "documents"
 
 export interface Flow {
   step: Step
@@ -880,7 +881,9 @@ function Waiting({ flow, go }: PanelProps): PanelContent {
         <Notice tone="info" Glyph={BellRinging} title={`You’ll get an alert when ${name} answers`}>
           A yes comes back to be checked and applied. {next.kind === "leave" ? "If this request does not work out, no sampled cover options remain; the gap stays open." : `A no, or no answer by 10:20, returns to the options, with ${next.title} next.`}
         </Notice>
-        <DemoAnswers name={name} onYes={() => go("overview", { answer: "yes" })} onNo={no} onTimeout={no} />
+        {o.id === PREVIEW_NURSE ? (
+          <NursePreviewLink onOpen={() => go(flow.step, { view: "nurse" })} onTimeout={no} />
+        ) : <DemoAnswers name={name} onYes={() => go("overview", { answer: "yes" })} onNo={no} onTimeout={no} />}
       </>
     ),
     actions: (
@@ -1031,13 +1034,15 @@ function IncidentProfile(p: PanelProps): PanelContent {
             ))}
           </ol>
         </Section>
-        {live && row.status === "waiting" && (
+        {live && row.status === "waiting" && (o.id === PREVIEW_NURSE ? (
+          <NursePreviewLink onOpen={() => go(flow.step, { view: "nurse" })} />
+        ) : (
           <DemoAnswers
             name={asked}
             onYes={() => go("incident", { answer: "yes" })}
             onNo={() => toRoster("options", { asked: false, declined: [...flow.declined, o.id], chosen: OPTIONS.find((x) => x.id !== o.id && !flow.declined.includes(x.id))!.id })}
           />
-        )}
+        ))}
         <Text style="body.sm" color="muted">
           Status: {STATUS_LABEL[row.status]}. It follows the gaps: settled once each is covered, left open or started short.
         </Text>
@@ -1045,6 +1050,17 @@ function IncidentProfile(p: PanelProps): PanelContent {
     ),
     actions,
   }
+}
+
+/** A small handoff into the supporting mobile concept; timeout stays a demo control. */
+function NursePreviewLink({ onOpen, onTimeout }: { onOpen: () => void; onTimeout?: () => void }) {
+  return (
+    <div className="bw-demo">
+      <span className="bw-demo-label">Prototype · See the nurse’s side</span>
+      <Button label="Open Ainhoa’s phone" variant="primary" iconStart="phone" onPress={onOpen} />
+      {onTimeout && <Button label="No answer by 10:20" size="sm" onPress={onTimeout} />}
+    </div>
+  )
 }
 
 /** The prototype's stand-in for the nurse's phone: big answers, set apart from the product. */

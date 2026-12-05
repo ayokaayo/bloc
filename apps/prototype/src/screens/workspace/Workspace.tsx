@@ -15,6 +15,8 @@ import { Nurses } from "../../pages/nurses/Nurses.tsx"
 import { Incidents } from "./Incidents.tsx"
 import { incidentsOf } from "./incidents.ts"
 import { Roster, rosterStaff, type CellRef } from "./Roster.tsx"
+import { NurseApp } from "./NurseApp.tsx"
+import { answerNurseRequest, nurseRequestState } from "./nurse-request.ts"
 import "./workspace.css"
 
 /** Each canvas link opens the workspace at its moment; ?step= opens any state, for review. */
@@ -24,12 +26,14 @@ const ROUTE_STEP: Record<string, Step> = {
   "/prototype/cover": "options",
   "/prototype/review": "recheck",
   "/prototype/incidents": "incident",
+  "/prototype/nurse-app": "waiting",
 }
 const STEPS: Step[] = ["overview", "report", "impact", "options", "ask", "waiting", "recheck", "applied", "cover", "incident"]
 
 /** Where each page lives, so a link, the back button and a reload all land on it. */
 const VIEW_PATH: Record<View, string> = {
   roster: "/prototype",
+  nurse: "/prototype/nurse-app",
   incidents: "/prototype/incidents",
   staff: "/prototype/staff",
   flow: "/prototype/flow",
@@ -232,6 +236,16 @@ export function Workspace() {
     setFlow({ ...initialFlow(), step: "overview", reported: false, outcome: undefined, declined: [], seen: false, asked: false, answer: undefined, source: "app", view: "roster" })
   }
 
+  if (flow.view === "nurse") return (
+    <NurseApp
+      plan={plan}
+      status={nurseRequestState(flow)}
+      clock={clockOf(flow.step, flow.outcome, flow)}
+      onAnswer={(answer) => setFlow((f) => answerNurseRequest(f, answer))}
+      onReturn={() => open("roster")}
+    />
+  )
+
   const version = covered ? 2 : 1
   // Bloc draws every icon filled: easier to read at roster size than outlines.
   return (
@@ -273,6 +287,7 @@ export function Workspace() {
               label: "Case study",
               items: [
                 { id: "flow", label: "Flow", icon: "share", href: VIEW_PATH.flow },
+                { id: "nurse", label: "Nurse app", icon: "phone", href: VIEW_PATH.nurse },
                 { id: "alternatives", label: "Alternatives", icon: "grid", href: VIEW_PATH.alternatives },
                 { id: "assumptions", label: "Assumptions", icon: "help", href: VIEW_PATH.assumptions },
                 { id: "documents", label: "Documents", icon: "book", href: VIEW_PATH.documents },

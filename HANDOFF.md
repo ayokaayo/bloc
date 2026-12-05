@@ -11,7 +11,7 @@ Each phase maps to a deliverable in [docs/brief.md](docs/brief.md).
 | 1 | Context: brief, domain, scenario | [CONTEXT.md](CONTEXT.md), [docs/brief.md](docs/brief.md) | Done |
 | 2 | Tooling: repo, deploy, DNA components, canvas, mock ward | This repo, [bloc.miguelangelo.tech](https://bloc.miguelangelo.tech) | Done; UI release approved in PR 12 |
 | 3 | Research and flow design: the rules of the game, how supervisors handle incidents today, then the re-planning flow with its branches and states | [docs/rules.md](docs/rules.md), [docs/workflow.md](docs/workflow.md), the canvas | Done; approved workflow, context and supporting docs reconciled on 5 December |
-| 4 | Prototype of three key moments: report an incident, choose cover, review and apply | `apps/prototype/src/screens`, [docs/prototype.md](docs/prototype.md) | Interface built and polished; integrity checked; scenarios next |
+| 4 | Prototype of three key moments: report an incident, choose cover, review and apply | `apps/prototype/src/screens`, [docs/prototype.md](docs/prototype.md) | Interface polished; supporting nurse app built; scenario logic next |
 | 5 | Two alternative directions, low fidelity | [docs/alternatives.md](docs/alternatives.md) | To do |
 | 6 | Assumptions and stakeholder questions, 3 to 5 | [docs/assumptions.md](docs/assumptions.md) | Started |
 | 7 | Walkthrough, 3 to 5 minutes, and the AI tools used and why | [docs/walkthrough.md](docs/walkthrough.md) | To do |
@@ -22,9 +22,9 @@ Navigation and release notes from the UI release: check routes with `pnpm test:r
 
 **Start here:**
 
-1. **Prototype interface first (owner, 5 December):** one thing at a time. The workspace at `/prototype` maps every panel state of the flow ([docs/prototype.md](docs/prototype.md)); review PR 21’s corrected day focus, white panel, consistent borders and clarified staffing indicators, then wire the scenarios: port cover ranking for scenario A, then B's shortage, agency and started-short states.
+1. **Prototype interface first (owner, 5 December):** one thing at a time. The workspace at `/prototype` maps every panel state of the flow ([docs/prototype.md](docs/prototype.md)); review PR 21’s workspace fixes and supporting nurse app (`/prototype/nurse-app`), then wire the scenarios: port cover ranking for scenario A, then B's shortage, agency and started-short states.
 2. **Alternatives after the prototype:** sketch the guided worklist and object pages against scenario A, and the worklist against scenario B.
-3. **Walkthrough last.** The outline matches the approved flow and current implementation; replace placeholder demonstrations once the three moments are built.
+3. **Walkthrough last.** The four-minute outline now follows the implemented manager scenario, with a 20-second nurse-phone handoff after Send request. Rehearse it after the remaining scenario logic is ready.
 
 **Frozen until the three moments are built:** the Staff Sheet (`/nurses`), the project overview (`/index`), the document readers (`/documents`), the theme switch and DNA theme picker, portraits, and canvas styling. Bug fixes only; no new features, views or polish. New UI work goes into `apps/prototype/src/screens`.
 
@@ -33,6 +33,8 @@ The context and supporting docs now follow [docs/model.md](docs/model.md) and [d
 ## Last done
 
 Newest first. Entries record decisions at the time; the current model and workflow take precedence over older entries.
+
+- **2026-12-05** · Supporting nurse mobile concept in [Bloc PR 21](https://github.com/ayokaayo/bloc/pull/21): Ainhoa's February week selector, selected-day detail and upcoming shifts read the same live plan. Her cover request shows hours, compensation, deadline and accept/decline. Acceptance stays pending until the manager applies; decline returns to remaining options. The phone replaces Ainhoa's simulated Yes/No buttons and is also in the Case study rail. Internal navigation preserves state; direct visits/refresh seed the waiting sample. Lean plan reviewed by Claude before build; final review found no blockers. Verified at 375/390/1440 px, including accept/apply, decline, week bounds, withdrawal, timeout wording and browser Back; typecheck, 24 domain tests and production build pass. Walkthrough rewritten around the working scenario with a 20-second mobile handoff. Known minor: illustrative demo times remain tied to screen states and can move backwards after a decline. Shift-specific add/remove actions in day focus were discussed, not implemented in this slice.
 
 - **2026-12-05** · Final preview details in [Bloc PR 21](https://github.com/ayokaayo/bloc/pull/21): below-target staffing counts have red, single-width tile borders matching roster entries; shortcut instructions are bold; gap tags now say Gap type, Priority and Cover status with bold uppercase labels and explanatory hover/keyboard hints. Covered gaps say Previous gap. Production build passes; ten panel states across 1280 and 1440 px checked for count borders, text fit, shortcuts, tooltips and day-focus layout, with no runtime errors. All five findings from the earlier Claude audit are addressed.
 
