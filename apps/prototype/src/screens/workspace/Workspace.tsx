@@ -188,7 +188,10 @@ export function Workspace() {
   }, [flow.step])
 
   const incidents = incidentsOf(flow, incidentPlan, plan)
-  const alerts = Number(flow.source === "app" && !flow.reported && !flow.withdrawn) + Number(flow.answer === "yes" && !flow.outcome)
+  // The rail keeps incidents still to solve in sight: a count of those that need the manager, and a quiet
+  // Waiting tag while an answer is out. Both stay until the incident settles, the rail collapsed or not.
+  const toSolve = incidents.filter((i) => i.status === "opened").length
+  const waitingAnswer = incidents.some((i) => i.status === "waiting")
   const open = (view: View, doc?: string) =>
     setFlow((f) => ({
       ...f,
@@ -279,7 +282,7 @@ export function Workspace() {
               label: "Prototype",
               items: [
                 { id: "roster", label: "Roster", icon: "calendar", href: VIEW_PATH.roster },
-                { id: "incidents", label: "Incidents", icon: "bell", href: VIEW_PATH.incidents, ...(alerts > 0 ? { count: alerts } : {}) },
+                { id: "incidents", label: "Incidents", icon: "bell", href: VIEW_PATH.incidents, ...(toSolve > 0 ? { count: toSolve } : waitingAnswer ? { badge: "Waiting" } : {}) },
                 { id: "staff", label: "Staff", icon: "users", href: VIEW_PATH.staff },
               ],
             },
