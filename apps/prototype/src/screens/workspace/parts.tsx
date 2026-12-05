@@ -82,7 +82,7 @@ export function MonthStrip({ now, published, lit, onToggle }: { now: Figures; pu
             className="bw-stat"
             data-lit={f}
             aria-pressed={on}
-            title={on ? `Hide on the roster: ${hint.toLowerCase()}` : `Show on the roster: ${hint.toLowerCase()}`}
+            data-tip={`${hint}. ${on ? "Click to hide them" : "Click to light them up"} on the roster.`}
             onClick={() => onToggle(f)}
             {...(worse ? { "data-changed": "" } : {})}
           >

@@ -74,6 +74,7 @@ export function Workspace() {
     return c
   }, [plan])
   const [staffingOpen, setStaffingOpen] = useState(true)
+  const [focusDay, setFocusDay] = useState<IsoDate | undefined>(undefined)
 
   // Bring the day being handled into view: the roster scrolls on its own.
   const rosterRef = useRef<HTMLDivElement>(null)
@@ -107,7 +108,7 @@ export function Workspace() {
       header={
         <TopNav
           brand={{ name: "Bloc", href: "/" }}
-          title="Surgical ward, 3rd floor"
+          title="Surgical ward"
           actions={
             <>
               <Button label="Restart demo" iconStart="refresh" size="sm" onPress={restart} />
@@ -171,6 +172,8 @@ export function Workspace() {
               filters={filters}
               staffingOpen={staffingOpen}
               onStaffingOpen={setStaffingOpen}
+              focusDay={focusDay}
+              onFocusDay={setFocusDay}
             />
           </div>
           </div>

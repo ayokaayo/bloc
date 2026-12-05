@@ -74,11 +74,11 @@ export function attrsOf(s: StaffMember): Attr[] {
 /** The month's figures, each with a muted colour of its own for highlighting its dates. */
 export type FigureKey = "belowMinimum" | "noSpare" | "belowTarget" | "rules" | "extra" | "agency"
 export const FIGURE: Record<FigureKey, { label: string; hint: string; Glyph: Icon }> = {
-  belowMinimum: { label: "Below minimum", hint: "Shifts with fewer nurses than the minimum", Glyph: WarningOctagon },
-  noSpare: { label: "No spare", hint: "Shifts exactly at their minimum", Glyph: Equals },
-  belowTarget: { label: "Below target", hint: "Shifts below the target the plan aims for", Glyph: TrendDown },
-  rules: { label: "Rules touched", hint: "Shifts where a rule is broken", Glyph: Gavel },
-  extra: { label: "Extra shifts", hint: "Shifts covered by a ward nurse's extra shift", Glyph: PlusCircle },
+  belowMinimum: { label: "Below minimum", hint: "Shifts with fewer nurses than the minimum the ward must have", Glyph: WarningOctagon },
+  noSpare: { label: "No spare", hint: "Shifts exactly at their minimum: safe, but one more absence makes them short", Glyph: Equals },
+  belowTarget: { label: "Below target", hint: "Shifts below the target the plan aims for, one nurse above the minimum", Glyph: TrendDown },
+  rules: { label: "Rules touched", hint: "Shifts where a scheduling rule is broken, such as rest or weekly hours", Glyph: Gavel },
+  extra: { label: "Extra shifts", hint: "Shifts covered by a ward nurse working an extra shift", Glyph: PlusCircle },
   agency: { label: "Agency shifts", hint: "Shifts covered by an agency nurse", Glyph: Globe },
 }
 export const FIGURE_ORDER: FigureKey[] = ["belowMinimum", "noSpare", "belowTarget", "rules", "extra", "agency"]

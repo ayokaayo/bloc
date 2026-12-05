@@ -33,6 +33,9 @@ interface Props {
   filters: Set<Attr>
   staffingOpen: boolean
   onStaffingOpen: (open: boolean) => void
+  /** A day zoomed in: its column widens and the rest of the month dims. */
+  focusDay: IsoDate | undefined
+  onFocusDay: (day: IsoDate | undefined) => void
 }
 
 const DAY = ["M", "T", "W", "T", "F", "S", "S"]
@@ -59,8 +62,12 @@ export function Roster(p: Props) {
   const dayLit = (date: IsoDate): FigureKey[] => FIGURE_ORDER.filter((f) => p.lit.includes(f) && SHIFTS.some((s) => p.shifts[f].has(`${date}:${s}`)))
   const shiftLit = (date: IsoDate, s: Shift): FigureKey | undefined => FIGURE_ORDER.find((f) => p.lit.includes(f) && p.shifts[f].has(`${date}:${s}`))
 
+  // A zoomed day widens; the others dim.
+  const zoom = (d: IsoDate) => (p.focusDay === undefined ? {} : d === p.focusDay ? { "data-focus": "" } : { "data-dim": "" })
+  const weekend = (d: IsoDate) => (weekday(d) >= 5 ? { "data-weekend": "" } : {})
+
   return (
-    <div className="bw-grid-wrap">
+    <div className="bw-grid-wrap" onKeyDown={(e) => e.key === "Escape" && p.focusDay && p.onFocusDay(undefined)}>
       <div className="bw-grid-scroll">
         <table className="bw-grid" aria-label="February 2027 roster">
           <thead>
@@ -78,17 +85,27 @@ export function Roster(p: Props) {
                     key={d}
                     scope="col"
                     className="bw-day"
-                    {...(weekday(d) >= 5 ? { "data-weekend": "" } : {})}
+                    {...weekend(d)}
+                    {...zoom(d)}
                     {...(d === p.today ? { "data-today": "" } : {})}
                     {...(lit[0] ? { "data-lit": lit[0] } : {})}
                   >
-                    <span aria-hidden className="bw-day-name">
-                      {DAY[weekday(d)]}
-                    </span>
-                    <span aria-hidden>{Number(d.slice(8))}</span>
-                    <span className="sr-only">
-                      {DAY_LONG[weekday(d)]} {Number(d.slice(8))} February{d === p.today ? ", today" : ""}
-                    </span>
+                    <button
+                      type="button"
+                      className="bw-day-button"
+                      aria-pressed={p.focusDay === d}
+                      title={p.focusDay === d ? "Back to the whole month" : "Zoom in on this day"}
+                      onClick={() => p.onFocusDay(p.focusDay === d ? undefined : d)}
+                    >
+                      <span aria-hidden className="bw-day-name">
+                        {p.focusDay === d ? DAY_LONG[weekday(d)] : DAY[weekday(d)]}
+                      </span>
+                      <span aria-hidden>{p.focusDay === d ? `${Number(d.slice(8))} Feb` : Number(d.slice(8))}</span>
+                      <span className="sr-only">
+                        {DAY_LONG[weekday(d)]} {Number(d.slice(8))} February{d === p.today ? ", today" : ""}
+                        {p.focusDay === d ? ", zoomed in" : ""}
+                      </span>
+                    </button>
                     {lit.length > 0 && (
                       <span className="bw-dots" aria-hidden>
                         {lit.map((f) => (
@@ -124,11 +141,18 @@ export function Roster(p: Props) {
                       const flag = n < min ? "short" : n < ward.targets[s] + min - ward.minimums[s] ? "under" : undefined
                       const lit = shiftLit(d, s)
                       return (
-                        <td key={d} {...(flag ? { "data-flag": flag } : {})} {...(lit ? { "data-lit": lit } : {})} {...(d === p.today ? { "data-today": "" } : {})}>
+                        <td
+                          key={d}
+                          {...(flag ? { "data-flag": flag } : {})}
+                          {...(lit ? { "data-lit": lit } : {})}
+                          {...(d === p.today ? { "data-today": "" } : {})}
+                          {...weekend(d)}
+                          {...zoom(d)}
+                        >
                           <span className="sr-only">
                             {SHIFT_LABEL[s]} {Number(d.slice(8))} February:{" "}
                           </span>
-                          {n}
+                          {p.focusDay === d ? `${n} of ${ward.targets[s] + min - ward.minimums[s]} · min ${min}` : n}
                           {flag && <span className="sr-only">{flag === "short" ? ", below minimum" : ", below target"}</span>}
                         </td>
                       )
@@ -172,7 +196,8 @@ export function Roster(p: Props) {
                       key={d}
                       {...(col ? { "data-col": col } : {})}
                       {...(d === p.today ? { "data-today": "" } : {})}
-                      {...(weekday(d) >= 5 ? { "data-weekend": "" } : {})}
+                      {...weekend(d)}
+                      {...zoom(d)}
                     >
                       <button
                         type="button"
@@ -190,6 +215,7 @@ export function Roster(p: Props) {
                         title={gap ?? changed ?? (kind ? SHORT[kind] : undefined)}
                       >
                         {kind && <CellGlyph kind={kind} />}
+                        {kind && p.focusDay === d && <span className="bw-cell-label">{SHORT[kind]}</span>}
                       </button>
                     </td>
                   )
