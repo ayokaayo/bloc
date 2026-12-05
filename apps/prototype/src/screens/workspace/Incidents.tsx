@@ -8,7 +8,7 @@ import { portrait, person, shortName } from "./model.ts"
 const TABS: (IncidentStatus | "all")[] = ["all", "opened", "waiting", "settled", "withdrawn"]
 
 /** The incidents page: everything reported, newest first, by status. Opening one shows its profile in the panel. */
-export function Incidents({ rows, selected, onOpen, onReport }: { rows: IncidentRow[]; selected: string; onOpen: (id: string) => void; onReport: () => void }) {
+export function Incidents({ rows, selected, onOpen, onReport, canReport }: { rows: IncidentRow[]; selected: string; onOpen: (id: string) => void; onReport: () => void; canReport: boolean }) {
   const [tab, setTab] = useState<IncidentStatus | "all">("all")
   const count = (t: IncidentStatus | "all") => (t === "all" ? rows.length : rows.filter((r) => r.status === t).length)
   const shown = rows.filter((r) => tab === "all" || r.status === tab)
@@ -21,14 +21,14 @@ export function Incidents({ rows, selected, onOpen, onReport }: { rows: Incident
     <div className="bw-month bw-incidents">
       <header className="bw-head">
         <div style={{ display: "flex", flexDirection: "column", gap: "var(--dna-space-3xs)" }}>
-          <span className="font-text text-label-sm text-fg-muted">Nurses report from their app · reporting by hand is the backup</span>
+          <span className="font-text text-label-sm text-fg-muted">{canReport ? "Nurses report from their app · reporting by hand is the backup" : "Restart demo to report another incident."}</span>
           <h1 className="font-heading text-heading-lg text-fg-default" style={{ margin: 0 }}>
             Incidents
           </h1>
         </div>
         <span className="bw-row">
           <span className="font-text text-label-sm text-fg-muted">{open === 0 ? "None open" : `${open} open`}</span>
-          <Button label="Report by hand" iconStart="plus" size="sm" onPress={onReport} />
+          <Button label="Report by hand" iconStart="plus" size="sm" isDisabled={!canReport} onPress={onReport} />
         </span>
       </header>
       <div className="bw-filters" role="tablist" aria-label="Status">

@@ -1,0 +1,7 @@
+# Cover preview in the roster
+
+Owner approved the one-candidate interaction after Codex and Claude considered simultaneous candidate overlays, a separate comparison screen and focused roster rows. Implement within PR 24 and merge when verified.
+
+Pin the affected nurse and selected candidate together, in fixed first/second slots within the existing month grid. Retain the rest in normal order with subdued styling, not blur. Filters cannot hide the involved pair, and an unassigned agency nurse can appear for preview. Do not duplicate those rows. Keep staffing counts readable and show actual → proposed counts only where changed. Candidate cells identify added, removed and moved shifts as proposed; actual plan and headline figures change only on Apply. Selection is driven by the existing keyboard-accessible option controls, without moving focus into the roster.
+
+Selecting another candidate updates the second row and every affected cell immediately. Keep relevant dates visible and include the source of a move. Temporarily use the month view while previewing, retaining the previous day-focus state for restoration. Offer a normal-order/full-roster toggle without discarding the proposed choice. Remove preview after Apply, cancellation or leave-open. Continue through ask, waiting and review with accurate status labels. Apply to both original and follow-up cover flows. No all-candidate overlays or separate comparison product.

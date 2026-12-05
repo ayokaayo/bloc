@@ -1,7 +1,7 @@
-import { publishedPlan, type IsoDate, type Plan } from "@bloc/domain"
+import { publishedPlan, type Gap, type IsoDate, type Plan } from "@bloc/domain"
 import { AppShell, Avatar, Button, IconStyle, Sidebar, TopNav } from "@dna/web"
 import { useEffect, useMemo, useRef, useState, type MouseEvent } from "react"
-import { dayLabel, figuresOf, newGaps, person, shortName, SHIFT_NAME, withAbsence, type IncidentInput } from "./model.ts"
+import { dayLabel, figuresOf, newGaps, person, shortName, SHIFT_NAME, staffedOn, withAbsence, type IncidentInput } from "./model.ts"
 import { applyOption, GAP, OPTIONS, SCENARIO } from "./options.ts"
 import { attrsOf, ATTR_ORDER, type Attr, type FigureKey } from "./glyphs.tsx"
 import { figureShifts } from "./highlights.ts"
@@ -18,6 +18,9 @@ import { Roster, rosterStaff, type CellRef } from "./Roster.tsx"
 import { Alternatives } from "../alternatives/Alternatives.tsx"
 import { NurseApp } from "./NurseApp.tsx"
 import { answerNurseRequest, nurseRequestState } from "./nurse-request.ts"
+import { coverPreview } from "./cover-preview.ts"
+import { FollowUpPanel } from "./FollowUpPanel.tsx"
+import { applyFollowUps, followUpFor, gapKey, pending, startFollowUp, transitionFollowUp, type FollowUpAction } from "./follow-up.ts"
 import "./workspace.css"
 
 /** Each canvas link opens the workspace at its moment; ?step= opens any state, for review. */
@@ -66,6 +69,8 @@ function initialFlow(): Flow {
   const step = asked && STEPS.includes(asked) ? asked : (ROUTE_STEP[path] ?? "overview")
   const past = STEPS.indexOf(step)
   return {
+    followUps: [],
+    activeFollowUp: undefined,
     step,
     reported: past >= STEPS.indexOf("impact") && step !== "incident",
 
@@ -93,15 +98,36 @@ export function Workspace() {
   // Every shift of the nurse in the reported period comes off the plan.
   const incidentPlan = useMemo(() => {
     let next = publishedPlan
-    for (const a of shiftsOf(draft)) {
+    for (const date of daysBetween(draft.start, draft.end)) {
       const reason = draft.reason === "conflict" ? "absence" : draft.reason
-      next = withAbsence(next, { staffId: a.staffId, date: a.date, shift: a.shift, reason })
+      const shift = shiftsOf(draft).find(a => a.date === date)?.shift ?? "M"
+      next = withAbsence(next, { staffId: draft.staffId, date, shift, reason })
     }
     return next
   }, [draft])
   const chosen = OPTIONS.find((o) => o.id === flow.chosen) ?? OPTIONS[0]!
   const covered = flow.outcome === "covered"
-  const plan: Plan = covered ? applyOption(incidentPlan, chosen) : flow.reported ? incidentPlan : publishedPlan
+  const basePlan: Plan = covered ? applyOption(incidentPlan, chosen) : flow.reported ? incidentPlan : publishedPlan
+  const plan = applyFollowUps(basePlan, flow.followUps)
+  const activeFollowUp = flow.followUps.find(d => gapKey(d.gap) === flow.activeFollowUp)
+  const originalGap = activeFollowUp && newGaps(basePlan).find(g => gapKey(g) === gapKey(activeFollowUp.gap))
+  const followUpGap = originalGap && { ...originalGap, staffed: staffedOn(plan, originalGap.date, originalGap.shift) }
+  const preview = coverPreview(flow, plan)
+  const version = 1 + Number(covered) + flow.followUps.filter(d => d.phase === "covered").length
+  const manageGap = (gap: Gap) => setFlow(f => {
+    // Keep the sampled first-shift decision intact; then continue through the remaining gaps.
+    if (!f.outcome) return f
+    const outstanding = pending(f.followUps)
+    const target = outstanding?.gap ?? gap
+    return { ...f, view: "roster", activeFollowUp: gapKey(target), followUps: followUpFor(f.followUps, target) ? f.followUps : [...f.followUps, startFollowUp(target, gapKey(target) === gapKey(GAP) && f.outcome === "left")] }
+  })
+  const actOnFollowUp = (action: FollowUpAction) => setFlow(f => {
+    const o = OPTIONS.find(o => o.id === f.chosen) ?? OPTIONS[0]!
+    const currentBase = f.outcome === "covered" ? applyOption(incidentPlan, o) : incidentPlan
+    const currentPlan = applyFollowUps(currentBase, f.followUps)
+    const currentVersion = 1 + Number(f.outcome === "covered") + f.followUps.filter(d => d.phase === "covered").length
+    return { ...f, followUps: f.followUps.map(d => gapKey(d.gap) === f.activeFollowUp ? transitionFollowUp(d, action.type === "apply" ? { ...action, version: currentVersion + 1 } : action, currentPlan) : d) }
+  })
   const published = useMemo(() => figuresOf(publishedPlan), [])
   const now = useMemo(() => figuresOf(plan), [plan])
 
@@ -128,9 +154,21 @@ export function Workspace() {
     if (chosen.gives) gaps.set(`${by.id}:${chosen.gives.date}`, `Gave up her ${SHIFT_NAME[chosen.gives.shift].toLowerCase()} ${dayLabel(chosen.gives.date)} to keep 12 h rest after covering`)
   }
 
+  for (const d of flow.followUps) {
+    const owner = covered && chosen.gives && gapKey(chosen.gives) === gapKey(d.gap) ? chosen.staffId! : away.id
+    if (d.phase === "covered" && d.staffId) {
+      gaps.delete(`${owner}:${d.gap.date}`)
+      covers.set(`${owner}:${d.gap.date}`, { role: "from", note: `Replaced: covered by ${shortName(person(d.staffId))}` })
+      covers.set(`${d.staffId}:${d.gap.date}`, { role: "to", note: `Covering ${SHIFT_NAME[d.gap.shift].toLowerCase()} ${dayLabel(d.gap.date)}` })
+    }
+    if (d.phase === "waiting") waiting.set(`${owner}:${d.gap.date}`, `Waiting for ${shortName(person(d.staffId!))}`)
+  }
+
   // The roster shows what the panel is about: the reported period, or the option being looked at.
   const selected: CellRef[] =
-    flow.step === "report"
+    activeFollowUp?.staffId && !["covered", "left"].includes(activeFollowUp.phase)
+      ? [{ staffId: activeFollowUp.staffId, date: activeFollowUp.gap.date }]
+      : flow.step === "report"
       ? daysBetween(draft.start, draft.end).map((date) => ({ staffId: draft.staffId, date }))
       : (flow.step === "options" || flow.step === "ask" || flow.step === "waiting") && chosen.staffId
         ? [{ staffId: chosen.staffId, date: GAP.date }, ...(chosen.gives ? [{ staffId: chosen.staffId, date: chosen.gives.date }] : [])]
@@ -139,7 +177,8 @@ export function Workspace() {
   const onSelect = (cell: CellRef, extend: boolean) => {
     const date = cell.date as IsoDate
     if (covers.has(`${cell.staffId}:${date}`) && (flow.step === "overview" || flow.step === "cover")) {
-      setFlow((f) => ({ ...f, step: f.step === "cover" ? "overview" : "cover" }))
+      const decision = flow.followUps.find(d => d.phase === "covered" && d.gap.date === date && (d.staffId === cell.staffId || cell.staffId === away.id || (chosen.gives && gapKey(d.gap) === gapKey(chosen.gives) && cell.staffId === chosen.staffId)))
+      setFlow((f) => ({ ...f, ...(decision ? { activeFollowUp: gapKey(decision.gap) } : { activeFollowUp: undefined, step: f.step === "cover" ? "overview" : "cover" }) }))
       return
     }
     if (!["overview", "report"].includes(flow.step) || flow.reported || flow.outcome || flow.asked) return
@@ -170,12 +209,16 @@ export function Workspace() {
   const [staffingOpen, setStaffingOpen] = useState(true)
   const [focusDay, setFocusDay] = useState<IsoDate | undefined>(undefined)
 
+  useEffect(() => {
+    if (activeFollowUp) setFocusDay(day => day ? activeFollowUp.gap.date : day)
+  }, [activeFollowUp?.gap.date])
+
   // Bring the day being handled into view: the roster scrolls on its own.
   const rosterRef = useRef<HTMLDivElement>(null)
   useEffect(() => {
     // After layout, since the panel's width changes with the step.
     const frame = requestAnimationFrame(() => {
-      const today = rosterRef.current?.querySelector<HTMLElement>("th[data-today]")
+      const today = rosterRef.current?.querySelector<HTMLElement>(`th[data-date="${preview?.target.date ?? activeFollowUp?.gap.date ?? focusDay ?? GAP.date}"]`)
       const scroller = rosterRef.current?.querySelector<HTMLElement>(".bw-grid-scroll")
       const names = rosterRef.current?.querySelector<HTMLElement>(".bw-corner")
       if (!today || !scroller || !names) return
@@ -186,7 +229,7 @@ export function Workspace() {
       scroller.scrollLeft = Math.max(0, scroller.scrollLeft + offset)
     })
     return () => cancelAnimationFrame(frame)
-  }, [flow.step])
+  }, [flow.step, activeFollowUp?.gap.date, focusDay, preview?.candidateId, preview?.target.date])
 
   const incidents = incidentsOf(flow, incidentPlan, plan)
   // The rail keeps incidents still to solve in sight: a count of those that need the manager, and a quiet
@@ -197,6 +240,7 @@ export function Workspace() {
     setFlow((f) => ({
       ...f,
       view,
+      activeFollowUp: undefined,
       doc,
       step: view === "incidents" ? "incident" : view === "roster" && f.step === "incident" ? "overview" : f.step,
     }))
@@ -251,7 +295,6 @@ export function Workspace() {
     />
   )
 
-  const version = covered ? 2 : 1
   // Bloc draws every icon filled: easier to read at roster size than outlines.
   return (
     <IconStyle weight="fill">
@@ -313,8 +356,9 @@ export function Workspace() {
             <Incidents
               rows={incidents}
               selected={flow.profile}
-              onOpen={(id) => setFlow((f) => ({ ...f, step: "incident", profile: id, ...(id === "feb-01" ? { seen: true } : {}) }))}
-              onReport={() => setFlow((f) => ({ ...f, view: "roster", step: "report" }))}
+              onOpen={(id) => setFlow((f) => ({ ...f, step: "incident", activeFollowUp: undefined, profile: id, ...(id === "feb-01" ? { seen: true } : {}) }))}
+              canReport={!flow.reported && !flow.outcome && !flow.asked && flow.followUps.length === 0}
+              onReport={() => setFlow((f) => f.reported || f.outcome || f.asked || f.followUps.length ? f : ({ ...f, view: "roster", activeFollowUp: undefined, step: "report" }))}
             />
           ) : (
           <div className="bw-month">
@@ -347,8 +391,9 @@ export function Workspace() {
               filters={filters}
               staffingOpen={staffingOpen}
               onStaffingOpen={setStaffingOpen}
-              focusDay={focusDay}
+              focusDay={preview ? undefined : focusDay}
               onFocusDay={setFocusDay}
+              preview={preview}
             />
           </div>
           </div>
@@ -357,7 +402,9 @@ export function Workspace() {
         )}
         {WITH_PANEL.includes(flow.view) && (
           <div className="bw-panel">
-            <Panel incidents={incidents} flow={flow} setFlow={setFlow} incidentPlan={incidentPlan} plan={plan} />
+            {activeFollowUp && followUpGap ? (
+              <FollowUpPanel decision={activeFollowUp} gap={followUpGap} plan={plan} nextVersion={version + 1} onAction={actOnFollowUp} onClose={() => setFlow(f => ({ ...f, activeFollowUp: undefined, step: "overview", view: "roster" }))} />
+            ) : <Panel incidents={incidents} flow={flow} setFlow={setFlow} incidentPlan={incidentPlan} plan={plan} onManageGap={manageGap} />}
           </div>
         )}
       </div>

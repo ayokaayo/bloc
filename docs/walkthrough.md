@@ -17,7 +17,7 @@ For the live demonstration, open [the manager workspace](/prototype) and click *
 | 0:45–1:20 | Sergi's incident → See impact | His sick leave on 10–16 February opens three gaps. Today’s afternoon drops from 5 to 4, still at minimum. Monthly no-spare shifts rise from 5 to 8. Show today and the later gaps together. |
 | 1:20–2:10 | Find cover → Ainhoa → Ask | Compare the recommendation, what changes and the alternatives. Ainhoa adds 8 h; Meritxell’s cover would cost tomorrow morning its spare to preserve her rest. Leaving this margin gap open remains a conscious option. Send Ainhoa the request. |
 | 2:10–2:30 | Waiting → Open Ainhoa's phone | Show her personal week and day off. Open the request: the shift, hours, compensation and right to decline. Accept. Her schedule stays unchanged while the manager checks and applies. |
-| 2:30–3:10 | Back to manager → Check and apply → Apply change | The answer is an alert. Review the sample re-checks, apply, and show plan version 2 and today’s cover on the roster. No-spare shifts fall from 8 to 7; the two later gaps stay open. If useful, reopen Nurse app to show the now-confirmed shift. |
+| 2:30–3:10 | Back to manager → Check and apply → Apply change | The answer is an alert. Review the sample re-checks, apply, and show plan version 2 and today’s cover on the roster. No-spare shifts fall from 8 to 7; the two later gaps stay open with Find cover actions. Briefly show that each can be covered or deliberately left open; there is no need to repeat both flows in the presentation. |
 | 3:10–3:35 | Two alternatives | The roster keeps monthly consequences in context. Coverage board tests tracking unfinished work; open-shift offers test finding willing cover. This is a retrospective comparison, not a user-tested winner. |
 | 3:35–3:55 | Assumptions | Pick one or two of the five questions to validate with a hospital. |
 | 3:55–4:20 | Reflection | Figures and gaps are computed; ranking and re-check explanations are samples. Explain what AI helped with, what changed, and what time left out. |
@@ -34,9 +34,10 @@ For the live demonstration, open [the manager workspace](/prototype) and click *
 
 | Area | Current limitation | Next useful step |
 | --- | --- | --- |
-| Scenario coverage | The demo shows Sergi's three sick-week gaps but handles only 10 February afternoon. Later gaps remain visible; resolving them, other reports and demand changes are gated. | Add focused scenarios, including shortage and unsuccessful cover. |
+| Scenario coverage | The demo resolves all three sick-week gaps and next-day knock-ons, one shift at a time. Follow-up cover uses willing ward volunteers within paced hours; other reports and demand changes remain gated. | Add focused scenarios, including shortage and unsuccessful cover. |
 | Direct staffing edits | Adding/removing nurses directly from day focus was deliberately left out due to time constraints. | Revisit after validating the incident-led flow; keep it outside this walkthrough. |
-| Planning logic | Ranking and re-check explanations are sample content. Request state and applying a sampled option work locally; no backend or persistence. | Implement the required scenario logic against the approved model. |
+| Planning logic | The first-shift ranking/re-check copy stays sampled. Follow-up extra-shift eligibility and re-checks use the current plan, with a bounded fairness comparison. No backend or persistence. | Validate and extend the full sourcing/ranking model. |
+| Long absences | Shift-by-shift resolution becomes inefficient across weeks; bulk cover is deliberately deferred. | Review a coverage package across the affected period, with individual consent, combined rest/hours checks and unresolved shifts visible. |
 | Nurse app | One nurse, February only, schedule and cover response. A direct visit or refresh seeds the waiting sample; internal navigation preserves the demo state. | Validate that nurses understand proposed versus confirmed shifts. Absence reporting is outside this slice. |
 | Research | Desk research; no manager interviews yet. | Observe an incident end to end and test the decision points. |
 | Alternatives | Two low-fidelity storyboards illustrate the key decisions; they are not user-tested or connected to the main roster state. | Compare task recovery and awareness of monthly consequences with managers. |
@@ -73,5 +74,10 @@ The alternatives optimise for different problems: a coverage board helps manage 
 The roster was built before the alternatives were fully developed. Present this as a retrospective assessment, not a claim that testing chose the winner.
 
 ## Reflection
+
+“This prototype handles each affected shift without losing previous decisions. That works for demonstrating the three moments, but is inefficient for a long absence. I would next explore reviewing a coverage package across the affected period, with individual consent and unresolved shifts kept visible.”
+
+Known vacation or birth leave should inform the base plan. An unexpected absence can affect already-published shifts in more than one month; publishing the next plan by the 20th is not an automatic replacement mechanism.
+
 
 With more time, prioritise realistic interactions, manager feedback and validated rules. Judge improvements through concrete incidents: time to find cover, interruptions, clarity of consequences and recovery when a response is declined.
