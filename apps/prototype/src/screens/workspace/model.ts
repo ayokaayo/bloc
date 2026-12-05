@@ -38,7 +38,8 @@ const DAY = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 const hh = (h: number) => `${String(Math.floor(h) % 24).padStart(2, "0")}:00`
 export const shiftHours = (s: Shift) => `${hh(SHIFT_TIME[s].start)} to ${hh(SHIFT_TIME[s].start + SHIFT_TIME[s].hours)}`
 /** Wed 10 Feb */
-export const dayLabel = (d: IsoDate) => `${DAY[weekday(d)]} ${Number(d.slice(8))} Feb`
+const MONTH = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+export const dayLabel = (d: IsoDate) => `${DAY[weekday(d)]} ${Number(d.slice(8))} ${MONTH[Number(d.slice(5, 7)) - 1]}`
 
 /** The demo's clock: the manager opens Bloc at 06:40 on Wednesday 10 February. Gaps are judged from the hour. */
 export const NOW: Moment = { date: "2027-02-10", hour: 6 }

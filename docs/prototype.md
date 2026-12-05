@@ -41,3 +41,14 @@ DNA has no component for these yet, so Bloc composes them from DNA primitives an
 - **Computed:** the plan versions (an absence removes a shift, a cover adds one), every figure, the gap and its priority, What it changes for each option, the roster and its coverage.
 - **Sample, from scenario A:** the option list, its order and reasons, the nurses' hours and fairness facts, the blocked counts and the re-check items. Cover ranking is not ported yet.
 - **Not built:** the demand-change path after the form, several gaps from one incident, the agency approval detail, scenario B.
+
+## Incidents and alerts (round 4)
+
+| Part | What it shows |
+| --- | --- |
+| Alert, on Today | A new incident from a nurse's app (See impact, Open incident), and a nurse's yes (Check and apply). The Incidents item in the rail counts alerts. |
+| Incidents page (`/prototype/incidents`) | February's live incident and a withdrawn one, then January's 14 as worked, settled. Filter by status: Opened, Waiting answer, Settled, Withdrawn. |
+| Incident profile (panel) | Status and source, the nurse, where it stands, its gaps with their state, a timeline, and the next action. While waiting, the nurse's answer can be simulated here. |
+| Roster | A gap waiting for an answer carries a clock badge. |
+
+Decision panels share one language: a gap card (shift, staffing meter, labelled Kind, Priority and State tags with hints), system notices with an icon, big numbers for facts, and "What it changes" with moved figures first and unchanged ones in one line.

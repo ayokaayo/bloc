@@ -2,13 +2,38 @@ import { publishedPlan, type IsoDate, type Plan } from "@bloc/domain"
 import { Badge, Banner, Button, DatePicker, EmptyState, Icon, Select, Text, Avatar } from "@dna/web"
 import { useEffect, useId, useRef, useState, type Dispatch, type ReactNode, type SetStateAction } from "react"
 import { ward, type StaffMember } from "@bloc/domain"
-import { ArrowsLeftRight, BookOpen, CalendarX, Check, Thermometer, UserMinus, UsersThree, type Icon as PhosphorIcon } from "@phosphor-icons/react"
+import {
+  ArrowBendDownRight,
+  ArrowsLeftRight,
+  BellRinging,
+  BookOpen,
+  CalendarX,
+  ChatCircleText,
+  Check,
+  CheckCircle,
+  Coins,
+  DeviceMobile,
+  EyeSlash,
+  Globe,
+  HandWaving,
+  Hourglass,
+  Info,
+  PencilSimple,
+  Sparkle,
+  Thermometer,
+  UserMinus,
+  UsersThree,
+  WarningCircle,
+  type Icon as PhosphorIcon,
+} from "@phosphor-icons/react"
 import { ATTR, attrsOf, CELL } from "./glyphs.tsx"
-import { dayLabel, figuresOf, firstName, gapsOf, person, people, portrait, shiftHours, shortName, SHIFT_NAME } from "./model.ts"
-import { BLOCKED, blockedTotal, changesOf, GAP, OPTIONS, type CoverOption } from "./options.ts"
-import { ChangesTable, Checks, Facts, GapStateBadge, KindBadge, More, OptionFace, PriorityBadge, StepTrail, type GapState } from "./parts.tsx"
+import { dayLabel, figuresOf, firstName, gapsOf, person, people, portrait, ruleCount, shiftHours, shortName, SHIFT_NAME } from "./model.ts"
+import { BLOCKED, blockedTotal, changesOf, GAP, OPTIONS, type Change, type CoverOption } from "./options.ts"
+import { Checks, Facts, More, OptionFace, StepTrail, type GapState } from "./parts.tsx"
+import { Deltas, FacetTag, GapCard, INCIDENT_STATUS, Notice, PersonRow, Section, STATE, Stats } from "./cards.tsx"
+import { STATUS_LABEL, type IncidentRow } from "./incidents.ts"
 
-export type Step = "overview" | "report" | "impact" | "options" | "ask" | "waiting" | "recheck" | "applied" | "cover"
+export type Step = "overview" | "report" | "impact" | "options" | "ask" | "waiting" | "recheck" | "applied" | "cover" | "incident"
 
 export interface Flow {
   step: Step
@@ -21,6 +46,20 @@ export interface Flow {
   outcome: "covered" | "left" | undefined
   /** The incident being reported: who, from when to when, and why. */
   draft: Draft
+  /** Where it came from: the nurse's own app, or reported by hand as the backup. */
+  source: "app" | "manager"
+  /** The manager has opened it: its alert is gone. */
+  seen: boolean
+  /** A request is out to the chosen option's nurse. */
+  asked: boolean
+  /** Her answer, once it arrives: a yes still waits for the manager to apply it. */
+  answer: "yes" | undefined
+  /** The nurse can work after all. */
+  withdrawn: boolean
+  /** The main area: the roster, or the incidents page. */
+  view: "roster" | "incidents"
+  /** The incident open in its profile. */
+  profile: string
 }
 
 export interface Draft {
@@ -31,6 +70,7 @@ export interface Draft {
 }
 
 interface Props {
+  incidents: IncidentRow[]
   flow: Flow
   setFlow: Dispatch<SetStateAction<Flow>>
   incidentPlan: Plan
@@ -44,6 +84,11 @@ export function Panel(p: Props) {
   const { flow } = p
   const go = (step: Step, patch: Partial<Flow> = {}) => p.setFlow((f) => ({ ...f, ...patch, step }))
   const content = PANELS[flow.step]({ ...p, go })
+  // Each step opens at its top.
+  const body = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    body.current?.scrollTo({ top: 0 })
+  }, [flow.step])
   const trail = TRAIL[flow.step]
   // Bloc's own panel rather than DNA's Drawer: its footer puts one wide action to move on beside a small one to
   // step back, which also works on a phone.
@@ -56,7 +101,7 @@ export function Panel(p: Props) {
         {content.description && <p className="font-text text-body-sm text-fg-muted" style={{ margin: 0 }}>{content.description}</p>}
         {trail !== undefined && <StepTrail current={flow.step === "applied" ? 5 : trail} />}
       </header>
-      <div className="bw-side-body">{content.body}</div>
+      <div className="bw-side-body" ref={body}>{content.body}</div>
       {content.actions && <footer className="bw-side-foot">{content.actions}</footer>}
     </aside>
   )
@@ -81,6 +126,7 @@ const PANELS: Record<Step, (p: PanelProps) => PanelContent> = {
   recheck: Recheck,
   applied: Applied,
   cover: Cover,
+  incident: IncidentProfile,
 }
 
 const gapTitle = `${SHIFT_NAME[GAP.shift]}, ${dayLabel(GAP.date)}`
@@ -88,69 +134,91 @@ const gapTitle = `${SHIFT_NAME[GAP.shift]}, ${dayLabel(GAP.date)}`
 const gapPhrase = `the ${SHIFT_NAME[GAP.shift].toLowerCase()} of ${dayLabel(GAP.date)}`
 
 /** The gap's line: what it is, how urgent, and where it stands. */
-function GapHeader({ state }: { state: GapState }) {
-  return (
-    <div className="bw-row" data-wrap>
-      <KindBadge kind="margin" />
-      <PriorityBadge priority="soon" />
-      <GapStateBadge state={state} />
-    </div>
-  )
-}
-
 /* ---------- Overview: what needs the manager, by priority ---------- */
 
-function Overview({ flow, go }: PanelProps): PanelContent {
-  const report = <Button label="Report incident" variant="primary" iconStart="plus" onPress={() => go("report")} />
-  if (flow.outcome === "left") {
-    return {
-      title: "Gaps",
-      description: "February 2027 · 1 open",
-      body: (
-        <div className="bw-box">
-          <span>
-            <Text style="label.md">{gapTitle}</Text>
-            <Text style="body.sm" color="muted">
-              4 nurses, minimum 4 · starts in 8 h
-            </Text>
-          </span>
-          <div className="bw-row" data-wrap>
-            <KindBadge kind="margin" />
-            <PriorityBadge priority="soon" />
-            <GapStateBadge state="left" />
-          </div>
-          <Text style="body.sm" color="muted">
-            Left open at 08:16, no reason needed for a margin gap. Its priority rises as the shift nears.
-          </Text>
-          <div>
-            <Button label="Find cover" size="sm" onPress={() => go("options", { outcome: undefined })} />
-          </div>
-        </div>
-      ),
-      actions: report,
-    }
-  }
-  const covered = flow.outcome === "covered"
+function Overview(p: PanelProps): PanelContent {
+  const { flow, go } = p
+  const live = p.incidents.find((i) => i.live)!
+  const nurse = person(flow.draft.staffId)
+  const o = chosenOf(flow)
+  const asked = o.staffId ? firstName(person(o.staffId)) : ""
+  const arrived = flow.source === "app" && !flow.seen && !flow.withdrawn
+  const yes = flow.answer === "yes" && !flow.outcome
+  const waiting = flow.asked && !flow.answer && !flow.outcome
+  const open = flow.reported && !flow.outcome && !flow.withdrawn
+  const alerts = Number(arrived) + Number(yes)
+  const openIncident = () => go("incident", { view: "incidents", profile: live.id, seen: true })
   return {
-    title: "Gaps",
-    description: "February 2027 · none open",
+    title: "Today",
+    description: `${dayLabel(GAP.date)} · ${alerts === 0 ? "nothing needs you" : alerts === 1 ? "1 alert" : `${alerts} alerts`}`,
     body: (
       <>
-        <EmptyState
-          icon="check-circle"
-          title="Plan up to date"
-          description={covered ? "Every shift has what it needs." : "Every shift has what it needs. 5 shifts sit at their minimum, all on Sundays: tight, not gaps."}
-        />
-        {covered && (
-          <section style={{ display: "flex", flexDirection: "column", gap: "var(--dna-space-xs)" }}>
-            <Text style="label.md">Changes today</Text>
+        {alerts > 0 && (
+          <Section label="Needs you">
+            {arrived && (
+              <Alert
+                tone="danger"
+                Glyph={DeviceMobile}
+                kicker="New incident · 06:38"
+                title={`${shortName(nurse)} can't work this afternoon`}
+                text={`Reported from ${firstName(nurse)}'s app. Absence, no reason needed.`}
+                actions={
+                  <>
+                    <Button label="See impact" size="sm" variant="primary" iconEnd="arrow-right" onPress={() => go("impact", { reported: true, seen: true })} />
+                    <Button label="Open incident" size="sm" onPress={openIncident} />
+                  </>
+                }
+              />
+            )}
+            {yes && (
+              <Alert
+                tone="success"
+                Glyph={ChatCircleText}
+                kicker="Answer · 09:04"
+                title={`${asked} said yes`}
+                text="Check it still fits the plan, then apply it."
+                actions={<Button label="Check and apply" size="sm" variant="primary" iconEnd="arrow-right" onPress={() => go("recheck")} />}
+              />
+            )}
+          </Section>
+        )}
+        {open && (
+          <Section label="Open gaps" aside="1">
+            <ScenarioGap
+              state={flow.outcome === "left" ? "left" : waiting ? "waiting" : "open"}
+              step="overview"
+              note={waiting ? `Waiting for ${asked}, answer by 10:20. Her answer updates the incident on its own.` : yes ? `${asked} said yes. Nothing changes until you apply it.` : "Nobody asked yet."}
+            >
+              <div className="bw-row" data-wrap>
+                <Button label="Open incident" size="sm" onPress={openIncident} />
+                {!waiting && !yes && <Button label="Find cover" size="sm" variant="primary" onPress={() => go("options")} />}
+              </div>
+            </ScenarioGap>
+          </Section>
+        )}
+        {flow.outcome === "left" && (
+          <Section label="Left open" aside="1">
+            <ScenarioGap state="left" step="overview" note="Left open at 08:16, no reason needed for a gap with no spare. Its priority rises as the shift nears.">
+              <div>
+                <Button label="Find cover" size="sm" onPress={() => go("options", { outcome: undefined })} />
+              </div>
+            </ScenarioGap>
+          </Section>
+        )}
+        {!open && flow.outcome !== "left" && (
+          <Notice tone="success" Glyph={CheckCircle} title="Plan up to date">
+            {flow.outcome === "covered" ? "Every shift has what it needs." : "Every shift has what it needs. 5 shifts sit at their minimum, all on Sundays: tight, not gaps."}
+          </Notice>
+        )}
+        {flow.outcome === "covered" && (
+          <Section label="Changes today">
             <button type="button" className="bw-option-head bw-box" style={{ padding: "var(--dna-space-sm) var(--dna-space-md)" }} onClick={() => go("cover")}>
               <span className="bw-mark" style={{ position: "static", boxShadow: "none" }} aria-hidden>
                 <ArrowsLeftRight size={10} weight="bold" />
               </span>
               <span className="bw-grow">
                 <Text style="label.md">
-                  {chosenOf(flow).title} covers {shortName(person(flow.draft.staffId))}
+                  {o.title} covers {shortName(nurse)}
                 </Text>
                 <Text style="body.sm" color="muted">
                   {gapTitle} · plan version 2
@@ -158,15 +226,35 @@ function Overview({ flow, go }: PanelProps): PanelContent {
               </span>
               <Icon name="chevron-right" color="muted" />
             </button>
-          </section>
+          </Section>
         )}
         <Text style="body.sm" color="muted" align="center">
-          Click a nurse's shift on the roster to report an incident. Shift-click to pick a period.
+          Nurses report from their app. To report by hand, click a shift on the roster, or Shift-click for a period.
         </Text>
       </>
     ),
-    actions: report,
+    actions: <Button label="Report incident" iconStart="plus" onPress={() => go("report")} />,
   }
+}
+
+/** An alert: a system notice the manager acts on. */
+function Alert(props: { tone: "danger" | "success" | "info"; Glyph: PhosphorIcon; kicker: string; title: string; text: string; actions: ReactNode }) {
+  const { Glyph } = props
+  return (
+    <div className="bw-alert" data-tone={props.tone} role="alert">
+      <span className="bw-notice-icon" aria-hidden>
+        <Glyph size={16} weight="fill" />
+      </span>
+      <span className="bw-grow bw-stack-3xs">
+        <span className="bw-alert-kicker">{props.kicker}</span>
+        <span className="bw-notice-title">{props.title}</span>
+        <span className="bw-notice-text">{props.text}</span>
+        <span className="bw-row" data-wrap style={{ marginTop: "var(--dna-space-xs)" }}>
+          {props.actions}
+        </span>
+      </span>
+    </div>
+  )
 }
 
 /* ---------- 1 · Report incident ---------- */
@@ -180,7 +268,7 @@ function Report(p: PanelProps): PanelContent {
     actions: (
       <>
         <Button label="Cancel" onPress={() => p.go("overview")} />
-        <Button label="See impact" variant="primary" iconEnd="arrow-right" isDisabled={shifts.length === 0} onPress={() => p.go("impact", { reported: true })} />
+        <Button label="See impact" variant="primary" iconEnd="arrow-right" isDisabled={shifts.length === 0} onPress={() => p.go("impact", { reported: true, seen: true, source: "manager", withdrawn: false })} />
       </>
     ),
   }
@@ -360,6 +448,31 @@ function AttrIcons({ staff }: { staff: StaffMember }) {
 
 /* ---------- 2 · See impact ---------- */
 
+/** Hours until the afternoon starts, at the demo's clock for each step. */
+const STARTS_IN: Partial<Record<Step, string>> = { impact: "8 h", options: "7 h", ask: "7 h", waiting: "7 h", recheck: "6 h", applied: "6 h", overview: "7 h" }
+
+/** Scenario A's gap: the afternoon of 10 Feb at its minimum. */
+function ScenarioGap({ state, step, note, children }: { state: GapState; step: Step; note?: ReactNode; children?: ReactNode }) {
+  const staffed = state === "covered" ? 5 : 4
+  return (
+    <GapCard
+      date={gapTitle}
+      shift={GAP.shift}
+      hours={shiftHours(GAP.shift)}
+      {...(STARTS_IN[step] ? { startsIn: STARTS_IN[step] } : {})}
+      staffed={staffed}
+      minimum={4}
+      target={5}
+      kind="margin"
+      priority="soon"
+      state={state}
+      {...(note ? { note } : {})}
+    >
+      {children}
+    </GapCard>
+  )
+}
+
 function Impact({ flow, incidentPlan, go }: PanelProps): PanelContent {
   const before = gapsOf(publishedPlan)
   const gaps = gapsOf(incidentPlan).filter((g) => !before.some((b) => b.date === g.date && b.shift === g.shift))
@@ -367,56 +480,65 @@ function Impact({ flow, incidentPlan, go }: PanelProps): PanelContent {
   const shifts = shiftsOf(flow.draft)
   const period = flow.draft.start === flow.draft.end ? dayLabel(flow.draft.start) : `${dayLabel(flow.draft.start)} to ${dayLabel(flow.draft.end)}`
   const [was, now] = [figuresOf(publishedPlan), figuresOf(incidentPlan)]
+  const month: Change[] = [
+    { label: "Shifts below minimum", now: was.belowMinimum, after: now.belowMinimum, better: "lower" },
+    { label: "Shifts with no spare", now: was.noSpare, after: now.noSpare, better: "lower" },
+    { label: "Shifts below target", now: was.belowTarget, after: now.belowTarget, better: "lower" },
+    { label: "Rules touched", now: ruleCount(was), after: ruleCount(now), better: "lower" },
+  ]
   return {
-    title: `Impact: ${shortName(nurse)} can't work`,
-    description: `${period} · ${shifts.length === 1 ? "1 shift" : `${shifts.length} shifts`} · reported 06:40`,
+    title: "See impact",
+    description: `What ${shortName(nurse)}'s absence does to February.`,
     body: (
       <>
-        <section style={{ display: "flex", flexDirection: "column", gap: "var(--dna-space-sm)" }}>
-          <Text style="heading.sm" level={3}>
-            {gaps.length === 0 ? "No gap opened" : gaps.length === 1 ? "1 gap opened" : `${gaps.length} gaps opened`}
-          </Text>
-          {gaps.length === 0 && <Text style="body.sm" color="muted">Every shift it touches still has what it needs. The change is logged.</Text>}
+        <PersonRow
+          name={shortName(nurse)}
+          src={portrait(nurse.id)}
+          line={`Can't work · ${period} · ${shifts.length === 1 ? "1 shift" : `${shifts.length} shifts`}`}
+          aside={<span className="bw-time">Reported {flow.source === "app" ? "06:38" : "06:40"}</span>}
+        />
+        <Section label={gaps.length === 0 ? "No gap opened" : gaps.length === 1 ? "1 gap opened" : `${gaps.length} gaps opened`}>
+          {gaps.length === 0 && (
+            <Notice tone="success" Glyph={CheckCircle} title="Every shift still has what it needs">
+              The change is logged on the plan.
+            </Notice>
+          )}
           {gaps.map((g) => (
-            <div key={`${g.date}${g.shift}`} className="bw-box">
-              <span style={{ display: "flex", flexDirection: "column", gap: "var(--dna-space-3xs)" }}>
-                <Text style="label.md">
-                  {SHIFT_NAME[g.shift]}, {dayLabel(g.date)}
-                </Text>
-                <Text style="body.sm" color="muted">
-                  {g.staffed} nurses for a minimum of {g.minimum} and a target of {g.target} · starts in {Math.max(0, Math.floor(g.hoursToStart - 40 / 60))} h
-                </Text>
-              </span>
-              <div className="bw-row" data-wrap>
-                <KindBadge kind={g.kind} />
-                <PriorityBadge priority={g.priority} />
-                <GapStateBadge state="open" />
-              </div>
-              {g.kind === "margin" && <Text style="body.sm">Still safe, but the spare nurse is gone: one more absence makes it a shortage.</Text>}
-            </div>
+            <GapCard
+              key={`${g.date}${g.shift}`}
+              date={`${SHIFT_NAME[g.shift]}, ${dayLabel(g.date)}`}
+              shift={g.shift}
+              hours={shiftHours(g.shift)}
+              startsIn={`${Math.max(0, Math.floor(g.hoursToStart - 40 / 60))} h`}
+              staffed={g.staffed}
+              minimum={g.minimum}
+              target={g.target}
+              kind={g.kind}
+              priority={g.priority}
+              state="open"
+              note={g.kind === "margin" ? "Still safe, but the spare nurse is gone: one more absence makes it a shortage." : "Below its minimum: not safe until someone covers it."}
+            />
           ))}
-        </section>
-        <section style={{ display: "flex", flexDirection: "column", gap: "var(--dna-space-xs)" }}>
-          <Text style="heading.sm" level={3}>
-            The month
-          </Text>
-          <Text style="body.sm" color="muted">
-            Shifts with no spare go from {was.noSpare} to {now.noSpare}. {now.belowMinimum === 0 ? "Nothing falls below its minimum." : `${now.belowMinimum} below minimum.`} The figures above the roster show the rest.
-          </Text>
-        </section>
-        <section style={{ display: "flex", flexDirection: "column", gap: "var(--dna-space-xs)" }}>
-          <Text style="heading.sm" level={3}>
-            At risk
-          </Text>
-          <Text style="body.sm" color="muted">
-            {flow.draft.reason === "sick-leave" ? "Shifts after the period stay at risk until the leave's end is confirmed." : "None. The period has a known end."}
-          </Text>
-        </section>
+        </Section>
+        <Section label="The month" aside="Before → after">
+          <Deltas rows={month} />
+        </Section>
+        <Section label="At risk">
+          {flow.draft.reason === "sick-leave" ? (
+            <Notice tone="warning" Glyph={WarningCircle} title="Later shifts may follow">
+              Shifts after the period stay at risk until the leave's end is confirmed.
+            </Notice>
+          ) : (
+            <Notice tone="success" Glyph={CheckCircle} title="Nothing else at risk">
+              The period has a known end.
+            </Notice>
+          )}
+        </Section>
       </>
     ),
     actions: (
       <>
-        <Button label="Back" onPress={() => go("report", { reported: false })} />
+        <Button label="Back" onPress={() => (flow.source === "app" ? go("overview") : go("report", { reported: false }))} />
         {gaps.length > 0 ? (
           <Button label="Find cover" variant="primary" iconEnd="arrow-right" onPress={() => go("options")} />
         ) : (
@@ -490,32 +612,25 @@ function Options(p: PanelProps): PanelContent {
   const declined = flow.declined.map((id) => people.get(id)).filter((x) => x !== undefined)
   const action =
     chosen.kind === "leave" ? (
-      <Button label="Leave it open" variant="primary" onPress={() => go("overview", { outcome: "left" })} />
+      <Button label="Leave it open" variant="primary" onPress={() => go("overview", { outcome: "left", asked: false })} />
     ) : chosen.kind === "agency" ? (
       <Button label={`Approve ${chosen.cost?.split(" ")[0]} and ask`} variant="primary" iconEnd="arrow-right" onPress={() => go("ask")} />
     ) : (
       <Button label={`Ask ${firstName(person(chosen.staffId!))}`} variant="primary" iconEnd="arrow-right" onPress={() => go("ask")} />
     )
   return {
-    title: `Cover ${gapPhrase}`,
-    description: `${SHIFT_NAME[GAP.shift]} ${shiftHours(GAP.shift)} · 4 nurses, minimum 4, target 5`,
+    title: "Find cover",
+    description: `Ranked options for ${gapPhrase}.`,
     wide: true,
     body: (
       <>
-        <GapHeader state="open" />
+        <ScenarioGap state="open" step="options" />
         {declined.map((d) => (
-          <Banner key={d.id} tone="info" title={`${firstName(d)} said no at 08:52`} description="Options recalculated without her. The gap is still open." />
+          <Notice key={d.id} tone="info" Glyph={ChatCircleText} title={`${firstName(d)} said no at 08:52`}>
+            Options recalculated without her. The gap is still open.
+          </Notice>
         ))}
-        <section style={{ display: "flex", flexDirection: "column", gap: "var(--dna-space-sm)" }}>
-          <div className="bw-row">
-            <Text style="heading.sm" level={3}>
-              Which option to take?
-            </Text>
-            <span className="bw-grow" />
-            <Text style="body.sm" color="muted">
-              {list.length - 1} options · {blockedTotal} can't
-            </Text>
-          </div>
+        <Section label="Which option to take?" aside={`${list.length - 1} options · ${blockedTotal} can't`}>
           <ol className="bw-options">
             {list.map((o, i) => (
               <OptionItem
@@ -552,7 +667,7 @@ function Options(p: PanelProps): PanelContent {
               ))}
             </ul>
           </More>
-        </section>
+        </Section>
       </>
     ),
     actions: (
@@ -564,60 +679,95 @@ function Options(p: PanelProps): PanelContent {
   }
 }
 
+/** What an option needs before the plan changes, each with what it means. */
+const NEED: Record<string, { Glyph: PhosphorIcon; tone: "info" | "warning" }> = {
+  yes: { Glyph: HandWaving, tone: "info" },
+  cost: { Glyph: Coins, tone: "warning" },
+}
+
 function OptionItem(props: { option: CoverOption; rank: number; best: boolean; next: CoverOption | undefined; selected: boolean; onSelect: () => void; plan: Plan }) {
   const { option: o, selected, best } = props
   const leave = o.kind === "leave"
   const label = leave ? "Left open" : o.staffId ? firstName(person(o.staffId)) : o.title
   const ref = useRef<HTMLLIElement>(null)
   // Keep a newly picked option in view; the first render keeps the panel at its top.
-  const mounted = useRef(false)
+  const was = useRef(selected)
   useEffect(() => {
-    if (mounted.current && selected) ref.current?.scrollIntoView({ block: "nearest", behavior: "smooth" })
-    mounted.current = true
+    if (selected && !was.current) ref.current?.scrollIntoView({ block: "nearest", behavior: "smooth" })
+    was.current = selected
   }, [selected])
+  // Big numbers stay short: the rest of a value becomes its hint.
+  const split = (label: string, value: string) => {
+    const [head, ...rest] = value.split(", ")
+    return { label, value: head!, ...(rest.length ? { hint: rest.join(", ") } : {}) }
+  }
+  const facts = [...o.facts.map((f) => split(f.label, f.value)), ...(o.owed ? [split("Owed", o.owed)] : []), ...(o.cost ? [{ label: "Cost to approve", value: o.cost }] : [])]
   return (
-    <li ref={ref} className="bw-option" {...(selected ? { "data-selected": "" } : {})} {...(leave ? { "data-muted": "" } : {})}>
+    <li ref={ref} className="bw-option" {...(selected ? { "data-selected": "" } : {})} {...(leave ? { "data-muted": "" } : {})} {...(best ? { "data-best": "" } : {})}>
       <button type="button" className="bw-option-head" aria-expanded={selected} onClick={props.onSelect}>
         <span className="bw-rank" aria-label={`Rank ${props.rank}`}>
           {leave ? "" : props.rank}
         </span>
         <OptionFace option={o} />
         <span className="bw-row" style={{ flexShrink: 0 }}>
-          {best && <Badge label="Best fit" tone="accent" iconStart="sparkle" />}
-          {o.warning && !best && <Badge label="Costs a spare" tone="warning" iconStart="alert-triangle" />}
-          {o.kind === "agency" && <Badge label={o.cost ?? "Agency"} tone="neutral" iconStart="globe" />}
+          {best && <OptionTag tone="brand" Glyph={Sparkle} label="Best fit" />}
+          {o.warning && <OptionTag tone="warning" Glyph={WarningCircle} label="Costs a spare" />}
+          {o.kind === "agency" && <OptionTag tone="neutral" Glyph={Globe} label={o.cost ?? "Agency"} />}
+          {leave && <OptionTag tone="neutral" Glyph={EyeSlash} label="No cover" />}
         </span>
       </button>
       {selected && (
         <div className="bw-option-body">
-          <div className="bw-row" style={{ alignItems: "flex-start" }}>
-            <Icon name={best ? "sparkle" : "info"} color={best ? "accent" : "muted"} />
-            <Text style="body.sm">{o.reason}</Text>
-          </div>
-          {o.needs.length > 0 && (
-            <div className="bw-row" data-wrap>
-              {o.needs.map((n) => (
-                <Badge key={n.label} label={n.label} tone={n.tone} />
-              ))}
-            </div>
+          <Notice tone={best ? "brand" : "neutral"} Glyph={best ? Sparkle : Info} title={leave ? "If you leave it" : `Why ${props.rank === 1 ? "it ranks first" : `it ranks ${props.rank}`}`}>
+            {o.reason}
+          </Notice>
+          {o.warning && (
+            <Notice tone="warning" Glyph={WarningCircle} title="Side effect">
+              {o.warning}
+            </Notice>
           )}
-          {o.warning && <Banner tone="warning" title={o.warning} />}
-          {o.facts.length > 0 && <Facts items={[...o.facts, ...(o.owed ? [{ label: "Owed", value: o.owed }] : []), ...(o.cost ? [{ label: "Cost to approve", value: o.cost }] : [])]} />}
-          <div className="bw-box" data-tone="sunken" style={{ gap: "var(--dna-space-xs)" }}>
-            <Text style="label.md">What it changes</Text>
-            <ChangesTable rows={changesOf(props.plan, o)} optionLabel={leave ? "Left open" : `With ${label}`} />
-            <Text style="body.sm" color="muted">
-              If nothing else changes.
-            </Text>
-          </div>
+          <Section label="What it changes" aside={leave ? "Now → left open" : `Now → with ${label}`}>
+            <Deltas rows={changesOf(props.plan, o)} />
+          </Section>
+          {o.needs.length > 0 && (
+            <Section label="Before anything changes">
+              <ul className="bw-needs">
+                {o.needs.map((n) => {
+                  const need = NEED[/cost/i.test(n.label) ? "cost" : "yes"]!
+                  return (
+                    <li key={n.label} className="bw-need" data-tone={need.tone}>
+                      <need.Glyph size={16} weight="fill" aria-hidden />
+                      {n.label}
+                    </li>
+                  )
+                })}
+              </ul>
+            </Section>
+          )}
+          {facts.length > 0 && (
+            <Section label={o.staffId ? `About ${label}` : "Details"}>
+              <Stats items={facts} />
+            </Section>
+          )}
           {best && props.next && props.next.kind !== "leave" && (
-            <Text style="body.sm" color="muted">
-              If {label} says no: {props.next.title}, with the same effect on the month.
-            </Text>
+            <p className="bw-fallback">
+              <ArrowBendDownRight size={14} weight="fill" aria-hidden /> <span>
+                If {label} says no: <strong>{props.next.title}</strong>, with the same effect on the month.
+              </span>
+            </p>
           )}
         </div>
       )}
     </li>
+  )
+}
+
+function OptionTag({ tone, Glyph, label }: { tone: "brand" | "warning" | "neutral"; Glyph: PhosphorIcon; label: string }) {
+  return (
+    <span className="bw-tag" data-tone={tone}>
+      <Glyph size={13} weight="fill" aria-hidden />
+      {label}
+    </span>
   )
 }
 
@@ -636,43 +786,33 @@ function Ask({ flow, go }: PanelProps): PanelContent {
     description: "Check the request before it goes out.",
     body: (
       <>
-        <GapHeader state="open" />
-        <div className="bw-box">
-          <div className="bw-row">
-            <Avatar name={o.title} src={`/portraits/${nurse.id}.jpg`} decorative />
-            <span className="bw-grow">
-              <Text style="label.md">{o.title}</Text>
-              <Text style="body.sm" color="muted">
-                {o.how}
-              </Text>
-            </span>
-          </div>
-          <Facts
-            items={[
-              { label: "Shift", value: `${gapTitle}, ${shiftHours(GAP.shift)}` },
-              { label: "Why them", value: o.reason },
-              { label: "What they're owed", value: o.owed ?? o.cost ?? "" },
-              { label: "Answer by", value: "10:20 (2 h, priority Soon)" },
-            ]}
-          />
-        </div>
-        <section style={{ display: "flex", flexDirection: "column", gap: "var(--dna-space-xs)" }}>
-          <Text style="label.md">What {name} will read</Text>
+        <ScenarioGap state="open" step="ask" />
+        <Section label="Request to">
+          <PersonRow name={o.title} src={portrait(nurse.id)} line={o.how} />
+          <Stats
+              items={[
+                { label: "Shift", value: shiftHours(GAP.shift) },
+                { label: "Owed", value: o.owed?.split(",")[0] ?? o.cost ?? "" },
+                { label: "Answer by", value: "10:20", hint: "2 h · priority Soon" },
+              ]}
+            />
+        </Section>
+        <Section label={`What ${name} will read`}>
           <div className="bw-message">
             <Text style="body.sm">
               Hi {name}, could you cover the afternoon shift today, Wed 10 Feb, 15:00 to 23:00? It would be an extra shift, paid as hours still due. Please answer by 10:20. You can say no without a reason. Carme
             </Text>
           </div>
-        </section>
-        <Text style="body.sm" color="muted">
-          The gap stays open on the roster while waiting. Nothing changes in the plan until the yes is checked and applied.
-        </Text>
+        </Section>
+        <Notice tone="info" Glyph={Hourglass} title="The gap stays open while you wait">
+          Nothing changes in the plan until {name}'s yes is checked and applied. Her answer arrives as an alert.
+        </Notice>
       </>
     ),
     actions: (
       <>
         <Button label="Back" onPress={() => go("options")} />
-        <Button label="Send request" variant="primary" iconStart="send" onPress={() => go("waiting")} />
+        <Button label="Send request" variant="primary" iconStart="send" onPress={() => go("waiting", { asked: true })} />
       </>
     ),
   }
@@ -683,39 +823,37 @@ function Ask({ flow, go }: PanelProps): PanelContent {
 function Waiting({ flow, go }: PanelProps): PanelContent {
   const o = chosenOf(flow)
   const name = firstName(person(o.staffId!))
-  const no = () => go("options", { declined: [...flow.declined, o.id], chosen: OPTIONS.find((x) => x.id !== o.id && !flow.declined.includes(x.id))!.id })
+  const no = () => go("options", { asked: false, declined: [...flow.declined, o.id], chosen: OPTIONS.find((x) => x.id !== o.id && !flow.declined.includes(x.id))!.id })
   return {
     title: `Waiting for ${name}`,
-    description: `${gapTitle} · request sent 08:20`,
+    description: "Request sent at 08:20.",
     body: (
       <>
-        <GapHeader state="waiting" />
-        <div className="bw-box">
-          <Facts
-            items={[
-              { label: "Asked", value: o.title },
-              { label: "Sent", value: "08:20" },
-              { label: "Answer by", value: "10:20, in 2 h" },
-              { label: "If no answer", value: `Back to the options, with ${OPTIONS[1]!.title} first` },
-            ]}
-          />
-        </div>
-        <Text style="body.sm" color="muted">
-          The gap stays open until a change is applied. New incidents can come in meanwhile.
-        </Text>
+        <ScenarioGap state="waiting" step="waiting" />
+        <Section label="Asked">
+          <PersonRow name={o.title} src={portrait(o.staffId!)} line={o.how} aside={<span className="bw-time" data-tone="info"><Hourglass size={12} weight="fill" aria-hidden /> Answer by 10:20</span>} />
+        </Section>
+        <Notice tone="info" Glyph={BellRinging} title="You'll get an alert when she answers">
+          A yes comes back to be checked and applied. A no, or no answer by 10:20, moves to {OPTIONS[1]!.title}, next on the list.
+        </Notice>
         <div className="bw-demo">
           <Text style="label.sm" color="muted">
             Prototype only: choose {name}'s answer
           </Text>
           <div className="bw-row" data-wrap>
-            <Button label="Yes" size="sm" iconStart="thumbs-up" onPress={() => go("recheck")} />
+            <Button label="Yes" size="sm" iconStart="thumbs-up" onPress={() => go("overview", { answer: "yes" })} />
             <Button label="No" size="sm" iconStart="thumbs-down" onPress={no} />
             <Button label="No answer by 10:20" size="sm" iconStart="clock" onPress={no} />
           </div>
         </div>
       </>
     ),
-    actions: <Button label="Withdraw request" onPress={() => go("options")} />,
+    actions: (
+      <>
+        <Button label="Withdraw request" onPress={() => go("options", { asked: false })} />
+        <Button label="Back to roster" variant="primary" onPress={() => go("overview")} />
+      </>
+    ),
   }
 }
 
@@ -725,30 +863,34 @@ function Recheck({ flow, go }: PanelProps): PanelContent {
   const o = chosenOf(flow)
   const name = firstName(person(o.staffId!))
   return {
-    title: "Does it still fit the plan?",
-    description: `${name} said yes at 09:04`,
+    title: "Apply change",
+    description: "Her yes, checked against the plan as it stands now.",
     body: (
       <>
-        <GapHeader state="waiting" />
-        <Text style="body.sm">Her yes is checked again against the plan as it stands now, since it may have changed while waiting.</Text>
-        <div className="bw-box">
-          <Checks
-            items={[
-              `${name} is still free on ${dayLabel(GAP.date)}`,
-              "12 h rest kept before and after the shift",
-              "Under 48 h this week",
-              "The afternoon still needs a nurse",
-              "No new rule broken in February",
-            ]}
-          />
-        </div>
-        <Banner tone="success" title="It still fits" description={`Applying makes plan version 2 and tells ${name} and the afternoon team.`} />
+        <ScenarioGap state="waiting" step="recheck" />
+        <PersonRow name={o.title} src={portrait(o.staffId!)} line={o.how} aside={<span className="bw-time" data-tone="success"><CheckCircle size={12} weight="fill" aria-hidden /> Said yes 09:04</span>} />
+        <Section label="Checked again">
+          <div className="bw-box">
+            <Checks
+              items={[
+                `${name} is still free on ${dayLabel(GAP.date)}`,
+                "12 h rest kept before and after the shift",
+                "Under 48 h this week",
+                "The afternoon still needs a nurse",
+                "No new rule broken in February",
+              ]}
+            />
+          </div>
+        </Section>
+        <Notice tone="success" Glyph={CheckCircle} title="It still fits">
+          Applying makes plan version 2 and tells {name} and the afternoon team.
+        </Notice>
       </>
     ),
     actions: (
       <>
-        <Button label="Back" onPress={() => go("waiting")} />
-        <Button label="Apply change" variant="primary" iconStart="check" onPress={() => go("applied", { outcome: "covered" })} />
+        <Button label="Back" onPress={() => go("overview")} />
+        <Button label="Apply change" variant="primary" iconStart="check" onPress={() => go("applied", { outcome: "covered", asked: false, answer: undefined })} />
       </>
     ),
   }
@@ -762,20 +904,114 @@ function Applied({ flow, go }: PanelProps): PanelContent {
     description: "Plan version 2 · 09:05",
     body: (
       <>
-        <GapHeader state="covered" />
-        <Banner tone="success" title="Plan up to date" description="Every shift in February has what it needs." />
-        <div className="bw-box">
-          <Facts
+        <Notice tone="success" Glyph={CheckCircle} title="Plan up to date">
+          Every shift in February has what it needs.
+        </Notice>
+        <ScenarioGap state="covered" step="applied" />
+        <Section label="Logged">
+          <Stats
             items={[
-              { label: "Change", value: `${o.title} covers ${gapPhrase}` },
-              { label: "Logged", value: o.owed ? `Extra shift, ${o.owed.split(", ")[1] ?? o.owed}` : (o.cost ?? "") },
-              { label: "Told", value: `${name} and the afternoon team (4)` },
-              { label: "Shifts with no spare", value: "Back to 5" },
+              { label: "Covered by", value: o.title },
+              { label: "Logged as", value: o.owed ? "Extra shift" : (o.cost ?? "") },
+              { label: "Told", value: `${name} + team (4)` },
+              { label: "No spare", value: "Back to 5" },
             ]}
           />
-        </div>
+        </Section>
       </>
     ),
     actions: <Button label="Done" variant="primary" onPress={() => go("overview")} />,
+  }
+}
+
+/* ---------- An incident's profile, from the incidents page ---------- */
+
+function IncidentProfile(p: PanelProps): PanelContent {
+  const { flow, go } = p
+  const row = p.incidents.find((i) => i.id === flow.profile) ?? p.incidents[0]!
+  const nurse = person(row.staffId)
+  const live = row.live === true
+  const o = chosenOf(flow)
+  const asked = o.staffId ? firstName(person(o.staffId)) : ""
+  const toRoster = (step: Step, patch: Partial<Flow> = {}) => go(step, { view: "roster", seen: true, ...patch })
+  let actions: ReactNode = <Button label="Back to today" variant="primary" onPress={() => toRoster("overview")} />
+  if (live && row.status === "opened") {
+    actions = (
+      <>
+        <Button label="Withdraw" onPress={() => go("incident", { withdrawn: true, reported: false, asked: false, answer: undefined, seen: true })} />
+        {flow.answer === "yes" ? (
+          <Button label="Check and apply" variant="primary" iconEnd="arrow-right" onPress={() => toRoster("recheck")} />
+        ) : (
+          <Button label={flow.reported ? "Find cover" : "See impact"} variant="primary" iconEnd="arrow-right" onPress={() => toRoster(flow.reported ? "options" : "impact", { reported: true })} />
+        )}
+      </>
+    )
+  } else if (live && row.status === "waiting") {
+    actions = (
+      <>
+        <Button label="Withdraw" onPress={() => go("incident", { withdrawn: true, reported: false, asked: false, answer: undefined })} />
+        <Button label="Show on roster" variant="primary" onPress={() => toRoster("waiting")} />
+      </>
+    )
+  }
+  return {
+    title: `${shortName(nurse)}`,
+    description: `${row.what} · ${row.when}`,
+    body: (
+      <>
+        <div className="bw-facets" data-cols="2">
+          <FacetTag name="Status" facet={INCIDENT_STATUS[row.status]} />
+          <FacetTag name="Source" facet={row.source === "app" ? { label: "Nurse's app", Glyph: DeviceMobile, tone: "brand", hint: "Reported by the nurse from her phone: no manual entry." } : { label: "By hand", Glyph: PencilSimple, tone: "neutral", hint: "Reported by you on the roster: the backup when the app isn't used." }} />
+        </div>
+        <PersonRow name={shortName(nurse)} src={portrait(nurse.id)} line={`${row.reason} · reported ${row.reported}`} />
+        <Notice
+          tone={row.status === "settled" || (live && flow.answer === "yes" && row.status === "opened") ? "success" : row.status === "withdrawn" ? "neutral" : row.status === "waiting" ? "info" : "danger"}
+          Glyph={row.status === "settled" ? CheckCircle : live && flow.answer === "yes" && row.status === "opened" ? ChatCircleText : row.status === "withdrawn" ? EyeSlash : row.status === "waiting" ? Hourglass : WarningCircle}
+          title={row.outcome}
+        >
+          {row.status === "waiting" ? `${asked}'s answer updates this incident on its own.` : row.status === "opened" && flow.answer !== "yes" ? "Nothing changes in the plan until you apply a cover or leave it open." : undefined}
+        </Notice>
+        {row.gaps.length > 0 && (
+          <Section label="Gaps" aside={String(row.gaps.length)}>
+            {row.gaps.map((g) => (
+              <div key={g.label} className="bw-box bw-row" style={{ flexDirection: "row", alignItems: "center" }}>
+                <span className="bw-grow">
+                  <Text style="label.md">{g.label}</Text>
+                  <Text style="body.sm" color="muted">
+                    {shiftHours(GAP.shift)} · no spare · priority Soon
+                  </Text>
+                </span>
+                <FacetTag name="State" facet={STATE[g.state]} />
+              </div>
+            ))}
+          </Section>
+        )}
+        <Section label="Timeline">
+          <ol className="bw-timeline">
+            {row.timeline.map((t, i) => (
+              <li key={i} data-tone={t.tone}>
+                <span className="bw-timeline-time">{t.time}</span>
+                <span className="bw-timeline-text">{t.text}</span>
+              </li>
+            ))}
+          </ol>
+        </Section>
+        {live && row.status === "waiting" && (
+          <div className="bw-demo">
+            <Text style="label.sm" color="muted">
+              Prototype only: {asked} answers
+            </Text>
+            <div className="bw-row" data-wrap>
+              <Button label="Yes" size="sm" iconStart="thumbs-up" onPress={() => go("incident", { answer: "yes" })} />
+              <Button label="No" size="sm" iconStart="thumbs-down" onPress={() => toRoster("options", { asked: false, declined: [...flow.declined, o.id], chosen: OPTIONS.find((x) => x.id !== o.id && !flow.declined.includes(x.id))!.id })} />
+            </div>
+          </div>
+        )}
+        <Text style="body.sm" color="muted">
+          Status: {STATUS_LABEL[row.status]}. It follows the gaps: settled once each is covered, left open or started short.
+        </Text>
+      </>
+    ),
+    actions,
   }
 }

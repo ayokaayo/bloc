@@ -11,4 +11,5 @@ export const screens: Record<string, ComponentType> = {
   "/prototype/incident": Workspace,
   "/prototype/cover": Workspace,
   "/prototype/review": Workspace,
+  "/prototype/incidents": Workspace,
 }

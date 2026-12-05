@@ -1,6 +1,6 @@
 import { history, minimumFor, SHIFTS, ward, weekday, type IsoDate, type Plan, type Shift, type StaffMember } from "@bloc/domain"
 import { timeline } from "@bloc/domain"
-import { ArrowsLeftRight, CaretDown, CaretRight } from "@phosphor-icons/react"
+import { ArrowsLeftRight, CaretDown, CaretRight, Hourglass } from "@phosphor-icons/react"
 import { Avatar } from "@dna/web"
 import { useMemo, type CSSProperties } from "react"
 import { ABSENCE_KIND, ATTR, attrsOf, CELL, FIGURE_ORDER, LEGEND_ORDER, SHORT, Tip, type Attr, type CellKind, type FigureKey } from "./glyphs.tsx"
@@ -25,6 +25,8 @@ interface Props {
   gaps: Map<string, string>
   /** Cells a cover touched, by "staffId:date": the nurse it replaced ("from") and the one covering ("to"). */
   covers: Map<string, { role: "from" | "to"; note: string }>
+  /** Gaps whose nurse has been asked and has not answered yet, by "staffId:date". */
+  waiting: Map<string, string>
   selected: CellRef[]
   /** A press; with Shift held it extends the selection along the row. */
   onSelect: (cell: CellRef, extend: boolean) => void
@@ -188,9 +190,10 @@ export function Roster(p: Props) {
                   const col = dayLit(d)[0]
                   const gap = p.gaps.get(key)
                   const cover = p.covers.get(key)
+                  const wait = p.waiting.get(key)
                   const selected = p.selected.some((c) => c.staffId === s.id && c.date === d)
                   const clickable = s.role !== "student"
-                  const label = `${shortName(s)}, ${DAY_LONG[weekday(d)]} ${Number(d.slice(8))}: ${kind ? SHORT[kind] : "off"}${gap ? `. ${gap}` : ""}${cover ? `. ${cover.note}` : ""}`
+                  const label = `${shortName(s)}, ${DAY_LONG[weekday(d)]} ${Number(d.slice(8))}: ${kind ? SHORT[kind] : "off"}${gap ? `. ${gap}` : ""}${cover ? `. ${cover.note}` : ""}${wait ? `. ${wait}` : ""}`
                   const style = (lit ? { "--lit": `var(--bw-edge-${lit})` } : {}) as CSSProperties
                   return (
                     <td
@@ -211,13 +214,15 @@ export function Roster(p: Props) {
                         {...(kind ? { "data-kind": kind } : {})}
                         {...(gap ? { "data-gap": "" } : {})}
                         {...(cover ? { "data-cover": cover.role } : {})}
+                        {...(wait ? { "data-waiting": "" } : {})}
                         {...(selected ? { "data-selected": "" } : {})}
                         {...(lit ? { "data-lit": lit } : {})}
-                        title={gap ?? cover?.note ?? (kind ? SHORT[kind] : undefined)}
+                        title={wait ?? gap ?? cover?.note ?? (kind ? SHORT[kind] : undefined)}
                       >
                         {kind && <CellGlyph kind={kind} />}
                         {kind && p.focusDay === d && <span className="bw-cell-label">{SHORT[kind]}</span>}
                         {cover && <CoverMark />}
+                        {wait && <WaitMark />}
                       </button>
                     </td>
                   )
@@ -253,6 +258,14 @@ function CoverMark() {
   )
 }
 
+function WaitMark() {
+  return (
+    <span className="bw-mark" data-tone="info" aria-hidden>
+      <Hourglass size={10} weight="fill" />
+    </span>
+  )
+}
+
 export function Legend() {
   return (
     <ul className="bw-legend" aria-label="Legend">
@@ -269,6 +282,13 @@ export function Legend() {
           <CellGlyph kind="A" />
         </span>
         Uncovered
+      </li>
+      <li>
+        <span className="bw-cell" data-kind="A" data-gap data-waiting aria-hidden>
+          <CellGlyph kind="A" />
+          <WaitMark />
+        </span>
+        Waiting for an answer
       </li>
       <li>
         <span className="bw-cell" data-kind="A" data-cover="from" aria-hidden>

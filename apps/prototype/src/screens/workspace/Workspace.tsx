@@ -7,6 +7,8 @@ import { attrsOf, ATTR_ORDER, type Attr, type FigureKey } from "./glyphs.tsx"
 import { figureShifts } from "./highlights.ts"
 import { Filters, MonthStrip } from "./parts.tsx"
 import { Panel, shiftsOf, type Flow, type Step } from "./Panel.tsx"
+import { Incidents } from "./Incidents.tsx"
+import { incidentsOf } from "./incidents.ts"
 import { Roster, rosterStaff, type CellRef } from "./Roster.tsx"
 import "./workspace.css"
 
@@ -16,8 +18,9 @@ const ROUTE_STEP: Record<string, Step> = {
   "/prototype/incident": "report",
   "/prototype/cover": "options",
   "/prototype/review": "recheck",
+  "/prototype/incidents": "incident",
 }
-const STEPS: Step[] = ["overview", "report", "impact", "options", "ask", "waiting", "recheck", "applied", "cover"]
+const STEPS: Step[] = ["overview", "report", "impact", "options", "ask", "waiting", "recheck", "applied", "cover", "incident"]
 
 export const INCIDENT: IncidentInput = { staffId: "n12", date: GAP.date, shift: GAP.shift, reason: "absence" }
 
@@ -28,12 +31,19 @@ function initialFlow(): Flow {
   const past = STEPS.indexOf(step)
   return {
     step,
-    reported: past >= STEPS.indexOf("impact"),
+    reported: past >= STEPS.indexOf("impact") && step !== "incident",
 
     chosen: OPTIONS[0]!.id,
     declined: [],
     outcome: step === "applied" || step === "cover" ? "covered" : undefined,
     draft: { staffId: INCIDENT.staffId, start: INCIDENT.date, end: INCIDENT.date, reason: "absence" },
+    source: step === "report" ? "manager" : "app",
+    seen: step !== "overview" && step !== "incident",
+    asked: step === "waiting",
+    answer: step === "recheck" ? "yes" : undefined,
+    withdrawn: false,
+    view: step === "incident" ? "incidents" : "roster",
+    profile: "feb-01",
   }
 }
 
@@ -58,6 +68,10 @@ export function Workspace() {
   const away = person(draft.staffId)
   const gaps = new Map<string, string>()
   const covers = new Map<string, { role: "from" | "to"; note: string }>()
+  const waiting = new Map<string, string>()
+  if (flow.asked && !flow.answer && !covered && chosen.staffId) {
+    waiting.set(`${away.id}:${GAP.date}`, `Waiting for ${shortName(person(chosen.staffId))}, answer by 10:20`)
+  }
   if (flow.reported) {
     const before = gapsOf(publishedPlan)
     const opened = gapsOf(plan).filter((g) => !before.some((b) => b.date === g.date && b.shift === g.shift))
@@ -133,9 +147,17 @@ export function Workspace() {
     return () => cancelAnimationFrame(frame)
   }, [flow.step])
 
+  const incidents = incidentsOf(flow)
+  const alerts = Number(flow.source === "app" && !flow.seen && !flow.withdrawn) + Number(flow.answer === "yes" && !flow.outcome)
+  const navigate = (id: string) => {
+    if (id === "roster") setFlow((f) => ({ ...f, view: "roster", step: f.step === "incident" ? "overview" : f.step }))
+    else if (id === "incidents") setFlow((f) => ({ ...f, view: "incidents", step: "incident" }))
+    else window.location.href = { staff: "/nurses", flow: "/", docs: "/index" }[id] ?? "/"
+  }
+
   const restart = () => {
     window.history.replaceState(null, "", "/prototype")
-    setFlow({ ...initialFlow(), step: "overview", reported: false, outcome: undefined, declined: [] })
+    setFlow({ ...initialFlow(), step: "overview", reported: false, outcome: undefined, declined: [], seen: false, asked: false, answer: undefined, source: "app", view: "roster" })
   }
 
   const version = covered ? 2 : 1
@@ -161,13 +183,15 @@ export function Workspace() {
       sidebar={
         <Sidebar
           label="Bloc"
-          current="roster"
+          current={flow.view}
+          onNavigate={navigate}
           defaultCollapsed
           peek
           groups={[
             {
               items: [
                 { id: "roster", label: "Roster", icon: "calendar", href: "/prototype" },
+                { id: "incidents", label: "Incidents", icon: "bell", href: "/prototype/incidents", ...(alerts > 0 ? { count: alerts } : {}) },
                 { id: "staff", label: "Staff", icon: "users", href: "/nurses" },
               ],
             },
@@ -184,11 +208,19 @@ export function Workspace() {
     >
       <div className="bw-body">
         <div className="bw-main">
+          {flow.view === "incidents" ? (
+            <Incidents
+              rows={incidents}
+              selected={flow.profile}
+              onOpen={(id) => setFlow((f) => ({ ...f, step: "incident", profile: id, ...(id === "feb-01" ? { seen: true } : {}) }))}
+              onReport={() => setFlow((f) => ({ ...f, view: "roster", step: "report" }))}
+            />
+          ) : (
           <div className="bw-month">
           <header className="bw-head">
             <div style={{ display: "flex", flexDirection: "column", gap: "var(--dna-space-3xs)" }}>
               <span className="font-text text-label-sm text-fg-muted">
-                {dayLabel(GAP.date)} 2027 · {clockOf(flow.step, flow.outcome)}
+                {dayLabel(GAP.date)} 2027 · {clockOf(flow.step, flow.outcome, flow)}
               </span>
               <h1 className="font-heading text-heading-lg text-fg-default" style={{ margin: 0 }}>
                 February 2027
@@ -206,6 +238,7 @@ export function Workspace() {
               today={GAP.date}
               gaps={gaps}
               covers={covers}
+              waiting={waiting}
               selected={selected}
               onSelect={onSelect}
               lit={lit}
@@ -218,9 +251,10 @@ export function Workspace() {
             />
           </div>
           </div>
+          )}
         </div>
         <div className="bw-panel">
-          <Panel flow={flow} setFlow={setFlow} incidentPlan={incidentPlan} plan={plan} />
+          <Panel incidents={incidents} flow={flow} setFlow={setFlow} incidentPlan={incidentPlan} plan={plan} />
         </div>
       </div>
     </AppShell>
@@ -229,9 +263,11 @@ export function Workspace() {
 }
 
 /** The demo's clock moves with the flow, as the morning would. */
-export function clockOf(step: Step, outcome?: Flow["outcome"]): string {
+export function clockOf(step: Step, outcome?: Flow["outcome"], flow?: Pick<Flow, "asked" | "answer">): string {
   if (step === "overview" && outcome) return outcome === "covered" ? "09:06" : "08:16"
-  return { overview: "06:40", report: "06:40", impact: "06:42", options: "08:15", ask: "08:18", waiting: "08:20", recheck: "09:04", applied: "09:05", cover: "09:10" }[step]
+  if ((step === "overview" || step === "incident") && flow?.answer === "yes") return "09:04"
+  if ((step === "overview" || step === "incident") && flow?.asked) return "08:21"
+  return { overview: "06:40", report: "06:40", impact: "06:42", options: "08:15", ask: "08:18", waiting: "08:20", recheck: "09:04", applied: "09:05", cover: "09:10", incident: "06:45" }[step]
 }
 
 function daysBetween(start: IsoDate, end: IsoDate): IsoDate[] {
