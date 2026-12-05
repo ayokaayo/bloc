@@ -20,6 +20,12 @@ Each phase maps to a deliverable in [docs/brief.md](docs/brief.md).
 
 Navigation and release notes from the UI release: check routes with `pnpm test:routes` against Wrangler or a deployment, since Vite alone does not reproduce Cloudflare redirects. `/` is the case-study portal, `/walkthrough` is presenter mode, `/flow` is the workflow canvas and `/index` is the secondary reference library.
 
+**Owner feedback on PR 22 (Miguel, 5 December). Fix these in this same PR before it merges:**
+
+1. **Keep A · Guided worklist, and build out its scenario B flow.** Scenario B is the Sunday-night shortage on 21 February: only the agency nurses Ángela and Irene are free, and the shift can start short. Today it is only a collapsed annotation. It is where a worklist beats the roster, so make it a clickable flow in the same storyboard.
+2. **Replace B · Plan futures.** It reads too close to the main prototype's Options step. Use a distinct direction instead: **nurses claim open shifts.** The gap goes out to eligible nurses, the first qualified yes wins, and the manager approves it. Same format as A: 3 grayscale screens, plus what it makes easier, the tradeoff and what we would test. Update `docs/alternatives.md` and the comparison copy to match.
+3. **Reconcile navigation before merging.** The portal at `/`, the `/walkthrough` presenter and the canvas moving to `/flow` clash with the round 6 decision: one roof, every page inside `/prototype/<page>`, with rail groups Prototype (Roster, Incidents, Staff) and Case study (Flow, Alternatives, Assumptions, Documents) in walkthrough order.
+
 **Start here:**
 
 1. **Review the opening experience and alternatives:** the portal at `/` links every deliverable, with Prototype and Start walkthrough first. `/prototype/alternatives` holds three low-fidelity screens per direction, independently authored by Codex and Claude. PR 21's workspace and nurse app are merged.
