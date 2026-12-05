@@ -1,11 +1,13 @@
 import { publishedPlan, type IsoDate, type Plan } from "@bloc/domain"
-import { AppShell, Avatar, Button, RosterGrid, Sidebar, TopNav, type RosterCellRef } from "@dna/web"
+import { AppShell, Avatar, Button, Sidebar, TopNav } from "@dna/web"
 import { useEffect, useMemo, useRef, useState } from "react"
 import { dayLabel, figuresOf, person, shortName, withAbsence, type IncidentInput } from "./model.ts"
 import { applyOption, GAP, OPTIONS } from "./options.ts"
-import { MonthStrip } from "./parts.tsx"
+import { attrsOf, ATTR_ORDER, type Attr, type FigureKey } from "./glyphs.tsx"
+import { figureShifts } from "./highlights.ts"
+import { Filters, MonthStrip } from "./parts.tsx"
 import { Panel, type Flow, type Step } from "./Panel.tsx"
-import { coverage, LEGEND, rosterRows, type Marks } from "./roster.ts"
+import { Roster, rosterStaff, type CellRef } from "./Roster.tsx"
 import "./workspace.css"
 
 /** Each canvas link opens the workspace at its moment; ?step= opens any state, for review. */
@@ -43,33 +45,52 @@ export function Workspace() {
   const now = useMemo(() => figuresOf(plan), [plan])
 
   const sergi = person(INCIDENT.staffId)
-  const marks: Marks = {}
-  if (flow.reported && flow.outcome !== "covered") marks.gaps = new Map([[`${sergi.id}:${GAP.date}`, `Uncovered: ${shortName(sergi)} can't work this afternoon`]])
-  if (flow.outcome === "covered" && chosen.staffId) marks.changed = new Map([[`${chosen.staffId}:${GAP.date}`, `Covers ${shortName(sergi)}'s afternoon`]])
-  const rows = useMemo(() => rosterRows(plan, marks), [plan, flow.reported, flow.outcome, chosen.id])
+  const gaps = new Map<string, string>()
+  const changed = new Map<string, string>()
+  if (flow.reported && flow.outcome !== "covered") gaps.set(`${sergi.id}:${GAP.date}`, `Uncovered: ${shortName(sergi)} can't work this afternoon`)
+  if (flow.outcome === "covered" && chosen.staffId) changed.set(`${chosen.staffId}:${GAP.date}`, `Covers ${shortName(sergi)}'s afternoon`)
 
-  // Picking an option shows who it is on the roster, and the shift a move empties.
-  const selected: RosterCellRef[] =
+  // Picking an option shows who it is on the roster.
+  const selected: CellRef | undefined =
     flow.step === "report"
-      ? [{ rowId: flow.draft.staffId, date: flow.draft.date }]
-      : (flow.step === "options" || flow.step === "ask") && chosen.staffId && rows.some((r) => r.id === chosen.staffId)
-        ? [{ rowId: chosen.staffId, date: GAP.date }]
-        : flow.reported && flow.outcome !== "covered"
-          ? [{ rowId: sergi.id, date: GAP.date }]
-          : []
+      ? { staffId: flow.draft.staffId, date: flow.draft.date }
+      : (flow.step === "options" || flow.step === "ask" || flow.step === "waiting") && chosen.staffId
+        ? { staffId: chosen.staffId, date: GAP.date }
+        : undefined
 
-  const onSelect = (cells: RosterCellRef[]) => {
-    const cell = cells[0]
-    if (!cell || !["overview", "report"].includes(flow.step)) return
-    if (person(cell.rowId).role === "student") return
-    setFlow((f) => ({ ...f, step: "report", draft: { staffId: cell.rowId, date: cell.date as IsoDate } }))
+  const onSelect = (cell: CellRef) => {
+    if (!["overview", "report"].includes(flow.step)) return
+    setFlow((f) => ({ ...f, step: "report", draft: { staffId: cell.staffId, date: cell.date as IsoDate } }))
   }
+
+  const [lit, setLit] = useState<FigureKey[]>([])
+  const toggleLit = (f: FigureKey) => setLit((l) => (l.includes(f) ? l.filter((x) => x !== f) : [...l, f]))
+  const shifts = useMemo(() => figureShifts(plan), [plan])
+  const [filters, setFilters] = useState<Set<Attr>>(new Set())
+  const toggleFilter = (a: Attr) => setFilters((s) => (s.has(a) ? new Set([...s].filter((x) => x !== a)) : new Set([...s, a])))
+  const counts = useMemo(() => {
+    const c = Object.fromEntries(ATTR_ORDER.map((a) => [a, 0])) as Record<Attr, number>
+    for (const s of rosterStaff(plan)) for (const a of attrsOf(s)) c[a]++
+    return c
+  }, [plan])
+  const [staffingOpen, setStaffingOpen] = useState(true)
 
   // Bring the day being handled into view: the roster scrolls on its own.
   const rosterRef = useRef<HTMLDivElement>(null)
   useEffect(() => {
-    const today = rosterRef.current?.querySelector<HTMLElement>("th[data-today]")
-    today?.scrollIntoView({ block: "nearest", inline: "center" })
+    // After layout, since the panel's width changes with the step.
+    const frame = requestAnimationFrame(() => {
+      const today = rosterRef.current?.querySelector<HTMLElement>("th[data-today]")
+      const scroller = rosterRef.current?.querySelector<HTMLElement>(".bw-grid-scroll")
+      const names = rosterRef.current?.querySelector<HTMLElement>(".bw-corner")
+      if (!today || !scroller || !names) return
+      const box = scroller.getBoundingClientRect()
+      const day = today.getBoundingClientRect()
+      const visible = box.width - names.offsetWidth
+      const offset = day.left - box.left - names.offsetWidth - (visible - day.width) / 2
+      scroller.scrollLeft = Math.max(0, scroller.scrollLeft + offset)
+    })
+    return () => cancelAnimationFrame(frame)
   }, [flow.step])
 
   const restart = () => {
@@ -135,19 +156,21 @@ export function Workspace() {
               Plan version {version} · {version === 1 ? "published 20 Jan" : `applied ${clockOf("applied")}`}
             </span>
           </header>
-          <MonthStrip now={now} published={published} />
+          <MonthStrip now={now} published={published} lit={lit} onToggle={toggleLit} />
+          <Filters counts={counts} on={filters} onToggle={toggleFilter} onClear={() => setFilters(new Set())} />
           <div className="bw-roster" ref={rosterRef}>
-            <RosterGrid
-              label="February 2027 roster"
-              startDate={publishedPlan.days[0]!}
-              days={publishedPlan.days.length}
-              rowHeader="Nurse"
+            <Roster
+              plan={plan}
               today={GAP.date}
-              rows={rows}
-              coverage={coverage(plan)}
-              legend={LEGEND}
-              selectedCells={selected}
-              onSelectionChange={onSelect}
+              gaps={gaps}
+              changed={changed}
+              selected={selected}
+              onSelect={onSelect}
+              lit={lit}
+              shifts={shifts}
+              filters={filters}
+              staffingOpen={staffingOpen}
+              onStaffingOpen={setStaffingOpen}
             />
           </div>
           </div>

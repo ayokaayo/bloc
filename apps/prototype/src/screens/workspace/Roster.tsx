@@ -1,0 +1,244 @@
+import { history, minimumFor, SHIFTS, ward, weekday, type IsoDate, type Plan, type Shift, type StaffMember } from "@bloc/domain"
+import { timeline } from "@bloc/domain"
+import { CaretDown, CaretRight } from "@phosphor-icons/react"
+import { Avatar } from "@dna/web"
+import { useMemo, type CSSProperties } from "react"
+import { ABSENCE_KIND, ATTR, attrsOf, CELL, FIGURE_ORDER, LEGEND_ORDER, SHORT, Tip, type Attr, type CellKind, type FigureKey } from "./glyphs.tsx"
+import type { ShiftKey } from "./highlights.ts"
+import { people, portrait, shortName, staffedOn } from "./model.ts"
+
+/**
+ * Bloc's month roster. DNA's RosterGrid draws codes as letters, keeps coverage under the grid and cannot tint
+ * columns, so the workspace has its own: coloured shift icons, staffing on top and collapsible, the nurse's
+ * attributes as icons, and the month's figures lit on their dates.
+ */
+
+export interface CellRef {
+  staffId: string
+  date: IsoDate
+}
+
+interface Props {
+  plan: Plan
+  today: IsoDate
+  /** Uncovered cells, by "staffId:date", with their note. */
+  gaps: Map<string, string>
+  /** Cells a re-plan changed, by "staffId:date". */
+  changed: Map<string, string>
+  selected: CellRef | undefined
+  onSelect: (cell: CellRef) => void
+  /** The figures switched on, and the shifts behind each. */
+  lit: FigureKey[]
+  shifts: Record<FigureKey, Set<ShiftKey>>
+  filters: Set<Attr>
+  staffingOpen: boolean
+  onStaffingOpen: (open: boolean) => void
+}
+
+const DAY = ["M", "T", "W", "T", "F", "S", "S"]
+const DAY_LONG = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+const SHIFT_LABEL: Record<Shift, string> = { M: "Morning", T: "Afternoon", N: "Night" }
+
+export function rosterStaff(plan: Plan): StaffMember[] {
+  const agencyUsed = new Set(plan.assignments.filter((a) => people.get(a.staffId)?.role === "agency").map((a) => a.staffId))
+  return [...ward.staff, ...ward.agency.filter((a) => agencyUsed.has(a.id))]
+}
+
+export function Roster(p: Props) {
+  const { plan } = p
+  const t = useMemo(() => timeline(...history, plan), [plan])
+  const byCell = useMemo(() => {
+    const m = new Map<string, CellKind>()
+    for (const a of plan.absences) m.set(`${a.staffId}:${a.date}`, ABSENCE_KIND[a.reason])
+    for (const a of plan.assignments) m.set(`${a.staffId}:${a.date}`, a.shift)
+    return m
+  }, [plan])
+  const staff = rosterStaff(plan).filter((s) => p.filters.size === 0 || attrsOf(s).some((a) => p.filters.has(a)))
+
+  // A day lights up in the colour of the first figure switched on that touches it.
+  const dayLit = (date: IsoDate): FigureKey[] => FIGURE_ORDER.filter((f) => p.lit.includes(f) && SHIFTS.some((s) => p.shifts[f].has(`${date}:${s}`)))
+  const shiftLit = (date: IsoDate, s: Shift): FigureKey | undefined => FIGURE_ORDER.find((f) => p.lit.includes(f) && p.shifts[f].has(`${date}:${s}`))
+
+  return (
+    <div className="bw-grid-wrap">
+      <div className="bw-grid-scroll">
+        <table className="bw-grid" aria-label="February 2027 roster">
+          <thead>
+            <tr>
+              <th scope="col" className="bw-corner">
+                <button type="button" className="bw-staffing-toggle" aria-expanded={p.staffingOpen} onClick={() => p.onStaffingOpen(!p.staffingOpen)}>
+                  {p.staffingOpen ? <CaretDown size={14} /> : <CaretRight size={14} />}
+                  Staffing
+                </button>
+              </th>
+              {plan.days.map((d) => {
+                const lit = dayLit(d)
+                return (
+                  <th
+                    key={d}
+                    scope="col"
+                    className="bw-day"
+                    {...(weekday(d) >= 5 ? { "data-weekend": "" } : {})}
+                    {...(d === p.today ? { "data-today": "" } : {})}
+                    {...(lit[0] ? { "data-lit": lit[0] } : {})}
+                  >
+                    <span aria-hidden className="bw-day-name">
+                      {DAY[weekday(d)]}
+                    </span>
+                    <span aria-hidden>{Number(d.slice(8))}</span>
+                    <span className="sr-only">
+                      {DAY_LONG[weekday(d)]} {Number(d.slice(8))} February{d === p.today ? ", today" : ""}
+                    </span>
+                    {lit.length > 0 && (
+                      <span className="bw-dots" aria-hidden>
+                        {lit.map((f) => (
+                          <span key={f} data-lit={f} />
+                        ))}
+                      </span>
+                    )}
+                  </th>
+                )
+              })}
+            </tr>
+            {p.staffingOpen &&
+              SHIFTS.map((s) => {
+                const { Glyph } = CELL[s]
+                return (
+                  <tr key={s} className="bw-staffing">
+                    <th scope="row" className="bw-name">
+                      <div className="bw-name-in">
+                      <span className="bw-shift-mark" data-kind={s} aria-hidden>
+                        <Glyph size={14} weight="bold" />
+                      </span>
+                      <span className="bw-staffing-label">
+                        <span>{SHIFT_LABEL[s]}</span>
+                        <span className="bw-sub">
+                          min {ward.minimums[s]} · target {ward.targets[s]}
+                        </span>
+                      </span>
+                      </div>
+                    </th>
+                    {plan.days.map((d) => {
+                      const n = staffedOn(plan, d, s)
+                      const min = minimumFor(t, d, s)
+                      const flag = n < min ? "short" : n < ward.targets[s] + min - ward.minimums[s] ? "under" : undefined
+                      const lit = shiftLit(d, s)
+                      return (
+                        <td key={d} {...(flag ? { "data-flag": flag } : {})} {...(lit ? { "data-lit": lit } : {})} {...(d === p.today ? { "data-today": "" } : {})}>
+                          <span className="sr-only">
+                            {SHIFT_LABEL[s]} {Number(d.slice(8))} February:{" "}
+                          </span>
+                          {n}
+                          {flag && <span className="sr-only">{flag === "short" ? ", below minimum" : ", below target"}</span>}
+                        </td>
+                      )
+                    })}
+                  </tr>
+                )
+              })}
+          </thead>
+          <tbody>
+            {staff.map((s) => (
+              <tr key={s.id}>
+                <th scope="row" className="bw-name">
+                  <div className="bw-name-in">
+                  <Avatar name={s.name} src={portrait(s.id)} size="sm" decorative />
+                  <span className="bw-name-text">{shortName(s)}</span>
+                  <span className="bw-attrs">
+                    {attrsOf(s).map((a) => {
+                      const { Glyph, hint } = ATTR[a]
+                      return (
+                        <Tip key={a} text={hint}>
+                          <Glyph size={14} />
+                        </Tip>
+                      )
+                    })}
+                  </span>
+                  </div>
+                </th>
+                {plan.days.map((d) => {
+                  const key = `${s.id}:${d}`
+                  const kind = byCell.get(key)
+                  const lit = kind && (kind === "M" || kind === "T" || kind === "N") ? shiftLit(d, kind) : undefined
+                  const col = dayLit(d)[0]
+                  const gap = p.gaps.get(key)
+                  const changed = p.changed.get(key)
+                  const selected = p.selected?.staffId === s.id && p.selected.date === d
+                  const clickable = s.role !== "student"
+                  const label = `${shortName(s)}, ${DAY_LONG[weekday(d)]} ${Number(d.slice(8))}: ${kind ? SHORT[kind] : "off"}${gap ? `. ${gap}` : ""}${changed ? `. ${changed}` : ""}`
+                  const style = (lit ? { "--lit": `var(--bw-edge-${lit})` } : {}) as CSSProperties
+                  return (
+                    <td
+                      key={d}
+                      {...(col ? { "data-col": col } : {})}
+                      {...(d === p.today ? { "data-today": "" } : {})}
+                      {...(weekday(d) >= 5 ? { "data-weekend": "" } : {})}
+                    >
+                      <button
+                        type="button"
+                        className="bw-cell"
+                        aria-label={label}
+                        aria-pressed={selected}
+                        disabled={!clickable}
+                        onClick={() => p.onSelect({ staffId: s.id, date: d })}
+                        style={style}
+                        {...(kind ? { "data-kind": kind } : {})}
+                        {...(gap ? { "data-gap": "" } : {})}
+                        {...(changed ? { "data-changed": "" } : {})}
+                        {...(selected ? { "data-selected": "" } : {})}
+                        {...(lit ? { "data-lit": lit } : {})}
+                        title={gap ?? changed ?? (kind ? SHORT[kind] : undefined)}
+                      >
+                        {kind && <CellGlyph kind={kind} />}
+                      </button>
+                    </td>
+                  )
+                })}
+              </tr>
+            ))}
+            {staff.length === 0 && (
+              <tr>
+                <td colSpan={plan.days.length + 1} className="bw-empty">
+                  Nobody matches these filters.
+                </td>
+              </tr>
+            )}
+          </tbody>
+        </table>
+      </div>
+      <Legend />
+    </div>
+  )
+}
+
+function CellGlyph({ kind }: { kind: CellKind }) {
+  const { Glyph } = CELL[kind]
+  return <Glyph size={14} weight={kind === "N" ? "fill" : "bold"} aria-hidden />
+}
+
+export function Legend() {
+  return (
+    <ul className="bw-legend" aria-label="Legend">
+      {LEGEND_ORDER.map((k) => (
+        <li key={k}>
+          <span className="bw-cell" data-kind={k} aria-hidden>
+            <CellGlyph kind={k} />
+          </span>
+          {SHORT[k]}
+        </li>
+      ))}
+      <li>
+        <span className="bw-cell" data-kind="A" data-gap aria-hidden>
+          <CellGlyph kind="A" />
+        </span>
+        Uncovered
+      </li>
+      <li>
+        <span className="bw-cell" data-kind="T" data-changed aria-hidden>
+          <CellGlyph kind="T" />
+        </span>
+        Changed
+      </li>
+    </ul>
+  )
+}

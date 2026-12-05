@@ -11,8 +11,9 @@ Open it at `/prototype`. Any state opens directly with `?step=`: `overview`, `re
 | Top bar | Product, ward, Restart demo, the manager | DNA `TopNav`, `Button`, `Avatar` |
 | Left rail | Roster, Staff, Flow, Documents; opens on hover | DNA `Sidebar`, collapsed |
 | Month header | The demo's date and clock, plan version | Bloc |
-| Month strip | Below minimum, no spare, below target, rules touched, extra shifts, agency shifts; a change since the published plan shows the old value struck through, and a worse one is tinted | Bloc `MonthStrip`, computed by `figures()` |
-| Roster | February, 30 nurses and 2 students, coverage per shift, gap and changed cells; clicking a shift reports an incident | DNA `RosterGrid` |
+| Month strip | Below minimum, no spare, below target, rules touched, extra shifts, agency shifts; a change since the published plan shows the old value struck through. Each box is a switch: on, it takes its own muted colour and lights its shifts on the roster (day header, staffing count and shift tiles) | Bloc `MonthStrip`, computed by `figures()` and `figureShifts()` |
+| Filters | Everyone, or by rotating, nights only, mornings only, new graduates, students, agency: the same icons as the nurse column | Bloc `Filters` |
+| Roster | February with staffing on top (morning, afternoon, night against minimum and target; under target orange, under minimum red; collapsible), then 30 nurses and 2 students. Shifts and leave as coloured icon tiles: leave hatched, training dashed. Each nurse's contract and restrictions as icons with a hint. Uncovered and changed cells marked; clicking a shift reports an incident | Bloc `Roster` |
 | Side panel | One state of the flow at a time, with the step trail | DNA `Drawer`, inline; wider for the options |
 
 ## Panel states
@@ -32,7 +33,7 @@ Started short is drawn by the state badge but has no screen yet: it belongs to s
 
 ## Bloc's own components
 
-DNA has no component for these yet, so Bloc composes them from DNA primitives and tokens (`src/screens/workspace/parts.tsx`, `workspace.css`): the step trail, the month strip, the option card with Best fit, the What it changes table, gap state and priority badges, key-value facts and the prototype-only answer box. Candidates for DNA once the design settles.
+DNA has no component for these yet, so Bloc composes them from DNA primitives and tokens (`src/screens/workspace/parts.tsx`, `workspace.css`): the month roster (DNA's RosterGrid draws letters, keeps coverage under the grid and cannot tint columns), its glyphs from the Phosphor family DNA uses, the filters, the hint, the step trail, the month strip, the option card with Best fit, the What it changes table, gap state and priority badges, key-value facts and the prototype-only answer box. Candidates for DNA once the design settles.
 
 ## What is real and what is sample
 

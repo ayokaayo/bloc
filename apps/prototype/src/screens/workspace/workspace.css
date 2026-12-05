@@ -27,12 +27,6 @@ body,
   overflow: hidden;
 }
 
-.bw-roster {
-  flex: 1;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-}
 
 .bw-panel {
   display: flex;
@@ -72,8 +66,8 @@ body,
 .bw-stat:first-child {
   border-inline-start: none;
 }
-.bw-stat[data-changed] {
-  background: var(--dna-color-bg-warning-subtle);
+.bw-stat[data-changed]:not([aria-pressed="true"]) .bw-num {
+  color: var(--dna-color-orange-700);
 }
 .bw-stat[data-improved] {
   background: var(--dna-color-bg-success-subtle);
@@ -383,4 +377,477 @@ details.bw-more > ul {
   min-height: 0;
   width: fit-content;
   max-width: 100%;
+}
+
+/* ---------- The month roster (Bloc's own; DNA's RosterGrid draws letters) ---------- */
+
+.bw-body {
+  --bw-lit-belowMinimum: var(--dna-color-red-100);
+  --bw-edge-belowMinimum: var(--dna-color-red-400);
+  --bw-lit-noSpare: var(--dna-color-purple-100);
+  --bw-edge-noSpare: var(--dna-color-purple-400);
+  --bw-lit-belowTarget: var(--dna-color-blue-100);
+  --bw-edge-belowTarget: var(--dna-color-blue-400);
+  --bw-lit-rules: var(--dna-color-pink-100);
+  --bw-edge-rules: var(--dna-color-pink-400);
+  --bw-lit-extra: var(--dna-color-green-100);
+  --bw-edge-extra: var(--dna-color-green-400);
+  --bw-lit-agency: var(--dna-color-teal-100);
+  --bw-edge-agency: var(--dna-color-teal-400);
+  --bw-day: calc(var(--dna-size-control-sm) + var(--dna-space-xs));
+}
+
+.bw-grid-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--dna-space-sm);
+  flex: 1;
+  min-height: 0;
+  max-width: 100%;
+}
+.bw-grid-scroll {
+  overflow: auto;
+  min-height: 0;
+  border: var(--dna-border-width-default) solid var(--dna-color-border-default);
+  border-radius: var(--dna-radius-md);
+  background: var(--dna-color-bg-surface);
+}
+.bw-grid {
+  border-collapse: separate;
+  border-spacing: 0;
+  font-family: var(--dna-font-family-text);
+  color: var(--dna-color-fg-default);
+}
+.bw-grid thead th,
+.bw-grid thead td {
+  position: sticky;
+  background: var(--dna-color-bg-surface);
+  z-index: 2;
+}
+.bw-grid thead tr:first-child > * {
+  top: 0;
+}
+/* Staffing rows stay under the day row while the nurses scroll. */
+.bw-grid thead tr.bw-staffing:nth-child(2) > * {
+  top: var(--bw-head);
+}
+.bw-grid thead tr.bw-staffing:nth-child(3) > * {
+  top: calc(var(--bw-head) + var(--bw-staff-row));
+}
+.bw-grid thead tr.bw-staffing:nth-child(4) > * {
+  top: calc(var(--bw-head) + var(--bw-staff-row) * 2);
+}
+.bw-grid {
+  --bw-head: 46px;
+  --bw-staff-row: 34px;
+}
+
+.bw-name {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--dna-color-bg-surface);
+  border-inline-end: var(--dna-border-width-default) solid var(--dna-color-border-default);
+  text-align: start;
+  font-weight: inherit;
+  padding: 0 var(--dna-space-sm);
+  min-width: calc(var(--dna-size-dialog-sm) * 0.68);
+}
+.bw-grid thead .bw-name,
+.bw-grid thead .bw-corner {
+  z-index: 3;
+  left: 0;
+}
+.bw-corner {
+  text-align: start;
+  padding: 0 var(--dna-space-sm);
+  border-inline-end: var(--dna-border-width-default) solid var(--dna-color-border-default);
+  border-bottom: var(--dna-border-width-default) solid var(--dna-color-border-default);
+  height: var(--bw-head);
+}
+.bw-name-in {
+  display: flex;
+  align-items: center;
+  gap: var(--dna-space-xs);
+  white-space: nowrap;
+}
+.bw-name-text {
+  font-size: var(--dna-text-label-md-font-size);
+  font-weight: var(--dna-text-label-md-font-weight);
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.bw-attrs {
+  display: inline-flex;
+  gap: var(--dna-space-3xs);
+  color: var(--dna-color-fg-muted);
+}
+
+.bw-staffing-toggle {
+  all: unset;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--dna-space-2xs);
+  cursor: pointer;
+  font-size: var(--dna-text-label-sm-font-size);
+  font-weight: var(--dna-text-label-sm-font-weight);
+  color: var(--dna-color-fg-muted);
+  padding: var(--dna-space-2xs) var(--dna-space-xs);
+  margin-inline-start: calc(var(--dna-space-xs) * -1);
+  border-radius: var(--dna-radius-sm);
+}
+.bw-staffing-toggle:hover {
+  background: var(--dna-color-bg-neutral-hover);
+  color: var(--dna-color-fg-default);
+}
+.bw-staffing-toggle:focus-visible {
+  outline: var(--dna-border-width-focus) solid var(--dna-color-border-focus);
+}
+
+.bw-day {
+  min-width: var(--bw-day);
+  width: var(--bw-day);
+  height: var(--bw-head);
+  padding: 0;
+  text-align: center;
+  font-size: var(--dna-text-label-sm-font-size);
+  font-weight: var(--dna-text-label-sm-font-weight);
+  font-variant-numeric: tabular-nums;
+  border-bottom: var(--dna-border-width-default) solid var(--dna-color-border-default);
+  vertical-align: middle;
+  line-height: 1.2;
+}
+.bw-day > span[aria-hidden]:not(.bw-dots) {
+  display: block;
+}
+.bw-day-name {
+  color: var(--dna-color-fg-subtle);
+}
+.bw-grid thead .bw-day[data-weekend] {
+  background: var(--dna-color-bg-sunken);
+}
+.bw-grid thead .bw-day[data-today] {
+  box-shadow: inset 0 calc(var(--dna-space-3xs) * -1.5) 0 var(--dna-color-fg-default);
+}
+.bw-grid thead .bw-day[data-lit] {
+  background: var(--bw-lit);
+}
+.bw-dots {
+  display: flex;
+  justify-content: center;
+  gap: 2px;
+  margin-top: 2px;
+}
+.bw-dots > span {
+  width: 5px;
+  height: 5px;
+  border-radius: var(--dna-radius-full);
+  background: var(--bw-edge);
+}
+
+/* The figure colours, for any element that names one. */
+[data-lit="belowMinimum"], [data-col="belowMinimum"] { --bw-lit: var(--bw-lit-belowMinimum); --bw-edge: var(--bw-edge-belowMinimum); }
+[data-lit="noSpare"], [data-col="noSpare"] { --bw-lit: var(--bw-lit-noSpare); --bw-edge: var(--bw-edge-noSpare); }
+[data-lit="belowTarget"], [data-col="belowTarget"] { --bw-lit: var(--bw-lit-belowTarget); --bw-edge: var(--bw-edge-belowTarget); }
+[data-lit="rules"], [data-col="rules"] { --bw-lit: var(--bw-lit-rules); --bw-edge: var(--bw-edge-rules); }
+[data-lit="extra"], [data-col="extra"] { --bw-lit: var(--bw-lit-extra); --bw-edge: var(--bw-edge-extra); }
+[data-lit="agency"], [data-col="agency"] { --bw-lit: var(--bw-lit-agency); --bw-edge: var(--bw-edge-agency); }
+
+/* Staffing counts per shift. Under target is orange, under the minimum red. */
+.bw-staffing > td {
+  height: var(--bw-staff-row);
+  padding: 0;
+  text-align: center;
+  font-size: var(--dna-text-label-sm-font-size);
+  font-weight: var(--dna-text-label-sm-font-weight);
+  font-variant-numeric: tabular-nums;
+  color: var(--dna-color-fg-muted);
+  border-bottom: var(--dna-border-width-default) solid var(--dna-color-border-default);
+}
+.bw-staffing > th {
+  height: var(--bw-staff-row);
+  border-bottom: var(--dna-border-width-default) solid var(--dna-color-border-default);
+}
+.bw-staffing:last-child > * {
+  border-bottom: var(--dna-border-width-default) solid var(--dna-color-border-strong);
+}
+.bw-grid thead .bw-staffing > td[data-flag="under"] {
+  color: var(--dna-color-orange-700);
+  background: var(--dna-color-orange-100);
+}
+.bw-grid thead .bw-staffing > td[data-flag="short"] {
+  color: var(--dna-color-red-700);
+  background: var(--dna-color-red-100);
+}
+.bw-grid thead .bw-staffing > td[data-lit] {
+  box-shadow: inset 0 0 0 2px var(--bw-edge);
+}
+.bw-grid thead .bw-staffing > td[data-lit]:not([data-flag]) {
+  background: var(--bw-lit);
+  color: var(--dna-color-fg-default);
+}
+.bw-staffing-label {
+  display: flex;
+  flex-direction: column;
+  font-size: var(--dna-text-label-sm-font-size);
+  font-weight: var(--dna-text-label-sm-font-weight);
+  line-height: 1.2;
+}
+.bw-sub {
+  color: var(--dna-color-fg-subtle);
+  font-weight: var(--dna-font-weight-regular);
+}
+.bw-shift-mark {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: var(--dna-radius-sm);
+}
+
+.bw-grid tbody td {
+  padding: 3px 2px;
+  height: calc(var(--dna-size-control-sm) + var(--dna-space-xs));
+  text-align: center;
+  border-bottom: var(--dna-border-width-default) solid var(--dna-color-border-default);
+}
+.bw-grid tbody th {
+  border-bottom: var(--dna-border-width-default) solid var(--dna-color-border-default);
+  height: calc(var(--dna-size-control-sm) + var(--dna-space-xs));
+}
+.bw-grid tbody td[data-weekend] {
+  background: var(--dna-color-bg-sunken);
+}
+.bw-grid tbody td[data-col] {
+  background: var(--bw-lit);
+}
+.bw-empty {
+  padding: var(--dna-space-lg) !important;
+  color: var(--dna-color-fg-muted);
+  font-size: var(--dna-text-body-sm-font-size);
+}
+
+/* A cell: a shift as a coloured tile with its icon; leave hatched; training dashed. */
+.bw-cell {
+  all: unset;
+  box-sizing: border-box;
+  display: inline-grid;
+  place-items: center;
+  width: var(--dna-size-control-sm);
+  height: var(--dna-size-control-sm);
+  border-radius: var(--dna-radius-sm);
+  position: relative;
+  cursor: pointer;
+  vertical-align: middle;
+}
+button.bw-cell:not([data-kind]):hover {
+  background: var(--dna-color-bg-neutral-hover);
+}
+button.bw-cell:disabled {
+  cursor: default;
+}
+button.bw-cell:focus-visible {
+  outline: var(--dna-border-width-focus) solid var(--dna-color-border-focus);
+  outline-offset: 1px;
+}
+.bw-cell[data-kind="M"], .bw-shift-mark[data-kind="M"] { background: var(--dna-color-yellow-100); color: var(--dna-color-yellow-700); box-shadow: inset 0 0 0 1px var(--dna-color-yellow-300); }
+.bw-cell[data-kind="T"], .bw-shift-mark[data-kind="T"] { background: var(--dna-color-orange-100); color: var(--dna-color-orange-700); box-shadow: inset 0 0 0 1px var(--dna-color-orange-300); }
+.bw-cell[data-kind="N"], .bw-shift-mark[data-kind="N"] { background: var(--dna-color-blue-700); color: var(--dna-color-neutral-0); }
+.bw-cell[data-kind="V"] { background: repeating-linear-gradient(135deg, var(--dna-color-teal-100) 0 3px, var(--dna-color-teal-200) 3px 6px); color: var(--dna-color-teal-700); }
+.bw-cell[data-kind="P"] { background: repeating-linear-gradient(135deg, var(--dna-color-pink-100) 0 3px, var(--dna-color-pink-200) 3px 6px); color: var(--dna-color-pink-700); }
+.bw-cell[data-kind="A"] { background: repeating-linear-gradient(135deg, var(--dna-color-neutral-100) 0 3px, var(--dna-color-neutral-200) 3px 6px); color: var(--dna-color-neutral-700); }
+.bw-cell[data-kind="F"] { background: var(--dna-color-bg-surface); color: var(--dna-color-purple-700); border: 1.5px dashed var(--dna-color-purple-400); }
+
+.bw-cell[data-gap] {
+  outline: 2px dashed var(--dna-color-fg-danger);
+  outline-offset: 1px;
+  color: var(--dna-color-fg-danger);
+}
+.bw-cell[data-changed]::after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  width: 8px;
+  height: 8px;
+  border-radius: var(--dna-radius-full);
+  background: var(--dna-color-fg-success);
+  border: 1.5px solid var(--dna-color-bg-surface);
+}
+.bw-cell[data-lit] {
+  box-shadow: 0 0 0 2px var(--lit);
+}
+.bw-cell[data-selected] {
+  outline: 2px solid var(--dna-color-border-focus);
+  outline-offset: 2px;
+}
+.bw-cell[data-selected][data-gap] {
+  outline-style: dashed;
+  outline-color: var(--dna-color-fg-danger);
+}
+
+.bw-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--dna-space-xs) var(--dna-space-md);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.bw-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--dna-space-xs);
+  font-size: var(--dna-text-label-sm-font-size);
+  color: var(--dna-color-fg-muted);
+}
+.bw-legend .bw-cell {
+  width: 24px;
+  height: 24px;
+  cursor: default;
+}
+
+/* A hint on hover or focus. */
+.bw-tip {
+  position: relative;
+  display: inline-flex;
+  border-radius: var(--dna-radius-sm);
+}
+.bw-tip:focus-visible {
+  outline: var(--dna-border-width-focus) solid var(--dna-color-border-focus);
+}
+.bw-tip::after {
+  content: attr(data-tip);
+  position: absolute;
+  left: calc(100% + 6px);
+  top: 50%;
+  transform: translateY(-50%);
+  white-space: nowrap;
+  padding: var(--dna-space-3xs) var(--dna-space-xs);
+  background: var(--dna-color-bg-raised);
+  border: var(--dna-border-width-default) solid var(--dna-color-border-default);
+  box-shadow: var(--dna-shadow-overlay);
+  border-radius: var(--dna-radius-sm);
+  font-family: var(--dna-text-label-sm-font-family);
+  font-size: var(--dna-text-label-sm-font-size);
+  font-weight: var(--dna-text-label-sm-font-weight);
+  color: var(--dna-color-fg-default);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dna-duration-fast) var(--dna-easing-standard);
+  z-index: 10;
+}
+.bw-tip[data-place="top"]::after {
+  left: 50%;
+  top: auto;
+  bottom: calc(100% + 6px);
+  transform: translateX(-50%);
+}
+.bw-tip:hover::after,
+.bw-tip:focus-visible::after {
+  opacity: 1;
+}
+
+/* Filters: the same icons as the nurse column. */
+.bw-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--dna-space-xs);
+}
+.bw-chip {
+  all: unset;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--dna-space-2xs);
+  height: var(--dna-size-control-sm);
+  padding: 0 var(--dna-space-sm);
+  border-radius: var(--dna-radius-full);
+  border: var(--dna-border-width-default) solid var(--dna-color-border-default);
+  background: var(--dna-color-bg-surface);
+  font-family: var(--dna-text-label-sm-font-family);
+  font-size: var(--dna-text-label-sm-font-size);
+  font-weight: var(--dna-text-label-sm-font-weight);
+  color: var(--dna-color-fg-muted);
+  cursor: pointer;
+}
+.bw-chip:hover {
+  background: var(--dna-color-bg-neutral-hover);
+  color: var(--dna-color-fg-default);
+}
+.bw-chip[aria-pressed="true"] {
+  background: var(--dna-color-bg-accent-subtle);
+  border-color: var(--dna-color-border-accent);
+  color: var(--dna-color-fg-default);
+}
+.bw-chip:focus-visible {
+  outline: var(--dna-border-width-focus) solid var(--dna-color-border-focus);
+  outline-offset: 1px;
+}
+.bw-chip-count {
+  color: var(--dna-color-fg-subtle);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The month's figures as switches that light their dates. */
+button.bw-stat {
+  all: unset;
+  box-sizing: border-box;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--dna-space-3xs);
+  padding: var(--dna-space-xs) var(--dna-space-sm);
+  border-inline-start: var(--dna-border-width-default) solid var(--dna-color-border-default);
+  min-width: 0;
+  cursor: pointer;
+  transition: background var(--dna-duration-fast) var(--dna-easing-standard);
+}
+button.bw-stat:first-child {
+  border-inline-start: none;
+}
+button.bw-stat:hover {
+  background: var(--dna-color-bg-neutral-hover);
+}
+button.bw-stat:focus-visible {
+  outline: var(--dna-border-width-focus) solid var(--dna-color-border-focus);
+  outline-offset: -2px;
+}
+button.bw-stat[aria-pressed="true"] {
+  background: var(--bw-lit);
+  box-shadow: inset 0 calc(var(--dna-space-3xs) * -1.5) 0 var(--bw-edge);
+}
+.bw-stat-icon {
+  position: absolute;
+  top: var(--dna-space-xs);
+  right: var(--dna-space-xs);
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: var(--dna-radius-full);
+  color: var(--dna-color-fg-subtle);
+  background: var(--dna-color-bg-sunken);
+}
+button.bw-stat[aria-pressed="true"] .bw-stat-icon {
+  background: var(--bw-edge);
+  color: var(--dna-color-neutral-0);
+}
+.bw-stat-label {
+  font-family: var(--dna-text-label-sm-font-family);
+  font-size: var(--dna-text-label-sm-font-size);
+  font-weight: var(--dna-text-label-sm-font-weight);
+  color: var(--dna-color-fg-muted);
+  padding-inline-end: var(--dna-space-lg);
+}
+
+.bw-roster {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
 }

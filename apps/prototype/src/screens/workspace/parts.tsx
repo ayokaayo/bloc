@@ -1,6 +1,7 @@
 import type { Figures, Priority } from "@bloc/domain"
 import { Avatar, Badge, Icon, Text } from "@dna/web"
 import type { ReactNode } from "react"
+import { ATTR, ATTR_ORDER, FIGURE, FIGURE_ORDER, type Attr, type FigureKey } from "./glyphs.tsx"
 import { ruleCount } from "./model.ts"
 import type { Change, CoverOption } from "./options.ts"
 
@@ -53,36 +54,73 @@ export function StepTrail({ current }: { current: number }) {
   )
 }
 
-/** The month's headline figures, with what changed since the published plan struck through. */
-export function MonthStrip({ now, published }: { now: Figures; published: Figures }) {
-  const stats: { label: string; now: number; was: number; better: "lower" | "higher"; neutral?: boolean }[] = [
-    { label: "Below minimum", now: now.belowMinimum, was: published.belowMinimum, better: "lower" },
-    { label: "No spare", now: now.noSpare, was: published.noSpare, better: "lower" },
-    { label: "Below target", now: now.belowTarget, was: published.belowTarget, better: "lower" },
-    { label: "Rules touched", now: ruleCount(now), was: ruleCount(published), better: "lower" },
-    { label: "Extra shifts", now: now.extraShifts, was: published.extraShifts, better: "lower", neutral: true },
-    { label: "Agency shifts", now: now.outsideShifts, was: published.outsideShifts, better: "lower", neutral: true },
-  ]
+/**
+ * The month's headline figures, with what changed since the published plan struck through. Each is a switch:
+ * on, it takes a muted colour of its own and lights its shifts on the roster.
+ */
+export function MonthStrip({ now, published, lit, onToggle }: { now: Figures; published: Figures; lit: FigureKey[]; onToggle: (f: FigureKey) => void }) {
+  const values: Record<FigureKey, [number, number, boolean]> = {
+    belowMinimum: [now.belowMinimum, published.belowMinimum, false],
+    noSpare: [now.noSpare, published.noSpare, false],
+    belowTarget: [now.belowTarget, published.belowTarget, false],
+    rules: [ruleCount(now), ruleCount(published), false],
+    extra: [now.extraShifts, published.extraShifts, true],
+    agency: [now.outsideShifts, published.outsideShifts, true],
+  }
   return (
-    <div className="bw-strip" role="group" aria-label="The month's figures">
-      {stats.map((s) => {
-        const changed = s.now !== s.was
-        const worse = changed && !s.neutral && (s.better === "lower" ? s.now > s.was : s.now < s.was)
+    <div className="bw-strip" role="group" aria-label="The month's figures: switch one on to light its shifts on the roster">
+      {FIGURE_ORDER.map((f) => {
+        const [n, was, neutral] = values[f]
+        const { label, hint, Glyph } = FIGURE[f]
+        const changed = n !== was
+        const worse = changed && !neutral && n > was
+        const on = lit.includes(f)
         return (
-          <div key={s.label} className="bw-stat" {...(worse ? { "data-changed": "" } : {})}>
-            <Text style="label.sm" color="muted">
-              {s.label}
-            </Text>
+          <button
+            key={f}
+            type="button"
+            className="bw-stat"
+            data-lit={f}
+            aria-pressed={on}
+            title={on ? `Hide on the roster: ${hint.toLowerCase()}` : `Show on the roster: ${hint.toLowerCase()}`}
+            onClick={() => onToggle(f)}
+            {...(worse ? { "data-changed": "" } : {})}
+          >
+            <span className="bw-stat-label">{label}</span>
             <span className="bw-num">
-              {s.now}
+              {n}
               {changed && (
                 <span className="bw-was">
                   <span className="sr-only">was </span>
-                  {s.was}
+                  {was}
                 </span>
               )}
             </span>
-          </div>
+            <span className="bw-stat-icon" aria-hidden>
+              <Glyph size={12} weight="bold" />
+            </span>
+          </button>
+        )
+      })}
+    </div>
+  )
+}
+
+/** Narrow the roster by the same attributes the nurse column shows as icons. */
+export function Filters({ counts, on, onToggle, onClear }: { counts: Record<Attr, number>; on: Set<Attr>; onToggle: (a: Attr) => void; onClear: () => void }) {
+  return (
+    <div className="bw-filters" role="group" aria-label="Filter nurses">
+      <button type="button" className="bw-chip" aria-pressed={on.size === 0} onClick={onClear}>
+        Everyone
+      </button>
+      {ATTR_ORDER.filter((a) => counts[a] > 0).map((a) => {
+        const { label, Glyph } = ATTR[a]
+        return (
+          <button key={a} type="button" className="bw-chip" aria-pressed={on.has(a)} onClick={() => onToggle(a)}>
+            <Glyph size={14} aria-hidden />
+            {label}
+            <span className="bw-chip-count">{counts[a]}</span>
+          </button>
         )
       })}
     </div>
