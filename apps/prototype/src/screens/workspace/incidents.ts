@@ -1,0 +1,147 @@
+import { history, incidentLog, publishedPlan, type Incident, type IsoDate } from "@bloc/domain"
+import { dayLabel, firstName, person, shortName, SHIFT_NAME } from "./model.ts"
+import { GAP, OPTIONS } from "./options.ts"
+import type { Flow } from "./Panel.tsx"
+import type { GapState } from "./parts.tsx"
+
+/**
+ * Incidents as the manager sees them. Most arrive on their own: a nurse reports from her phone and the incident
+ * lands here with an alert. Reporting by hand is the backup. An incident's status comes from its gaps.
+ */
+
+export type IncidentStatus = "opened" | "waiting" | "settled" | "withdrawn"
+
+export interface TimelineStep {
+  time: string
+  text: string
+  tone: "brand" | "info" | "success" | "neutral" | "danger"
+}
+
+export interface IncidentRow {
+  id: string
+  staffId: string
+  /** What the plan has to absorb, in a few words. */
+  what: string
+  when: string
+  reason: string
+  source: "app" | "manager"
+  reported: string
+  /** Sorts the list, newest first. */
+  at: string
+  status: IncidentStatus
+  /** Unread: arrived and not opened yet. */
+  isNew: boolean
+  gaps: { label: string; state: GapState }[]
+  /** One line on where it stands. */
+  outcome: string
+  timeline: TimelineStep[]
+  /** The one the demo walks through. */
+  live?: boolean
+}
+
+export const STATUS_LABEL: Record<IncidentStatus, string> = { opened: "Opened", waiting: "Waiting answer", settled: "Settled", withdrawn: "Withdrawn" }
+
+const REASON: Record<string, string> = { "sick-leave": "Sick leave", absence: "Absence", training: "Training", conflict: "Schedule conflict", "demand-change": "Need changed" }
+
+/** January, as it was worked: every incident settled, with the cover the history recorded. */
+function january(i: Incident): IncidentRow {
+  const staffId = "staffId" in i ? i.staffId : ""
+  const from = ("from" in i ? i.from : "date" in i ? i.date : "2027-01-01") as IsoDate
+  const to = ("to" in i ? i.to : from) as IsoDate
+  const covers = history.flatMap((p) => p.assignments).filter((a) => a.source === "cover" && a.date >= from && a.date <= to).length
+  const when = from === to ? dayLabel(from) : `${dayLabel(from)} to ${dayLabel(to)}`
+  const source = i.kind === "training" ? "manager" : "app"
+  return {
+    id: i.id,
+    staffId,
+    what: "Can't work",
+    when,
+    reason: REASON[i.kind] ?? i.kind,
+    source,
+    reported: dayLabel(from),
+    at: `${from}T06:00`,
+    status: "settled",
+    isNew: false,
+    gaps: [],
+    outcome: covers === 0 ? "No gap opened" : covers === 1 ? "1 shift covered" : `${covers} shifts covered`,
+    timeline: [
+      { time: dayLabel(from), text: source === "app" ? `Reported from ${firstName(person(staffId))}'s app` : "Reported by you", tone: "brand" },
+      { time: dayLabel(to), text: covers === 0 ? "Settled: no shift fell below what it needs" : `Settled: ${covers} cover${covers === 1 ? "" : "s"} applied`, tone: "success" },
+    ],
+  }
+}
+
+/** Aitor reported early, then could work after all: withdrawn, and the plan never changed. */
+function withdrawn(): IncidentRow {
+  const shift = publishedPlan.assignments.find((a) => a.staffId === "n07" && a.date > GAP.date)!
+  const aitor = person("n07")
+  return {
+    id: "feb-02",
+    staffId: aitor.id,
+    what: "Can't work",
+    when: `${SHIFT_NAME[shift.shift]}, ${dayLabel(shift.date)}`,
+    reason: "Absence",
+    source: "app",
+    reported: "Today 05:52",
+    at: "2027-02-10T05:52",
+    status: "withdrawn",
+    isNew: false,
+    gaps: [],
+    outcome: "Withdrawn before any change: the plan is as it was",
+    timeline: [
+      { time: "05:52", text: `Reported from ${firstName(aitor)}'s app`, tone: "brand" },
+      { time: "06:21", text: `${firstName(aitor)} withdrew it: can work after all`, tone: "neutral" },
+    ],
+  }
+}
+
+/** The incident the demo handles, as the flow has it now. */
+export function liveIncident(flow: Flow): IncidentRow {
+  const nurse = person(flow.draft.staffId)
+  const o = OPTIONS.find((x) => x.id === flow.chosen) ?? OPTIONS[0]!
+  const asked = o.staffId ? firstName(person(o.staffId)) : ""
+  const app = flow.source === "app"
+  const status: IncidentStatus = flow.withdrawn ? "withdrawn" : flow.outcome ? "settled" : flow.asked && !flow.answer ? "waiting" : "opened"
+  const gapState: GapState = flow.outcome === "covered" ? "covered" : flow.outcome === "left" ? "left" : status === "waiting" ? "waiting" : "open"
+  const timeline: TimelineStep[] = [{ time: app ? "06:38" : "06:40", text: app ? `Reported from ${firstName(nurse)}'s app` : "Reported by you", tone: "brand" }]
+  if (flow.seen) timeline.push({ time: "06:42", text: "Impact seen: 1 gap opened, priority Soon", tone: "neutral" })
+  if (flow.asked) timeline.push({ time: "08:20", text: `${asked} asked, answer by 10:20`, tone: "info" })
+  for (const id of flow.declined) timeline.push({ time: "08:52", text: `${firstName(person(id))} said no`, tone: "neutral" })
+  if (flow.answer === "yes" || flow.outcome === "covered") timeline.push({ time: "09:04", text: `${asked} said yes`, tone: "success" })
+  if (flow.outcome === "covered") timeline.push({ time: "09:05", text: `Applied: ${o.title} covers, plan version 2`, tone: "success" })
+  if (flow.outcome === "left") timeline.push({ time: "08:16", text: "Left open: the afternoon stays at its minimum", tone: "neutral" })
+  if (flow.withdrawn) timeline.push({ time: "07:05", text: `${firstName(nurse)} withdrew it: can work after all`, tone: "neutral" })
+  const outcome = flow.withdrawn
+    ? "Withdrawn: the plan is as it was"
+    : flow.outcome === "covered"
+      ? `Covered by ${shortName(person(o.staffId!))}`
+      : flow.outcome === "left"
+        ? "Gap left open"
+        : flow.answer === "yes"
+          ? `${asked} said yes: check and apply`
+          : flow.asked
+            ? `Waiting for ${asked}, answer by 10:20`
+            : "1 gap open, nobody asked yet"
+  return {
+    id: "feb-01",
+    staffId: nurse.id,
+    what: "Can't work",
+    when: `${SHIFT_NAME[GAP.shift]}, ${dayLabel(GAP.date)}`,
+    reason: REASON[flow.draft.reason] ?? "Absence",
+    source: flow.source,
+    reported: `Today ${app ? "06:38" : "06:40"}`,
+    at: "2027-02-10T06:38",
+    status,
+    isNew: app && !flow.seen && !flow.withdrawn,
+    gaps: flow.withdrawn ? [] : [{ label: `${SHIFT_NAME[GAP.shift]}, ${dayLabel(GAP.date)}`, state: gapState }],
+    outcome,
+    timeline,
+    live: true,
+  }
+}
+
+const JANUARY = incidentLog.map(january).reverse()
+
+export function incidentsOf(flow: Flow): IncidentRow[] {
+  return [liveIncident(flow), withdrawn(), ...JANUARY]
+}

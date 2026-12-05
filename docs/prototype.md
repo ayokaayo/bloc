@@ -1,0 +1,60 @@
+# Prototype: the workspace
+
+The main direction, built: the roster always visible, the incident panel beside it and a slim left rail. This page maps what the interface delivers. The flow it follows is [workflow.md](workflow.md); the sample content is scenario A in [scenarios.md](scenarios.md).
+
+Open it at `/prototype`. Any state opens directly with `?step=`: `overview`, `report`, `impact`, `options`, `ask`, `waiting`, `recheck`, `applied`. The canvas links open it at its three moments: `/prototype/incident`, `/prototype/cover` and `/prototype/review`.
+
+## Layout
+
+| Area | What it holds | Built from |
+| --- | --- | --- |
+| Top bar | Product, ward, Restart demo, the manager | DNA `TopNav`, `Button`, `Avatar` |
+| Left rail | Roster, Staff, Flow, Documents; opens on hover | DNA `Sidebar`, collapsed |
+| Month header | The demo's date and clock, plan version | Bloc |
+| Month strip | Below minimum, no spare, below target, rules touched, extra shifts, agency shifts; a change since the published plan shows the old value struck through. Each box explains itself on hover and is a switch: on, it takes its own muted colour and lights its shifts on the roster (day header, staffing count and shift tiles) | Bloc `MonthStrip`, computed by `figures()` and `figureShifts()` |
+| Filters | Everyone, or by rotating, nights only, mornings only, new graduates, students, agency: the same icons as the nurse column | Bloc `Filters` |
+| Roster | February with staffing on top (morning, afternoon, night against minimum and target; under target orange, under minimum red; collapsible), then 30 nurses and 2 students. Shifts and leave as coloured icon tiles: leave hatched, training dashed. Each nurse's contract and restrictions as icons with a hint. Every cell has a hover state. Uncovered cells marked; a cover marks both ends, Replaced on the nurse who can't work (no longer assigned) and Covering on the nurse who covers, and clicking either opens the cover's details. Clicking a shift reports an incident, Shift-click extends it to a period, clicking the selected cell again lets it go. Clicking a day's header opens day mode: the nurse column steps aside, the day's cells become cards with photo and name, and the rows restack softly in shift order (morning, afternoon, night, leave, off); the staffing counts name their shift and the rest of the month dims. Moving to another day only swaps the cards; click again or press Escape to return | Bloc `Roster` |
+| Side panel | One state of the flow at a time, with the step trail | DNA `Drawer`, inline; wider for the options |
+
+## Panel states
+
+| State | Step | Gap state | What it shows | Leads to |
+| --- | --- | --- | --- | --- |
+| Gaps | | none, or left open | Plan up to date, or the open gaps with kind, priority and state | Report incident, Find cover |
+| Report incident | 1 | | What changed (a nurse can't work, or a shift's need changes) as large radio cards, nurse with photo and icons, a period (one day or more) and the shifts in it, reason; no diagnosis. Milestone steps on top, one wide action at the bottom | See impact |
+| Cover | | covered | Who can't work, who covers, when it was reported, asked, answered and applied | Back to gaps |
+| Impact | 2 | Open | Gaps opened, with kind, priority and hours to start; the month's change; shifts at risk | Find cover |
+| Which option to take? | 3 | Open | Ranked options, ward and agency in one list; Best fit with its reason; the picked option opens with what it needs, its facts and **What it changes**; if the best fit says no; blocked counted, not shown; how options are ranked; Leave it open last | Ask, Approve cost and ask, Leave it open |
+| Ask nurse | 4 | Open | The request as sent: shift, why them, what they're owed, deadline, the message | Send request |
+| Waiting for an answer | 4 | Waiting for an answer | Who was asked, sent, deadline, what happens with no answer; prototype buttons for the answer | Yes: re-check. No or no answer: back to options, recalculated |
+| Does it still fit the plan? | 5 | Waiting for an answer | The yes re-checked against the plan as it stands | Apply change |
+| Change applied | 5 | Covered | Plan up to date, version 2, what was logged, who was told | Done |
+
+Started short is drawn by the state badge but has no screen yet: it belongs to scenario B.
+
+## Bloc's own components
+
+DNA has no component for these yet, so Bloc composes them from DNA primitives and tokens (`src/screens/workspace/parts.tsx`, `workspace.css`): the month roster (DNA's RosterGrid draws letters, keeps coverage under the grid and cannot tint columns), its glyphs from the Phosphor family DNA uses, the filters, the hint, the step trail, the month strip, the option card with Best fit, the What it changes table, gap state and priority badges, key-value facts and the prototype-only answer box. Candidates for DNA once the design settles.
+
+## What is real and what is sample
+
+- **Computed:** the plan versions (an absence removes a shift, a cover adds one), every figure, the gap and its priority, What it changes for each option, the roster and its coverage.
+- **Sample, from scenario A:** the option list, its order and reasons, the nurses' hours and fairness facts, the blocked counts and the re-check items. Cover ranking is not ported yet.
+- **Not built:** the demand-change path after the form, several gaps from one incident, the agency approval detail, scenario B.
+
+## Incidents and alerts (round 4)
+
+| Part | What it shows |
+| --- | --- |
+| Alert, on Today | A new incident from a nurse's app (See impact, Open incident), and a nurse's yes (Check and apply). The Incidents item in the rail counts alerts. |
+| Incidents page (`/prototype/incidents`) | February's live incident and a withdrawn one, then January's 14 as worked, settled. Filter by status: Opened, Waiting answer, Settled, Withdrawn. |
+| Incident profile (panel) | Status and source, the nurse, where it stands, its gaps with their state, a timeline, and the next action. While waiting, the nurse's answer can be simulated here. |
+| Roster | A gap waiting for an answer carries a clock badge. |
+
+Decision panels share one language: a gap card (shift, staffing meter, labelled Kind, Priority and State tags with hints), system notices with an icon, big numbers for facts, and "What it changes" with moved figures first and unchanged ones in one line.
+
+Milestones: a done step can be reopened with a click while nothing is sent; steps that can't change (reported from the app, request out, applied) look disabled and say why on hover. Borders keep one width all around (no accent stripes); secondary buttons have a grey fill.
+
+## One roof (round 6)
+
+The rail holds every page in two groups. **Prototype:** Roster, Incidents, Staff. **Case study**, in walkthrough order: Flow (the canvas), Alternatives, Assumptions, Documents. All open in the main panel at `/prototype/<page>` (documents at `/prototype/documents/<slug>`); the incident panel stays beside Roster and Incidents only. Links inside these pages stay in the app, and canvas links open the prototype at their moment. The standalone site pages still exist for opening documentation on its own. The rail opens by its button only.

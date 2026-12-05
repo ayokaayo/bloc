@@ -26,7 +26,8 @@ export function App() {
   return (
     <IconStyle weight={theme.iconWeight}>
       <Page themeName={theme.theme} />
-      <ThemeSwitch {...theme} />
+      {/* The workspace fills the screen and its panel's actions sit where the switch floats. */}
+      {!window.location.pathname.startsWith("/prototype") && <ThemeSwitch {...theme} />}
     </IconStyle>
   )
 }
@@ -39,7 +40,8 @@ function Page({ themeName }: { themeName: ThemeName }): ReactNode {
   if (path === "/nurses") return <Nurses />
   const document = documents.find(d => path === `/documents/${d.slug}`)
   if (document) return <Documents document={document} />
-  const Screen = screens[path]
+  // Every page under /prototype lives in the workspace: its rail opens them in the main panel.
+  const Screen = screens[path] ?? (path.startsWith("/prototype/") ? screens["/prototype"] : undefined)
   if (Screen) return <Screen />
   const node = nodes.find((n) => n.route === path)
   if (node) return <Placeholder node={node} />

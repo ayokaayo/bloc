@@ -7,6 +7,7 @@ import competitors from "../../../../../docs/research/competitors.md?raw"
 import ranking from "../../../../../docs/research/cover-ranking.md?raw"
 import journey from "../../../../../docs/research/journey.md?raw"
 import walkthrough from "../../../../../docs/walkthrough.md?raw"
+import alternatives from "../../../../../docs/alternatives.md?raw"
 import repository from "../../../../../docs/repository.md?raw"
 import { edges, nodes } from "../../canvas/graph.ts"
 
@@ -62,6 +63,7 @@ export const documents: Document[] = [
   { slug: "context", title: "Domain context", description: "The surgical ward, staffing patterns and constraints used by the prototype.", category: "Project", status: "Working assumptions", source: "CONTEXT.md", text: context },
   { slug: "workflow", title: "Workflow", description: "The current canvas as steps, states and decision tables.", category: "Project", status: "Reference", source: "apps/prototype/src/canvas/graph.ts", text: workflow },
   { slug: "assumptions", title: "Assumptions and questions", description: "What the mock data assumes, what the research supports and what still needs an answer.", category: "Project", status: "Working assumptions", source: "docs/assumptions.md", text: assumptionTable },
+  { slug: "alternatives", title: "Alternatives", description: "Two other directions at low fidelity, against the roster workspace.", category: "Project", status: "Draft", source: "docs/alternatives.md", text: alternatives },
   { slug: "walkthrough", title: "Walkthrough", description: "A four-minute review outline, grounded in what the prototype currently shows.", category: "Project", status: "Draft", source: "docs/walkthrough.md", text: walkthrough },
   { slug: "repository", title: "Repository", description: "How the prototype is organised, how to run it and what is implemented.", category: "Project", status: "Reference", source: "docs/repository.md", text: repository },
   { slug: "rules", title: "Rules and evidence", description: "Five rule tiers, with source references and verified or assumed status.", category: "Research", status: "Desk research", source: "docs/rules.md", text: rules },
