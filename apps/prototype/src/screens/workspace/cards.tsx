@@ -42,18 +42,19 @@ export const PRIORITY: Record<Priority, Facet> = {
 }
 
 export const STATE: Record<GapState, Facet> = {
-  open: { label: "Open", Glyph: CircleDashed, tone: "danger", hint: "Nobody has been asked yet." },
-  waiting: { label: "Waiting", Glyph: Hourglass, tone: "info", hint: "Waiting for an answer: a nurse has been asked. The plan does not change until her yes is applied." },
+  open: { label: "Open", Glyph: CircleDashed, tone: "danger", hint: "The gap needs a decision; no cover request is currently waiting for an answer." },
+  waiting: { label: "Waiting", Glyph: Hourglass, tone: "info", hint: "A nurse has been asked. Cover remains pending until a confirmed change is applied to the plan." },
   covered: { label: "Covered", Glyph: CheckCircle, tone: "success", hint: "A change was applied: the shift has what it needs." },
   left: { label: "Left open", Glyph: EyeSlash, tone: "neutral", hint: "You chose to leave it. Its priority still rises as the shift nears." },
   short: { label: "Started short", Glyph: WarningCircle, tone: "danger", hint: "The shift began without the nurses it needs." },
 }
 
-/** A labelled value with its icon and meaning: Kind · No spare. */
-export function FacetTag({ name, facet }: { name: string; facet: Facet }) {
+/** A labelled value with its icon and meaning: Gap type · No spare. */
+export function FacetTag({ name, facet, meaning }: { name: string; facet: Facet; meaning?: string }) {
   const { Glyph } = facet
+  const hint = meaning ? `${meaning} ${facet.hint}` : facet.hint
   return (
-    <span className="bw-facet" data-tone={facet.tone} tabIndex={0} data-tip={`${name}: ${facet.hint}`} data-place="top" aria-label={`${name}: ${facet.label}. ${facet.hint}`}>
+    <span className="bw-facet" data-tone={facet.tone} tabIndex={0} data-tip={`${name}: ${hint}`} data-place="top" aria-label={`${name}: ${facet.label}. ${hint}`}>
       <span className="bw-facet-name">{name}</span>
       <span className="bw-facet-value">
         <Glyph size={14} weight="fill" aria-hidden />
@@ -83,7 +84,7 @@ export function GapCard(g: GapCardProps) {
   const { Glyph } = CELL[g.shift]
   const slots = Math.max(g.target, g.staffed)
   return (
-    <article className="bw-gap" data-kind={g.kind}>
+    <article className="bw-gap" data-kind={g.kind} data-state={g.state}>
       <header className="bw-gap-head">
         <span className="bw-cell" data-kind={g.shift} aria-hidden>
           <Glyph size={16} weight="fill" />
@@ -109,9 +110,9 @@ export function GapCard(g: GapCardProps) {
         {g.staffed} nurses · minimum {g.minimum} · target {g.target}
       </p>
       <div className="bw-facets">
-        <FacetTag name="Kind" facet={KIND[g.kind]} />
-        <FacetTag name="Priority" facet={PRIORITY[g.priority]} />
-        <FacetTag name="State" facet={STATE[g.state]} />
+        <FacetTag name={g.state === "covered" ? "Previous gap" : "Gap type"} facet={KIND[g.kind]} meaning={g.state === "covered" ? "The staffing problem this cover resolved." : "What is missing from this shift."} />
+        <FacetTag name="Priority" facet={PRIORITY[g.priority]} meaning="How soon the manager needs to act, based on the staffing gap and shift start." />
+        <FacetTag name="Cover status" facet={STATE[g.state]} meaning="Where finding and applying cover for this gap stands." />
       </div>
       {g.note && <p className="bw-gap-note">{g.note}</p>}
       {g.children}
@@ -150,7 +151,7 @@ export function Section({ label, aside, children }: { label: string; aside?: Rea
 /** Big numbers for the facts a choice rests on. */
 export function Stats({ items }: { items: { label: string; value: ReactNode; hint?: string }[] }) {
   return (
-    <dl className="bw-kpis">
+    <dl className="bw-kpis" data-cols={items.length === 4 ? "2" : undefined}>
       {items.map((s) => (
         <div key={s.label} className="bw-kpi">
           <dt>{s.label}</dt>

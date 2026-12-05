@@ -61,7 +61,11 @@ export function Roster(p: Props) {
   }, [plan])
   const filtered = rosterStaff(plan).filter((s) => p.filters.size === 0 || attrsOf(s).some((a) => p.filters.has(a)))
   // Day mode: the day's shifts in sequence, morning, afternoon, night, then leave, then whoever is off.
-  const staff = p.focusDay === undefined ? filtered : [...filtered].filter((s) => rankOn(byCell.get(`${s.id}:${p.focusDay}`)) !== 3).sort((a, b) => rankOn(byCell.get(`${a.id}:${p.focusDay}`)) - rankOn(byCell.get(`${b.id}:${p.focusDay}`)))
+  const staff = p.focusDay === undefined ? filtered : [...filtered].filter((s) => {
+    const key = `${s.id}:${p.focusDay}`
+    // Hide unrelated leave, but keep the absence being handled and its gap/request/cover markers.
+    return rankOn(byCell.get(key)) !== 3 || p.gaps.has(key) || p.waiting.has(key) || p.covers.has(key)
+  }).sort((a, b) => rankOn(byCell.get(`${a.id}:${p.focusDay}`)) - rankOn(byCell.get(`${b.id}:${p.focusDay}`)))
   const dayMode = p.focusDay !== undefined
 
   // Rows glide to their new place when the order changes (FLIP), unless motion is reduced.
@@ -126,6 +130,7 @@ export function Roster(p: Props) {
                     <button
                       type="button"
                       className="bw-day-button"
+                      disabled={dayMode && p.focusDay !== d}
                       aria-pressed={p.focusDay === d}
                       title={p.focusDay === d ? "Back to the whole month" : "Zoom in on this day"}
                       onClick={() => p.onFocusDay(p.focusDay === d ? undefined : d)}
@@ -190,10 +195,10 @@ export function Roster(p: Props) {
                               <span className="bw-shift-mark" data-kind={s} aria-hidden>
                                 <Glyph size={12} weight="fill" />
                               </span>
-                              {SHIFT_LABEL[s]} · {n} of {ward.targets[s] + min - ward.minimums[s]} · min {min}
+                              {SHIFT_LABEL[s]} · <span className="bw-coverage-count" data-low={flag ? "" : undefined}>{n}</span> of {ward.targets[s] + min - ward.minimums[s]} · min {min}
                             </span>
                           ) : (
-                            n
+                            <span className="bw-coverage-count" data-low={flag ? "" : undefined}>{n}</span>
                           )}
                           {flag && <span className="sr-only">{flag === "short" ? ", below minimum" : ", below target"}</span>}
                         </td>
@@ -240,7 +245,7 @@ export function Roster(p: Props) {
                   const cover = p.covers.get(key)
                   const wait = p.waiting.get(key)
                   const selected = p.selected.some((c) => c.staffId === s.id && c.date === d)
-                  const clickable = s.role !== "student"
+                  const clickable = s.role !== "student" && (!dayMode || p.focusDay === d)
                   const label = `${shortName(s)}, ${DAY_LONG[weekday(d)]} ${Number(d.slice(8))}: ${kind ? SHORT[kind] : "off"}${gap ? `. ${gap}` : ""}${cover ? `. ${cover.note}` : ""}${wait ? `. ${wait}` : ""}`
                   const style = (lit ? { "--lit": `var(--bw-edge-${lit})` } : {}) as CSSProperties
                   return (
@@ -330,7 +335,7 @@ function GroupRow({ days, focusDay, rank, weekend }: { days: IsoDate[]; focusDay
         <td key={d} {...weekend(d)} {...(d === focusDay ? { "data-focus": "" } : { "data-dim": "" })}>
           {d === focusDay && (
             <span className="bw-group-label">
-              {shift ? `${SHIFT_LABEL[shift]} · ${shiftHours(shift)}` : "Off"}
+              {shift ? `${SHIFT_LABEL[shift]} · ${shiftHours(shift)}` : rank === 3 ? "Affected absence" : "Off"}
             </span>
           )}
         </td>

@@ -9,12 +9,12 @@ Open it at `/prototype`. Any state opens directly with `?step=`: `overview`, `re
 | Area | What it holds | Built from |
 | --- | --- | --- |
 | Top bar | Product, ward, Restart demo, the manager | DNA `TopNav`, `Button`, `Avatar` |
-| Left rail | Roster, Staff, Flow, Documents; opens on hover | DNA `Sidebar`, collapsed |
+| Left rail | Prototype and case-study pages; opens by its button | DNA `Sidebar`, collapsed |
 | Month header | The demo's date and clock, plan version | Bloc |
 | Month strip | Below minimum, no spare, below target, rules touched, extra shifts, agency shifts; a change since the published plan shows the old value struck through. Each box explains itself on hover and is a switch: on, it takes its own muted colour and lights its shifts on the roster (day header, staffing count and shift tiles) | Bloc `MonthStrip`, computed by `figures()` and `figureShifts()` |
 | Filters | Everyone, or by rotating, nights only, mornings only, new graduates, students, agency: the same icons as the nurse column | Bloc `Filters` |
-| Roster | February with staffing on top (morning, afternoon, night against minimum and target; under target orange, under minimum red; collapsible), then 30 nurses and 2 students. Shifts and leave as coloured icon tiles: leave hatched, training dashed. Each nurse's contract and restrictions as icons with a hint. Every cell has a hover state. Uncovered cells marked; a cover marks both ends, Replaced on the nurse who can't work (no longer assigned) and Covering on the nurse who covers, and clicking either opens the cover's details. Clicking a shift reports an incident, Shift-click extends it to a period, clicking the selected cell again lets it go. Clicking a day's header opens day mode: the nurse column steps aside, the day's cells become cards with photo and name, and the rows restack softly in shift order (morning, afternoon, night, leave, off); the staffing counts name their shift and the rest of the month dims. Moving to another day only swaps the cards; click again or press Escape to return | Bloc `Roster` |
-| Side panel | One state of the flow at a time, with the step trail | DNA `Drawer`, inline; wider for the options |
+| Roster | February with staffing on top (morning, afternoon, night against minimum and target; under target orange, under minimum red; collapsible), then 30 nurses and 2 students. Shifts and leave as coloured icon tiles: leave hatched, training dashed. Each nurse's contract and restrictions as icons with a hint. Every cell has a hover state. Uncovered cells marked; a cover marks both ends, Replaced on the nurse who can't work (no longer assigned) and Covering on the nurse who covers, and clicking either opens the cover's details. Clicking a shift reports an incident, Shift-click extends it to a period, clicking the selected cell again lets it go. Clicking a day's header opens day mode: the nurse column steps aside, the day's cells become cards with photo and name, and the rows restack softly in shift order (morning, afternoon, night, affected absence, off); unrelated leave stays hidden, while uncovered, waiting and replaced nurses remain visible; the staffing counts name their shift and the rest of the month dims. Other dates and their cells are disabled, including for keyboard use; click the active date again or press Escape to return before choosing another day | Bloc `Roster` |
+| Side panel | One state of the flow at a time, with the step trail | Bloc panel with a fixed action footer; wider for the options |
 
 ## Panel states
 
@@ -40,7 +40,9 @@ DNA has no component for these yet, so Bloc composes them from DNA primitives an
 
 - **Computed:** the plan versions (an absence removes a shift, a cover adds one), every figure, the gap and its priority, What it changes for each option, the roster and its coverage.
 - **Sample, from scenario A:** the option list, its order and reasons, the nurses' hours and fairness facts, the blocked counts and the re-check items. Cover ranking is not ported yet.
-- **Not built:** the demand-change path after the form, several gaps from one incident, the agency approval detail, scenario B.
+- **Not built:** demand changes (disabled with an explanation), cover for other nurses or periods, the agency approval detail, scenario B. The form can explore other nurses and periods, but progressing is limited to Sergi on 10 February so sample cover cannot be applied to an unrelated incident. Restart the demo before reporting a second incident.
+
+**Deliberately deferred due to time constraints:** direct add/remove staffing actions in day focus. The current prototype demonstrates adjustments through a reported incident and reviewed cover. A general shift editor would need its own request and impact handling; it is outside this exercise slice.
 
 ## Incidents and alerts (round 4)
 
@@ -53,8 +55,17 @@ DNA has no component for these yet, so Bloc composes them from DNA primitives an
 
 Decision panels share one language: a gap card (shift, staffing meter, labelled Kind, Priority and State tags with hints), system notices with an icon, big numbers for facts, and "What it changes" with moved figures first and unchanged ones in one line.
 
-Milestones: a done step can be reopened with a click while nothing is sent; steps that can't change (reported from the app, request out, applied) look disabled and say why on hover. Borders keep one width all around (no accent stripes); secondary buttons have a grey fill.
+Milestones: a done step can be reopened with a click while nothing is sent; steps that can't change (reported from the app, request out, applied) look disabled and say why on hover. Across the platform, component edges use DNA’s default border width (1 px in Zero) in every state. Selection changes colour or fill, with no doubled inset stroke; focus alone gets DNA’s focus width (2 px in Zero): the built-in edge on DNA controls, an outline on custom controls. Elevation uses DNA shadows. The panel body uses the surface token (white in light mode); secondary buttons have a grey fill.
 
 ## One roof (round 6)
 
 The rail holds every page in two groups. **Prototype:** Roster, Incidents, Staff. **Case study**, in walkthrough order: Flow (the canvas), Alternatives, Assumptions, Documents. All open in the main panel at `/prototype/<page>` (documents at `/prototype/documents/<slug>`); the incident panel stays beside Roster and Incidents only. Links inside these pages stay in the app, and canvas links open the prototype at their moment. The standalone site pages still exist for opening documentation on its own. The rail opens by its button only.
+
+
+## Supporting nurse app
+
+`/prototype/nurse-app` translates Ainhoa's personal roster into a February week selector, selected-day detail and upcoming shifts. It is a supporting mobile concept, outside the manager shell, with a phone-width surface on desktop. It reads the same live plan as the roster.
+
+After sending Ainhoa's cover request, **Open Ainhoa's phone** replaces the simulated Yes/No buttons. The request explains the shift, deadline, extra hours and compensation; declining requires no reason. Acceptance remains pending until the manager applies, at which point the shift appears in the personal schedule. Timeout history is described as closed, without claiming she declined. Other candidates retain the existing simulated responses.
+
+**Back to manager** and browser Back preserve the shared in-memory flow. The Case study rail also opens Nurse app. A direct visit or refresh seeds the sample waiting request, as the other prototype entry points seed a scenario state. Internal navigation does not reset it. No backend, cross-device sync, absence-report form or wider nurse app is implied. The walkthrough uses this view for 15–20 seconds after Send request. [Lean plan and Claude review decisions](plans/nurse-mobile.md).
