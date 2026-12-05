@@ -1,5 +1,5 @@
 /* The hero illustration: a small roster with notices around it, on one loop (timeline below). */
-.bh { --bh-loop: calc(var(--dna-duration-slow) * 40); --bh-row: var(--dna-size-control-md); display: flex; flex-direction: column; gap: var(--dna-space-md); font-size: var(--dna-text-label-sm-font-size); }
+.bh { --bh-loop: calc(var(--dna-duration-slow) * 40); --bh-row: var(--dna-size-control-md); position: relative; margin: var(--dna-space-2xl) var(--dna-space-2xl) var(--dna-space-2xl) var(--dna-space-xl); font-size: var(--dna-text-label-sm-font-size); }
 .bh-card { display: flex; flex-direction: column; gap: var(--dna-space-md); padding: var(--dna-space-lg); border: var(--dna-border-width-default) solid var(--dna-color-border-default); border-radius: var(--dna-radius-xl); background: var(--dna-color-bg-surface); box-shadow: var(--dna-shadow-overlay); }
 .bh-head { display: flex; justify-content: space-between; align-items: center; color: var(--dna-color-fg-muted); }
 .bh-status { display: grid; }
@@ -31,29 +31,30 @@
 .bh-roll-strip > svg { height: var(--bh-row); width: var(--dna-size-icon-sm); flex-shrink: 0; }
 .bh-roll { color: inherit; }
 /* Notices around the roster. */
-.bh-notices { display: grid; justify-items: end; }
-.bh-pop { grid-area: 1 / 1; display: flex; align-items: center; gap: var(--dna-space-sm); padding: var(--dna-space-sm) var(--dna-space-md); border: var(--dna-border-width-default) solid var(--dna-color-border-default); border-radius: var(--dna-radius-lg); background: var(--dna-color-bg-surface); box-shadow: var(--dna-shadow-overlay); white-space: nowrap; opacity: 0; }
+/* Two spots around the roster; in each, one notice gives way to the next, so they never stack. */
+.bh-notices { display: contents; }
+.bh-pop { position: absolute; z-index: 1; display: flex; align-items: center; gap: var(--dna-space-sm); padding: var(--dna-space-sm) var(--dna-space-md); border: var(--dna-border-width-default) solid var(--dna-color-border-default); border-radius: var(--dna-radius-lg); background: var(--dna-color-bg-surface); box-shadow: var(--dna-shadow-overlay); white-space: nowrap; opacity: 0; }
 .bh-pop > span { display: flex; flex-direction: column; }
 .bh-pop small { color: var(--dna-color-fg-muted); }
 .bh-pop strong { font-weight: var(--dna-font-weight-semibold); }
 .bh-pop-icon { flex-shrink: 0; }
-.bh-alert { border-color: var(--dna-color-red-300); animation: bh-alert var(--bh-loop) infinite; }
+.bh-alert { top: calc(var(--dna-space-2xl) * -1); left: calc(var(--dna-space-xl) * -1); border-color: var(--dna-color-red-300); animation: bh-alert var(--bh-loop) infinite; }
 .bh-alert .bh-pop-icon { color: var(--dna-color-red-600); }
-.bh-best { border-color: var(--dna-color-teal-300); animation: bh-best var(--bh-loop) infinite; }
+.bh-best { top: 46%; right: calc(var(--dna-space-2xl) * -1); border-color: var(--dna-color-teal-300); animation: bh-best var(--bh-loop) infinite; }
 .bh-tag { display: inline-flex; flex-direction: row !important; align-items: center; gap: var(--dna-space-3xs); padding: var(--dna-space-3xs) var(--dna-space-xs); border-radius: var(--dna-radius-full); background: var(--dna-color-teal-100); color: var(--dna-color-teal-700); font-weight: var(--dna-font-weight-semibold); }
-.bh-rules { animation: bh-rules var(--bh-loop) infinite; }
+.bh-rules { top: calc(var(--dna-space-2xl) * -1); left: calc(var(--dna-space-xl) * -1); animation: bh-rules var(--bh-loop) infinite; }
 .bh-rules .bh-pop-icon { color: var(--dna-color-teal-700); }
-.bh-metric { animation: bh-metric var(--bh-loop) infinite; }
+.bh-metric { top: 46%; right: calc(var(--dna-space-2xl) * -1); animation: bh-metric var(--bh-loop) infinite; }
 .bh-metric strong { font-size: var(--dna-text-heading-sm-font-size); }
 .bh-after { color: var(--dna-color-teal-700); }
 /*
- * Timeline, as a share of the loop. Notices take turns in one place: each slides up in, then up and out.
+ * Timeline, as a share of the loop. Top-left: the sick call, then the plan check. Right: best fit, then the month figure.
  *  8% the sick call arrives · 13% the afternoon opens a gap · 18–32% candidates spin and land on Ainhoa · 32% best fit
  *  52–60% other shifts re-roll while the plan is checked · 66% cover applied · 68% the month's figure · 92% reset.
  */
-@keyframes bh-alert { 0%, 8% { opacity: 0; transform: translateY(var(--dna-space-sm)); } 11%, 26% { opacity: 1; transform: none; } 29%, 100% { opacity: 0; transform: translateY(calc(var(--dna-space-sm) * -1)); } }
-@keyframes bh-best { 0%, 30% { opacity: 0; transform: translateY(var(--dna-space-sm)); } 33%, 48% { opacity: 1; transform: none; } 51%, 100% { opacity: 0; transform: translateY(calc(var(--dna-space-sm) * -1)); } }
-@keyframes bh-rules { 0%, 50% { opacity: 0; transform: translateY(var(--dna-space-sm)); } 53%, 64% { opacity: 1; transform: none; } 67%, 100% { opacity: 0; transform: translateY(calc(var(--dna-space-sm) * -1)); } }
+@keyframes bh-alert { 0%, 8% { opacity: 0; transform: translateY(var(--dna-space-sm)); } 11%, 47% { opacity: 1; transform: none; } 50%, 100% { opacity: 0; transform: translateY(calc(var(--dna-space-sm) * -1)); } }
+@keyframes bh-best { 0%, 30% { opacity: 0; transform: translateY(var(--dna-space-sm)); } 33%, 63% { opacity: 1; transform: none; } 66%, 100% { opacity: 0; transform: translateY(calc(var(--dna-space-sm) * -1)); } }
+@keyframes bh-rules { 0%, 50% { opacity: 0; transform: translateY(var(--dna-space-sm)); } 53%, 91% { opacity: 1; transform: none; } 95%, 100% { opacity: 0; transform: translateY(calc(var(--dna-space-sm) * -1)); } }
 @keyframes bh-metric { 0%, 66% { opacity: 0; transform: translateY(var(--dna-space-sm)); } 69%, 91% { opacity: 1; transform: none; } 95%, 100% { opacity: 0; transform: translateY(calc(var(--dna-space-sm) * -1)); } }
 @keyframes bh-out { 0%, 12% { } 14%, 65% { background: var(--dna-color-red-100); border-color: var(--dna-color-red-400); border-style: dashed; color: var(--dna-color-red-600); } 67%, 92% { background: var(--dna-color-teal-100); border-color: var(--dna-color-teal-400); border-style: solid; color: var(--dna-color-teal-700); } 100% { } }
 @keyframes bh-out-face { 0%, 12% { opacity: 0; } 14%, 17% { opacity: 1; } 19%, 100% { opacity: 0; } }
@@ -64,9 +65,14 @@
 @keyframes bh-ok { 0%, 65% { opacity: 0; } 67%, 92% { opacity: 1; } 96%, 100% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
   .bh, .bh * { animation: none !important; }
-  .bh-in, .bh-reel, .bh-metric { opacity: 1; }
+  .bh-in, .bh-reel, .bh-metric { top: 46%; right: calc(var(--dna-space-2xl) * -1); opacity: 1; }
   .bh-reel { transform: translateY(calc(var(--bh-row) * -4)); }
   .bh-roll-strip { transform: translateY(calc(var(--bh-row) * -3)); }
   .bh-out, .bh-in { background: var(--dna-color-teal-100); border-color: var(--dna-color-teal-400); color: var(--dna-color-teal-700); }
 }
-@media (max-width: 800px) { .bh-notices { justify-items: start; } .bh-pop { white-space: normal; } }
+@media (max-width: 800px) {
+  .bh { margin: var(--dna-space-3xl) 0; }
+  .bh-alert, .bh-rules { left: var(--dna-space-sm); }
+  .bh-best, .bh-metric { top: auto; bottom: calc(var(--dna-space-2xl) * -1); right: var(--dna-space-sm); }
+  .bh-pop { white-space: normal; }
+}

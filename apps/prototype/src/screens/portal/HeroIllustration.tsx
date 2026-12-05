@@ -26,7 +26,7 @@ const photo = (id: string) => `/portraits/${id}.jpg`
 export function HeroIllustration() {
   return (
     <div className="bh" aria-hidden>
-      {/* One notice at a time, each replacing the last, so none covers the roster. */}
+      {/* Notices around the roster: two spots, each showing one notice at a time. */}
       <div className="bh-notices">
         <div className="bh-pop bh-alert">
           <img src={photo("n12")} alt="" />
