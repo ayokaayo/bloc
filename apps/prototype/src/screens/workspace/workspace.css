@@ -883,8 +883,7 @@ button.bw-stat[aria-pressed="true"] .bw-stat-icon {
 }
 
 /* The figure boxes explain themselves on hover and focus. */
-.bw-stat[data-tip]::after {
-  content: attr(data-tip);
+.bw-stat-tip {
   position: absolute;
   left: var(--dna-space-xs);
   top: calc(100% + 6px);
@@ -907,12 +906,12 @@ button.bw-stat[aria-pressed="true"] .bw-stat-icon {
   transition-delay: 0s;
   z-index: 20;
 }
-.bw-stat[data-tip]:hover::after,
-.bw-stat[data-tip]:focus-visible::after {
+.bw-stat:hover .bw-stat-tip,
+.bw-stat:focus-visible .bw-stat-tip {
   opacity: 1;
   transition-delay: 300ms;
 }
-.bw-stat:last-child[data-tip]::after {
+.bw-stat:last-child .bw-stat-tip {
   left: auto;
   right: var(--dna-space-xs);
 }
@@ -1337,6 +1336,7 @@ button.bw-cell {
 }
 .bw-facet:focus-visible { outline: var(--dna-border-width-focus) solid var(--dna-color-border-focus); }
 .bw-facet-name {
+  font-weight: var(--dna-font-weight-bold);
   font-family: var(--dna-text-label-sm-font-family);
   font-size: 11px;
   letter-spacing: 0.04em;
@@ -1660,3 +1660,18 @@ button.bw-cell {
 
 /* Four summary values form two balanced rows rather than leaving an orphan cell. */
 .bw-kpis[data-cols="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+/* Low staffing counts use the same compact tile and single edge as roster entries. */
+.bw-coverage-count {
+  display: inline-grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: var(--dna-size-control-sm);
+  height: var(--dna-size-control-sm);
+  border: var(--dna-border-width-default) solid transparent;
+  border-radius: var(--dna-radius-sm);
+  flex-shrink: 0;
+}
+.bw-coverage-count[data-low] { border-color: var(--dna-color-fg-danger); }
+.bw-stat-tip strong,
+.bw-side strong { font-weight: var(--dna-font-weight-bold); }

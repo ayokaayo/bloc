@@ -195,10 +195,10 @@ export function Roster(p: Props) {
                               <span className="bw-shift-mark" data-kind={s} aria-hidden>
                                 <Glyph size={12} weight="fill" />
                               </span>
-                              {SHIFT_LABEL[s]} · {n} of {ward.targets[s] + min - ward.minimums[s]} · min {min}
+                              {SHIFT_LABEL[s]} · <span className="bw-coverage-count" data-low={flag ? "" : undefined}>{n}</span> of {ward.targets[s] + min - ward.minimums[s]} · min {min}
                             </span>
                           ) : (
-                            n
+                            <span className="bw-coverage-count" data-low={flag ? "" : undefined}>{n}</span>
                           )}
                           {flag && <span className="sr-only">{flag === "short" ? ", below minimum" : ", below target"}</span>}
                         </td>

@@ -256,7 +256,7 @@ function Overview(p: PanelProps): PanelContent {
           </Section>
         )}
         <Text style="body.sm" color="muted" align="center">
-          Nurses report from their app. To report by hand, click a shift on the roster, or Shift-click for a period.
+          Nurses report from their app. To report by hand, <strong>click a shift</strong> on the roster, or <strong>Shift-click</strong> for a period.
         </Text>
       </>
     ),
@@ -338,14 +338,17 @@ function ReportForm({ flow, setFlow }: PanelProps) {
             </Notice>
           )}
           <NursePicker value={d.staffId} onChange={(staffId) => setDraft({ staffId })} />
-          <DatePicker
-            key={`when-${d.start}-${d.end}`}
-            label="When"
-            mode="range"
-            defaultValue={{ start: d.start, end: d.end }}
-            description="One day or a period. On the roster, Shift-click another day to extend."
-            onChange={(v) => v && typeof v === "object" && setDraft({ start: v.start, end: v.end })}
-          />
+          <div className="bw-stack-3xs">
+            <DatePicker
+              key={`when-${d.start}-${d.end}`}
+              label="When"
+              mode="range"
+              defaultValue={{ start: d.start, end: d.end }}
+              description="One day or a period."
+              onChange={(v) => v && typeof v === "object" && setDraft({ start: v.start, end: v.end })}
+            />
+            <Text style="body.sm" color="muted">On the roster, <strong>Shift-click another day</strong> to extend.</Text>
+          </div>
           <div className="bw-box" data-tone="sunken" style={{ gap: "var(--dna-space-2xs)" }}>
             <Text style="label.sm" color="muted">
               {shifts.length === 0 ? "Their shifts in this period" : shifts.length === 1 ? "1 shift in this period" : `${shifts.length} shifts in this period`}
