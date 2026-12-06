@@ -52,8 +52,8 @@ export function AssumptionsPage() {
       <nav className="as-back" aria-label="Back"><Link label="Overview" href={OVERVIEW} iconStart="arrow-left" style="label.md" /></nav>
       <main className="as-page">
         <header className="as-intro">
-          <span className="as-eyebrow">Deliverable 4 · Five assumptions</span>
-          <h1>Assumptions and questions</h1>
+          <span className="as-eyebrow">Deliverable 4 · Assumptions</span>
+          <h1>Assumptions, questions and improvements</h1>
           <p>These decisions rest mostly on desk research and informal conversations with registered nurses.</p>
         </header>
         <ol className="as-list">
