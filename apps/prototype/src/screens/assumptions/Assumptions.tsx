@@ -5,32 +5,32 @@ import "./assumptions.css"
 /** Deliverable 4. The same five as docs/assumptions.md: keep them in step. */
 const ASSUMPTIONS = [
   {
-    claim: "Managers re-plan at a desk; nurses use their phone.",
-    detail: "Absences arrive from the nurse's app, and nurses answer cover requests there.",
-    ifWrong: "The manager's side needs a phone-first flow, and absences still arrive by call and must be typed in.",
-    ask: [{ who: "Ward managers", q: "Where are you when a sick call comes in?" }, { who: "Nurses", q: "Would you answer a cover request from an app?" }],
+    claim: "We built the scenario ourselves.",
+    detail: "The ward, its staffing numbers and the incidents are ours, made from data we considered reasonable. The legal framing was sourced and used as a reference.",
+    ifWrong: "The context is easy to adjust, but the conclusions would likely be different.",
+    ask: [{ who: "Nursing management and IT", q: "How is this context stored and kept current, when staff, rules and demand change so often?" }],
   },
   {
-    claim: "Minimums are hospital policy, and one spare nurse per shift is the aim.",
-    detail: "No binding nurse-to-patient ratio applies, so 5, 4 and 3 nurses are the hospital's floor and one above is a goal.",
+    claim: "Managers work on a desktop; nurses use their phone.",
+    detail: "Absences and time-off requests arrive entirely through an app, and nurses answer cover requests there too.",
+    ifWrong: "The manager's side needs a phone-first flow, and absences still arrive by call or message and must be typed in.",
+    ask: [{ who: "Ward managers", q: "Where are you normally when a sick-leave call comes in?" }, { who: "Nurses", q: "How do you receive cover requests today, and what would be the ideal channel?" }],
+  },
+  {
+    claim: "Staffing levels and minimums are hospital policy.",
+    detail: "The numbers in this study are made up, planned for one spare nurse per shift.",
     ifWrong: "Gaps, priorities and the \"leave it open\" option are measured against the wrong line.",
-    ask: [{ who: "Nursing management", q: "Who sets the minimums, and is one spare per shift what you plan for?" }],
+    ask: [{ who: "Nursing management", q: "How are staffing levels and minimums normally set, and by whom?" }],
   },
   {
     claim: "Losing the spare is a choice, not an emergency.",
     detail: "When a shift drops to its minimum, the manager decides whether to cover it, and leaving it open needs no reason.",
     ifWrong: "Margin gaps become mandatory work and \"leave it open\" needs a reason or approval.",
-    ask: [{ who: "Ward managers", q: "When a shift is down to its minimum, do you look for cover or wait?" }],
-  },
-  {
-    claim: "Sundays off and confirmed vacation can't be given up, and short-notice changes are always a request.",
-    detail: "Bloc blocks the first, and any change inside 5 days becomes a request the nurse can refuse.",
-    ifWrong: "More nurses become eligible, and some cover could be assigned rather than asked.",
-    ask: [{ who: "HR", q: "Can a nurse agree to a third Sunday in four, and can short-notice cover ever be required?" }],
+    ask: [{ who: "Ward managers", q: "Are minimums a hard limit or a reference?" }, { who: "Nurses", q: "The last time your shift ran at its minimum, what did you have to leave undone?" }],
   },
   {
     claim: "One manager handles every incident and approves agency cost on the spot.",
-    detail: "The brief speaks of managers only, so Bloc has a single role that also books agency nurses.",
+    detail: "Only managers are mentioned in the brief, so we assumed no further approval is needed.",
     ifWrong: "Agency options need an approval step and a second role, and out-of-hours incidents need a hand-off.",
     ask: [{ who: "Nursing management", q: "Who handles a sick call at 19:00 on a Sunday, and who must approve agency cost?" }],
   },
@@ -44,7 +44,7 @@ export function AssumptionsPage() {
         <header className="as-intro">
           <span className="as-eyebrow">Deliverable 4 · Five assumptions</span>
           <h1>Assumptions and questions</h1>
-          <p>Mostly desk research, plus one informal conversation with a former ward nurse. No manager was interviewed.<br />These five assumptions shape the design: if one is wrong, the design changes.</p>
+          <p>These decisions rest mostly on desk research and informal conversations with registered nurses.<br />If one of these five assumptions is wrong, the design changes.</p>
         </header>
         <ol className="as-list">
           {ASSUMPTIONS.map((a, i) => (
@@ -53,11 +53,14 @@ export function AssumptionsPage() {
                 <span className="as-n">{String(i + 1).padStart(2, "0")}</span>
                 <h2>{a.claim}</h2>
                 <p>{a.detail}</p>
-                <p className="as-wrong"><span className="as-icon" data-tone="warning"><Icon name="alert-triangle" size="md" color="warning" /></span><span><strong>If wrong:</strong> {a.ifWrong}</span></p>
+                <div className="as-wrong">
+                  <span className="as-icon" data-tone="warning"><Icon name="alert-triangle" size="md" color="warning" /></span>
+                  <div><span className="as-label" data-tone="warning">If wrong</span><p>{a.ifWrong}</p></div>
+                </div>
               </div>
               <div className="as-ask">
-                <span className="as-ask-label"><span className="as-icon" data-tone="info"><Icon name="chat" size="md" color="info" /></span>What we'd ask</span>
-                {a.ask.map((q) => <div key={q.who}><span className="as-who">{q.who}</span><p>{q.q}</p></div>)}
+                <span className="as-ask-label"><span className="as-icon" data-tone="info"><Icon name="chat" size="md" color="info" /></span><span className="as-label" data-tone="info">What we'd ask</span></span>
+                {a.ask.map((q) => <figure key={q.who} className="as-q"><blockquote>{q.q}</blockquote><figcaption>{q.who}</figcaption></figure>)}
               </div>
             </li>
           ))}
