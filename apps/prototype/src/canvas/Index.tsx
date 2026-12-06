@@ -1,7 +1,6 @@
 import { Badge, Card, Grid, Link, List, ListItem, PageHeader, Section, Stack, Text } from "@dna/web"
 import { documents } from "../pages/documents/catalog.ts"
 import { OVERVIEW } from "../routes.ts"
-import { REPO_URL } from "./graph.ts"
 
 // Assumptions and alternatives are deliverables, opened from the overview; their written notes stay here.
 const references = documents.filter(doc => doc.category === "Project" && doc.slug !== "assumptions")
@@ -47,7 +46,6 @@ export function Index() {
         </div>
         <Stack direction="row" align="center" justify="between" gap="md" wrap>
           <Text style="body.sm" color="muted">Scenario A is interactive. Ranking and re-check explanations remain illustrative.</Text>
-          <Link label="Source on GitHub" href={REPO_URL} external style="label.sm" />
         </Stack>
       </Stack>
     </main>

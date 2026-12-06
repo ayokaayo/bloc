@@ -17,7 +17,7 @@ export interface GraphNode {
   status?: { label: string; tone: Tone }
   /** An app route, such as /prototype?step=report. It becomes the node's first link. */
   route?: string
-  /** More links, such as a doc on GitHub. At most 3 links in all. */
+  /** More links, such as a related document. At most 3 links in all. */
   links?: { label: string; href: string }[]
   /** Top-left corner on the canvas. Flow cards share a 480 × 256 layout grid. */
   position: { x: number; y: number }
@@ -42,8 +42,6 @@ export interface GraphEdge {
 
 export type Side = "top" | "right" | "bottom" | "left"
 
-export const REPO_URL = "https://github.com/ayokaayo/bloc"
-const doc = (file: string) => `${REPO_URL}/blob/main/docs/${file}`
 
 const col = (n: number) => n * 480
 const row = (n: number) => n * 256

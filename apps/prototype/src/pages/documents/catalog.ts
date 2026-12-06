@@ -71,13 +71,13 @@ export const documents: Document[] = [
   { slug: "journey", title: "Manager journey", description: "The manager’s morning, the approved decisions and the three prototype moments.", category: "Research", status: "Desk research", source: "docs/research/journey.md", text: journey },
 ]
 
-/** Resolve repository-relative document links without losing external source citations. */
+/** Point repository-relative document links at the site's own pages; links to files the site doesn't show become plain text. */
 export function localDocumentLinks(text: string): string {
-  return text.replace(/\]\(([^\s)]+\.md)(#[^)]*)?\)/g, (original: string, href: string, hash = "") => {
+  return text.replace(/\[([^\]]*)\]\(([^\s)]+\.md)(#[^)]*)?\)/g, (original: string, label: string, href: string, hash = "") => {
     if (/^https?:/.test(href)) return original
     const file = href.split("/").at(-1)
     const target = documents.find(d => d.source.split("/").at(-1) === file)
-    return target ? `](/documents/${target.slug}${hash})` : `](https://github.com/ayokaayo/bloc/blob/main/${href.startsWith("../") ? href.slice(3) : "docs/" + href}${hash})`
+    return target ? `[${label}](/documents/${target.slug}${hash})` : label
   })
 }
 
