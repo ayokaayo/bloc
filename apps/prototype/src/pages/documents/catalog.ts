@@ -29,13 +29,19 @@ const titleOf = (id: string) => nodes.find(n => n.id === id)?.title ?? id
 const rowsOf = (kind: string, who = true) => nodes.filter(n => n.kind === kind).map(n => `| **${n.title}** |${who ? ` ${n.actor ?? ""} |` : ""} ${n.text ?? ""} |`).join("\n")
 const workflow = `# Workflow
 
-The diagram at [/flow](/flow), as a readable reference, built from the same configuration (\`canvas/flowModel.ts\`). A step is an action someone takes, a decision is the question being decided, a state is a condition a gap stays in until an event moves it on, and an event starts or ends the flow. Every change is compared with the February plan as published on 20 January. See [the workflow details](workflow.md) and [the model](model.md) for the full definitions.
+The diagram at [/flow](/flow), as a readable reference, built from the same configuration (\`canvas/flowModel.ts\`). A step is an action someone takes, a decision is the question being decided, a state is a condition one gap stays in until an event or step moves it on, an event is something that happens at a moment, and an end is where the flow stops for the plan. Every change is compared with the February plan as published on 20 January. See [the workflow details](workflow.md) and [the model](model.md) for the full definitions.
 
 ## Events
 
 | Event | Meaning |
 | --- | --- |
 ${rowsOf("event", false)}
+
+## Ends
+
+| End | Meaning |
+| --- | --- |
+${rowsOf("end", false)}
 
 ## Steps
 
@@ -55,7 +61,7 @@ ${rowsOf("decision")}
 | --- | --- |
 ${rowsOf("state", false)}
 
-Any shortage still open or waiting for an answer when its shift starts is recorded as running with a gap. Cover can still be applied during the shift.
+Any shortage still open or waiting for an answer when its shift starts is recorded as started short. Cover can still be applied during the shift.
 
 ## Branches
 

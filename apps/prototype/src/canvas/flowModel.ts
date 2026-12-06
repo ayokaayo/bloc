@@ -2,11 +2,12 @@
  * The re-planning workflow at /flow (redrawn 2026-12-06).
  * The owner picked A (one flowchart, the five gap states placed where they begin) over swimlanes.
  * Both follow docs/workflow.md: a step is an action someone takes, a decision is the question being decided,
- * a state is a condition a gap stays in until an event moves it on, and an event starts or ends the flow.
+ * a state is a condition one gap stays in until an event or step moves it on, an event is something that happens at a moment,
+ * and an end is where the flow stops for the plan (not a gap state).
  */
 
-export type FlowKind = "step" | "decision" | "state" | "event" | "note"
-export type Actor = "Bloc" | "Manager" | "Nurse"
+export type FlowKind = "step" | "decision" | "state" | "event" | "end" | "note"
+export type Actor = "Bloc" | "Manager" | "Nurse app"
 export type Side = "top" | "right" | "bottom" | "left"
 
 export interface FlowNode {
@@ -42,11 +43,12 @@ export interface FlowVariant {
   edges: FlowEdge[]
 }
 
-export const SIZE: Record<"step" | "decision" | "state" | "event" | "note", { w: number; h: number }> = {
+export const SIZE: Record<FlowKind, { w: number; h: number }> = {
   step: { w: 232, h: 104 },
   decision: { w: 232, h: 104 },
   state: { w: 208, h: 60 },
   event: { w: 200, h: 52 },
+  end: { w: 200, h: 52 },
   note: { w: 220, h: 56 },
 }
 
@@ -63,20 +65,20 @@ export const variantA: FlowVariant = {
     { id: "reported", kind: "event", title: "Incident reported", text: "Nurse app, or the manager by hand", x: ax(0), y: AY.r0 },
     { id: "impact", kind: "step", actor: "Bloc", title: "See impact", text: "Every shift it touches, against what each needs now.", x: ax(1), y: AY.r0 },
     { id: "gap", kind: "decision", actor: "Bloc", title: "Is there a gap?", text: "Asked per shift: shortage, fit or lost margin.", x: ax(2), y: AY.r0 },
-    { id: "open", kind: "state", title: "Open", text: "Options waiting for the manager", x: ax(3), y: AY.r0 },
+    { id: "open", kind: "state", title: "Open", text: "Needs cover", x: ax(3), y: AY.r0 },
     { id: "rank", kind: "step", actor: "Bloc", title: "Rank cover options", text: "Best fit first, with what it changes in the month.", x: ax(4), y: AY.r0 },
     { id: "pick", kind: "decision", actor: "Manager", title: "Which option to take?", text: "Ask the Best fit, another option, or leave it.", x: ax(5), y: AY.r0 },
-    { id: "nothing", kind: "event", title: "Nothing to cover", text: "Change logged", x: ax(2), y: AY.top },
+    { id: "nothing", kind: "end", title: "Nothing to cover", text: "No gap, change logged", x: ax(2), y: AY.top },
     { id: "withdrawn", kind: "event", title: "Incident withdrawn", text: "Requests cancelled", x: ax(3), y: AY.top },
     { id: "left", kind: "state", title: "Left open", text: "Logged; a shortage needs a reason", x: ax(5), y: AY.top },
-    { id: "short", kind: "state", title: "Running with a gap", text: "Any shortage still open at shift start", x: ax(6), y: AY.top },
+    { id: "short", kind: "state", title: "Started short", text: "Shortage still open at shift start", x: ax(6), y: AY.top },
     { id: "ask", kind: "step", actor: "Manager", title: "Ask nurse", text: "The shift, why them, what they're owed, a deadline.", x: ax(5), y: AY.r1 },
     { id: "waiting", kind: "state", title: "Waiting for an answer", text: "Still open on the roster", x: ax(4), y: AY.r1 },
-    { id: "answer", kind: "decision", actor: "Nurse", title: "What did the nurse answer?", text: "Yes, no, or nothing by the deadline.", x: ax(3), y: AY.r1 },
+    { id: "answer", kind: "decision", actor: "Nurse app", title: "What did the nurse answer?", text: "Yes, no, or nothing by the deadline.", x: ax(3), y: AY.r1 },
     { id: "fits", kind: "decision", actor: "Bloc", title: "Does it still fit the plan?", text: "The plan may have changed while waiting.", x: ax(2), y: AY.r1 },
     { id: "apply", kind: "step", actor: "Bloc", title: "Apply change", text: "New plan version; nurse and team told.", x: ax(1), y: AY.r1 },
     { id: "covered", kind: "state", title: "Covered", text: "The shift has what it needs", x: ax(0), y: AY.r1 },
-    { id: "done", kind: "event", title: "Plan up to date", text: "No gap left unresolved", x: ax(0), y: AY.r2 },
+    { id: "done", kind: "end", title: "Plan up to date", text: "No gap left unresolved", x: ax(0), y: AY.r2 },
   ],
   edges: [
     { source: "reported", target: "impact", style: "main" },
@@ -90,6 +92,7 @@ export const variantA: FlowVariant = {
     { source: "left", target: "short", label: "Shift starts", from: "right", to: "left", tone: "danger" },
     { source: "left", target: "rank", label: "Reopen", from: "left", to: "top", style: "loop" },
     { source: "pick", target: "ask", label: "Ask a nurse", from: "bottom", to: "top", style: "main" },
+    { source: "waiting", target: "short", label: "Shift starts", from: "bottom", to: "bottom", style: "plain", tone: "danger", above: 570 },
     { source: "ask", target: "waiting", from: "left", to: "right", style: "main" },
     { source: "waiting", target: "answer", from: "left", to: "right", style: "main" },
     { source: "answer", target: "fits", label: "Yes", from: "left", to: "right", style: "main" },

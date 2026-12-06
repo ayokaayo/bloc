@@ -98,7 +98,7 @@ The first option is marked **Best fit**, with a panel titled **What it changes**
 - **Several yeses:** re-check and apply each against the remaining need. If two nurses are needed, two suitable acceptances can be applied. Once the need is met, withdraw outstanding requests and thank surplus respondents without applying them. For a single vacancy, the first suitable acceptance applied wins.
 - **A yes after the deadline or after cover is found:** thanked, not applied.
 - **Contact hours:** no requests during a nurse's stated quiet hours, except Now requests to nurses who opted in for them.
-- **Unresolved during the shift (contingency):** at the actual start, record any unresolved shortage or fit gap as “Shift running with an unresolved gap”, including gaps waiting for an answer or deliberately left open. The same applies to a gap that arises during the shift. Log what was tried and continue seeking cover until the need is met or the shift ends. Clinical measures on the floor are out of scope.
+- **Unresolved during the shift (contingency):** at the actual start, record any unresolved shortage or fit gap as “Started short”, including gaps waiting for an answer or deliberately left open. The same applies to a gap that arises during the shift. Log what was tried and continue seeking cover until the need is met or the shift ends. Clinical measures on the floor are out of scope.
 
 ## Decisions
 
