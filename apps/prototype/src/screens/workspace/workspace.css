@@ -1025,8 +1025,9 @@ button.bw-stat:last-child {
   box-shadow: var(--dna-shadow-overlay);
   overflow: hidden;
 }
-.bw-side[data-wide] {
-  width: var(--dna-size-dialog-lg);
+/* One width for every panel, so moving between steps never makes the roster jump (owner, 2026-12-06). */
+.bw-side, .bw-side[data-wide] {
+  width: calc((var(--dna-size-dialog-md) + var(--dna-size-dialog-lg)) / 2);
 }
 .bw-side-head {
   display: flex;
@@ -1708,11 +1709,15 @@ button.bw-cell {
   justify-content: space-between;
   gap: var(--dna-space-sm);
   padding: var(--dna-space-sm);
-  border: var(--dna-border-width-default) solid var(--dna-color-border-default);
+  border: var(--dna-border-width-default) solid var(--dna-color-teal-300);
   border-radius: var(--dna-radius-md);
-  background: var(--dna-color-bg-surface);
+  background: var(--dna-color-teal-100);
   font-size: var(--dna-text-body-sm-font-size);
+  animation: bw-preview-in 320ms cubic-bezier(0.2, 0, 0, 1);
 }
+.bw-preview-bar strong { color: var(--dna-color-teal-700); }
+@keyframes bw-preview-in { from { opacity: 0; transform: translateY(calc(var(--dna-space-xs) * -1)); } }
+@media (prefers-reduced-motion: reduce) { .bw-preview-bar { animation: none; } }
 .bw-preview-bar small { display: block; color: var(--dna-color-fg-muted); margin-top: var(--dna-space-3xs); }
 .bw-preview-bar button { flex-shrink: 0; }
 .bw-preview-role { display: block; font-size: var(--dna-text-label-sm-font-size); color: var(--dna-color-fg-muted); font-weight: var(--dna-font-weight-regular); }

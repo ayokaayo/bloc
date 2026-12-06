@@ -58,8 +58,9 @@
 .bp-reference a { display: inline-flex; align-items: center; }
 .bp-reference a svg { transition: transform var(--dna-duration-normal); }
 .bp-reference a:hover svg { transform: translateX(var(--dna-space-3xs)); }
-.bp-author { font-size: var(--dna-text-label-sm-font-size); font-weight: var(--dna-font-weight-semibold); text-decoration: none; }
-.bp-author:hover { text-decoration: underline; }
+.bp-author { font-size: var(--dna-text-label-sm-font-size); color: var(--dna-color-fg-muted); }
+.bp-author a { font-weight: var(--dna-font-weight-semibold); text-decoration: none; }
+.bp-author a:hover { text-decoration: underline; }
 .bp-main { padding-top: var(--dna-space-2xl); }
 .bp-hero { padding-block-start: 0; }
 .bp-hero-copy > p { font-size: var(--dna-text-heading-md-font-size); line-height: var(--dna-text-heading-md-line-height); }

@@ -1,5 +1,5 @@
 import { publishedPlan, type Gap, type IsoDate, type Plan } from "@bloc/domain"
-import { AppShell, Avatar, Button, IconStyle, Sidebar, TopNav } from "@dna/web"
+import { AppShell, Button, IconStyle, Sidebar, TopNav } from "@dna/web"
 import { useEffect, useMemo, useRef, useState } from "react"
 import { dayLabel, figuresOf, newGaps, person, shortName, SHIFT_NAME, staffedOn, withAbsence, type IncidentInput } from "./model.ts"
 import { applyOption, GAP, OPTIONS, SCENARIO } from "./options.ts"
@@ -280,7 +280,6 @@ export function Workspace() {
           actions={
             <>
               <Button label="Restart demo" iconStart="refresh" size="sm" onPress={restart} />
-              <Avatar name="Carme Ribas" size="sm" tone="accent" />
             </>
           }
         />
@@ -337,7 +336,8 @@ export function Workspace() {
             </span>
           </header>
           <MonthStrip now={now} published={published} lit={lit} onToggle={toggleLit} />
-          <Filters counts={counts} on={filters} onToggle={toggleFilter} onClear={() => setFilters(new Set())} />
+          {/* While a cover is previewed the filters don't apply (both nurses stay visible), so they step aside. */}
+          {!preview && <Filters counts={counts} on={filters} onToggle={toggleFilter} onClear={() => setFilters(new Set())} />}
           <div className="bw-roster" ref={rosterRef}>
             <Roster
               plan={plan}

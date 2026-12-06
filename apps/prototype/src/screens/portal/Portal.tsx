@@ -48,7 +48,7 @@ export function Portal() {
             <Link label="Reference: documents, research and staff" href={REFERENCE} iconEnd="arrow-right" style="label.sm" />
             <Link label="AI tools used" href="/ai-tools" iconEnd="arrow-right" style="label.sm" />
           </nav>
-          <a className="bp-author" href="https://www.miguelangelo.tech">Miguel Angelo</a>
+          <span className="bp-author">Created by: <a href="https://www.miguelangelo.tech">Miguel Angelo</a></span>
         </footer>
       </main>
     </div>

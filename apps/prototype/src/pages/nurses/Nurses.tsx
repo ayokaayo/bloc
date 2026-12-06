@@ -13,8 +13,9 @@ import {
   type StaffMember,
   type StaffStatus,
 } from "@bloc/domain"
-import { DatePicker, Drawer, Image, List, ListItem, PageHeader, Section, Select, Stack, Surface, Table, Tabs, Text, type TableProps } from "@dna/web"
+import { Drawer, Image, List, ListItem, PageHeader, Section, Stack, Table, Tabs, Text, type TableProps } from "@dna/web"
 import { useMemo, useState } from "react"
+import "./nurses.css"
 import manifest from "../../../public/portraits/manifest.json"
 
 type Columns = TableProps["columns"]
@@ -153,7 +154,6 @@ function cellsOf(s: StaffMember, st: StaffStatus, date: string, leave: LeaveStat
   return cells
 }
 
-const HOURS = [8, 16, 23]
 
 type Group = "all" | "ward" | "agency"
 const GROUPS: { id: Group; label: string; icon: "users" | "home" | "globe"; count: number }[] = [
@@ -163,8 +163,8 @@ const GROUPS: { id: Group; label: string; icon: "users" | "home" | "globe"; coun
 ]
 
 export function Nurses() {
-  const [date, setDate] = useState(basePlan.days[0] ?? "")
-  const [hour, setHour] = useState(8)
+  const date = basePlan.days[0] ?? ""
+  const hour = 8
   const [open, setOpen] = useState<string | null>(null)
   const [group, setGroup] = useState<Group>("all")
   const everyone = useMemo(() => [...ward.staff, ...ward.agency], [])
@@ -189,27 +189,6 @@ export function Nurses() {
           title="Staff Sheet"
           description={`${everyone.length} people · ${ward.name}. Profiles, availability and workload. Select a person for details.`}
         />
-        <Surface border padding="md" background="sunken">
-          <Stack gap="sm">
-            <Stack direction="row" gap="sm" align="baseline" wrap>
-              <Text style="label.md">Roster snapshot</Text>
-              <div aria-live="polite" aria-atomic="true"><Text style="body.md">{dayMonth(date)} {date.slice(0, 4)} · {hh(hour)}</Text></div>
-            </Stack>
-            <Text style="body.sm" color="muted">Rest, leave and hours are shown for this moment in the {MONTH} demo roster.</Text>
-            <details>
-              <summary className="font-text text-label-md text-fg-default" style={{ cursor: "pointer" }}>Change snapshot</summary>
-              <div style={{ marginTop: "var(--dna-space-md)" }}>
-                <Stack gap="sm">
-                  <Stack direction="row" gap="md" align="end" wrap>
-                    <DatePicker label="Snapshot date" value={date} minValue={basePlan.days[0] ?? date} maxValue={basePlan.days.at(-1) ?? date} onChange={(v) => typeof v === "string" && setDate(v)} />
-                    <Select label="Snapshot time" options={HOURS.map((h) => ({ value: String(h), label: hh(h) }))} defaultValue={String(hour)} onChange={(v) => setHour(Number(v))} />
-                  </Stack>
-                  <Text style="body.sm" color="muted">Changing the snapshot recalculates the table and profile status. It does not edit the roster.</Text>
-                </Stack>
-              </div>
-            </details>
-          </Stack>
-        </Surface>
         <Tabs label="Show" tabs={GROUPS} defaultValue={group} onChange={(id) => setGroup(id as Group)} />
         <Table key={group} label="Staff Sheet" columns={columns} rows={rows} density="regular" defaultSort={{ column: "nurse" }} onRowAction={setOpen} />
         <Text style="body.sm" color="muted">Mock roster · Portraits are AI-generated illustrations of fictional staff.</Text>
