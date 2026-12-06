@@ -11,33 +11,26 @@ Each phase maps to a deliverable in [docs/brief.md](docs/brief.md).
 | 1 | Context: brief, domain, scenario | [CONTEXT.md](CONTEXT.md), [docs/brief.md](docs/brief.md) | Done |
 | 2 | Tooling: repo, deploy, DNA components, canvas, mock ward | This repo, [bloc.miguelangelo.tech](https://bloc.miguelangelo.tech) | Done; UI release approved in PR 12 |
 | 3 | Research and flow design: the rules of the game, how supervisors handle incidents today, then the re-planning flow with its branches and states | [docs/rules.md](docs/rules.md), [docs/workflow.md](docs/workflow.md), the canvas | Done; approved workflow, context and supporting docs reconciled on 5 December |
-| 4 | Prototype of three key moments: report an incident, choose cover, review and apply | `apps/prototype/src/screens`, [docs/prototype.md](docs/prototype.md) | Three-gap incident resolution and focused cover preview verified; bounded extra-shift sourcing |
-| 5 | Two alternative directions, low fidelity | [docs/alternatives.md](docs/alternatives.md) | Merged in PR 22: Coverage board and Open-shift offers; page redesigned (tabs, blueprint sketches), owner review pending |
-| 6 | Assumptions and stakeholder questions, 3 to 5 | [docs/assumptions.md](docs/assumptions.md) | Five assumptions, each with what changes if wrong and who we'd ask, as their own page; data notes in docs/data-notes.md; owner review pending in PR 27 |
-| 7 | Walkthrough, 3 to 5 minutes, and the AI tools used and why | [docs/walkthrough.md](docs/walkthrough.md) | AI tools page at /ai-tools, linked from the overview; presenter built; video script next |
+| 4 | Prototype of three key moments: report an incident, choose cover, review and apply | `apps/prototype/src/screens`, [docs/prototype.md](docs/prototype.md) | Done and frozen; live at `/prototype` |
+| 5 | Two alternative directions, low fidelity | [docs/alternatives.md](docs/alternatives.md) | Done, owner-approved: Coverage board and Open-shift offers, live at `/alternatives` |
+| 6 | Assumptions and stakeholder questions, 3 to 5 | [docs/assumptions.md](docs/assumptions.md) | Done, owner-approved: "Assumptions and questions" at `/assumptions` |
+| 7 | Walkthrough, 3 to 5 minutes, and the AI tools used and why | [docs/walkthrough.md](docs/walkthrough.md) | AI tools page done (`/ai-tools`); script written ([Claude Doc](https://claude.ai/artifact/7SJV1xyXLQLftcFVrBcM6i), 592 words, about 4:45); video not recorded yet |
+
+Workflow (version A, audited) at `/flow` and the site navigation are done and owner-approved. Everything is merged and live.
 
 ## Next up
 
-Check routes with `pnpm test:routes` against Wrangler or a deployment, since Vite alone does not reproduce Cloudflare redirects.
+**The only step left:** record the walkthrough video, following the script, and embed it on `/walkthrough`, which still shows "Video coming soon".
 
-**Agreed rethink for PR 22 (5 December):** Coverage board replaces the single-incident worklist; Open-shift offers replaces Plan futures. The manager reviews respondents rather than automatically awarding the first yes. This supersedes the earlier alternatives feedback. Explain the roster as the selected hypothesis for monthly consequences, with an honest retrospective comparison.
+The prototype is frozen: bug fixes only. New ideas go to the walkthrough's "with more time" list. Don't surface counts of PRs, threads or days on the site.
 
-**Navigation (PR 25, owner review pending):** the site follows the brief. `/` is an overview of the five deliverables in the brief's order (Workflow `/flow`, Clickable prototype `/prototype`, Alternatives `/alternatives`, Assumptions `/assumptions`, Walkthrough video `/walkthrough`), plus one Reference link (`/reference`: documents, research, Staff Sheet, presenter mode, source). Every deliverable page starts with "← Overview". The rail exists only in the prototype (Roster, Incidents, Nurse app, Staff). Older addresses redirect. Sitemap in `apps/prototype/src/routes.ts`; check with `pnpm test:routes`.
-
-**Start here:**
-
-1. **Rehearse PR 24’s delivery:** the owner approved merging the remaining-gap continuation and focused cover preview after verification. Resolve later shifts without losing previous covers; leave a margin open and reopen it. While comparing cover, the affected nurse and candidate sit together and proposed staffing changes remain distinct from the actual plan. The first-shift phone walkthrough stays intact. Bulk coverage packages remain explicitly deferred in the presenter.
-2. **Record the walkthrough video** and put it on `/walkthrough` (a placeholder now). Presenter mode, at `/walkthrough/present` and linked from Reference only, moves through the brief, flow, live prototype, alternatives, five assumptions and reflection. Optional notes follow the 4–5-minute script; moving between stops preserves a running demo, refreshing does not.
-3. **Validate before expanding:** test the assumptions and interaction tradeoffs with a manager. The first-shift flow still uses sampled ranking and re-check explanations; follow-up eligibility and application use current-plan checks within a bounded set of ward volunteers. Broader scenarios and general staffing edits remain outside this delivery slice.
-
-**Frozen until the three moments are built:** the Staff Sheet (`/prototype/staff`), the Reference page (`/reference`), the document readers (`/documents`), the theme switch and DNA theme picker, portraits, and canvas styling. Bug fixes only; no new features, views or polish. New UI work goes into `apps/prototype/src/screens`.
-
-The context and supporting docs now follow [docs/model.md](docs/model.md) and [docs/workflow.md](docs/workflow.md). Rule tiers classify evidence; enforcement is assigned per rule. Research hypotheses and vendor descriptions are background, not additional product requirements.
+The context and supporting docs follow [docs/model.md](docs/model.md) and [docs/workflow.md](docs/workflow.md). Rule tiers classify evidence; enforcement is assigned per rule. Research hypotheses and vendor descriptions are background, not additional product requirements.
 
 ## Last done
 
 Newest first. Entries record decisions at the time; the current model and workflow take precedence over older entries.
 
+- **2026-12-06** · Roadmap and Next up refreshed: all deliverables done and live except the walkthrough video; stale review notes, the PR 24 rehearse item and the frozen list removed.
 - **2026-12-06** · Later in PR 29: nurse-app label is a dark pill; Assumptions drops the data-notes link (still under Reference); AI tools lines rewritten in the owner's words (Claude Code: agents + mock data, context, scenario, desk research, manually reviewed; Codex: reviews, portraits, one alternative and layout variants; DNA: custom-made, every component and UX pattern). Theme and light/dark switch removed: always the default DNA theme, light (`ThemeSwitch.tsx` deleted). Links into Reference from deliverable pages open in a new tab.
 - **2026-12-06** · Owner's round after PR 28: Assumptions title back to "Assumptions and questions" (card text still mentions improvements); side panels narrower ((2 × dialog-md + dialog-lg) / 3) for more roster; the nurse app now opens as a frosted-glass overlay over the page the manager was on (Workspace keeps rendering it behind; `lastView`), its "Prototype · Nurse app" label in a pill.
 - **2026-12-06** · Workflow audit (owner OK): every node checked against strict definitions (event = happens at a moment; step = someone acts, verb + object; decision = question that splits the path; state = condition ONE gap stays in; end = where the flow stops for the plan). New kind `end` (white pill in a dark double ring): "Plan up to date" and "Nothing to cover". "Running with a gap" renamed **Started short** everywhere (docs/model.md, workflow.md, scenarios.md, journey.md); added Waiting → Started short ("Shift starts"). Open's note is "Needs cover". Who acts is not shown on the canvas (owner removed the icons); `actor` still feeds the Workflow document's Who column.
