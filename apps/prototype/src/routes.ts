@@ -7,6 +7,7 @@
  *   /alternatives          3 Two alternative directions
  *   /assumptions           4 Assumptions and stakeholder questions
  *   /walkthrough           5 Walkthrough video
+ *   /ai-tools              AI tools used (linked beside Reference)
  *   /reference             Documents, research, staff sheet, presenter, source
  *   /documents/<slug>      One reference document
  *   /walkthrough/present   Presenter mode, linked from Reference only
@@ -26,6 +27,7 @@ const MOVED: Record<string, string> = {
   "/prototype/alternatives": "/alternatives",
   "/prototype/assumptions": "/assumptions",
   "/documents/assumptions": "/assumptions",
+  "/documents/ai-tools": "/ai-tools",
   "/nurses": "/prototype/staff",
   ...STEP_ROUTES,
 }

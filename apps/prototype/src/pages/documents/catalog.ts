@@ -4,7 +4,6 @@ import scenarios from "../../../../../docs/scenarios.md?raw"
 import context from "../../../../../CONTEXT.md?raw"
 import assumptions from "../../../../../docs/assumptions.md?raw"
 import dataNotes from "../../../../../docs/data-notes.md?raw"
-import aiTools from "../../../../../docs/ai-tools.md?raw"
 import rules from "../../../../../docs/rules.md?raw"
 import incidents from "../../../../../docs/research/incidents.md?raw"
 import competitors from "../../../../../docs/research/competitors.md?raw"
@@ -62,7 +61,6 @@ export const documents: Document[] = [
   { slug: "workflow", title: "Workflow", description: "The current canvas as steps, states and decision tables.", category: "Project", status: "Reference", source: "apps/prototype/src/canvas/graph.ts", text: workflow },
   { slug: "assumptions", title: "Assumptions and questions", description: "What the mock data assumes, what the research supports and what still needs an answer.", category: "Project", status: "Working assumptions", source: "docs/assumptions.md", text: assumptions },
   { slug: "data-notes", title: "Data and rules notes", description: "How the mock ward and its February plan were set up, and what is verified or assumed.", category: "Project", status: "Working assumptions", source: "docs/data-notes.md", text: dataNotes },
-  { slug: "ai-tools", title: "AI tools used and why", description: "Which AI-assisted tools built and checked the work, and why.", category: "Project", status: "Reference", source: "docs/ai-tools.md", text: aiTools },
   { slug: "alternatives", title: "Alternatives", description: "Two other directions at low fidelity, against the roster workspace.", category: "Project", status: "Reference", source: "docs/alternatives.md", text: alternatives },
   { slug: "walkthrough", title: "Walkthrough", description: "A four-to-five-minute review outline, grounded in what the prototype currently shows.", category: "Project", status: "Draft", source: "docs/walkthrough.md", text: walkthrough },
   { slug: "repository", title: "Repository", description: "How the prototype is organised, how to run it and what is implemented.", category: "Project", status: "Reference", source: "docs/repository.md", text: repository },

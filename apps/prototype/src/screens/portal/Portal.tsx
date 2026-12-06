@@ -42,7 +42,7 @@ export function Portal() {
         </section>
         <nav className="bp-reference" aria-label="Reference">
           <Link label="Reference: documents, research, staff and source" href={REFERENCE} iconEnd="arrow-right" style="label.sm" />
-          <Link label="AI tools used and why" href="/documents/ai-tools" iconEnd="arrow-right" style="label.sm" />
+          <Link label="AI tools used" href="/ai-tools" iconEnd="arrow-right" style="label.sm" />
         </nav>
       </main>
     </div>
