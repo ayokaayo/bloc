@@ -36,6 +36,15 @@ const ASSUMPTIONS = [
   },
 ]
 
+/** The owner's own view (2026-12-06); the walkthrough covers it too. */
+const GOT_WRONG = [
+  { title: "Bulk approvals don't scale", text: "Covering a few days works. A long absence means approving many people, one decision at a time, and that multiplies into a very time-consuming process." },
+  { title: "Too much rests on the roster", text: "The Incidents page helps, but the heavy lifting still happens in a crowded interface." },
+  { title: "Cognitive load is high", text: "Managers make important decisions in a rush, while other things compete for their attention. The design doesn't do enough to lighten that." },
+  { title: "No mobile experience", text: "It's a big limitation, and there wasn't time to design it." },
+  { title: "Few other directions explored", text: "Other starting points could have steered the project elsewhere, such as nurses picking up open shifts themselves, the system filling gaps on its own with the manager reviewing only exceptions, or planning ahead for likely absences." },
+]
+
 export function AssumptionsPage() {
   return (
     <>
@@ -65,6 +74,12 @@ export function AssumptionsPage() {
             </li>
           ))}
         </ol>
+        <section className="as-reflect" aria-labelledby="as-reflect-title">
+          <h2 id="as-reflect-title">What I think I got wrong</h2>
+          <ul>
+            {GOT_WRONG.map((w) => <li key={w.title}><strong>{w.title}</strong><p>{w.text}</p></li>)}
+          </ul>
+        </section>
         <footer className="as-foot">
           <Link label="Data and rules notes behind the mock ward" href="/documents/data-notes" iconEnd="arrow-right" style="label.md" />
         </footer>
