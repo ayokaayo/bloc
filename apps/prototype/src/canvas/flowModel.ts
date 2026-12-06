@@ -49,7 +49,7 @@ export const SIZE: Record<FlowKind, { w: number; h: number }> = {
   state: { w: 208, h: 60 },
   event: { w: 200, h: 52 },
   end: { w: 200, h: 52 },
-  note: { w: 220, h: 56 },
+  note: { w: 248, h: 104 },
 }
 
 /* ---------- A · one flowchart, states inline ---------- */

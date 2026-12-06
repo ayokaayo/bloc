@@ -34,7 +34,7 @@
 .fl-node[data-kind="event"] .fl-text { color: var(--dna-color-bg-neutral); }
 .fl-node[data-kind="state"] .fl-text, .fl-node[data-kind="event"] .fl-text, .fl-node[data-kind="end"] .fl-text { font-size: var(--dna-text-label-sm-font-size); white-space: nowrap; }
 
-.fl-node[data-kind="note"] { width: 220px; height: 56px; justify-content: center; border-style: dashed; background: transparent; }
+.fl-node[data-kind="note"] { width: 248px; height: 104px; justify-content: center; padding: var(--dna-space-md) var(--dna-space-lg); border-style: dashed; border-color: var(--dna-color-border-strong, var(--dna-color-border-default)); background: var(--dna-color-bg-surface); }
 .fl-node[data-kind="note"] .fl-kind { color: var(--dna-color-fg-muted); }
 
 
