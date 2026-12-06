@@ -21,7 +21,7 @@ export function Alternatives() {
         <p>The same incidents as the prototype, approached from a different starting point.<br />Both sketches are clickable.</p>
       </header>
       <section className="ba-verdict" aria-label="Conclusion">
-        <p>The roster stays the main direction. It keeps a change's surroundings in view, so the manager sees the monthly impact before applying it, which is what the brief stresses. The two alternatives below test different bets: that tracking unfinished work is the hard part, or that finding willing cover is.</p>
+        <p><strong>The roster stays the main direction.</strong> It keeps a change's surroundings in view, so the manager sees the monthly impact before applying it, which is what the brief stresses. The two alternatives below test different bets: that tracking unfinished work is the hard part, or that finding willing cover is.</p>
         <Link label="Full comparison and evidence" href="/documents/alternatives" iconEnd="arrow-right" style="label.md" />
       </section>
       <Tabs label="Alternative" variant="line" tabs={[{ id: "a", label: "A · Coverage board" }, { id: "b", label: "B · Open-shift offers" }]}>
