@@ -30,8 +30,8 @@
 .as-ask-label .as-icon { background: var(--dna-color-bg-surface); }
 .as-q { margin: 0; display: flex; flex-direction: column; gap: var(--dna-space-xs); }
 .as-q + .as-q { padding-top: var(--dna-space-md); border-top: var(--dna-border-width-default) dashed var(--dna-color-border-default); }
-.as-q blockquote { margin: 0; font-family: var(--dna-text-heading-sm-font-family); font-size: var(--dna-text-heading-md-font-size); line-height: var(--dna-text-body-md-line-height); color: var(--dna-color-fg-default); }
-.as-q blockquote::before { content: "“"; color: var(--dna-color-fg-info); }
-.as-q blockquote::after { content: "”"; color: var(--dna-color-fg-info); }
+.as-q blockquote { position: relative; margin: 0; font-family: var(--dna-text-heading-sm-font-family); font-size: var(--dna-text-heading-md-font-size); line-height: var(--dna-text-body-md-line-height); color: var(--dna-color-fg-default); }
+.as-q blockquote::before { content: "\201C"; position: absolute; right: 100%; color: var(--dna-color-fg-info); }
+.as-q blockquote::after { content: "\201D"; color: var(--dna-color-fg-info); }
 .as-q figcaption { align-self: flex-start; padding: var(--dna-space-3xs) var(--dna-space-xs); font-size: var(--dna-text-label-sm-font-size); font-weight: var(--dna-font-weight-bold); color: var(--dna-color-fg-info); background: var(--dna-color-bg-surface); border-radius: var(--dna-radius-full); }
 @media (max-width: 800px) { .as-page { padding: var(--dna-space-md); } .as-card { grid-template-columns: 1fr; } }
