@@ -30,9 +30,8 @@ export function AiToolsPage() {
       <nav className="as-back" aria-label="Back"><Link label="Overview" href={OVERVIEW} iconStart="arrow-left" style="label.md" /></nav>
       <main className="as-page">
         <header className="as-intro">
-          <span className="as-eyebrow">Tools</span>
           <h1>AI tools used</h1>
-          <p>Every design decision, cut and review was mine. The tools researched, built and challenged.</p>
+          <p>Every design decision, cut and review was mine, while the tools helped research the context, build the prototype and challenge the work.</p>
         </header>
         <ul className="ai-list">
           {TOOLS.map((t) => (
