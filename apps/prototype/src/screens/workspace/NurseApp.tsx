@@ -98,7 +98,6 @@ export function NurseApp({ plan, status, clock, onAnswer, onReturn }: Props) {
                   {selected === GAP.date && (pending || accepted) && <span className="bn-pending">{pending ? "Cover requested · not scheduled" : "Cover accepted · not yet scheduled"}</span>}
                 </section>
                 <section className="bn-upcoming"><h2>Next shifts</h2>{upcoming.length ? <ul>{upcoming.map((a) => <li key={`${a.date}-${a.shift}`}><button type="button" onClick={() => setSelected(a.date)}><ShiftMark shift={a.shift} /><span><strong>{dayLabel(a.date)}</strong><span>{SHIFT_NAME[a.shift]} · {shiftHours(a.shift)}{a.shift === "N" ? " (+1 day)" : ""}</span></span><ArrowRight size={18} weight="fill" aria-hidden /></button></li>)}</ul> : <p>No more shifts in February.</p>}</section>
-                <p className="bn-footnote">Your confirmed shifts for February. Requests only join your schedule after the manager applies them.</p>
               </>
             )}
           </div>

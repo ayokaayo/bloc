@@ -18,17 +18,6 @@ export function Documents({ document, deliverable = false }: { document: Documen
         <Stack direction="row" justify="between" align="center" gap="md" wrap>
           <Badge label={document.status} tone={document.status === "Reference" ? "neutral" : "warning"} />
         </Stack>
-        {!deliverable && <nav aria-label="Project documents">
-          <Surface border padding="sm" background="sunken">
-            <Stack direction="row" gap="lg" wrap>
-              {documents.filter(d => d.category === "Project" && d.slug !== "context" && d.slug !== "assumptions").map(d => (
-                d.slug === document.slug
-                  ? <Text key={d.slug} style="label.sm"><strong aria-current="page">{d.title}</strong></Text>
-                  : <Link key={d.slug} label={d.title} href={`/documents/${d.slug}`} style="label.sm" />
-              ))}
-            </Stack>
-          </Surface>
-        </nav>}
         {content.introduction.trim() && <Markdown text={content.introduction} />}
         {content.sections.length > 1 && (
           <nav aria-label="On this page">

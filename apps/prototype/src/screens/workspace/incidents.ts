@@ -132,7 +132,7 @@ export function liveIncident(flow: Flow, incidentPlan: Plan, plan: Plan): Incide
   if (flow.asked) timeline.push({ time: "08:20", text: `${asked} asked, answer by 10:20`, tone: "info" })
   for (const id of flow.declined) timeline.push({ time: "—", text: `${firstName(person(id))} did not confirm cover`, tone: "neutral" })
   if (flow.answer === "yes" || flow.outcome === "covered") timeline.push({ time: "09:04", text: `${asked} said yes`, tone: "success" })
-  if (flow.outcome === "covered") timeline.push({ time: "09:05", text: `Applied: ${o.title} covers, plan version 2`, tone: "success" })
+  if (flow.outcome === "covered") timeline.push({ time: "09:05", text: `Applied: ${o.title} covers, plan updated`, tone: "success" })
   if (flow.outcome === "covered" && knockOn.length > 0) timeline.push({ time: "09:05", text: `Knock-on: ${knockOn.map((g) => `${SHIFT_NAME[g.shift].toLowerCase()} ${dayLabel(g.date)}`).join(", ")} lost its spare`, tone: "danger" })
   if (flow.outcome === "left") timeline.push({ time: "08:16", text: "Left open: the afternoon stays at its minimum", tone: "neutral" })
   if (flow.withdrawn) timeline.push({ time: "07:05", text: `${firstName(nurse)} withdrew it: can work after all`, tone: "neutral" })

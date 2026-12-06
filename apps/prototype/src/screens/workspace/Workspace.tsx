@@ -320,15 +320,12 @@ export function Workspace() {
           <header className="bw-head">
             <div style={{ display: "flex", flexDirection: "column", gap: "var(--dna-space-3xs)" }}>
               <span className="font-text text-label-sm text-fg-muted">
-                {dayLabel(GAP.date)} 2027 · {clockOf(flow.step, flow.outcome, flow)}
+                Today · {dayLabel(GAP.date)} 2027
               </span>
               <h1 className="font-heading text-heading-lg text-fg-default" style={{ margin: 0 }}>
                 February 2027
               </h1>
             </div>
-            <span className="font-text text-label-sm text-fg-muted">
-              Plan version {version} · {version === 1 ? "published 20 Jan" : `applied ${clockOf("applied")}`}
-            </span>
           </header>
           <MonthStrip now={now} published={published} lit={lit} onToggle={toggleLit} />
           {/* While a cover is previewed the filters don't apply (both nurses stay visible), so they step aside. */}

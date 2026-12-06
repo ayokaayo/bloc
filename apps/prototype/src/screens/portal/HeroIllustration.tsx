@@ -1,82 +1,312 @@
+import { publishedPlan } from "@bloc/domain"
+import { useEffect, useState } from "react"
+import {
+  ArrowRight,
+  ArrowsClockwise,
+  CheckCircle,
+  DeviceMobile,
+  Moon,
+  MoonStars,
+  Pause,
+  Play,
+  ShieldCheck,
+  Sparkle,
+  Star,
+  Sun,
+  SunHorizon,
+  UserMinus,
+  WarningCircle,
+  type Icon,
+} from "@phosphor-icons/react"
+import { figuresOf, withAbsence } from "../workspace/model.ts"
+import { applyOption, OPTIONS, SCENARIO } from "../workspace/options.ts"
 import "./hero.css"
-import { ArrowsClockwise, CheckCircle, Moon, MoonStars, Sparkle, Star, Sun, SunHorizon, UserMinus, type Icon } from "@phosphor-icons/react"
 
-type Kind = "M" | "T" | "N"
-const GLYPH: Record<Kind, Icon> = { M: SunHorizon, T: Sun, N: Moon }
-const DAYS = [["M", "8"], ["T", "9"], ["W", "10"], ["T", "11"], ["F", "12"]] as const
-/** A cell: a shift, empty, Sergi's absence ("out", where the candidate reel spins), Ainhoa's cover ("in"), or a shift that re-rolls while rules are checked ("roll"). */
-type Cell = Kind | "" | "out" | "in" | `roll${Kind}`
-const ROWS: { id: string; name: string; Attr: Icon; cells: Cell[] }[] = [
-  { id: "n12", name: "Sergi", Attr: ArrowsClockwise, cells: ["T", "T", "out", "", ""] },
-  { id: "n13", name: "Ainhoa", Attr: ArrowsClockwise, cells: ["", "M", "in", "T", "M"] },
-  { id: "n01", name: "Maite", Attr: SunHorizon, cells: ["M", "rollM", "M", "", "M"] },
-  { id: "n29", name: "Jasmine", Attr: Star, cells: ["M", "", "T", "rollT", "T"] },
-  { id: "n11", name: "Meritxell", Attr: ArrowsClockwise, cells: ["T", "", "T", "M", "rollM"] },
-  { id: "n22", name: "Biel", Attr: MoonStars, cells: ["N", "rollN", "", "N", "N"] },
-]
-/** The faces the gap's reel turns through before it lands on the best fit. */
-const REEL = ["n17", "n11", "n04", "n09", "n13"]
+type ShiftKind = "M" | "T" | "N"
+const GLYPH: Record<ShiftKind, Icon> = { M: SunHorizon, T: Sun, N: Moon }
+const SHIFT_LABEL: Record<ShiftKind, string> = { M: "Morning", T: "Afternoon", N: "Night" }
 const photo = (id: string) => `/portraits/${id}.jpg`
 
+const DAYS = [
+  { d: "M", n: "8" },
+  { d: "T", n: "9" },
+  { d: "W", n: "10", today: true },
+  { d: "T", n: "11" },
+  { d: "F", n: "12" },
+] as const
+
+const DURATIONS = [2100, 2400, 2700, 2600, 3000] as const
+
+const ROWS: { id: string; name: string; Attr: Icon; shifts: (ShiftKind | "")[] }[] = [
+  { id: "n12", name: "Sergi", Attr: ArrowsClockwise, shifts: ["T", "T", "T", "", ""] },
+  { id: "n11", name: "Meritxell", Attr: ArrowsClockwise, shifts: ["T", "", "", "M", "M"] },
+  { id: "n13", name: "Ainhoa", Attr: ArrowsClockwise, shifts: ["", "M", "", "T", "M"] },
+  { id: "n29", name: "Jasmine", Attr: Star, shifts: ["M", "", "T", "T", "T"] },
+  { id: "n22", name: "Biel", Attr: MoonStars, shifts: ["N", "N", "", "N", "N"] },
+]
+
+/** Real February 2027 headline figures computed directly from the prototype domain. */
+const PUBLISHED_NO_SPARE = figuresOf(publishedPlan).noSpare
+const INCIDENT_PLAN = publishedPlan.days
+  .filter((date) => date >= SCENARIO.start && date <= SCENARIO.end)
+  .reduce((plan, date) => {
+    const shift = publishedPlan.assignments.find((a) => a.staffId === SCENARIO.staffId && a.date === date)?.shift ?? "M"
+    return withAbsence(plan, { staffId: SCENARIO.staffId, date, shift, reason: SCENARIO.reason })
+  }, publishedPlan)
+const INCIDENT_NO_SPARE = figuresOf(INCIDENT_PLAN).noSpare
+const COVERED_NO_SPARE = figuresOf(applyOption(INCIDENT_PLAN, OPTIONS[0]!)).noSpare
+
+const RIBBON_BEATS = [
+  { Icon: ShieldCheck, text: "February plan · Surgical ward" },
+  { Icon: DeviceMobile, text: "Sergi off sick · Wed afternoon loses spare" },
+  { Icon: WarningCircle, text: "Meritxell creates a Thu morning knock-on" },
+  { Icon: Sparkle, text: "Ainhoa accepted · Best fit, clean month" },
+  { Icon: CheckCircle, text: "Cover applied · Plan holds" },
+] as const
+
 /**
- * The scenario as one loop: Sergi's sick call arrives, Wednesday afternoon opens a gap, candidates spin like a
- * slot machine and land on the best fit, the rules are re-checked and the gap closes. Decorative: the hero's
- * copy and the deliverables say the same in words.
+ * Floating hero abstraction of Bloc's core re-planning loop.
+ * Uses persistent layered DOM nodes so every shift tile, status line, counter and shadow
+ * morphs smoothly without layout jumps or abrupt text cuts.
  */
 export function HeroIllustration() {
+  const prefersReduced = typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  const [stage, setStage] = useState(prefersReduced ? 4 : 0)
+  const [paused, setPaused] = useState(prefersReduced)
+  const [hovered, setHovered] = useState(false)
+
+  useEffect(() => {
+    if (paused || hovered) return
+    const timer = window.setTimeout(() => setStage((s) => (s + 1) % DURATIONS.length), DURATIONS[stage] ?? 2500)
+    return () => window.clearTimeout(timer)
+  }, [stage, paused, hovered])
+
+  const disrupted = stage >= 1 && stage < 4
+  const comparingMeritxell = stage === 2
+  const pickingAinhoa = stage === 3
+  const covered = stage === 4
+
   return (
-    <div className="bh" aria-hidden>
-      {/* Notices around the roster: two spots, each showing one notice at a time. */}
-      <div className="bh-notices">
-        <div className="bh-pop bh-alert">
-          <img src={photo("n12")} alt="" />
-          <span><small>From the nurse app · 06:40</small><strong>Sergi is off sick, 10 to 16 Feb</strong></span>
-          <UserMinus className="bh-pop-icon" size={18} weight="fill" />
+    <div
+      className="hs-stage"
+      data-stage={stage}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+    >
+      {/* Calibrated ground-plane elevation shadows (opacity-crossfaded for buttery color transitions) */}
+      <div className="hs-shadow hs-shadow-base" aria-hidden="true" />
+      <div className="hs-shadow hs-shadow-danger" data-on={stage === 1 ? "" : undefined} aria-hidden="true" />
+      <div className="hs-shadow hs-shadow-warn" data-on={comparingMeritxell ? "" : undefined} aria-hidden="true" />
+      <div className="hs-shadow hs-shadow-teal" data-on={stage >= 3 ? "" : undefined} aria-hidden="true" />
+
+      {/* Top floating status ribbon with cross-sliding text beats */}
+      <div className="hs-ribbon" data-tone={covered ? "success" : comparingMeritxell ? "warning" : disrupted ? "danger" : "neutral"}>
+        <div className="hs-ribbon-track">
+          {RIBBON_BEATS.map((beat, i) => (
+            <span
+              key={beat.text}
+              className="hs-ribbon-beat"
+              data-pos={i === stage ? "active" : i < stage ? "past" : "next"}
+              aria-hidden={i !== stage}
+            >
+              <beat.Icon size={15} weight="fill" aria-hidden />
+              <span>{beat.text}</span>
+            </span>
+          ))}
         </div>
-        <div className="bh-pop bh-best">
-          <img src={photo("n13")} alt="" />
-          <span><strong>Ainhoa</strong><small>Extra shift · furthest behind on hours</small></span>
-          <span className="bh-tag"><Sparkle size={12} weight="fill" />Best fit</span>
-        </div>
-        <div className="bh-pop bh-rules">
-          <CheckCircle className="bh-pop-icon" size={18} weight="fill" />
-          <span><strong>Plan still holds</strong><small>12 h rest · senior on shift · no Sunday touched</small></span>
-        </div>
-        <div className="bh-pop bh-metric">
-          <span><small>Shifts with no spare</small><strong><span className="bh-before">8</span> → <span className="bh-after">7</span></strong></span>
+        <span className="hs-meter">
+          <span>Wed T</span>
+          <span className="hs-reel" aria-label={disrupted ? "4 of 5" : "5 of 5"}>
+            <span className="hs-reel-track" data-down={disrupted ? "" : undefined}>
+              <span>5</span>
+              <span>4</span>
+            </span>
+          </span>
+          <span>/5</span>
+        </span>
+      </div>
+
+      {/* Gently tilted floating roster card */}
+      <div className="hs-tilt">
+        <div className="hs-card">
+          <div className="hs-grid">
+            <div className="hs-head-row">
+              <span className="hs-corner">Nurse</span>
+              {DAYS.map((day) => (
+                <span key={day.n} className="hs-day" data-today={"today" in day && day.today ? "" : undefined}>
+                  <span>{day.d}</span>
+                  <b>{day.n}</b>
+                </span>
+              ))}
+            </div>
+
+            {ROWS.map((row) => {
+              const isSergi = row.id === "n12"
+              const isMeritxell = row.id === "n11"
+              const isAinhoa = row.id === "n13"
+              const focused =
+                (stage === 1 && isSergi) ||
+                (comparingMeritxell && (isSergi || isMeritxell)) ||
+                ((pickingAinhoa || covered) && (isSergi || isAinhoa))
+              const dimmed = stage >= 1 && !focused
+              const rowTone =
+                comparingMeritxell && isMeritxell
+                  ? "warning"
+                  : (pickingAinhoa || covered) && isAinhoa
+                    ? "teal"
+                    : stage === 1 && isSergi
+                      ? "danger"
+                      : undefined
+
+              const showBest = isAinhoa && (pickingAinhoa || covered)
+              const activeNote =
+                isSergi && stage >= 1
+                  ? covered ? "Covered by Ainhoa" : "Off sick · 10 to 16 Feb"
+                  : isMeritxell && comparingMeritxell
+                    ? "Thu M loses spare"
+                    : isAinhoa && (pickingAinhoa || covered)
+                      ? covered ? "Extra shift confirmed" : "112 of 132 h"
+                      : ""
+
+              return (
+                <div
+                  key={row.id}
+                  className="hs-row"
+                  data-focus={focused ? "" : undefined}
+                  data-dim={dimmed ? "" : undefined}
+                  data-tone={rowTone}
+                >
+                  <span className="hs-nurse">
+                    <img src={photo(row.id)} alt="" />
+                    <span className="hs-nurse-copy">
+                      <span className="hs-nurse-name">
+                        <strong>{row.name}</strong>
+                        <span className="hs-badge-slot">
+                          <row.Attr size={11} weight="fill" className="hs-attr" data-hide={showBest ? "" : undefined} aria-hidden />
+                          {isAinhoa && (
+                            <em className="hs-best-pill" data-show={showBest ? "" : undefined}>Best fit</em>
+                          )}
+                        </span>
+                      </span>
+                      <span className="hs-note-wrap" data-open={activeNote ? "" : undefined}>
+                        <small className="hs-nurse-note" data-tone={rowTone}>{activeNote || "\u00A0"}</small>
+                      </span>
+                    </span>
+                  </span>
+
+                  {row.shifts.map((shift, colIdx) => {
+                    const isSergiWed = isSergi && colIdx === 2
+                    const isMeritxellWed = isMeritxell && colIdx === 2
+                    const isMeritxellThu = isMeritxell && colIdx === 3
+                    const isAinhoaWed = isAinhoa && colIdx === 2
+
+                    let tileState: string | undefined
+                    let activeGlyph: "base" | "gap" | "warn" | "sun" | "empty" = shift ? "base" : "empty"
+
+                    if (isSergiWed && stage >= 1) {
+                      tileState = covered ? "replaced" : "gap"
+                      activeGlyph = "gap"
+                    } else if (isMeritxellWed && comparingMeritxell) {
+                      tileState = "proposed-warn"
+                      activeGlyph = "sun"
+                    } else if (isMeritxellThu && comparingMeritxell) {
+                      tileState = "knockon"
+                      activeGlyph = "warn"
+                    } else if (isAinhoaWed && (pickingAinhoa || covered)) {
+                      tileState = covered ? "applied" : "proposed"
+                      activeGlyph = "sun"
+                    }
+
+                    const BaseGlyph = shift ? GLYPH[shift] : null
+                    const isEmpty = activeGlyph === "empty"
+
+                    return (
+                      <span key={colIdx} className="hs-cell" data-today={colIdx === 2 ? "" : undefined}>
+                        <span
+                          className="hs-tile"
+                          data-kind={!tileState && shift ? shift : undefined}
+                          data-state={tileState}
+                          data-empty={isEmpty ? "" : undefined}
+                          aria-label={shift ? SHIFT_LABEL[shift] : undefined}
+                        >
+                          <span className="hs-glyph" data-on={activeGlyph === "empty" ? "" : undefined} aria-hidden="true">
+                            <span className="hs-empty" />
+                          </span>
+                          {BaseGlyph && (
+                            <span className="hs-glyph" data-on={activeGlyph === "base" ? "" : undefined} aria-hidden="true">
+                              <BaseGlyph size={14} weight="fill" />
+                            </span>
+                          )}
+                          {isSergiWed && (
+                            <span className="hs-glyph" data-on={activeGlyph === "gap" ? "" : undefined} aria-hidden="true">
+                              <UserMinus size={14} weight="fill" />
+                            </span>
+                          )}
+                          {isMeritxellThu && (
+                            <span className="hs-glyph" data-on={activeGlyph === "warn" ? "" : undefined} aria-hidden="true">
+                              <WarningCircle size={14} weight="fill" />
+                            </span>
+                          )}
+                          {(isMeritxellWed || isAinhoaWed) && (
+                            <span className="hs-glyph" data-on={activeGlyph === "sun" ? "" : undefined} aria-hidden="true">
+                              <Sun size={14} weight="fill" />
+                            </span>
+                          )}
+                          {isAinhoaWed && (
+                            <span className="hs-plus" data-show={pickingAinhoa ? "" : undefined} aria-hidden="true">+</span>
+                          )}
+                        </span>
+                      </span>
+                    )
+                  })}
+                </div>
+              )
+            })}
+          </div>
+
+          {/* Unified bottom bar: rule verification chips + smoothly crossfaded monthly delta */}
+          <div className="hs-foot">
+            <div className="hs-checks">
+              <span className="hs-chip" data-on={stage >= 3 ? "" : undefined}>
+                <CheckCircle size={12} weight="fill" aria-hidden /> 12 h rest
+              </span>
+              <span className="hs-chip" data-on={stage >= 3 ? "" : undefined}>
+                <CheckCircle size={12} weight="fill" aria-hidden /> Senior
+              </span>
+              <span className="hs-chip" data-on={stage >= 3 ? "" : undefined} data-warn={comparingMeritxell ? "" : undefined}>
+                {comparingMeritxell ? <WarningCircle size={12} weight="fill" aria-hidden /> : <CheckCircle size={12} weight="fill" aria-hidden />}
+                <span>{comparingMeritxell ? "Thu knock-on" : "No knock-on"}</span>
+              </span>
+            </div>
+            <div className="hs-delta">
+              <span>No spare</span>
+              <div className="hs-delta-stack">
+                <strong className="hs-delta-beat" data-on={stage === 0 ? "" : undefined}>{PUBLISHED_NO_SPARE}</strong>
+                <strong className="hs-delta-beat" data-on={stage === 1 ? "" : undefined}>
+                  {PUBLISHED_NO_SPARE} <ArrowRight size={11} weight="bold" aria-hidden /> <em data-tone="danger">{INCIDENT_NO_SPARE}</em>
+                </strong>
+                <strong className="hs-delta-beat" data-on={comparingMeritxell ? "" : undefined}>
+                  {INCIDENT_NO_SPARE} <ArrowRight size={11} weight="bold" aria-hidden /> <em data-tone="warning">{INCIDENT_NO_SPARE}</em>
+                </strong>
+                <strong className="hs-delta-beat" data-on={stage >= 3 ? "" : undefined}>
+                  {INCIDENT_NO_SPARE} <ArrowRight size={11} weight="bold" aria-hidden /> <em data-tone="success">{COVERED_NO_SPARE}</em>
+                </strong>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
-      <div className="bh-card">
-        <div className="bh-head">
-          <span>February 2027 · Surgical ward</span>
-          <span className="bh-status"><span className="bh-gap">Wed afternoon · 4 of 5</span><span className="bh-ok">Covered · 5 of 5 nurses</span></span>
-        </div>
-        <div className="bh-grid">
-          <span />
-          {DAYS.map(([d, n], i) => <span key={n} className="bh-day" data-today={i === 2 ? "" : undefined}>{d}<b>{n}</b></span>)}
-          {ROWS.map((row) => [
-            <span key={row.id} className="bh-name"><img src={photo(row.id)} alt="" />{row.name}<row.Attr className="bh-attr" size={12} weight="fill" /></span>,
-            ...row.cells.map((cell, i) => <span key={`${row.id}${i}`} className="bh-cell" data-today={i === 2 ? "" : undefined}><CellFace cell={cell} /></span>),
-          ])}
-        </div>
-      </div>
+
+      {/* Discreet compliance-only Pause/Play toggle */}
+      <button
+        type="button"
+        className="hs-play"
+        aria-pressed={paused}
+        aria-label={paused ? "Play animation" : "Pause animation"}
+        onClick={() => setPaused((p) => !p)}
+      >
+        {paused ? <Play size={12} weight="fill" aria-hidden /> : <Pause size={12} weight="fill" aria-hidden />}
+      </button>
     </div>
   )
-}
-
-function CellFace({ cell }: { cell: Cell }) {
-  if (cell === "") return null
-  if (cell === "out") return (
-    <span className="bh-shift bh-out" data-kind="T">
-      <span className="bh-out-face"><UserMinus size={14} weight="fill" /></span>
-      <span className="bh-reel">{REEL.map((id) => <img key={id} src={photo(id)} alt="" />)}</span>
-    </span>
-  )
-  if (cell === "in") return <span className="bh-shift bh-in" data-kind="T"><Sun size={14} weight="fill" /></span>
-  if (cell.startsWith("roll")) {
-    const kind = cell.slice(4) as Kind
-    return <span className="bh-shift bh-roll" data-kind={kind}><span className="bh-roll-strip">{[kind, ...(["M", "T", "N"] as Kind[]).filter((k) => k !== kind), kind].map((k, i) => { const G = GLYPH[k]; return <G key={i} size={14} weight="fill" /> })}</span></span>
-  }
-  const Glyph = GLYPH[cell as Kind]
-  return <span className="bh-shift" data-kind={cell}><Glyph size={14} weight="fill" /></span>
 }

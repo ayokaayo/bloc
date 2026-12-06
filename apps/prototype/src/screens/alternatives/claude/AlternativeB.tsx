@@ -4,10 +4,10 @@ import { BlueprintFrame, BpButton, BpItem, BpRail } from "../Blueprint.tsx"
 export const alternativeB = {
   title: "Open-shift offers",
   question: "Who is willing and able to help?",
-  premise: "Publish the gap as an extra shift to every eligible nurse at once. Nurses answer on their phone; the manager reviews the ranked yeses and assigns one. The first yes doesn't win automatically.",
-  strength: "No ask, wait, decline, ask-again chain: nurses answer in parallel and reveal willingness the manager couldn't guess.",
-  tradeoff: "Only works for extra shifts, turning volunteers down has a social cost, and a rushed manager may take the first yes.",
-  test: "When Jordi answers before Ainhoa, does the manager still choose by ranking? Do enough nurses answer before the deadline?",
+  premise: "Publish the extra shift to all eligible nurses at once. The manager then reviews ranked yeses and picks one, not first-come, first-served.",
+  strength: "Eliminates the slow chain of asking, waiting, and declining by letting nurses signal willingness in parallel.",
+  tradeoff: "Only fits extra shifts, turning down volunteers carries social friction, and rushed managers may take the first yes.",
+  test: "When Jordi replies before Ainhoa, do managers still pick the better-ranked fit, and do enough nurses reply in time?",
 }
 
 type Name = "Ainhoa" | "Jordi" | "Amara" | "Gemma"

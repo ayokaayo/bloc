@@ -4,10 +4,10 @@ import { BlueprintFrame, BpButton, BpItem, BpRail } from "../Blueprint.tsx"
 export const alternativeA = {
   title: "Coverage board",
   question: "What still needs my attention?",
-  premise: "Start from unresolved staffing needs, not from nurses. Several gaps, waiting requests and deadlines live on one board, so nothing is lost after an interruption.",
-  strength: "Picking up unfinished work. A waiting request stays visible and a missed deadline brings the need back.",
-  tradeoff: "Individual working patterns are out of sight; the manager trusts the impact summary or opens the roster.",
-  test: "With two disruptions and a timeout, do managers miss fewer follow-ups, and can they still explain the effect on other shifts?",
+  premise: "Start from unresolved staffing needs and deadlines on one board, so interruptions never drop a follow-up.",
+  strength: "Resuming unfinished work becomes straightforward because waiting requests stay visible and timeouts surface automatically.",
+  tradeoff: "Individual working patterns stay hidden, so the manager relies on impact summaries or opens the roster.",
+  test: "With two disruptions and a timeout, do managers miss fewer follow-ups while still grasping knock-ons?",
 }
 
 type Phase = "open" | "waiting" | "accepted" | "expired" | "applied"
@@ -45,7 +45,7 @@ export function CoverageBoard() {
   }
   const expire = () => {
     setClock(deadline); setPhase("expired")
-    record(`${time(deadline)} · No reply. Requests closed; the night needs you again.`)
+    record(`${time(deadline)} · No reply. Requests closed, so the night needs you again.`)
     if (clock < 1380 && deadline >= 1380) record("23:00 · Shift started with 2 of minimum 3. Shortage recorded.")
     if (deadline >= 1860) record("07:00 · Night ended short. Kept in the record.")
     setView("board")
@@ -53,12 +53,12 @@ export function CoverageBoard() {
   const startShift = () => {
     if (phase === "waiting") { setPhase("expired"); record(`${time(deadline)} · No reply. Requests closed before the shift.`) }
     setClock(1380)
-    record("23:00 · Shift started with 2 of minimum 3. Shortage recorded; you can still ask.")
+    record("23:00 · Shift started with 2 of minimum 3. Shortage recorded, and you can still ask.")
     setView("board")
   }
   const accept = (name: "Ángela" | "Irene") => { setWinner(name); setPhase("accepted"); record(`${time(clock)} · ${name} said yes. Not applied yet.`); setView("followup") }
   const apply = () => { setPhase("applied"); record(`${time(clock)} · ${winner} applied, ${time(requestStart)}–07:00. Other request withdrawn.`); setView("followup") }
-  const toggleMorning = () => { setMorningLeft(!morningLeft); record(`${time(clock)} · Monday morning ${morningLeft ? "reopened" : "left open; minimum met"}.`) }
+  const toggleMorning = () => { setMorningLeft(!morningLeft); record(`${time(clock)} · Monday morning ${morningLeft ? "reopened" : "left open with minimum met"}.`) }
 
   const nightStatus = phase === "waiting" ? `Waiting · answer by ${time(deadline)}` : phase === "accepted" ? `${winner} said yes · review` : phase === "expired" ? "Timed out · needs you" : phase === "applied" ? `${winner} applied · no spare` : ended ? "Ended short" : running ? "Running short" : "No request sent"
   const toAct = Number(phase === "open" || phase === "expired" || phase === "accepted") + Number(!morningLeft)

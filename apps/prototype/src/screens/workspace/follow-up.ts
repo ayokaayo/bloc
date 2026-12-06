@@ -44,14 +44,14 @@ export function transitionFollowUp(d: FollowUp, action: FollowUpAction, plan: Pl
   if (action.type === "select" && d.phase === "options" && canOfferWholeShift(d.gap) && !d.declined.includes(action.staffId)) return { ...d, staffId: action.staffId, phase: "ask" }
   if (action.type === "back" && d.phase === "ask") return { ...d, phase: "options", staffId: undefined }
   if (action.type === "send" && d.phase === "ask" && d.staffId && canOfferWholeShift(d.gap) && applyExtraCover(plan, d.gap, d.staffId, history))
-    return { ...d, phase: "waiting", log: note(`${nurse} asked for ${gapLabel(d.gap)}; ${responseHours(d.gap)}-hour response window.`) }
+    return { ...d, phase: "waiting", log: note(`${nurse} asked for ${gapLabel(d.gap)} with a ${responseHours(d.gap)}-hour response window.`) }
   if (action.type === "yes" && d.phase === "waiting") return { ...d, phase: "review", log: note(`${nurse} agreed. Assignment still pending manager review.`) }
   if (["no", "timeout", "withdraw"].includes(action.type) && (d.phase === "waiting" || d.phase === "review"))
-    return { ...d, phase: "options", staffId: undefined, declined: action.type === "withdraw" ? d.declined : [...d.declined, d.staffId!], log: note(action.type === "withdraw" ? "Request withdrawn; no assignment made." : action.type === "timeout" ? `${nurse} did not answer by the deadline; the request expired.` : `${nurse} declined; no reason required.`) }
+    return { ...d, phase: "options", staffId: undefined, declined: action.type === "withdraw" ? d.declined : [...d.declined, d.staffId!], log: note(action.type === "withdraw" ? "Request withdrawn, no assignment made." : action.type === "timeout" ? `${nurse} did not answer by the deadline, so the request expired.` : `${nurse} declined, no reason required.`) }
   if (action.type === "apply" && d.phase === "review" && d.staffId) {
     if (!applyExtraCover(plan, d.gap, d.staffId, history))
       return { ...d, phase: "options", staffId: undefined, log: note("The plan changed: this cover no longer fits. Review the remaining options.") }
-    return { ...d, phase: "covered", version: action.version, log: note(`${nurse} assigned to ${gapLabel(d.gap)}. Plan version ${action.version}; nurse and shift team notified. +8 h logged as hours still due.`) }
+    return { ...d, phase: "covered", version: action.version, log: note(`${nurse} assigned to ${gapLabel(d.gap)}. Plan updated and nurse and shift team notified. +8 h logged as hours still due.`) }
   }
   if (action.type === "leave" && d.phase === "options" && newGaps(plan).some(g => gapKey(g) === gapKey(d.gap) && g.kind === "margin"))
     return { ...d, phase: "left", staffId: undefined, log: note(`${gapLabel(d.gap)} deliberately left open at minimum staffing. No reason required for a margin gap.`) }

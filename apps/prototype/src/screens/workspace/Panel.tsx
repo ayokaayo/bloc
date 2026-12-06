@@ -3,7 +3,6 @@ import { Badge, Banner, Button, DatePicker, EmptyState, Icon, Select, Text, Avat
 import { useEffect, useId, useRef, useState, type Dispatch, type ReactNode, type SetStateAction } from "react"
 import { ward, type StaffMember } from "@bloc/domain"
 import {
-  ArrowBendDownRight,
   ArrowsLeftRight,
   BellRinging,
   BookOpen,
@@ -35,7 +34,7 @@ import { BLOCKED, blockedTotal, changesOf, GAP, givesLabel, OPTIONS, SCENARIO, t
 import { Checks, Facts, More, OptionFace, StepTrail, type GapState } from "./parts.tsx"
 import { Deltas, FacetTag, GapCard, INCIDENT_STATUS, Notice, PersonRow, Section, STATE, Stats } from "./cards.tsx"
 import { PREVIEW_NURSE } from "./nurse-request.ts"
-import { REASON, STATUS_LABEL, type IncidentRow } from "./incidents.ts"
+import { REASON, type IncidentRow } from "./incidents.ts"
 
 import { followUpFor, gapKey, gapLabel, pending, type FollowUp } from "./follow-up.ts"
 
@@ -129,7 +128,7 @@ export function Panel(p: Props) {
 /** Why a done milestone can't be reopened; undefined where going back is safe. */
 function lockedSteps(flow: Flow): (string | undefined)[] {
   const sent = flow.asked || flow.answer === "yes" ? "The request is out: withdraw it first" : undefined
-  const done = flow.outcome ? "Applied: the plan has a new version" : undefined
+  const done = flow.outcome ? "Applied: this change is now on the plan" : undefined
   return [
     done ?? sent ?? (flow.source === "app" ? "Reported from the nurse's app: it can't be edited here" : undefined),
     done ?? sent,
@@ -242,6 +241,7 @@ function Overview(p: PanelProps): PanelContent {
         )}
         {later.length > 0 && (
           <Section label="Coming up" aside={String(later.length)}>
+            {!flow.outcome && <Text style="body.sm" color="muted">Handle 10 February first to unlock later shifts.</Text>}
             {later.map((g) => (
               <FollowUpGap key={gapKey(g)} gap={g} p={p} />
             ))}
@@ -249,10 +249,10 @@ function Overview(p: PanelProps): PanelContent {
         )}
         {!arrived && live.status === "settled" && (
           <Notice tone="success" Glyph={CheckCircle} title="All gaps reviewed">
-            {live.gaps.some(g => g.state === "left") ? "Each gap is covered or deliberately left open. Left-open shifts still have no spare; you can reopen them." : "All gaps from this incident are covered. The five shifts originally published at minimum remain unchanged."}
+            {live.gaps.some(g => g.state === "left") ? "Each gap is covered or deliberately left open. Left-open shifts still have no spare, and you can reopen them." : "All gaps from this incident are covered. The five shifts originally published at minimum remain unchanged."}
           </Notice>
         )}
-        {flow.followUps.some(d => d.phase === "covered") && <Section label="Further cover applied">{flow.followUps.filter(d => d.phase === "covered").map(d => <div className="bw-box" key={gapKey(d.gap)}><Text style="label.md">{person(d.staffId!).name}</Text><Text style="body.sm" color="muted">{gapLabel(d.gap)} · plan version {d.version}</Text><Text style="body.sm">Confirmed · +8 h, paid as hours still due</Text></div>)}</Section>}
+        {flow.followUps.some(d => d.phase === "covered") && <Section label="Further cover applied">{flow.followUps.filter(d => d.phase === "covered").map(d => <div className="bw-box" key={gapKey(d.gap)}><Text style="label.md">{person(d.staffId!).name}</Text><Text style="body.sm" color="muted">{gapLabel(d.gap)}</Text><Text style="body.sm">Confirmed · +8 h, paid as hours still due</Text></div>)}</Section>}
         {flow.outcome === "covered" && (
           <Section label="Changes today">
             <button type="button" className="bw-option-head bw-box" style={{ padding: "var(--dna-space-sm) var(--dna-space-md)" }} onClick={() => go("cover")}>
@@ -264,16 +264,18 @@ function Overview(p: PanelProps): PanelContent {
                   {o.title} covers {shortName(nurse)}
                 </Text>
                 <Text style="body.sm" color="muted">
-                  {gapTitle} · plan version 2
+                  {gapTitle} · Confirmed
                 </Text>
               </span>
               <Icon name="chevron-right" color="muted" />
             </button>
           </Section>
         )}
-        <Text style="body.sm" color="muted" align="center">
-          Nurses report from their app. To report by hand, <strong>click a shift</strong> on the roster, or <strong>Shift-click</strong> for a period.
-        </Text>
+        {!flow.reported && !flow.outcome && !flow.asked && (
+          <Text style="body.sm" color="muted" align="center">
+            To report by hand, <strong>click a shift</strong> on the roster (or <strong>Shift-click</strong> a range).
+          </Text>
+        )}
       </>
     ),
     actions: <div className="bw-report-action">
@@ -541,7 +543,6 @@ function Impact({ flow, incidentPlan, go }: PanelProps): PanelContent {
   const month: Change[] = [
     { label: "Shifts below minimum", now: was.belowMinimum, after: now.belowMinimum, better: "lower" },
     { label: "Shifts with no spare", now: was.noSpare, after: now.noSpare, better: "lower" },
-    { label: "Shifts below target", now: was.belowTarget, after: now.belowTarget, better: "lower" },
     { label: "Rules touched", now: ruleCount(was), after: ruleCount(now), better: "lower" },
   ]
   return {
@@ -556,13 +557,16 @@ function Impact({ flow, incidentPlan, go }: PanelProps): PanelContent {
           aside={<span className="bw-time">Reported {flow.source === "app" ? "06:38" : "06:40"}</span>}
         />
         <Section label={gaps.length === 0 ? "No gap opened" : gaps.length === 1 ? "1 gap opened" : `${gaps.length} gaps opened`}>
+          {gaps.length > 0 && gaps.every((g) => g.kind === "margin") && (
+            <Text style="body.sm" color="muted">Still at minimum staffing, with no spare nurse left.</Text>
+          )}
           {gaps.length === 0 && (
             <Notice tone="success" Glyph={CheckCircle} title="Every shift still has what it needs">
               The change is logged on the plan.
             </Notice>
           )}
           {gaps.map((g) => (
-            <GapOf key={`${g.date}${g.shift}`} gap={g} note={g.kind === "margin" ? "Still safe, but the spare nurse is gone: one more absence makes it a shortage." : "Below its minimum: not safe until someone covers it."} />
+            <GapOf key={`${g.date}${g.shift}`} gap={g} {...(g.kind !== "margin" ? { note: "Below its minimum: not safe until someone covers it." } : {})} />
           ))}
         </Section>
         <Section label="The month" aside="Before → after">
@@ -601,7 +605,7 @@ const startsIn = (hours: number) => {
 }
 
 /** A gap the domain computed, as a card. */
-function GapOf({ gap: g, note, state = "open", children }: { gap: Gap; note: ReactNode; state?: GapState; children?: ReactNode }) {
+function GapOf({ gap: g, note, state = "open", children }: { gap: Gap; note?: ReactNode; state?: GapState; children?: ReactNode }) {
   return (
     <GapCard
       date={`${SHIFT_NAME[g.shift]}, ${dayLabel(g.date)}`}
@@ -614,7 +618,7 @@ function GapOf({ gap: g, note, state = "open", children }: { gap: Gap; note: Rea
       kind={g.kind}
       priority={g.priority}
       state={state}
-      note={note}
+      {...(note ? { note } : {})}
     >{children}</GapCard>
   )
 }
@@ -625,11 +629,10 @@ function FollowUpGap({ gap, p }: { gap: Gap; p: PanelProps }) {
   const otherRequest = outstanding && gapKey(outstanding.gap) !== gapKey(gap)
   const state = decision?.phase === "left" ? "left" : decision?.phase === "waiting" || decision?.phase === "review" ? "waiting" : "open"
   const label = decision?.phase === "left" ? "Review left-open gap" : decision?.phase === "waiting" ? "View request" : decision?.phase === "review" ? "Review agreement" : "Find cover"
-  const note = decision?.phase === "left" ? "Deliberately left open at minimum staffing. You can reopen this decision."
-    : decision?.phase === "waiting" ? `Waiting for ${firstName(person(decision.staffId!))}. The roster is unchanged.`
-    : decision?.phase === "review" ? `${firstName(person(decision.staffId!))} agreed. Review and apply to confirm cover.` : laterNote(gap, p.flow)
+  const note = decision?.phase === "left" ? "Left open at minimum staffing. Can be reopened."
+    : decision?.phase === "waiting" ? `Waiting for ${firstName(person(decision.staffId!))}. Roster unchanged.`
+    : decision?.phase === "review" ? `${firstName(person(decision.staffId!))} agreed. Review and apply to confirm.` : laterNote(gap, p.flow)
   return <GapOf gap={gap} state={state} note={note}>
-    {!p.flow.outcome && <Text style="body.sm" color="muted">Handle 10 February first in this demo, then continue with the other shifts.</Text>}
     <Button label={otherRequest ? "Resume pending request" : label} size="sm" variant="primary" isDisabled={!p.flow.outcome} onPress={() => p.onManageGap(gap)} />
   </GapOf>
 }
@@ -655,7 +658,7 @@ function Cover({ flow, go }: PanelProps): PanelContent {
   const away = person(flow.draft.staffId)
   return {
     title: "Cover",
-    description: `${gapTitle} · plan version 2`,
+    description: `${gapTitle} · Confirmed`,
     body: (
       <>
         <div className="bw-box">
@@ -691,7 +694,7 @@ function Cover({ flow, go }: PanelProps): PanelContent {
             { label: "Reported", value: `${flow.source === "app" ? "06:38" : "06:40"}, ${REASON[flow.draft.reason]}` },
             { label: "Asked", value: "08:20, answer by 10:20" },
             { label: "Said yes", value: "09:04" },
-            { label: "Applied", value: "09:05, plan version 2" },
+            { label: "Applied", value: "09:05, plan updated" },
             { label: "Logged", value: o.owed ?? o.cost ?? "" },
           ]}
         />
@@ -737,7 +740,6 @@ function Options(p: PanelProps): PanelContent {
                 option={o}
                 rank={i + 1}
                 best={o.id === best.id && o.kind !== "leave"}
-                next={list[1]}
                 selected={o.id === chosen.id}
                 onSelect={() => p.setFlow((f) => ({ ...f, chosen: o.id }))}
                 plan={p.incidentPlan}
@@ -750,17 +752,6 @@ function Options(p: PanelProps): PanelContent {
                 <li key={b.why}>
                   <Text style="body.sm" color="muted">
                     {b.count} · {b.why} ({b.rule})
-                  </Text>
-                </li>
-              ))}
-            </ul>
-          </More>
-          <More summary="How options are ranked">
-            <ul>
-              {["Allowed", "Reachable now (call list first)", "Effect on the rest of the month", "Fewer permissions", "Cost: a move, hours due, flexibility, overtime, agency", "Fairness: extra shifts, hours behind, weekends", "Preference", "Asked least recently"].map((s, i) => (
-                <li key={s}>
-                  <Text style="body.sm" color="muted">
-                    {i + 1}. {s}
                   </Text>
                 </li>
               ))}
@@ -784,7 +775,7 @@ const NEED: Record<string, { Glyph: PhosphorIcon; tone: "info" | "warning" }> = 
   cost: { Glyph: Coins, tone: "warning" },
 }
 
-function OptionItem(props: { option: CoverOption; rank: number; best: boolean; next: CoverOption | undefined; selected: boolean; onSelect: () => void; plan: Plan }) {
+function OptionItem(props: { option: CoverOption; rank: number; best: boolean; selected: boolean; onSelect: () => void; plan: Plan }) {
   const { option: o, selected, best } = props
   const leave = o.kind === "leave"
   const label = leave ? "Left open" : o.staffId ? firstName(person(o.staffId)) : o.title
@@ -829,31 +820,22 @@ function OptionItem(props: { option: CoverOption; rank: number; best: boolean; n
             <Deltas rows={changesOf(props.plan, o)} />
           </Section>
           {o.needs.length > 0 && (
-            <Section label="Before anything changes">
-              <ul className="bw-needs">
-                {o.needs.map((n) => {
-                  const need = NEED[/cost/i.test(n.label) ? "cost" : "yes"]!
-                  return (
-                    <li key={n.label} className="bw-need" data-tone={need.tone}>
-                      <need.Glyph size={16} weight="fill" aria-hidden />
-                      {n.label}
-                    </li>
-                  )
-                })}
-              </ul>
-            </Section>
+            <ul className="bw-needs" aria-label="Before anything changes">
+              {o.needs.map((n) => {
+                const need = NEED[/cost/i.test(n.label) ? "cost" : "yes"]!
+                return (
+                  <li key={n.label} className="bw-need" data-tone={need.tone}>
+                    <need.Glyph size={16} weight="fill" aria-hidden />
+                    {n.label}
+                  </li>
+                )
+              })}
+            </ul>
           )}
           {facts.length > 0 && (
             <Section label={o.staffId ? `About ${label}` : "Details"}>
               <Stats items={facts} />
             </Section>
-          )}
-          {best && props.next && props.next.kind !== "leave" && (
-            <p className="bw-fallback">
-              <ArrowBendDownRight size={14} weight="fill" aria-hidden /> <span>
-                If {label} says no: <strong>{props.next.title}</strong>. {props.next.reason}
-              </span>
-            </p>
           )}
         </div>
       )}
@@ -887,14 +869,7 @@ function Ask({ flow, go }: PanelProps): PanelContent {
       <>
         <ScenarioGap state="open" step="ask" />
         <Section label="Request to">
-          <PersonRow name={o.title} src={portrait(nurse.id)} line={o.how} />
-          <Stats
-              items={[
-                { label: "Shift", value: shiftHours(GAP.shift) },
-                { label: o.kind === "agency" ? "Cost approved" : "Owed", value: o.owed?.split(",")[0] ?? o.cost ?? "" },
-                { label: "Answer by", value: "10:20", hint: "2 h · priority Soon" },
-              ]}
-            />
+          <PersonRow name={o.title} src={portrait(nurse.id)} line={o.how} aside={<span className="bw-time" data-tone="info"><Hourglass size={12} weight="fill" aria-hidden /> Answer by 10:20</span>} />
         </Section>
         <Section label={`What ${name} will read`}>
           <div className="bw-message">
@@ -904,7 +879,7 @@ function Ask({ flow, go }: PanelProps): PanelContent {
           </div>
         </Section>
         <Notice tone="info" Glyph={Hourglass} title="The gap stays open while you wait">
-          Nothing changes in the plan until {name}'s yes is checked and applied. The answer arrives as an alert.
+          Nothing changes until {name} agrees and you apply it.
         </Notice>
       </>
     ),
@@ -935,7 +910,7 @@ function Waiting({ flow, plan, go }: PanelProps): PanelContent {
           <PersonRow name={o.title} src={portrait(o.staffId!)} line={o.how} aside={<span className="bw-time" data-tone="info"><Hourglass size={12} weight="fill" aria-hidden /> Answer by 10:20</span>} />
         </Section>
         <Notice tone="info" Glyph={BellRinging} title={`You’ll get an alert when ${name} answers`}>
-          A yes comes back to be checked and applied.{ahead > 0 ? ` Meanwhile, ${ahead} more ${ahead === 1 ? "gap" : "gaps"} of this incident ${ahead === 1 ? "is" : "are"} coming up later this week.` : ""} {next.kind === "leave" ? "If this request does not work out, no sampled cover options remain; the gap stays open." : `A no, or no answer by 10:20, returns to the options, with ${next.title} next.`}
+          {next.kind === "leave" ? "A no, or no reply by 10:20, leaves the gap open." : `A no, or no reply by 10:20, returns to options (${next.title} next).`}{ahead > 0 ? ` ${ahead} more ${ahead === 1 ? "gap" : "gaps"} later this week.` : ""}
         </Notice>
         {o.id === PREVIEW_NURSE ? (
           <NursePreviewLink onOpen={() => go(flow.step, { view: "nurse" })} onTimeout={no} />
@@ -958,7 +933,7 @@ function Recheck({ flow, go }: PanelProps): PanelContent {
   const name = firstName(person(o.staffId!))
   return {
     title: "Apply change",
-    description: `${name}’s yes, checked against the plan as it stands now.`,
+    description: `Updates the plan and notifies ${name} and the afternoon team.`,
     body: (
       <>
         <ScenarioGap state="waiting" step="recheck" />
@@ -976,9 +951,6 @@ function Recheck({ flow, go }: PanelProps): PanelContent {
             />
           </div>
         </Section>
-        <Notice tone="success" Glyph={CheckCircle} title="It still fits">
-          Applying makes plan version 2 and tells {name} and the afternoon team.
-        </Notice>
       </>
     ),
     actions: (
@@ -997,7 +969,7 @@ function Applied(p: PanelProps): PanelContent {
   const later = laterGaps(plan)
   return {
     title: "Change applied",
-    description: "Plan version 2 · 09:05",
+    description: `${gapTitle} · Plan updated`,
     body: (
       <>
         <Notice tone="success" Glyph={CheckCircle} title="This afternoon is covered">
@@ -1112,9 +1084,6 @@ function IncidentProfile(p: PanelProps): PanelContent {
             onNo={() => toRoster("options", { asked: false, declined: [...flow.declined, o.id], chosen: OPTIONS.find((x) => x.id !== o.id && !flow.declined.includes(x.id))!.id })}
           />
         ))}
-        <Text style="body.sm" color="muted">
-          Status: {STATUS_LABEL[row.status]}. It follows the gaps: settled once each is covered, left open or started short.
-        </Text>
       </>
     ),
     actions,

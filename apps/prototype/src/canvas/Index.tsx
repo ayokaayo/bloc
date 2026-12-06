@@ -1,4 +1,4 @@
-import { Badge, Card, Grid, Link, List, ListItem, PageHeader, Section, Stack, Text } from "@dna/web"
+import { Badge, Card, Grid, List, ListItem, PageHeader, Section, Stack } from "@dna/web"
 import { documents } from "../pages/documents/catalog.ts"
 import { OVERVIEW } from "../routes.ts"
 
@@ -44,9 +44,6 @@ export function Index() {
             </Section>
           </Grid>
         </div>
-        <Stack direction="row" align="center" justify="between" gap="md" wrap>
-          <Text style="body.sm" color="muted">Scenario A is interactive. Ranking and re-check explanations remain illustrative.</Text>
-        </Stack>
       </Stack>
     </main>
   )
