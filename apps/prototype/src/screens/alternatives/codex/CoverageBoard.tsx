@@ -1,21 +1,27 @@
-import { Button } from "@dna/web"
-import { useRef, useState } from "react"
-import "./coverage-board.css"
+import { useState } from "react"
+import { BlueprintFrame, BpButton, BpItem, BpRail } from "../Blueprint.tsx"
 
 export const alternativeA = {
   title: "Coverage board",
-  premise: "Start from staffing needs. Keep several gaps, outstanding requests and follow-up deadlines in one place.",
-  strength: "Resume unfinished work after an interruption. A waiting request stays visible, and a missed deadline brings the need back for attention.",
-  tradeoff: "Individual working patterns are less visible. The manager depends on an accurate impact summary and may need to open the roster for context.",
-  test: "With two disruptions and a request timeout, does the manager miss fewer gaps and resume correctly? Can they still explain the effect on other shifts?",
+  question: "What still needs my attention?",
+  premise: "Start from unresolved staffing needs, not from nurses. Several gaps, waiting requests and deadlines live on one board, so nothing is lost after an interruption.",
+  strength: "Picking up unfinished work. A waiting request stays visible and a missed deadline brings the need back.",
+  tradeoff: "Individual working patterns are out of sight; the manager trusts the impact summary or opens the roster.",
+  test: "With two disruptions and a timeout, do managers miss fewer follow-ups, and can they still explain the effect on other shifts?",
 }
 
 type Phase = "open" | "waiting" | "accepted" | "expired" | "applied"
 type Need = "night" | "morning"
+type View = "board" | "need" | "followup"
 const time = (minutes: number) => `${(Math.floor(minutes / 60) % 24).toString().padStart(2, "0")}:${(minutes % 60).toString().padStart(2, "0")}`
 
-/** A bounded operational storyboard, deliberately independent of the roster's state. */
+/**
+ * Scenario B (docs/scenarios.md): Sunday 21 February, 19:00, Montserrat's absence takes tonight to 2 of minimum 3;
+ * only agency nurses Ángela and Irene are eligible. The Monday-morning training conflict is an illustrative second
+ * need, added so switching tasks and resuming can be seen. Sample state, independent of the roster.
+ */
 export function CoverageBoard() {
+  const [view, setView] = useState<View>("board")
   const [selected, setSelected] = useState<Need>("night")
   const [phase, setPhase] = useState<Phase>("open")
   const [clock, setClock] = useState(19 * 60)
@@ -24,91 +30,133 @@ export function CoverageBoard() {
   const [winner, setWinner] = useState<"Ángela" | "Irene">("Ángela")
   const [requestStart, setRequestStart] = useState(1380)
   const [history, setHistory] = useState<string[]>([])
-  const decision = useRef<HTMLHeadingElement>(null)
-  const followup = useRef<HTMLHeadingElement>(null)
-  const board = useRef<HTMLHeadingElement>(null)
   const running = clock >= 23 * 60 && phase !== "applied"
   const ended = clock >= 1860 && phase !== "applied"
-  const nightAction = !ended && phase !== "waiting" && phase !== "applied"
-  const repliesPending = clock >= deadline ? 0 : phase === "waiting" ? 2 : phase === "accepted" ? 1 : 0
   const coverStart = phase === "waiting" || phase === "accepted" || phase === "applied" ? requestStart : Math.max(clock, 1380)
   const hours = Math.max(0, (1860 - coverStart) / 60)
   const cost = (rate: number) => `€${(hours * rate).toLocaleString("en-IE", { maximumFractionDigits: 2, minimumFractionDigits: hours * rate % 1 ? 2 : 0 })}`
   const record = (event: string) => setHistory((items) => [...items, event])
-  const open = (need: Need) => { setSelected(need); decision.current?.focus({ preventScroll: true }) }
-  const reset = () => { setSelected("night"); setPhase("open"); setClock(1140); setDeadline(1155); setMorningLeft(false); setWinner("Ángela"); setRequestStart(1380); setHistory([]); board.current?.focus({ preventScroll: true }) }
+  const open = (need: Need) => { setSelected(need); setView("need") }
+  const reset = () => { setView("board"); setSelected("night"); setPhase("open"); setClock(1140); setDeadline(1155); setMorningLeft(false); setWinner("Ángela"); setRequestStart(1380); setHistory([]) }
   const ask = () => {
     setRequestStart(Math.max(clock, 1380)); setDeadline(Math.min(clock + 15, 1860)); setPhase("waiting")
-    record(`${time(clock)} · Ángela and Irene asked; ${time(Math.max(clock, 1380))}–07:00 at the approved hourly rates. One nurse needed.`)
-    followup.current?.focus({ preventScroll: true })
+    record(`${time(clock)} · Asked Ángela and Irene for ${time(Math.max(clock, 1380))}–07:00. One needed.`)
+    setView("followup")
   }
   const expire = () => {
     setClock(deadline); setPhase("expired")
-    record(`${time(deadline)} · Neither replied. Requests closed; the shortage still needs attention.`)
-    if (clock < 1380 && deadline >= 1380) record("23:00 · Shift started with 2 nurses, minimum 3. Unresolved shortage recorded; sourcing continues.")
-    if (deadline >= 1860) record("07:00 · Night shift ended with an unresolved shortage. Keep the record; no remaining night hours to fill.")
-    board.current?.focus({ preventScroll: true })
+    record(`${time(deadline)} · No reply. Requests closed; the night needs you again.`)
+    if (clock < 1380 && deadline >= 1380) record("23:00 · Shift started with 2 of minimum 3. Shortage recorded.")
+    if (deadline >= 1860) record("07:00 · Night ended short. Kept in the record.")
+    setView("board")
   }
   const startShift = () => {
-    if (phase === "waiting") { setPhase("expired"); record(`${time(deadline)} · Neither replied. Requests closed before shift start.`) }
-    if (phase === "accepted" && clock < deadline) record(`${time(deadline)} · The other request expired. The timely agreement still needs review.`)
+    if (phase === "waiting") { setPhase("expired"); record(`${time(deadline)} · No reply. Requests closed before the shift.`) }
     setClock(1380)
-    record("23:00 · Shift started with 2 nurses, minimum 3. Unresolved shortage recorded; sourcing continues.")
-    board.current?.focus({ preventScroll: true })
+    record("23:00 · Shift started with 2 of minimum 3. Shortage recorded; you can still ask.")
+    setView("board")
   }
-  const accept = (name: "Ángela" | "Irene") => { setWinner(name); setPhase("accepted"); record(`${time(clock)} · ${name} agreed. Cover has not been applied.`); followup.current?.focus({ preventScroll: true }) }
-  const apply = () => { setPhase("applied"); record(`${time(clock)} · ${winner} applied for ${time(requestStart)}–07:00. ${clock < deadline ? "Other request withdrawn" : "Other request already expired"}; nurse and shift team notified.`); followup.current?.focus({ preventScroll: true }) }
+  const accept = (name: "Ángela" | "Irene") => { setWinner(name); setPhase("accepted"); record(`${time(clock)} · ${name} said yes. Not applied yet.`); setView("followup") }
+  const apply = () => { setPhase("applied"); record(`${time(clock)} · ${winner} applied, ${time(requestStart)}–07:00. Other request withdrawn.`); setView("followup") }
+  const toggleMorning = () => { setMorningLeft(!morningLeft); record(`${time(clock)} · Monday morning ${morningLeft ? "reopened" : "left open; minimum met"}.`) }
+
+  const nightStatus = phase === "waiting" ? `Waiting · answer by ${time(deadline)}` : phase === "accepted" ? `${winner} said yes · review` : phase === "expired" ? "Timed out · needs you" : phase === "applied" ? `${winner} applied · no spare` : ended ? "Ended short" : running ? "Running short" : "No request sent"
+  const toAct = Number(phase === "open" || phase === "expired" || phase === "accepted") + Number(!morningLeft)
+  const waiting = phase === "waiting" ? 2 : 0
+
+  // What the hint points at: one action at a time.
+  let hint = "Open the night shortage."
+  let next = "night-card"
+  if (phase === "open" && view === "need" && selected === "night") { hint = "Approve the agency cost and ask both nurses."; next = "ask" }
+  else if (phase === "waiting" && !morningLeft) {
+    if (view === "need" && selected === "morning") { hint = "Leave the morning margin open: minimum is met."; next = "leave" }
+    else { hint = "Don't wait idle: open the Monday morning margin."; next = "morning-card" }
+  }
+  else if (phase === "waiting") { hint = "Let the deadline pass (or simulate a yes) and see what comes back."; next = "deadline" }
+  else if (phase === "expired" && !ended) {
+    if (view === "need" && selected === "night") { hint = "Ask both again, with a fresh deadline."; next = "ask" }
+    else { hint = "The night timed out and is back on the board. Open it."; next = "night-card" }
+  }
+  else if (phase === "accepted") { hint = view === "followup" ? "Review the yes and apply it." : "Open the follow-up: a yes is waiting."; next = view === "followup" ? "apply" : "followup" }
+  else if (phase === "applied") { hint = "Done: the night is back to minimum. Reset to try a timeout instead."; next = "" }
+  else if (ended) { hint = "The night ended short and stays in the record. Reset to try again."; next = "" }
+
+  const step = view === "board" ? 0 : view === "need" ? 1 : 2
 
   return (
-    <div className="aw-direction">
-      <div className="aw-controls"><span>Try: ask for night cover → review the morning → advance to the deadline → resume the night.</span><Button label="Reset coverage sketch" size="sm" onPress={reset} /></div>
-      <p className="aw-annotation">Scenario B: Sunday 21 February. The second need is an illustrative training incident on Monday 22 February, added to test interruption and recovery. Figures and checks are scenario samples.</p>
-      <div className="aw-storyboard">
-        <section className="aw-stage" aria-labelledby="aw-board-title">
-          <header><span>01 · All unresolved work</span><h3 id="aw-board-title" ref={board} tabIndex={-1}>Which shift needs me?</h3></header>
-          <div className="aw-wireframe"><div className="aw-appbar"><strong>Coverage / Surgical ward</strong><span>{clock >= 1440 ? "Mon 22 Feb" : "Sun 21 Feb"} · {time(clock)}</span></div><div className="aw-page">
-            <div className="aw-counts" aria-live="polite"><span>{Number(nightAction) + Number(!morningLeft)} to act on</span><span>{repliesPending} {repliesPending === 1 ? "reply" : "replies"} pending</span><span>{Number(phase !== "applied") + 1} unresolved</span></div>
-            <article className="aw-card" data-need="night" data-selected={selected === "night" || undefined}>
-              <div className="aw-tags"><span>{phase === "applied" ? "Previous shortage" : ended ? "Recorded shortage" : "Now · shortage"}</span><span>{phase === "applied" ? "Minimum restored" : ended ? "Ended short" : running ? "Running short" : "Below minimum"}</span></div>
-              <h4>21 February · Night</h4><p>21 Feb · 23:00–07:00<br />Montserrat’s sick leave</p><div className="aw-coverage"><strong>{phase === "applied" ? 3 : 2} / 3</strong><span>nurses / minimum · target 4</span></div>
-              <p><strong>{phase === "waiting" ? `Waiting · answer by ${time(deadline)}` : phase === "accepted" ? `${winner} said yes · review needed` : phase === "expired" ? "Timed out · follow up" : phase === "applied" ? `${winner} applied from ${time(requestStart)} · no spare` : "No request sent"}</strong></p>
-              {phase === "applied" && clock >= 1380 && <p>Earlier shortage remains logged; cover does not change the past.</p>}
-              <Button label="Review night shortage" size="sm" onPress={() => open("night")} />
-            </article>
-            <article className="aw-card" data-need="morning" data-selected={selected === "morning" || undefined}>
-              <div className="aw-tags"><span>Soon · margin</span><span>{morningLeft ? "Left open" : "Needs a decision"}</span></div><h4>22 February · Morning</h4><p>22 Feb · 07:00–15:00<br />Illustrative training conflict</p><div className="aw-coverage"><strong>5 / 6</strong><span>nurses / target · minimum 5</span></div><p>{morningLeft ? "Decision logged. The missing spare remains visible." : "Minimum met, but one spare lost."}</p><Button label="Review morning margin" size="sm" onPress={() => open("morning")} />
-            </article>
-            <p className="aw-muted">Waiting describes the request. It does not mean the shift is covered.</p>
-          </div></div><p className="aw-annotation">Needs are grouped by affected shift, not by nurse. A single absence may create several needs; several incidents may affect one shift.</p>
-        </section>
-        <section className="aw-stage" aria-labelledby="aw-decision-title">
-          <header><span>02 · Work on one need</span><h3 id="aw-decision-title" ref={decision} tabIndex={-1}>What changes if I act?</h3></header>
-          <div className="aw-wireframe aw-decision"><div className="aw-appbar"><strong>{selected === "night" ? "Night / 21 Feb" : "Morning / 22 Feb"}</strong><span>Month consequences</span></div><div className="aw-page">
-            {selected === "morning" && <><h4>The morning still meets minimum</h4><p>The illustrative training conflict takes 22 February morning from 6 nurses to 5. There is no spare, but no shortage.</p><div className="aw-note"><h5>If left open</h5><p>22 Feb morning stays 5 / minimum 5. No nurse is moved and no extra hours are added. Tonight’s request is unaffected.</p></div><Button label={morningLeft ? "Reopen morning decision" : "Leave morning margin open"} onPress={() => { setMorningLeft(!morningLeft); record(`${time(clock)} · 22 Feb morning margin ${morningLeft ? "reopened" : "left open; minimum met"}.`); decision.current?.focus({ preventScroll: true }) }} /><p className="aw-muted">This frame illustrates logging a margin decision. Finding morning cover is outside this sketch.</p></>}
-            {selected === "night" && <>
-              <h4>{phase === "applied" ? "Minimum restored, no spare" : ended ? "The night ended short" : running ? "The shift has started short" : "Ask the two eligible agency nurses"}</h4>
-              <p>No ward option passes the sample checks: the Sunday rule, rest or confirmed leave blocks them. Ángela and Irene are the two eligible agency options.</p>
-              <div className="aw-card"><h5>Ángela · best fit</h5><p>14 shifts on this ward · €38/h<br />{hours} hours · {cost(38)} if applied</p><h5>Irene</h5><p>New to this ward · €34/h<br />{hours} hours · {cost(34)} if applied</p></div>
-              <div className="aw-note"><h5>Cover from {time(coverStart)} to 07:00</h5><dl className="aw-facts"><div><dt>21 Feb night</dt><dd>2 → 3 nurses</dd></div><div><dt>22 Feb morning</dt><dd>Stays at 5</dd></div><div><dt>Agency hours</dt><dd>+{hours} h</dd></div></dl><p>No ward nurse is moved. The covered hours return to minimum; the morning’s missing spare stays unresolved. Earlier uncovered hours remain in the record.</p></div>
-              {phase === "expired" && <p role="status">Deadline {time(deadline)} passed with no reply. Previous requests are closed; a late yes would need a fresh availability check and request.</p>}
-              {(phase === "open" || phase === "expired") && !ended && <Button label={phase === "open" ? "Approve costs and ask both" : "Ask both again"} variant="primary" onPress={ask} />}
-              {phase === "waiting" && <p>Both asked · due {time(deadline)}. Work on another need while you wait.</p>}
-              {phase === "accepted" && <Button label="Review accepted cover" onPress={() => followup.current?.focus({ preventScroll: true })} />}
-              {running && <p>{ended ? "The night shift has ended. The shortage stays in the record; there are no remaining hours to cover." : "The shortage is logged at 23:00. These nurses have not declined: a fresh request can still seek cover for the remaining hours. No clinical response is prescribed here."}</p>}
-            </>}
-          </div></div><p className="aw-annotation">The affected dates and consequences stay explicit. Full individual working patterns remain a reason to consult the roster.</p>
-        </section>
-        <section className="aw-stage" aria-labelledby="aw-followup-title">
-          <header><span>03 · Resume and follow up</span><h3 id="aw-followup-title" ref={followup} tabIndex={-1}>What comes back to me?</h3></header>
-          <div className="aw-wireframe"><div className="aw-appbar"><strong>Night request / Follow-up</strong><span>{time(clock)}</span></div><div className="aw-page">
-            <div aria-live="polite"><h4>{phase === "applied" ? "Cover applied" : phase === "accepted" ? `${winner} is ready for review` : ended ? "Unresolved at shift end" : running ? "Unresolved at shift start" : phase === "expired" ? "Night shortage needs attention again" : phase === "waiting" ? "Waiting for two replies" : "Requests and decisions return here"}</h4><p>{phase === "applied" ? "Three nurses are scheduled. The morning still has no spare." : phase === "accepted" ? "Two nurses are still scheduled. A yes is not an applied change." : "Keep the night request visible while working on the morning need."}</p></div>
-            {phase === "accepted" && <div className="aw-card"><h5>Review before applying</h5><ul><li>The night still needs one nurse.</li><li>{winner} is available for {time(requestStart)}–07:00.</li><li>Agency cost: {cost(winner === "Ángela" ? 38 : 34)}, at the approved rate.</li><li>The morning’s margin remains open.</li></ul><p className="aw-muted">Illustrated re-checks, not a live rules engine.</p><Button label={`Apply ${winner}’s cover`} variant="primary" onPress={apply} /></div>}
-            <div className="aw-history"><h5>Work remembered</h5>{history.length ? <ol>{history.map((event, index) => <li key={index}>{event}</li>)}</ol> : <p>No requests or decisions yet.</p>}</div>
-          </div></div>
-          <div className="aw-simulation"><span>Sketch controls · clock advances only here</span><div><Button label="Simulate Ángela says yes" size="sm" isDisabled={phase !== "waiting"} onPress={() => accept("Ángela")} /><Button label="Simulate Irene says yes" size="sm" isDisabled={phase !== "waiting"} onPress={() => accept("Irene")} /><Button label="Advance to deadline" size="sm" isDisabled={phase !== "waiting"} onPress={expire} /><Button label="Advance to shift start" size="sm" isDisabled={clock >= 1380 || phase === "applied"} onPress={startShift} /></div></div>
-          <p className="aw-annotation">Try a timeout while viewing the morning need. The night returns for attention without erasing that other decision.</p>
-        </section>
+    <BlueprintFrame title={alternativeA.title} current={step} hint={hint} onReset={reset}
+      steps={[{ label: "Pick a need" }, { label: "Act on it" }, { label: "Follow up", isDisabled: history.length === 0 }]}
+      onStep={(i) => setView(i === 0 ? "board" : i === 1 ? "need" : "followup")}
+      simulate={<>
+        <BpButton tone="quiet" label="Ángela says yes" isDisabled={phase !== "waiting"} onPress={() => accept("Ángela")} />
+        <BpButton tone="quiet" label="Irene says yes" isDisabled={phase !== "waiting"} onPress={() => accept("Irene")} />
+        <BpButton tone="quiet" label={`Advance to deadline ${time(deadline)}`} isDisabled={phase !== "waiting"} next={next === "deadline"} onPress={expire} />
+        <BpButton tone="quiet" label="Advance to 23:00" isDisabled={clock >= 1380 || phase === "applied"} onPress={startShift} />
+      </>}>
+      <div className="blu-bar"><strong>Coverage · Surgical ward</strong><span>{clock >= 1440 ? "Mon 22 Feb" : "Sun 21 Feb"} · {time(clock)}</span></div>
+      <div className="blu-body" style={{ gridTemplateColumns: "auto minmax(0, 1fr) minmax(0, 1.6fr)" }}>
+        <BpRail items={["Board", "Roster", "Requests"]} active="Board" />
+
+        <div className="blu-col">
+          <div className="blu-between"><h3>Needs</h3><span className="blu-meta blu-muted">{toAct} to act · {waiting} waiting</span></div>
+          <BpItem label="Night shortage, 21 February" selected={view !== "board" && selected === "night" && view === "need"} next={next === "night-card"} onPress={() => open("night")}>
+            <span className="blu-row"><span className="blu-tag" data-tone={phase === "applied" ? undefined : "alert"}>{phase === "applied" ? "Covered" : "Now · shortage"}</span></span>
+            <span className="blu-between"><strong>Sun 21 · Night</strong><span className="blu-big">{phase === "applied" ? 3 : 2}<span className="blu-muted">/3</span></span></span>
+            <span className="blu-muted">Montserrat sick · {nightStatus}</span>
+          </BpItem>
+          <BpItem label="Morning margin, 22 February" selected={view === "need" && selected === "morning"} next={next === "morning-card"} onPress={() => open("morning")}>
+            <span className="blu-row"><span className="blu-tag">{morningLeft ? "Left open" : "Soon · margin"}</span></span>
+            <span className="blu-between"><strong>Mon 22 · Morning</strong><span className="blu-big">5<span className="blu-muted">/6</span></span></span>
+            <span className="blu-muted">Training conflict · {morningLeft ? "logged, spare still missing" : "minimum met, spare lost"}</span>
+          </BpItem>
+          {history.length > 0 && (
+            <BpItem label="Follow-up" selected={view === "followup"} next={next === "followup"} onPress={() => setView("followup")}>
+              <span className="blu-between"><strong>Follow-up</strong><span className="blu-meta blu-muted">{history.length} events</span></span>
+              <span className="blu-muted">{history.at(-1)}</span>
+            </BpItem>
+          )}
+          <p className="blu-meta blu-muted">Grouped by shift, not by nurse</p>
+        </div>
+
+        <div className="blu-col">
+          {view === "board" && <div className="blu-empty"><p>Pick a need on the left.<br />Requests and replies come back to this board.</p></div>}
+
+          {view === "need" && selected === "morning" && <>
+            <h3>Mon 22 Feb · Morning, 07:00–15:00</h3>
+            <p className="blu-muted">The training conflict takes the morning from 6 to 5. Minimum met, no spare.</p>
+            <dl className="blu-facts"><div><dt>22 Feb morning</dt><dd>5 / min 5</dd></div><div><dt>Nurses moved</dt><dd>None</dd></div><div><dt>Tonight's request</dt><dd>Unaffected</dd></div></dl>
+            <div className="blu-box" data-dashed><h4>If left open</h4><p>The missing spare stays visible on the board. No reason needed.</p></div>
+            <BpButton tone={morningLeft ? "line" : "solid"} wide label={morningLeft ? "Reopen the morning" : "Leave margin open"} next={next === "leave"} onPress={toggleMorning} />
+          </>}
+
+          {view === "need" && selected === "night" && <>
+            <h3>{phase === "applied" ? "Night back to minimum, no spare" : ended ? "The night ended short" : running ? "The night has started short" : "Sun 21 Feb · Night, 23:00–07:00"}</h3>
+            <p className="blu-muted">No ward nurse passes the checks (Sunday rule, rest, leave). Two agency nurses are free.</p>
+            <div className="blu-box">
+              <div className="blu-between"><strong>1 · Ángela <span className="blu-tag">Best fit</span></strong><span>€38/h · {cost(38)}</span></div>
+              <p className="blu-muted">14 shifts on this ward</p>
+              <div className="blu-between"><strong>2 · Irene</strong><span>€34/h · {cost(34)}</span></div>
+              <p className="blu-muted">New to this ward</p>
+            </div>
+            <dl className="blu-facts"><div><dt>21 Feb night</dt><dd>2 → 3</dd></div><div><dt>22 Feb morning</dt><dd>Stays 5</dd></div><div><dt>Agency hours</dt><dd>+{hours} h</dd></div></dl>
+            {(phase === "open" || phase === "expired") && !ended && <BpButton tone="solid" wide label={phase === "open" ? "Approve cost and ask both" : "Ask both again"} next={next === "ask"} onPress={ask} />}
+            {phase === "waiting" && <p className="blu-box" data-dashed>Both asked · answer by {time(deadline)}. Work on another need meanwhile.</p>}
+            {phase === "accepted" && <BpButton tone="line" wide label="Go to follow-up" onPress={() => setView("followup")} />}
+          </>}
+
+          {view === "followup" && <>
+            <h3>{phase === "applied" ? "Cover applied" : phase === "accepted" ? `${winner} said yes` : phase === "expired" ? "Night needs you again" : phase === "waiting" ? "Waiting for two replies" : "Follow-up"}</h3>
+            <p className="blu-muted">{phase === "applied" ? "3 nurses tonight. Monday morning still has no spare." : phase === "accepted" ? "Still 2 nurses: a yes isn't a change until you apply it." : "The request stays here while you work on other needs."}</p>
+            {phase === "accepted" && <div className="blu-box">
+              <h4>Re-check before applying (sample)</h4>
+              <ul><li>Night still needs one nurse</li><li>{winner} free {time(requestStart)}–07:00</li><li>Cost {cost(winner === "Ángela" ? 38 : 34)} at approved rate</li></ul>
+              <BpButton tone="solid" wide label={`Apply ${winner}`} next={next === "apply"} onPress={apply} />
+            </div>}
+            <h4>Work remembered</h4>
+            <ol className="blu-log">{history.map((event, i) => <li key={i}>{event}</li>)}</ol>
+          </>}
+        </div>
       </div>
-    </div>
+    </BlueprintFrame>
   )
 }
