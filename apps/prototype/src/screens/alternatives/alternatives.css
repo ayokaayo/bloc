@@ -10,10 +10,10 @@
 .ba-lead { display: flex; flex-direction: column; gap: var(--dna-space-xs); max-width: var(--dna-size-content-md); }
 .ba-lead h2 { margin: 0; font-family: var(--dna-text-heading-lg-font-family); font-size: var(--dna-text-heading-lg-font-size); font-weight: var(--dna-text-heading-lg-font-weight); line-height: var(--dna-text-heading-lg-line-height); }
 .ba-lead p { margin: 0; font-size: var(--dna-text-body-md-font-size); line-height: var(--dna-text-body-md-line-height); }
-.ba-points { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--dna-space-lg); }
-.ba-points > div { display: flex; flex-direction: column; gap: var(--dna-space-2xs); }
-.ba-points dt { font-size: var(--dna-text-label-sm-font-size); font-weight: var(--dna-font-weight-bold); color: var(--dna-color-fg-muted); text-transform: uppercase; letter-spacing: 0.04em; }
-.ba-points dd { margin: 0; font-size: var(--dna-text-body-sm-font-size); line-height: var(--dna-text-body-sm-line-height); }
+.ba-points { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--dna-space-md); }
+.ba-points > div { display: flex; flex-direction: column; gap: var(--dna-space-sm); padding: var(--dna-space-lg); background: var(--dna-color-bg-neutral); border-radius: var(--dna-radius-lg); }
+.ba-points dt { display: flex; align-items: center; gap: var(--dna-space-xs); font-size: var(--dna-text-label-md-font-size); font-weight: var(--dna-font-weight-bold); color: var(--dna-color-fg-muted); }
+.ba-points dd { margin: 0; font-family: var(--dna-text-heading-sm-font-family); font-size: var(--dna-text-heading-sm-font-size); line-height: var(--dna-text-heading-sm-line-height); font-weight: var(--dna-font-weight-regular); color: var(--dna-color-fg-default); }
 .ba-foot { display: flex; flex-direction: column; gap: var(--dna-space-sm); padding-top: var(--dna-space-lg); border-top: var(--dna-border-width-default) solid var(--dna-color-border-default); max-width: var(--dna-size-content-md); }
 .ba-foot p { margin: 0; font-size: var(--dna-text-body-md-font-size); line-height: var(--dna-text-body-md-line-height); }
 @media (max-width: 700px) { .ba-page { padding: var(--dna-space-md); } .ba-points { grid-template-columns: 1fr; } }

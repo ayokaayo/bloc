@@ -1,4 +1,4 @@
-import { Link, Tabs } from "@dna/web"
+import { Icon, Link, Tabs } from "@dna/web"
 import type { ReactNode } from "react"
 import { OVERVIEW } from "../../routes.ts"
 import { alternativeA, CoverageBoard } from "./codex/CoverageBoard.tsx"
@@ -18,7 +18,7 @@ export function Alternatives() {
       <header className="ba-intro">
         <span className="ba-eyebrow">Deliverable 3 · Low fidelity</span>
         <h1>Two alternative directions</h1>
-        <p>The same incidents as the prototype, approached from a different starting point. Both sketches are clickable.</p>
+        <p>The same incidents as the prototype, approached from a different starting point.<br />Both sketches are clickable.</p>
       </header>
       <Tabs label="Alternative" variant="line" tabs={[{ id: "a", label: "A · Coverage board" }, { id: "b", label: "B · Open-shift offers" }]}>
         <Direction alt={alternativeA}><CoverageBoard /></Direction>
@@ -40,10 +40,10 @@ function Direction({ alt, children }: { alt: Alternative; children: ReactNode })
         <p>{alt.premise}</p>
       </div>
       {children}
-      <dl className="ba-points">
-        <div><dt>Makes easier</dt><dd>{alt.strength}</dd></div>
-        <div><dt>Tradeoff</dt><dd>{alt.tradeoff}</dd></div>
-        <div><dt>What we'd test</dt><dd>{alt.test}</dd></div>
+      <dl className="ba-points" aria-label="Conclusions">
+        <div><dt><Icon name="check-circle" size="md" />Makes easier</dt><dd>{alt.strength}</dd></div>
+        <div><dt><Icon name="alert-triangle" size="md" />Tradeoff</dt><dd>{alt.tradeoff}</dd></div>
+        <div><dt><Icon name="search" size="md" />What we'd test</dt><dd>{alt.test}</dd></div>
       </dl>
     </section>
   )

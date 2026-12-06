@@ -18,8 +18,10 @@ export function BlueprintFrame({ title, steps, current, onStep, hint, onReset, c
   children: ReactNode
   simulate?: ReactNode
 }) {
+  // Temporary for the owner's pick between two looks: ?look=tint shows the pale-blue sheet.
+  const look = typeof window === "undefined" ? null : new URLSearchParams(window.location.search).get("look")
   return (
-    <section className="blu" aria-label={`${title}, clickable sketch`}>
+    <section className="blu" {...(look === "tint" && { "data-look": "tint" })} aria-label={`${title}, clickable sketch`}>
       <header className="blu-head">
         <ol className="blu-steps" aria-label="Moments">
           {steps.map((s, i) => (
