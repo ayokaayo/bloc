@@ -1,4 +1,4 @@
-import { Badge, Card, Link } from "@dna/web"
+import { Badge, Card, Link, button } from "@dna/web"
 import { CalendarBlank, GitBranch, Play, Stack, UsersThree } from "@phosphor-icons/react"
 import { REFERENCE } from "../../routes.ts"
 import { HeroIllustration } from "./HeroIllustration.tsx"
@@ -22,6 +22,10 @@ export function Portal() {
             <span className="bp-eyebrow">A design exercise · December 2026</span>
             <h1>Workforce planning<br />for hospitals</h1>
             <p>Study case for a scheduling tool for nurse managers.</p>
+            <div className="bp-hero-ctas">
+              <a href="/prototype" className={`bp-cta ${button({ variant: "primary", size: "lg", iconOnly: false })}`}>Open the prototype</a>
+              <a href="/walkthrough" className={`bp-cta ${button({ variant: "secondary", size: "lg", iconOnly: false })}`}>Watch the walkthrough</a>
+            </div>
           </div>
           <HeroIllustration />
         </section>

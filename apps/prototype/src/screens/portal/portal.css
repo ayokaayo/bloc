@@ -64,3 +64,10 @@
 .bp-hero { padding-block-start: 0; }
 .bp-hero-copy > p { font-size: var(--dna-text-heading-md-font-size); line-height: var(--dna-text-heading-md-line-height); }
 @media (max-width: 800px) { .bp-card-grid > article { flex-basis: 100%; } }
+/* Hero CTAs are links drawn with DNA's button styles; plain anchors get no data-hovered, so hover and focus are mapped here. */
+.bp-hero-ctas { display: flex; flex-wrap: wrap; gap: var(--dna-space-sm); margin-top: var(--dna-space-sm); }
+.bp-cta { text-decoration: none; cursor: pointer; }
+.bp-cta.fill-accent:hover { background-color: var(--dna-color-bg-accent-hover); border-color: var(--dna-color-bg-accent-hover); }
+.bp-cta.fill-accent:active { background-color: var(--dna-color-bg-accent-active); border-color: var(--dna-color-bg-accent-active); }
+.bp-cta:not(.fill-accent):hover { background-color: var(--dna-color-bg-canvas); }
+.bp-cta:focus-visible { outline: var(--dna-border-width-strong, 2px) solid var(--dna-color-border-focus); outline-offset: 2px; }
