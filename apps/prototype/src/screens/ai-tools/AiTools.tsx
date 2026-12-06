@@ -19,9 +19,9 @@ const DnaLogo = () => (
 )
 
 const TOOLS = [
-  { name: "Claude Code", logo: <ClaudeCodeLogo />, tone: "claude", use: "Orchestrated the work: one coordinator handing pieces to parallel threads, from the scenario and legal research to the prototype, each reviewed by me." },
-  { name: "Codex", logo: <OpenAiLogo />, tone: "openai", use: "Ran adversarial reviews and generated the staff portraits." },
-  { name: "DNA", logo: <DnaLogo />, tone: "dna", href: "https://www.miguelangelo.tech/work/dna", use: "My own design harness and prototyping tool. Every screen is built from it." },
+  { name: "Claude Code", logo: <ClaudeCodeLogo />, tone: "claude", use: "Orchestrated the work through different agents, and generated the mock data, the context, the scenario and the desk research. I reviewed every piece manually." },
+  { name: "Codex", logo: <OpenAiLogo />, tone: "openai", use: "Ran adversarial reviews, generated the staff portraits, and produced one of the alternative directions and several layout variants." },
+  { name: "DNA", logo: <DnaLogo />, tone: "dna", href: "https://www.miguelangelo.tech/work/dna", use: "My own design harness and prototyping tool. Every component and UX pattern comes from it." },
 ] as const
 
 export function AiToolsPage() {
