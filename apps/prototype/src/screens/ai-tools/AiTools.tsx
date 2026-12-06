@@ -19,16 +19,9 @@ const DnaLogo = () => (
 )
 
 const TOOLS = [
-  { name: "Claude Code", logo: <ClaudeCodeLogo />, tone: "claude", use: "Ran the whole project as one coordinator handing work to parallel threads. Each thread owned one piece, from the scenario and legal research to the prototype, and opened pull requests for my review." },
+  { name: "Claude Code", logo: <ClaudeCodeLogo />, tone: "claude", use: "Orchestrated the work: one coordinator handing pieces to parallel threads, from the scenario and legal research to the prototype, each reviewed by me." },
   { name: "Codex", logo: <OpenAiLogo />, tone: "openai", use: "Ran adversarial reviews and generated the staff portraits." },
   { name: "DNA", logo: <DnaLogo />, tone: "dna", href: "https://www.miguelangelo.tech/work/dna", use: "My own design harness and prototyping tool. Every screen is built from it." },
-] as const
-
-/** Counted from the project and GitHub on 6 Dec 2026. */
-const FACTS = [
-  ["3", "days, 4 to 6 Dec"],
-  ["14", "Claude threads"],
-  ["25", "pull requests merged"],
 ] as const
 
 export function AiToolsPage() {
@@ -49,10 +42,6 @@ export function AiToolsPage() {
             </li>
           ))}
         </ul>
-        <dl className="ai-facts">
-          {FACTS.map(([n, label]) => (<div key={label}><dt>{n}</dt><dd>{label}</dd></div>))}
-        </dl>
-        <p className="ai-note">Every decision and every merge was mine.</p>
       </main>
     </>
   )
