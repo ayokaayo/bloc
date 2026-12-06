@@ -20,14 +20,14 @@ export function Alternatives() {
         <h1>Two alternative directions</h1>
         <p>The same incidents as the prototype, approached from a different starting point.<br />Both sketches are clickable.</p>
       </header>
+      <section className="ba-verdict" aria-label="Conclusion">
+        <p>The roster stays the main direction. It keeps a change's surroundings in view, so the manager sees the monthly impact before applying it, which is what the brief stresses. The two alternatives below test different bets: that tracking unfinished work is the hard part, or that finding willing cover is.</p>
+        <Link label="Full comparison and evidence" href="/documents/alternatives" iconEnd="arrow-right" style="label.md" />
+      </section>
       <Tabs label="Alternative" variant="line" tabs={[{ id: "a", label: "A · Coverage board" }, { id: "b", label: "B · Open-shift offers" }]}>
         <Direction alt={alternativeA}><CoverageBoard /></Direction>
         <Direction alt={alternativeB}><AlternativeB /></Direction>
       </Tabs>
-      <footer className="ba-foot">
-        <p><strong>Why the roster stays the main direction:</strong> it keeps a change's surroundings in view, so the manager sees the monthly impact before applying it, which the brief stresses.</p>
-        <Link label="Full comparison and evidence" href="/documents/alternatives" iconEnd="arrow-right" style="label.md" />
-      </footer>
     </main>
   )
 }
@@ -41,9 +41,9 @@ function Direction({ alt, children }: { alt: Alternative; children: ReactNode })
       </div>
       {children}
       <dl className="ba-points" aria-label="Conclusions">
-        <div><dt><Icon name="check-circle" size="md" />Makes easier</dt><dd>{alt.strength}</dd></div>
-        <div><dt><Icon name="alert-triangle" size="md" />Tradeoff</dt><dd>{alt.tradeoff}</dd></div>
-        <div><dt><Icon name="search" size="md" />What we'd test</dt><dd>{alt.test}</dd></div>
+        <div><dt><span className="ba-icon" data-tone="success"><Icon name="check-circle" size="md" color="success" /></span>Makes easier</dt><dd>{alt.strength}</dd></div>
+        <div><dt><span className="ba-icon" data-tone="warning"><Icon name="alert-triangle" size="md" color="warning" /></span>Tradeoff</dt><dd>{alt.tradeoff}</dd></div>
+        <div><dt><span className="ba-icon" data-tone="info"><Icon name="search" size="md" color="info" /></span>What we'd test</dt><dd>{alt.test}</dd></div>
       </dl>
     </section>
   )

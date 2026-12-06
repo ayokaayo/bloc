@@ -1,16 +1,15 @@
 /* Blueprint: the low-fidelity sketches are drawn in white and pale blue lines on deep blue, on a grid,
    so they read as wireframes and never as part of Bloc's own interface. Colours are DNA tokens. */
 .blu {
-  /* Paper (default): white sheet, faint blue grid, everything drawn in one blue. */
-  --blu-bg: var(--dna-color-neutral-0);
+  /* A pale blue sheet, everything drawn in one blue (the owner picked this over white paper with a grid). */
+  --blu-bg: var(--dna-color-blue-100);
   --blu-ink: var(--dna-color-blue-700);
-  --blu-muted: var(--dna-color-blue-500);
-  --blu-line: var(--dna-color-blue-200);
+  --blu-muted: var(--dna-color-blue-600);
+  --blu-line: var(--dna-color-blue-300);
   --blu-line-strong: var(--dna-color-blue-600);
-  --blu-fill: var(--dna-color-blue-100);
-  --blu-fill-hi: var(--dna-color-blue-100);
-  --blu-grid: color-mix(in srgb, var(--dna-color-blue-200) 45%, transparent);
-  --blu-screen: var(--dna-color-neutral-0);
+  --blu-fill: color-mix(in srgb, var(--dna-color-blue-200) 50%, transparent);
+  --blu-fill-hi: var(--dna-color-blue-200);
+  --blu-screen: color-mix(in srgb, var(--dna-color-neutral-0) 60%, transparent);
   --blu-solid-bg: var(--dna-color-blue-700);
   --blu-solid-fg: var(--dna-color-neutral-0);
   --blu-solid-hover: var(--dna-color-blue-600);
@@ -19,24 +18,11 @@
   display: flex; flex-direction: column; gap: var(--dna-space-sm);
   padding: var(--dna-space-md);
   color: var(--blu-ink); background-color: var(--blu-bg);
-  background-image: linear-gradient(var(--blu-grid) var(--blu-w), transparent var(--blu-w)), linear-gradient(90deg, var(--blu-grid) var(--blu-w), transparent var(--blu-w));
-  background-size: var(--dna-space-md) var(--dna-space-md);
-  border: var(--blu-w) solid var(--blu-line);
+  border: var(--blu-w) solid var(--dna-color-blue-200);
   border-radius: var(--dna-radius-md);
   font-family: var(--dna-font-family-text);
 }
-/* Tint: a pale blue sheet with no grid; quieter still. */
-.blu[data-look="tint"] {
-  --blu-bg: var(--dna-color-blue-100);
-  --blu-muted: var(--dna-color-blue-600);
-  --blu-line: var(--dna-color-blue-300);
-  --blu-line-strong: var(--dna-color-blue-600);
-  --blu-fill: color-mix(in srgb, var(--dna-color-blue-200) 50%, transparent);
-  --blu-fill-hi: var(--dna-color-blue-200);
-  --blu-screen: color-mix(in srgb, var(--dna-color-neutral-0) 60%, transparent);
-  background-image: none;
-  border-color: var(--dna-color-blue-200);
-}
+
 .blu * { box-sizing: border-box; }
 .blu :focus-visible { outline: var(--dna-border-width-focus) solid var(--blu-line-strong); outline-offset: var(--dna-space-3xs); }
 .blu-label, .blu-step, .blu-reset, .blu-hint, .blu-tag, .blu-rail, .blu-bar, .blu-meta { font-family: var(--dna-font-family-code); font-size: var(--dna-text-label-sm-font-size); letter-spacing: 0.04em; text-transform: uppercase; }
