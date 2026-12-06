@@ -7,43 +7,42 @@ import "./assumptions.css"
 const ASSUMPTIONS = [
   {
     claim: "We built the scenario ourselves.",
-    detail: "The ward, its staffing numbers and the incidents are ours, made from data we considered reasonable. The legal framing was sourced and used as a reference.",
-    ifWrong: "The context is easy to adjust, but the conclusions would likely be different.",
+    detail: "Ward size, staffing numbers and incidents are plausible estimates. Spanish and Catalan labour law was sourced as a reference.",
+    ifWrong: "Easy to swap the data, though the conclusions could shift.",
     ask: [{ who: "Nursing management and IT", q: "How is this context stored and kept current, when staff, rules and demand change so often?" }],
   },
   {
-    claim: "Management work is done on a desktop. Nurses use a mobile phone or direct messages.",
-    detail: "Absences and time-off requests arrive entirely through an app, and nurses answer cover requests there too.",
-    ifWrong: "The manager's side needs a phone-first flow, and absences still arrive by call or message and must be typed in.",
+    claim: "Managers work on desktop, and nurses answer on their phone.",
+    detail: "Absences arrive through the nurse app, and cover requests are answered there too.",
+    ifWrong: "Managers need a phone-first flow, and calls or messages must still be typed in by hand.",
     ask: [{ who: "Ward managers", q: "Where are you normally when a sick-leave call comes in?" }, { who: "Nurses", q: "How do you receive cover requests today, and what would be the ideal channel?" }],
   },
   {
     claim: "Staffing levels and minimums are hospital policy.",
-    detail: "The numbers in this study are made up, planned for one spare nurse per shift.",
-    ifWrong: "Gaps, priorities and the \"leave it open\" option are measured against the wrong line.",
+    detail: "The base plan staffs one spare nurse above each shift's minimum.",
+    ifWrong: "Gaps, priorities and \"leave it open\" are measured against the wrong line.",
     ask: [{ who: "Nursing management", q: "How are staffing levels and minimums normally set, and by whom?" }],
   },
   {
     claim: "Losing the spare is a choice, not an emergency.",
-    detail: "When a shift drops to its minimum, the manager decides whether to cover it, and leaving it open needs no reason.",
-    ifWrong: "Margin gaps become mandatory work and \"leave it open\" needs a reason or approval.",
+    detail: "At minimum staffing, covering or leaving it open is the manager's call, with no reason required.",
+    ifWrong: "Margin gaps become mandatory work and leaving them open needs a reason or approval.",
     ask: [{ who: "Ward managers", q: "Are minimums a hard limit or a reference?" }, { who: "Nurses", q: "The last time your shift ran at its minimum, what did you have to leave undone?" }],
   },
   {
-    claim: "One manager handles every incident and approves agency cost on the spot.",
-    detail: "Only managers are mentioned in the brief, so we assumed no further approval is needed.",
-    ifWrong: "Agency options need an approval step and a second role, and out-of-hours incidents need a hand-off.",
+    claim: "One manager handles every incident and approves agency cost.",
+    detail: "No second approval role or out-of-hours hand-off is modelled.",
+    ifWrong: "Agency options need a second approver, and nights or weekends need a hand-off.",
     ask: [{ who: "Nursing management", q: "Who handles a sick call at 19:00 on a Sunday, and who must approve agency cost?" }],
   },
 ]
 
-/** The owner's own view (2026-12-06); the walkthrough covers it too. */
 const GOT_WRONG: { icon: ComponentProps<typeof Icon>["name"]; title: string; text: string }[] = [
-  { icon: "list-checks", title: "Bulk approvals don't scale", text: "Covering a few days works. A long absence means approving many people, one decision at a time, and that multiplies into a very time-consuming process." },
-  { icon: "calendar", title: "Too much rests on the roster", text: "The Incidents page helps, but the heavy lifting still happens in a crowded interface." },
-  { icon: "brain", title: "Cognitive load is high", text: "Managers make important decisions in a rush, while other things compete for their attention. The design doesn't do enough to lighten that." },
-  { icon: "mobile", title: "No mobile experience", text: "It's a big limitation, and there wasn't time to design it." },
-  { icon: "lightbulb", title: "Few other directions explored", text: "Other starting points could have steered the project elsewhere, such as nurses picking up open shifts themselves, the system filling gaps on its own with the manager reviewing only exceptions, or planning ahead for likely absences." },
+  { icon: "list-checks", title: "Bulk approvals don't scale", text: "Shift-by-shift cover works for a few days, while long absences multiply into tedious one-by-one approvals." },
+  { icon: "calendar", title: "Too much rests on the roster", text: "The Incidents view helps, but most decisions still happen inside a dense grid." },
+  { icon: "brain", title: "Cognitive load is high", text: "Managers decide under time pressure, and the interface still asks them to parse a lot at once." },
+  { icon: "mobile", title: "No mobile experience", text: "A major gap for managers on the ward floor, left out due to time." },
+  { icon: "lightbulb", title: "Few other directions explored", text: "Self-pick shifts, exception-only auto-fill, or predictive staffing could have led somewhere stronger." },
 ]
 
 export function AssumptionsPage() {
@@ -78,7 +77,7 @@ export function AssumptionsPage() {
         <section className="as-reflect" aria-labelledby="as-reflect-title">
           <header>
             <h2 id="as-reflect-title">What I think I got wrong <span aria-hidden>🥲</span></h2>
-            <p>Where this design falls short, and what I'd look at first with more time.</p>
+            <p>Where this design falls short and what I would tackle first with more time.</p>
           </header>
           <ul>
             {GOT_WRONG.map((w) => <li key={w.title}><span className="as-icon" data-tone="warning"><Icon name={w.icon} size="lg" color="warning" /></span><strong>{w.title}</strong><p>{w.text}</p></li>)}

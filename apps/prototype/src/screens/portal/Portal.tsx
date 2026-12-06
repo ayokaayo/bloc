@@ -1,16 +1,17 @@
 import { Badge, Card, Link, button } from "@dna/web"
 import { CalendarBlank, GitBranch, Play, Stack, UsersThree } from "@phosphor-icons/react"
 import { REFERENCE } from "../../routes.ts"
+import { BlocLogo } from "./BlocLogo.tsx"
 import { HeroIllustration } from "./HeroIllustration.tsx"
 import "./portal.css"
 
 /** The brief's five deliverables, in the brief's order. Everything else sits behind Reference. */
 const deliverables = [
-  { title: "Workflow", type: "Diagram", text: "How the system supports re-planning end to end: steps, decisions and the states of a gap.", href: "/flow", Glyph: GitBranch },
-  { title: "Clickable prototype", type: "Three key moments", text: "Sergi is off sick for a week. See the impact, compare ranked cover, ask a nurse and apply the change.", href: "/prototype", Glyph: CalendarBlank },
-  { title: "Two alternative directions", type: "Low fidelity", text: "A coverage board and open-shift offers: two other ways to organise the same work.", href: "/alternatives", Glyph: Stack },
-  { title: "Assumptions and questions", type: "Missing context", text: "What the brief leaves open, what we assumed, what we would ask the hospital, and what I would improve.", href: "/assumptions", Glyph: UsersThree },
-  { title: "Walkthrough", type: "Video · 3 to 5 minutes", text: "The reasoning, what we would do with more time and what we got wrong.", href: "/walkthrough", Glyph: Play, soon: true },
+  { title: "Workflow", type: "Diagram", text: "Re-planning end to end: steps, decisions and gap states.", href: "/flow", Glyph: GitBranch },
+  { title: "Clickable prototype", type: "Three key moments", text: "Sergi is off sick. See impact, rank cover, ask and apply.", href: "/prototype", Glyph: CalendarBlank },
+  { title: "Two alternative directions", type: "Low fidelity", text: "Coverage board and open-shift offers, clickable at low fidelity.", href: "/alternatives", Glyph: Stack },
+  { title: "Assumptions and questions", type: "Missing context", text: "Five key assumptions, stakeholder questions and what I got wrong.", href: "/assumptions", Glyph: UsersThree },
+  { title: "Walkthrough", type: "Video · 3 to 5 minutes", text: "Design reasoning, key tradeoffs and what comes next.", href: "/walkthrough", Glyph: Play, soon: true },
 ]
 
 export function Portal() {
@@ -19,12 +20,13 @@ export function Portal() {
       <main className="bp-main">
         <section className="bp-hero">
           <div className="bp-hero-copy">
+            <BlocLogo size="md" />
             <span className="bp-eyebrow">A design exercise · December 2026</span>
             <h1>Workforce planning<br />for hospitals</h1>
-            <p>Study case for a scheduling tool for nurse managers.</p>
+            <p>Scheduling case study for nurse managers handling daily incidents without breaking the monthly plan.</p>
             <div className="bp-hero-ctas">
               <a href="/prototype" className={`bp-cta ${button({ variant: "primary", size: "lg", iconOnly: false })}`}>Open the prototype</a>
-              <a href="/walkthrough" className={`bp-cta ${button({ variant: "secondary", size: "lg", iconOnly: false })}`}>Watch the walkthrough</a>
+              <a href="/flow" className={`bp-cta ${button({ variant: "secondary", size: "lg", iconOnly: false })}`}>Explore the workflow</a>
             </div>
           </div>
           <HeroIllustration />

@@ -13,7 +13,6 @@ export function figureShifts(plan: Plan): Record<FigureKey, Set<ShiftKey>> {
   const out: Record<FigureKey, Set<ShiftKey>> = {
     belowMinimum: new Set(),
     noSpare: new Set(),
-    belowTarget: new Set(),
     rules: new Set(),
     extra: new Set(),
     agency: new Set(),
@@ -25,7 +24,6 @@ export function figureShifts(plan: Plan): Record<FigureKey, Set<ShiftKey>> {
       const min = minimumFor(t, date, shift)
       if (n < min) out.belowMinimum.add(k)
       else if (n === min) out.noSpare.add(k)
-      if (n < ward.targets[shift]) out.belowTarget.add(k)
     }
   }
   const days = new Set(plan.days)

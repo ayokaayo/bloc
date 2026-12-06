@@ -13,7 +13,6 @@ import {
   Star,
   Sun,
   SunHorizon,
-  TrendDown,
   UserMinus,
   WarningOctagon,
   type Icon,
@@ -72,16 +71,15 @@ export function attrsOf(s: StaffMember): Attr[] {
 }
 
 /** The month's figures, each with a muted colour of its own for highlighting its dates. */
-export type FigureKey = "belowMinimum" | "noSpare" | "belowTarget" | "rules" | "extra" | "agency"
+export type FigureKey = "belowMinimum" | "noSpare" | "rules" | "extra" | "agency"
 export const FIGURE: Record<FigureKey, { label: string; hint: string; Glyph: Icon }> = {
   belowMinimum: { label: "Below minimum", hint: "Shifts with fewer nurses than the minimum the ward must have", Glyph: WarningOctagon },
   noSpare: { label: "No spare", hint: "Shifts exactly at their minimum: safe, but one more absence makes them short", Glyph: Equals },
-  belowTarget: { label: "Below target", hint: "Shifts below the target the plan aims for, one nurse above the minimum", Glyph: TrendDown },
   rules: { label: "Rules touched", hint: "Shifts where a scheduling rule is broken, such as rest or weekly hours", Glyph: Gavel },
   extra: { label: "Extra shifts", hint: "Shifts covered by a ward nurse working an extra shift", Glyph: PlusCircle },
   agency: { label: "Agency shifts", hint: "Shifts covered by an agency nurse", Glyph: Globe },
 }
-export const FIGURE_ORDER: FigureKey[] = ["belowMinimum", "noSpare", "belowTarget", "rules", "extra", "agency"]
+export const FIGURE_ORDER: FigureKey[] = ["belowMinimum", "noSpare", "rules", "extra", "agency"]
 
 /** A hint on hover and focus, for icons that are not buttons. DNA's Tooltip only takes a Button. */
 export function Tip({ text, children, place = "end" }: { text: string; children: ReactNode; place?: "end" | "top" }) {

@@ -107,7 +107,7 @@ export function GapCard(g: GapCardProps) {
         ))}
       </div>
       <p className="bw-gap-legend">
-        {g.staffed} nurses · minimum {g.minimum} · target {g.target}
+        Minimum {g.minimum} · target {g.target}
       </p>
       <div className="bw-facets">
         <FacetTag name={g.state === "covered" ? "Previous gap" : "Gap type"} facet={KIND[g.kind]} meaning={g.state === "covered" ? "The staffing problem this cover resolved." : "What is missing from this shift."} />

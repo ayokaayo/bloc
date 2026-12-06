@@ -77,7 +77,6 @@ export function MonthStrip({ now, published, lit, onToggle }: { now: Figures; pu
   const values: Record<FigureKey, [number, number, boolean]> = {
     belowMinimum: [now.belowMinimum, published.belowMinimum, false],
     noSpare: [now.noSpare, published.noSpare, false],
-    belowTarget: [now.belowTarget, published.belowTarget, false],
     rules: [ruleCount(now), ruleCount(published), false],
     extra: [now.extraShifts, published.extraShifts, true],
     agency: [now.outsideShifts, published.outsideShifts, true],

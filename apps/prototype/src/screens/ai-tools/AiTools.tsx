@@ -3,7 +3,7 @@ import { OVERVIEW } from "../../routes.ts"
 import "../assumptions/assumptions.css"
 import "./ai-tools.css"
 
-/** The brief asks which AI-assisted tools were used. Same three as docs/ai-tools.md. */
+/** The brief asks which AI-assisted tools were used. Mirrors docs/ai-tools.md. */
 const ClaudeCodeLogo = () => (
   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden><path d="M21 10.5h3v3h-3v3h-1.5v3H18v-3h-1.5v3H15v-3H9v3H7.5v-3H6v3H4.5v-3H3v-3H0v-3h3v-6h18Zm-15 0h1.5v-3H6Zm10.5 0H18v-3h-1.5z" /></svg>
 )
@@ -18,10 +18,16 @@ const DnaLogo = () => (
   </svg>
 )
 
+const NeonLogo = () => (
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+    <path d="M12 2c.6 5.2 4.8 9.4 10 10-5.2.6-9.4 4.8-10 10-.6-5.2-4.8-9.4-10-10 5.2-.6 9.4-4.8 10-10Z" />
+  </svg>
+)
+
 const TOOLS = [
   { name: "Claude Code", logo: <ClaudeCodeLogo />, tone: "claude", use: "Orchestrated the work through different agents, and generated the mock data, the context, the scenario and research. I manually reviewed every piece." },
   { name: "Codex", logo: <OpenAiLogo />, tone: "openai", use: "Ran adversarial reviews, generated the staff portraits, and produced one of the alternative directions and several layout variants." },
-  { name: "DNA", logo: <DnaLogo />, tone: "dna", href: "https://www.miguelangelo.tech/work/dna", use: "My own custom-made design harness and prototyping tool. Every component and UX pattern comes from it." },
+  { name: "DNA", logo: <DnaLogo />, tone: "dna", href: "https://dna.miguelangelo.tech/", use: "My own custom-made design harness and prototyping tool. Every component and UX pattern comes from it." },
 ] as const
 
 export function AiToolsPage() {
@@ -31,7 +37,7 @@ export function AiToolsPage() {
       <main className="as-page">
         <header className="as-intro">
           <h1>AI tools used</h1>
-          <p>Every design decision, cut and review was mine, while the tools helped research the context, build the prototype and challenge the work.</p>
+          <p>Every design decision, cut and review was mine. I used these tools to compress domain research, iterate on the live prototype faster, and pressure-test weak spots.</p>
         </header>
         <ul className="ai-list">
           {TOOLS.map((t) => (
@@ -42,6 +48,20 @@ export function AiToolsPage() {
             </li>
           ))}
         </ul>
+        <aside className="ai-experiment" aria-label="Experimental addition">
+          <div className="ai-experiment-head">
+            <span className="ai-icon" data-tone="neon"><NeonLogo /></span>
+            <div className="ai-experiment-title">
+              <h2>Antigravity · Gemini Neon</h2>
+              <span className="ai-exp-pill">Last-minute experiment</span>
+            </div>
+          </div>
+          <p>
+            Added at the very end to test the new Neon model inside a live workflow.
+            <br />
+            Used to create the brand mark and floating hero, trim the presentation down, and run adversarial collaboration alongside Claude.
+          </p>
+        </aside>
       </main>
     </>
   )

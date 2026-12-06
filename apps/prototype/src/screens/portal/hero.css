@@ -1,78 +1,663 @@
-/* The hero illustration: a small roster with notices around it, on one loop (timeline below). */
-.bh { --bh-loop: calc(var(--dna-duration-slow) * 40); --bh-row: var(--dna-size-control-md); position: relative; margin: var(--dna-space-2xl) var(--dna-space-2xl) var(--dna-space-2xl) var(--dna-space-xl); font-size: var(--dna-text-label-sm-font-size); }
-.bh-card { display: flex; flex-direction: column; gap: var(--dna-space-md); padding: var(--dna-space-lg); border: var(--dna-border-width-default) solid var(--dna-color-border-default); border-radius: var(--dna-radius-xl); background: var(--dna-color-bg-surface); box-shadow: var(--dna-shadow-overlay); }
-.bh-head { display: flex; justify-content: space-between; align-items: center; color: var(--dna-color-fg-muted); }
-.bh-status { display: grid; }
-.bh-status > span { grid-area: 1 / 1; justify-self: end; padding: var(--dna-space-3xs) var(--dna-space-xs); border-radius: var(--dna-radius-full); font-weight: var(--dna-font-weight-semibold); white-space: nowrap; }
-.bh-gap { color: var(--dna-color-red-700); background: var(--dna-color-red-100); animation: bh-gap var(--bh-loop) infinite; }
-.bh-ok { color: var(--dna-color-teal-700); background: var(--dna-color-teal-100); animation: bh-ok var(--bh-loop) infinite; }
-.bh-grid { display: grid; grid-template-columns: auto repeat(5, minmax(0, 1fr)); gap: var(--dna-space-2xs); align-items: center; }
-.bh-day { display: flex; flex-direction: column; align-items: center; color: var(--dna-color-fg-muted); padding-block: var(--dna-space-2xs); border-radius: var(--dna-radius-md); }
-.bh-day b { color: var(--dna-color-fg-default); font-weight: var(--dna-font-weight-semibold); }
-.bh-day[data-today] { background: var(--dna-color-teal-100); }
-.bh-day[data-today] b { color: var(--dna-color-teal-700); }
-.bh-name { display: flex; align-items: center; gap: var(--dna-space-xs); padding-inline-end: var(--dna-space-sm); color: var(--dna-color-fg-default); white-space: nowrap; }
-.bh img { width: var(--dna-size-control-sm); height: var(--dna-size-control-sm); border-radius: var(--dna-radius-full); object-fit: cover; flex-shrink: 0; }
-.bh-attr { color: var(--dna-color-fg-muted); }
-.bh-cell { display: grid; place-items: center; height: var(--bh-row); border-radius: var(--dna-radius-md); }
-.bh-cell[data-today] { background: var(--dna-color-bg-canvas); }
-.bh-shift { position: relative; overflow: hidden; display: grid; place-items: center; width: 100%; height: 100%; border-radius: var(--dna-radius-md); border: var(--dna-border-width-default) solid transparent; }
-.bh-shift[data-kind="M"] { background: var(--dna-color-blue-100); color: var(--dna-color-blue-700); border-color: var(--dna-color-blue-200); }
-.bh-shift[data-kind="T"] { background: var(--dna-color-yellow-100); color: var(--dna-color-yellow-700); border-color: var(--dna-color-yellow-300); }
-.bh-shift[data-kind="N"] { background: var(--dna-color-blue-700); color: var(--dna-color-neutral-0); border-color: var(--dna-color-blue-700); }
-/* Sergi's afternoon: absent, then a reel of candidates that lands on Ainhoa. */
-.bh-out { animation: bh-out var(--bh-loop) infinite; }
-.bh-out-face { grid-area: 1 / 1; display: grid; place-items: center; animation: bh-out-face var(--bh-loop) infinite; }
-.bh-reel { position: absolute; inset-inline: 0; top: 0; display: flex; flex-direction: column; align-items: center; animation: bh-reel var(--bh-loop) infinite; }
-.bh-reel > img { margin-block: calc((var(--bh-row) - var(--dna-size-control-sm)) / 2); box-shadow: 0 0 0 var(--dna-border-width-default) var(--dna-color-teal-400); }
-.bh-in { animation: bh-in var(--bh-loop) infinite; }
-/* Shifts that re-roll while the rules are checked, like a slot machine landing on the same symbol. */
-.bh-roll-strip { position: absolute; inset-inline: 0; top: 0; display: flex; flex-direction: column; align-items: center; animation: bh-roll var(--bh-loop) infinite; }
-.bh-roll-strip > svg { height: var(--bh-row); width: var(--dna-size-icon-sm); flex-shrink: 0; }
-.bh-roll { color: inherit; }
-/* Notices around the roster. */
-/* Two spots around the roster; in each, one notice gives way to the next, so they never stack. */
-.bh-notices { display: contents; }
-.bh-pop { position: absolute; z-index: 1; display: flex; align-items: center; gap: var(--dna-space-sm); padding: var(--dna-space-sm) var(--dna-space-md); border: var(--dna-border-width-default) solid var(--dna-color-border-default); border-radius: var(--dna-radius-lg); background: var(--dna-color-bg-surface); box-shadow: var(--dna-shadow-overlay); white-space: nowrap; opacity: 0; }
-.bh-pop > span { display: flex; flex-direction: column; }
-.bh-pop small { color: var(--dna-color-fg-muted); }
-.bh-pop strong { font-weight: var(--dna-font-weight-semibold); }
-.bh-pop-icon { flex-shrink: 0; }
-.bh-alert { top: calc(var(--dna-space-2xl) * -1); left: calc(var(--dna-space-xl) * -1); border-color: var(--dna-color-red-300); animation: bh-alert var(--bh-loop) infinite; }
-.bh-alert .bh-pop-icon { color: var(--dna-color-red-600); }
-.bh-best { bottom: calc(var(--dna-space-2xl) * -1); right: calc(var(--dna-space-2xl) * -1); border-color: var(--dna-color-teal-300); animation: bh-best var(--bh-loop) infinite; }
-.bh-tag { display: inline-flex; flex-direction: row !important; align-items: center; gap: var(--dna-space-3xs); padding: var(--dna-space-3xs) var(--dna-space-xs); border-radius: var(--dna-radius-full); background: var(--dna-color-teal-100); color: var(--dna-color-teal-700); font-weight: var(--dna-font-weight-semibold); }
-.bh-rules { top: calc(var(--dna-space-2xl) * -1); left: calc(var(--dna-space-xl) * -1); animation: bh-rules var(--bh-loop) infinite; }
-.bh-rules .bh-pop-icon { color: var(--dna-color-teal-700); }
-.bh-metric { bottom: calc(var(--dna-space-2xl) * -1); right: calc(var(--dna-space-2xl) * -1); animation: bh-metric var(--bh-loop) infinite; }
-.bh-metric strong { font-size: var(--dna-text-heading-sm-font-size); }
-.bh-after { color: var(--dna-color-teal-700); }
-/*
- * Timeline, as a share of the loop. Top-left: the sick call, then the plan check. Bottom right: best fit, then the month figure.
- *  8% the sick call arrives · 13% the afternoon opens a gap · 18–32% candidates spin and land on Ainhoa · 32% best fit
- *  52–60% other shifts re-roll while the plan is checked · 66% cover applied · 68% the month's figure · 92% reset.
- */
-@keyframes bh-alert { 0%, 8% { opacity: 0; transform: translateY(var(--dna-space-sm)); } 11%, 47% { opacity: 1; transform: none; } 50%, 100% { opacity: 0; transform: translateY(calc(var(--dna-space-sm) * -1)); } }
-@keyframes bh-best { 0%, 30% { opacity: 0; transform: translateY(var(--dna-space-sm)); } 33%, 63% { opacity: 1; transform: none; } 66%, 100% { opacity: 0; transform: translateY(calc(var(--dna-space-sm) * -1)); } }
-@keyframes bh-rules { 0%, 50% { opacity: 0; transform: translateY(var(--dna-space-sm)); } 53%, 91% { opacity: 1; transform: none; } 95%, 100% { opacity: 0; transform: translateY(calc(var(--dna-space-sm) * -1)); } }
-@keyframes bh-metric { 0%, 66% { opacity: 0; transform: translateY(var(--dna-space-sm)); } 69%, 91% { opacity: 1; transform: none; } 95%, 100% { opacity: 0; transform: translateY(calc(var(--dna-space-sm) * -1)); } }
-@keyframes bh-out { 0%, 12% { } 14%, 65% { background: var(--dna-color-red-100); border-color: var(--dna-color-red-400); border-style: dashed; color: var(--dna-color-red-600); } 67%, 92% { background: var(--dna-color-teal-100); border-color: var(--dna-color-teal-400); border-style: solid; color: var(--dna-color-teal-700); } 100% { } }
-@keyframes bh-out-face { 0%, 12% { opacity: 0; } 14%, 17% { opacity: 1; } 19%, 100% { opacity: 0; } }
-@keyframes bh-reel { 0%, 17% { opacity: 0; transform: translateY(var(--bh-row)); } 18% { opacity: 1; transform: translateY(var(--bh-row)); } 32%, 92% { opacity: 1; transform: translateY(calc(var(--bh-row) * -4)); } 96%, 100% { opacity: 0; transform: translateY(calc(var(--bh-row) * -4)); } }
-@keyframes bh-in { 0%, 65% { opacity: 0; transform: scale(0.6); } 69%, 92% { opacity: 1; transform: scale(1); background: var(--dna-color-teal-100); border-color: var(--dna-color-teal-400); border-style: solid; color: var(--dna-color-teal-700); } 96%, 100% { opacity: 0; } }
-@keyframes bh-roll { 0%, 52% { transform: translateY(0); } 60%, 100% { transform: translateY(calc(var(--bh-row) * -3)); } }
-@keyframes bh-gap { 0%, 12% { opacity: 0; } 14%, 65% { opacity: 1; } 67%, 100% { opacity: 0; } }
-@keyframes bh-ok { 0%, 65% { opacity: 0; } 67%, 92% { opacity: 1; } 96%, 100% { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) {
-  .bh, .bh * { animation: none !important; }
-  .bh-in, .bh-reel, .bh-metric { opacity: 1; }
-  .bh-reel { transform: translateY(calc(var(--bh-row) * -4)); }
-  .bh-roll-strip { transform: translateY(calc(var(--bh-row) * -3)); }
-  .bh-out, .bh-in { background: var(--dna-color-teal-100); border-color: var(--dna-color-teal-400); color: var(--dna-color-teal-700); }
+/* ==========================================================================
+   BLOC BRAND LOGO
+   Inter ExtraBold lowercase wordmark with custom curved "l", surgical teal
+   ========================================================================== */
+
+.bl-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--dna-space-sm);
+  color: var(--dna-color-teal-700);
+  user-select: none;
 }
+
+.bl-mark {
+  width: var(--dna-size-control-md);
+  height: var(--dna-size-control-md);
+  flex-shrink: 0;
+}
+
+.bl-logo[data-size="sm"] .bl-mark { width: var(--dna-size-control-sm); height: var(--dna-size-control-sm); }
+.bl-logo[data-size="lg"] .bl-mark { width: var(--dna-size-control-lg); height: var(--dna-size-control-lg); }
+
+.bl-mark-cover {
+  transform-origin: 23.75px 8.25px;
+  animation: bl-snap calc(var(--dna-duration-slow) * 14) cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes bl-snap {
+  0%, 14% { transform: translate(2.5px, -2.5px) scale(0.92); opacity: 0.72; }
+  26%, 82% { transform: translate(0, 0) scale(1); opacity: 1; }
+  92%, 100% { transform: translate(2.5px, -2.5px) scale(0.92); opacity: 0.72; }
+}
+
+.bl-wordmark {
+  display: inline-flex;
+  align-items: baseline;
+  font-family: var(--dna-font-family-heading);
+  font-weight: 800;
+  font-size: var(--dna-text-display-md-font-size);
+  line-height: 1;
+  letter-spacing: -0.045em;
+  color: var(--dna-color-teal-700);
+}
+
+.bl-logo[data-size="sm"] .bl-wordmark { font-size: var(--dna-text-heading-md-font-size); }
+.bl-logo[data-size="lg"] .bl-wordmark { font-size: calc(var(--dna-text-display-md-font-size) * 1.2); }
+
+.bl-curved-l {
+  height: 0.75em;
+  width: auto;
+  display: inline-block;
+  margin-inline: 0.06em -0.025em;
+  transform: translateY(0.03em);
+}
+
+/* ==========================================================================
+   FLOATING HERO COMPOSITION
+   No bounding box, no hard stacked lip, calibrated blurred elevation shadow,
+   generous internal air, and persistent layered crossfade/morph transitions.
+   ========================================================================== */
+
+.hs-stage {
+  --hs-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --hs-t: 560ms;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--dna-space-md);
+  padding: var(--dna-space-sm) var(--dna-space-xs) var(--dna-space-xl);
+}
+
+/* Calibrated ground-plane elevation shadow tucked cleanly under the card */
+.hs-shadow {
+  position: absolute;
+  inset: var(--dna-space-3xl) var(--dna-space-lg) var(--dna-space-md) var(--dna-space-lg);
+  border-radius: var(--dna-radius-xl);
+  filter: blur(var(--dna-space-lg));
+  pointer-events: none;
+  transform: translateY(var(--dna-space-sm)) scaleX(0.96);
+  transition: opacity 750ms var(--hs-ease), transform 750ms var(--hs-ease);
+}
+
+.hs-shadow-base {
+  background: radial-gradient(
+    ellipse at 50% 60%,
+    color-mix(in srgb, var(--dna-color-neutral-900) 14%, transparent) 0%,
+    color-mix(in srgb, var(--dna-color-neutral-900) 6%, transparent) 48%,
+    transparent 76%
+  );
+  opacity: 0.85;
+}
+
+.hs-shadow-danger,
+.hs-shadow-warn,
+.hs-shadow-teal {
+  opacity: 0;
+}
+
+.hs-shadow-danger {
+  background: radial-gradient(
+    ellipse at 50% 60%,
+    color-mix(in srgb, var(--dna-color-red-500) 14%, transparent) 0%,
+    transparent 72%
+  );
+}
+
+.hs-shadow-warn {
+  background: radial-gradient(
+    ellipse at 50% 60%,
+    color-mix(in srgb, var(--dna-color-yellow-400) 18%, transparent) 0%,
+    transparent 72%
+  );
+}
+
+.hs-shadow-teal {
+  background: radial-gradient(
+    ellipse at 50% 60%,
+    color-mix(in srgb, var(--dna-color-teal-600) 16%, transparent) 0%,
+    transparent 72%
+  );
+}
+
+.hs-shadow[data-on] { opacity: 1; }
+
+.hs-stage:hover .hs-shadow {
+  transform: translateY(var(--dna-space-xs)) scaleX(0.98);
+}
+
+/* Top translucent ribbon with smoothly cross-sliding beats */
+.hs-ribbon {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--dna-space-md);
+  padding: var(--dna-space-sm) var(--dna-space-md);
+  border-radius: var(--dna-radius-lg);
+  border: var(--dna-border-width-default) solid var(--dna-color-border-default);
+  background: var(--dna-color-bg-surface);
+  box-shadow: var(--dna-shadow-raised);
+  font-size: var(--dna-text-label-sm-font-size);
+  transition: border-color var(--hs-t) var(--hs-ease);
+}
+
+.hs-ribbon[data-tone="danger"] { border-color: var(--dna-color-red-300); }
+.hs-ribbon[data-tone="warning"] { border-color: var(--dna-color-yellow-300); }
+.hs-ribbon[data-tone="success"] { border-color: var(--dna-color-teal-400); }
+
+.hs-ribbon-track {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.hs-ribbon-beat {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--dna-space-xs);
+  font-weight: var(--dna-font-weight-semibold);
+  color: var(--dna-color-fg-default);
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(var(--dna-space-xs));
+  transition: opacity var(--hs-t) var(--hs-ease), transform var(--hs-t) var(--hs-ease);
+  pointer-events: none;
+}
+
+.hs-ribbon-beat[data-pos="active"] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hs-ribbon-beat[data-pos="past"] {
+  opacity: 0;
+  transform: translateY(calc(var(--dna-space-xs) * -1));
+}
+
+.hs-ribbon[data-tone="danger"] .hs-ribbon-beat svg { color: var(--dna-color-red-600); }
+.hs-ribbon[data-tone="warning"] .hs-ribbon-beat svg { color: var(--dna-color-fg-warning); }
+.hs-ribbon[data-tone="success"] .hs-ribbon-beat svg,
+.hs-ribbon[data-tone="neutral"] .hs-ribbon-beat svg { color: var(--dna-color-teal-700); }
+
+/* Staffing meter with smooth vertical digit reel */
+.hs-meter {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--dna-space-3xs);
+  padding: var(--dna-space-3xs) var(--dna-space-sm);
+  border-radius: var(--dna-radius-full);
+  background: var(--dna-color-bg-neutral);
+  color: var(--dna-color-fg-muted);
+  font-size: var(--dna-text-label-sm-font-size);
+  font-weight: var(--dna-font-weight-semibold);
+  transition: background-color var(--hs-t) var(--hs-ease), color var(--hs-t) var(--hs-ease);
+}
+
+.hs-ribbon[data-tone="danger"] .hs-meter,
+.hs-ribbon[data-tone="warning"] .hs-meter {
+  background: var(--dna-color-red-100);
+  color: var(--dna-color-red-700);
+}
+
+.hs-ribbon[data-tone="success"] .hs-meter {
+  background: var(--dna-color-teal-100);
+  color: var(--dna-color-teal-700);
+}
+
+.hs-reel {
+  display: inline-block;
+  height: 1.2em;
+  overflow: hidden;
+  line-height: 1.2;
+  font-weight: var(--dna-font-weight-bold);
+}
+
+.hs-reel-track {
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--hs-t) var(--hs-ease);
+}
+
+.hs-reel-track[data-down] {
+  transform: translateY(-50%);
+}
+
+/* Gently tilted floating roster card — generous internal padding & air */
+.hs-tilt {
+  position: relative;
+  z-index: 1;
+  perspective: 1400px;
+}
+
+.hs-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--dna-space-md);
+  padding: var(--dna-space-lg);
+  border-radius: var(--dna-radius-xl);
+  border: var(--dna-border-width-default) solid var(--dna-color-border-default);
+  background: var(--dna-color-bg-surface);
+  box-shadow: var(--dna-shadow-overlay);
+  transform: rotateX(2.2deg) rotateY(-2.2deg);
+  transition: transform 700ms var(--hs-ease), box-shadow 700ms var(--hs-ease);
+}
+
+.hs-stage:hover .hs-card {
+  transform: rotateX(0deg) rotateY(0deg);
+}
+
+.hs-grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--dna-space-xs);
+  font-size: var(--dna-text-label-sm-font-size);
+}
+
+.hs-head-row,
+.hs-row {
+  display: grid;
+  grid-template-columns: minmax(176px, 1.55fr) repeat(5, minmax(0, 1fr));
+  gap: var(--dna-space-xs);
+  align-items: center;
+}
+
+.hs-head-row {
+  padding-inline: var(--dna-space-sm);
+  padding-bottom: var(--dna-space-2xs);
+}
+
+.hs-corner {
+  color: var(--dna-color-fg-muted);
+  font-size: var(--dna-text-label-sm-font-size);
+  font-weight: var(--dna-font-weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.hs-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--dna-space-3xs);
+  padding-block: var(--dna-space-2xs);
+  border-radius: var(--dna-radius-md);
+  color: var(--dna-color-fg-muted);
+  font-size: var(--dna-text-label-sm-font-size);
+  line-height: 1.1;
+}
+
+.hs-day b { color: var(--dna-color-fg-default); font-weight: var(--dna-font-weight-bold); }
+.hs-day[data-today] { background: var(--dna-color-teal-100); color: var(--dna-color-teal-700); }
+.hs-day[data-today] b { color: var(--dna-color-teal-700); }
+
+/* Nurse row with smooth morphing highlight and zero-jump height */
+.hs-row {
+  padding: var(--dna-space-xs) var(--dna-space-sm);
+  border-radius: var(--dna-radius-lg);
+  border: var(--dna-border-width-default) solid transparent;
+  transition:
+    opacity var(--hs-t) var(--hs-ease),
+    background-color var(--hs-t) var(--hs-ease),
+    border-color var(--hs-t) var(--hs-ease),
+    box-shadow var(--hs-t) var(--hs-ease);
+}
+
+.hs-row[data-dim] { opacity: 0.34; }
+
+.hs-row[data-tone="danger"] {
+  background: var(--dna-color-bg-danger-subtle);
+  border-color: var(--dna-color-red-300);
+}
+
+.hs-row[data-tone="warning"] {
+  background: var(--dna-color-bg-warning-subtle);
+  border-color: var(--dna-color-yellow-300);
+}
+
+.hs-row[data-tone="teal"] {
+  background: color-mix(in srgb, var(--dna-color-teal-100) 60%, var(--dna-color-bg-surface));
+  border-color: var(--dna-color-teal-400);
+  box-shadow: var(--dna-shadow-raised);
+}
+
+.hs-nurse {
+  display: flex;
+  align-items: center;
+  gap: var(--dna-space-sm);
+  min-width: 0;
+}
+
+.hs-nurse img {
+  width: var(--dna-size-control-sm);
+  height: var(--dna-size-control-sm);
+  border-radius: var(--dna-radius-full);
+  object-fit: cover;
+  border: var(--dna-border-width-default) solid var(--dna-color-border-default);
+  flex-shrink: 0;
+}
+
+.hs-nurse-copy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.hs-nurse-name {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--dna-space-2xs);
+  color: var(--dna-color-fg-default);
+  white-space: nowrap;
+}
+
+.hs-nurse-name strong {
+  font-weight: var(--dna-font-weight-semibold);
+}
+
+/* Smooth crossfade between subtle attr icon and Best fit pill */
+.hs-badge-slot {
+  display: inline-grid;
+  align-items: center;
+}
+
+.hs-badge-slot > * {
+  grid-area: 1 / 1;
+}
+
+.hs-attr {
+  color: var(--dna-color-fg-muted);
+  transition: opacity var(--hs-t) var(--hs-ease), transform var(--hs-t) var(--hs-ease);
+}
+
+.hs-attr[data-hide] {
+  opacity: 0;
+  transform: scale(0.7);
+}
+
+.hs-best-pill {
+  font-style: normal;
+  font-size: var(--dna-text-label-sm-font-size);
+  font-weight: var(--dna-font-weight-semibold);
+  padding: 0 var(--dna-space-xs);
+  border-radius: var(--dna-radius-full);
+  background: var(--dna-color-teal-700);
+  color: var(--dna-color-neutral-0);
+  line-height: 1.45;
+  opacity: 0;
+  transform: scale(0.86);
+  transition: opacity var(--hs-t) var(--hs-ease), transform var(--hs-t) var(--hs-ease);
+}
+
+.hs-best-pill[data-show] {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Smooth row-note reveal using CSS grid-template-rows tween — never clips, never jumps */
+.hs-note-wrap {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows var(--hs-t) var(--hs-ease), opacity var(--hs-t) var(--hs-ease);
+}
+
+.hs-note-wrap[data-open] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.hs-nurse-note {
+  overflow: hidden;
+  font-size: var(--dna-text-label-sm-font-size);
+  color: var(--dna-color-fg-muted);
+  white-space: nowrap;
+  line-height: 1.3;
+  transition: color var(--hs-t) var(--hs-ease);
+}
+
+.hs-nurse-note[data-tone="warning"] { color: var(--dna-color-fg-warning); }
+.hs-nurse-note[data-tone="teal"] { color: var(--dna-color-teal-700); }
+
+/* Persistent morphing shift tiles */
+.hs-cell {
+  display: grid;
+  place-items: center;
+  height: var(--dna-size-control-md);
+  border-radius: var(--dna-radius-md);
+}
+
+.hs-cell[data-today] {
+  background: color-mix(in srgb, var(--dna-color-teal-100) 40%, transparent);
+}
+
+.hs-tile {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--dna-radius-md);
+  border: var(--dna-border-width-default) solid transparent;
+  transition:
+    transform var(--hs-t) var(--hs-ease),
+    background-color var(--hs-t) var(--hs-ease),
+    border-color var(--hs-t) var(--hs-ease),
+    color var(--hs-t) var(--hs-ease),
+    box-shadow var(--hs-t) var(--hs-ease);
+}
+
+.hs-glyph {
+  grid-area: 1 / 1;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  transform: scale(0.7);
+  transition: opacity var(--hs-t) var(--hs-ease), transform var(--hs-t) var(--hs-ease);
+}
+
+.hs-glyph[data-on] {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.hs-tile[data-kind="M"] { background: var(--dna-color-blue-100); color: var(--dna-color-blue-700); border-color: var(--dna-color-blue-200); }
+.hs-tile[data-kind="T"] { background: var(--dna-color-yellow-100); color: var(--dna-color-yellow-700); border-color: var(--dna-color-yellow-300); }
+.hs-tile[data-kind="N"] { background: var(--dna-color-blue-700); color: var(--dna-color-neutral-0); border-color: var(--dna-color-blue-700); }
+
+.hs-tile[data-state="gap"] {
+  background: var(--dna-color-red-100);
+  border-color: var(--dna-color-red-400);
+  border-style: dashed;
+  color: var(--dna-color-red-600);
+}
+
+.hs-tile[data-state="replaced"] {
+  background: var(--dna-color-bg-neutral);
+  border-color: var(--dna-color-border-default);
+  border-style: dashed;
+  color: var(--dna-color-fg-muted);
+}
+
+.hs-tile[data-state="proposed-warn"] {
+  background: var(--dna-color-bg-warning-subtle);
+  border-color: var(--dna-color-yellow-300);
+  border-style: dashed;
+  color: var(--dna-color-fg-warning);
+}
+
+.hs-tile[data-state="knockon"] {
+  background: var(--dna-color-bg-warning-subtle);
+  border-color: var(--dna-color-yellow-300);
+  color: var(--dna-color-fg-warning);
+  transform: scale(1.06);
+  box-shadow: var(--dna-shadow-raised);
+}
+
+.hs-tile[data-state="proposed"] {
+  background: var(--dna-color-teal-100);
+  border-color: var(--dna-color-teal-500);
+  border-style: dashed;
+  color: var(--dna-color-teal-700);
+  transform: translateY(calc(var(--dna-space-3xs) * -1)) scale(1.05);
+  box-shadow: var(--dna-shadow-raised);
+}
+
+.hs-tile[data-state="applied"] {
+  background: var(--dna-color-teal-700);
+  border-color: var(--dna-color-teal-700);
+  color: var(--dna-color-neutral-0);
+  box-shadow: var(--dna-shadow-raised);
+}
+
+.hs-plus {
+  position: absolute;
+  top: calc(var(--dna-space-2xs) * -1);
+  right: calc(var(--dna-space-2xs) * -1);
+  width: var(--dna-space-md);
+  height: var(--dna-space-md);
+  border-radius: var(--dna-radius-full);
+  background: var(--dna-color-teal-700);
+  color: var(--dna-color-neutral-0);
+  display: grid;
+  place-items: center;
+  font-size: var(--dna-text-label-sm-font-size);
+  font-weight: var(--dna-font-weight-bold);
+  opacity: 0;
+  transform: scale(0.5);
+  transition: opacity var(--hs-t) var(--hs-ease), transform var(--hs-t) var(--hs-ease);
+}
+
+.hs-plus[data-show] {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.hs-empty {
+  width: var(--dna-space-xs);
+  height: var(--dna-space-3xs);
+  border-radius: var(--dna-radius-full);
+  background: var(--dna-color-neutral-200);
+}
+
+/* Unified bottom dock: rule chips + crossfaded monthly impact delta */
+.hs-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--dna-space-sm);
+  padding-top: var(--dna-space-md);
+  border-top: var(--dna-border-width-default) solid var(--dna-color-border-default);
+}
+
+.hs-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--dna-space-xs);
+}
+
+.hs-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--dna-space-3xs);
+  padding: var(--dna-space-3xs) var(--dna-space-sm);
+  border-radius: var(--dna-radius-full);
+  background: var(--dna-color-bg-neutral);
+  color: var(--dna-color-fg-muted);
+  font-size: var(--dna-text-label-sm-font-size);
+  font-weight: var(--dna-font-weight-semibold);
+  transition: background-color var(--hs-t) var(--hs-ease), color var(--hs-t) var(--hs-ease);
+}
+
+.hs-chip[data-on] {
+  background: var(--dna-color-teal-100);
+  color: var(--dna-color-teal-700);
+}
+
+.hs-chip[data-warn] {
+  background: var(--dna-color-bg-warning-subtle);
+  color: var(--dna-color-fg-warning);
+}
+
+.hs-delta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--dna-space-xs);
+  font-size: var(--dna-text-label-sm-font-size);
+  color: var(--dna-color-fg-muted);
+}
+
+.hs-delta-stack {
+  display: grid;
+  justify-items: end;
+}
+
+.hs-delta-beat {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--dna-space-3xs);
+  color: var(--dna-color-fg-default);
+  font-weight: var(--dna-font-weight-bold);
+  opacity: 0;
+  transform: translateY(var(--dna-space-2xs));
+  transition: opacity var(--hs-t) var(--hs-ease), transform var(--hs-t) var(--hs-ease);
+}
+
+.hs-delta-beat[data-on] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hs-delta em { font-style: normal; }
+.hs-delta em[data-tone="danger"] { color: var(--dna-color-red-600); }
+.hs-delta em[data-tone="warning"] { color: var(--dna-color-fg-warning); }
+.hs-delta em[data-tone="success"] { color: var(--dna-color-teal-700); }
+
+/* Discreet compliance-only Pause/Play toggle */
+.hs-play {
+  align-self: flex-end;
+  position: relative;
+  z-index: 2;
+  display: inline-grid;
+  place-items: center;
+  width: var(--dna-size-control-sm);
+  height: var(--dna-size-control-sm);
+  border-radius: var(--dna-radius-full);
+  border: var(--dna-border-width-default) solid var(--dna-color-border-default);
+  background: var(--dna-color-bg-surface);
+  color: var(--dna-color-fg-muted);
+  cursor: pointer;
+  opacity: 0.55;
+  transition: opacity var(--dna-duration-fast), color var(--dna-duration-fast), border-color var(--dna-duration-fast);
+}
+
+.hs-play:hover,
+.hs-play:focus-visible {
+  opacity: 1;
+  color: var(--dna-color-teal-700);
+  border-color: var(--dna-color-teal-400);
+}
+
+.hs-play:focus-visible {
+  outline: var(--dna-border-width-focus) solid var(--dna-color-border-focus);
+  outline-offset: var(--dna-space-3xs);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bl-mark-cover { animation: none; }
+  .hs-stage,
+  .hs-stage * { transition: none !important; }
+  .hs-stage:hover .hs-card { transform: rotateX(2.2deg) rotateY(-2.2deg); }
+}
+
 @media (max-width: 800px) {
-  .bh { margin: var(--dna-space-3xl) 0; }
-  .bh-alert, .bh-rules { left: var(--dna-space-sm); }
-  .bh-best, .bh-metric { top: auto; bottom: calc(var(--dna-space-2xl) * -1); right: var(--dna-space-sm); }
-  .bh-pop { white-space: normal; }
+  .hs-card { transform: none; padding: var(--dna-space-md); }
+  .hs-head-row, .hs-row { grid-template-columns: minmax(144px, 1.35fr) repeat(5, minmax(0, 1fr)); }
 }

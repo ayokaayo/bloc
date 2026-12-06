@@ -121,6 +121,7 @@ export function FlowCanvas() {
           <Stack direction="row" align="baseline" gap="lg" wrap>
             <Link label="Overview" href={OVERVIEW} iconStart="arrow-left" style="label.md" />
             <Text style="heading.md" level={1}>Workflow</Text>
+            <Text style="body.sm" color="muted">Baseline: February plan, published 20 Jan</Text>
           </Stack>
           <ul className="fl-legend" aria-label="Legend">
             {(["step", "decision", "state", "event", "end"] as const).map((k) => <li key={k} data-kind={k}><span aria-hidden />{KIND_LABEL[k]}</li>)}
