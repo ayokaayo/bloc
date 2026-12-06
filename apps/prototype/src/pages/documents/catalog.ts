@@ -3,6 +3,7 @@ import model from "../../../../../docs/model.md?raw"
 import scenarios from "../../../../../docs/scenarios.md?raw"
 import context from "../../../../../CONTEXT.md?raw"
 import assumptions from "../../../../../docs/assumptions.md?raw"
+import dataNotes from "../../../../../docs/data-notes.md?raw"
 import rules from "../../../../../docs/rules.md?raw"
 import incidents from "../../../../../docs/research/incidents.md?raw"
 import competitors from "../../../../../docs/research/competitors.md?raw"
@@ -52,21 +53,14 @@ ${edges.filter(e => e.label).map(e => `| ${titleOf(e.source)} | ${e.label} | ${t
 [Open the canvas](/flow) · [Read the manager journey](/documents/journey)
 `
 
-// Keep the full source wording; only organise its bullet list into a table.
-const assumptionRows = [...assumptions.split("## Data and rules notes")[0]!.matchAll(/^- \*\*(.+?)\*\* (.+)$/gm)].map(([, topic, body]) => {
-  const question = body?.match(/Question(?: for HR)?: ([\s\S]+)/)
-  const basis = question ? body!.slice(0, question.index).trim() : body!
-  return `| **${topic}** | ${basis} | ${question?.[1] ?? "Not specified in this note."} |`
-})
-const assumptionTable = `# Assumptions and questions\n\nWorking assumptions behind the mock ward and its February plan. Five design assumptions lead the source document; the additional rows below provide supporting data and rule notes. Statements marked verified below retain the wording of the source research; 2027 carry-over and local policies remain assumptions.\n\n## Assumption register\n\n| Topic | Current basis | Open question |\n| --- | --- | --- |\n${assumptionRows.join("\n")}\n\n## Supporting data notes\n\n${assumptions.split("## Data and rules notes")[1]?.trim() ?? ""}\n\n## Related research\n\n[Rules and evidence](/documents/rules) · [Manager journey](/documents/journey) · [Cover ranking](/documents/cover-ranking)`
-
 export const documents: Document[] = [
   { slug: "brief", title: "Brief and context", description: "The problem, the expected delivery and the ward we are designing for.", category: "Project", status: "Reference", source: "docs/brief.md", text: brief + "\n\n## Ward context\n\n[Read the domain context](/documents/context) for staffing, shift minimums, rules and scope." },
   { slug: "context", title: "Domain context", description: "The surgical ward, staffing patterns and constraints used by the prototype.", category: "Project", status: "Working assumptions", source: "CONTEXT.md", text: context },
   { slug: "model", title: "Re-planning model", description: "Gap definitions, rule enforcement, cover comparison and request behaviour.", category: "Project", status: "Working assumptions", source: "docs/model.md", text: model },
   { slug: "scenarios", title: "Scenarios", description: "The afternoon absence and Sunday-night shortage used to examine the design.", category: "Project", status: "Reference", source: "docs/scenarios.md", text: scenarios },
   { slug: "workflow", title: "Workflow", description: "The current canvas as steps, states and decision tables.", category: "Project", status: "Reference", source: "apps/prototype/src/canvas/graph.ts", text: workflow },
-  { slug: "assumptions", title: "Assumptions and questions", description: "What the mock data assumes, what the research supports and what still needs an answer.", category: "Project", status: "Working assumptions", source: "docs/assumptions.md", text: assumptionTable },
+  { slug: "assumptions", title: "Assumptions and questions", description: "What the mock data assumes, what the research supports and what still needs an answer.", category: "Project", status: "Working assumptions", source: "docs/assumptions.md", text: assumptions },
+  { slug: "data-notes", title: "Data and rules notes", description: "How the mock ward and its February plan were set up, and what is verified or assumed.", category: "Project", status: "Working assumptions", source: "docs/data-notes.md", text: dataNotes },
   { slug: "alternatives", title: "Alternatives", description: "Two other directions at low fidelity, against the roster workspace.", category: "Project", status: "Reference", source: "docs/alternatives.md", text: alternatives },
   { slug: "walkthrough", title: "Walkthrough", description: "A four-to-five-minute review outline, grounded in what the prototype currently shows.", category: "Project", status: "Draft", source: "docs/walkthrough.md", text: walkthrough },
   { slug: "repository", title: "Repository", description: "How the prototype is organised, how to run it and what is implemented.", category: "Project", status: "Reference", source: "docs/repository.md", text: repository },
@@ -77,13 +71,13 @@ export const documents: Document[] = [
   { slug: "journey", title: "Manager journey", description: "The manager’s morning, the approved decisions and the three prototype moments.", category: "Research", status: "Desk research", source: "docs/research/journey.md", text: journey },
 ]
 
-/** Resolve repository-relative document links without losing external source citations. */
+/** Point repository-relative document links at the site's own pages; links to files the site doesn't show become plain text. */
 export function localDocumentLinks(text: string): string {
-  return text.replace(/\]\(([^\s)]+\.md)(#[^)]*)?\)/g, (original: string, href: string, hash = "") => {
+  return text.replace(/\[([^\]]*)\]\(([^\s)]+\.md)(#[^)]*)?\)/g, (original: string, label: string, href: string, hash = "") => {
     if (/^https?:/.test(href)) return original
     const file = href.split("/").at(-1)
     const target = documents.find(d => d.source.split("/").at(-1) === file)
-    return target ? `](/documents/${target.slug}${hash})` : `](https://github.com/ayokaayo/bloc/blob/main/${href.startsWith("../") ? href.slice(3) : "docs/" + href}${hash})`
+    return target ? `[${label}](/documents/${target.slug}${hash})` : label
   })
 }
 

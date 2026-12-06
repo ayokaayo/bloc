@@ -1,3 +1,5 @@
+import { AiToolsPage } from "./screens/ai-tools/AiTools.tsx"
+import { AssumptionsPage } from "./screens/assumptions/Assumptions.tsx"
 import { EmptyState, IconStyle, Link, Stack } from "@dna/web"
 import type { ThemeName } from "@dna/tokens"
 import { useEffect, type ReactNode } from "react"
@@ -43,7 +45,8 @@ function Page({ themeName }: { themeName: ThemeName }): ReactNode {
   // Themes change card dimensions. Fit the canvas again using the new measurements.
   if (path === "/flow") return <Titled page="Workflow"><Canvas key={themeName} /></Titled>
   if (path === "/alternatives") return <Titled page="Alternatives"><AlternativesPage /></Titled>
-  if (path === "/assumptions") return <Titled page="Assumptions"><Documents document={documents.find(d => d.slug === "assumptions")!} deliverable /></Titled>
+  if (path === "/assumptions") return <Titled page="Assumptions"><AssumptionsPage /></Titled>
+  if (path === "/ai-tools") return <Titled page="AI tools"><AiToolsPage /></Titled>
   if (path === "/walkthrough") return <Titled page="Walkthrough"><Walkthrough /></Titled>
   if (path === "/walkthrough/present") return <Titled page="Presenter"><Presentation /></Titled>
   if (path === "/reference") return <Titled page="Reference"><Index /></Titled>

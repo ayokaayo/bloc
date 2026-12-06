@@ -1,8 +1,8 @@
 # Alternatives
 
-[Explore the two storyboards](/prototype/alternatives).
+[Explore the two sketches](/alternatives).
 
-The brief asks for two alternative directions at low fidelity. Each exploration has three grayscale frames and a few working transitions that demonstrate a different way of working. They use isolated sample state, not the main prototype's plan. Eligibility, ranking and re-check explanations are illustrative.
+The brief asks for two alternative directions at low fidelity. Each is one clickable blueprint-style screen with three moments in a numbered step bar; a "Try" hint and a pulsing control point at the next action, and a strip of simulate controls stands in for nurses and the clock. They use isolated sample state, not the main prototype's plan. Eligibility, ranking and re-check explanations are illustrative.
 
 ## Why the roster is the main direction
 

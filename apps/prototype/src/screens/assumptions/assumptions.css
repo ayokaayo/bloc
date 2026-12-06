@@ -1,0 +1,37 @@
+.as-page { color: var(--dna-color-fg-default); font-family: var(--dna-font-family-text); max-width: calc(var(--dna-size-content-md) * 2); margin: 0 auto; padding: var(--dna-space-xl); display: flex; flex-direction: column; gap: var(--dna-space-xl); }
+.as-page * { box-sizing: border-box; }
+.as-page strong { font-weight: var(--dna-font-weight-bold); }
+.as-back { max-width: calc(var(--dna-size-content-md) * 2); margin: 0 auto; padding: var(--dna-space-lg) var(--dna-space-xl) 0; }
+.as-intro { display: flex; flex-direction: column; gap: var(--dna-space-xs); }
+.as-eyebrow { font-size: var(--dna-text-label-sm-font-size); color: var(--dna-color-fg-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.as-intro h1 { margin: 0; font-family: var(--dna-text-display-md-font-family); font-size: var(--dna-text-display-md-font-size); font-weight: var(--dna-text-display-md-font-weight); line-height: var(--dna-text-display-md-line-height); }
+.as-intro p { margin: 0; font-size: var(--dna-text-body-md-font-size); line-height: var(--dna-text-body-md-line-height); color: var(--dna-color-fg-muted); }
+.as-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: var(--dna-space-md); }
+.as-card { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: var(--dna-space-lg); padding: var(--dna-space-lg); background: var(--dna-color-bg-surface); border: var(--dna-border-width-default) solid var(--dna-color-border-default); border-radius: var(--dna-radius-lg); }
+.as-claim { display: flex; flex-direction: column; gap: var(--dna-space-sm); min-height: 100%; }
+.as-n { align-self: flex-start; padding: var(--dna-space-3xs) var(--dna-space-xs); font-size: var(--dna-text-label-sm-font-size); font-weight: var(--dna-font-weight-bold); text-transform: uppercase; letter-spacing: 0.06em; color: var(--dna-color-fg-muted); background: var(--dna-color-bg-neutral); border-radius: var(--dna-radius-sm); }
+.as-claim h2 { margin: 0; font-family: var(--dna-text-heading-lg-font-family); font-size: var(--dna-text-heading-lg-font-size); font-weight: var(--dna-text-heading-lg-font-weight); line-height: var(--dna-text-heading-lg-line-height); }
+.as-claim p { margin: 0; font-size: var(--dna-text-body-md-font-size); line-height: var(--dna-text-body-md-line-height); }
+.as-icon { flex: none; display: inline-grid; place-items: center; width: var(--dna-size-control-sm); height: var(--dna-size-control-sm); border-radius: var(--dna-radius-full); }
+.as-icon[data-tone="warning"] { background: var(--dna-color-bg-warning-subtle); }
+.as-icon[data-tone="info"] { background: var(--dna-color-bg-info-subtle); }
+.as-foot { padding-top: var(--dna-space-md); border-top: var(--dna-border-width-default) solid var(--dna-color-border-default); }
+.as-label { font-size: var(--dna-text-label-sm-font-size); font-weight: var(--dna-font-weight-bold); text-transform: uppercase; letter-spacing: 0.06em; }
+.as-label[data-tone="warning"] { color: var(--dna-color-fg-warning); }
+.as-label[data-tone="info"] { color: var(--dna-color-fg-info); }
+/* If wrong: pinned to the bottom of the left column, a soft warning panel. */
+.as-wrong { margin-top: auto; display: flex; align-items: flex-start; gap: var(--dna-space-sm); padding: var(--dna-space-sm) var(--dna-space-md); background: var(--dna-color-bg-warning-subtle); border-radius: var(--dna-radius-md); }
+.as-wrong > div { display: flex; flex-direction: column; gap: var(--dna-space-3xs); padding-top: var(--dna-space-3xs); }
+.as-wrong p { color: var(--dna-color-fg-default); font-size: var(--dna-text-body-sm-font-size); line-height: var(--dna-text-body-sm-line-height); }
+.as-wrong .as-icon { background: var(--dna-color-bg-surface); }
+/* What we'd ask: a soft info panel; each question set as a quote, who we'd ask under it. */
+.as-ask { display: flex; flex-direction: column; gap: var(--dna-space-md); padding: var(--dna-space-md) var(--dna-space-lg) var(--dna-space-lg); background: var(--dna-color-bg-info-subtle); border-radius: var(--dna-radius-md); }
+.as-ask-label { display: flex; align-items: center; gap: var(--dna-space-xs); }
+.as-ask-label .as-icon { background: var(--dna-color-bg-surface); }
+.as-q { margin: 0; display: flex; flex-direction: column; gap: var(--dna-space-xs); }
+.as-q + .as-q { padding-top: var(--dna-space-md); border-top: var(--dna-border-width-default) dashed var(--dna-color-border-default); }
+.as-q blockquote { position: relative; margin: 0; font-family: var(--dna-text-heading-sm-font-family); font-size: var(--dna-text-heading-md-font-size); line-height: var(--dna-text-body-md-line-height); color: var(--dna-color-fg-default); }
+.as-q blockquote::before { content: "\201C"; position: absolute; right: 100%; color: var(--dna-color-fg-info); }
+.as-q blockquote::after { content: "\201D"; color: var(--dna-color-fg-info); }
+.as-q figcaption { align-self: flex-start; padding: var(--dna-space-3xs) var(--dna-space-xs); font-size: var(--dna-text-label-sm-font-size); font-weight: var(--dna-font-weight-bold); color: var(--dna-color-fg-info); background: var(--dna-color-bg-surface); border-radius: var(--dna-radius-full); }
+@media (max-width: 800px) { .as-page { padding: var(--dna-space-md); } .as-card { grid-template-columns: 1fr; } }

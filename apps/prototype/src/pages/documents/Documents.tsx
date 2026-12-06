@@ -1,5 +1,4 @@
 import { Badge, Card, Grid, Link, Markdown, PageHeader, Section, Stack, Surface, Text } from "@dna/web"
-import { REPO_URL } from "../../canvas/graph.ts"
 import { OVERVIEW, REFERENCE } from "../../routes.ts"
 import { documents, sectionsOf, type Document } from "./catalog.ts"
 
@@ -18,9 +17,6 @@ export function Documents({ document, deliverable = false }: { document: Documen
         />
         <Stack direction="row" justify="between" align="center" gap="md" wrap>
           <Badge label={document.status} tone={document.status === "Reference" ? "neutral" : "warning"} />
-          <Stack direction="row" gap="md" wrap>
-            <Link label="Source on GitHub" href={`${REPO_URL}/blob/main/${document.source}`} external style="label.sm" />
-          </Stack>
         </Stack>
         {!deliverable && <nav aria-label="Project documents">
           <Surface border padding="sm" background="sunken">
