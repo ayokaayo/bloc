@@ -44,12 +44,7 @@ For the live demonstration, open [the manager workspace](/prototype) and click *
 
 ## AI-assisted work
 
-| Tool | Used for | Why | Review responsibility |
-| --- | --- | --- | --- |
-| Claude Code (Opus) | Desk research, the rules with sources, the model, the February data generator, the checker and the docs. | Fast synthesis across law, agreement text and design, with code to check the reasoning against data. | Every legal claim linked to the BOE or the agreement; every scenario fact computed from the data, not written by hand. |
-| Fable and Codex as independent reviewers | Two blind reviews of the whole repo, then a second round on the recommended pick, reconciled into one set of changes. | A second opinion that is not anchored on the first. Where they disagreed, the sources decided. | Disagreements checked against the BOE and the data before changing anything. |
-| Codex, with Claude review | UI iterations, the workspace, supporting nurse app, canvas, Staff Sheet and document readers. | Implementation speed on the design system. | Inspect changes, verify behaviour and decide what ships. |
-| Image generation | Fictional staff portraits for the prototype. | Makes the roster feel like people, not IDs. | Appearance is illustrative, not demographic or clinical data. |
+See [ai-tools.md](ai-tools.md): which tools were used, for what, why and how their output was checked.
 
 ## What I got wrong
 
