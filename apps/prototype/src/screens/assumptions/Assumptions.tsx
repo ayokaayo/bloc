@@ -53,7 +53,7 @@ export function AssumptionsPage() {
       <main className="as-page">
         <header className="as-intro">
           <span className="as-eyebrow">Deliverable 4 · Assumptions</span>
-          <h1>Assumptions, questions and improvements</h1>
+          <h1>Assumptions and questions</h1>
           <p>These decisions rest mostly on desk research and informal conversations with registered nurses.</p>
         </header>
         <ol className="as-list">

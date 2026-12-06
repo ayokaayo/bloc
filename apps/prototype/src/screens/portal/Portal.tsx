@@ -9,7 +9,7 @@ const deliverables = [
   { title: "Workflow", type: "Diagram", text: "How the system supports re-planning end to end: steps, decisions and the states of a gap.", href: "/flow", Glyph: GitBranch },
   { title: "Clickable prototype", type: "Three key moments", text: "Sergi is off sick for a week. See the impact, compare ranked cover, ask a nurse and apply the change.", href: "/prototype", Glyph: CalendarBlank },
   { title: "Two alternative directions", type: "Low fidelity", text: "A coverage board and open-shift offers: two other ways to organise the same work.", href: "/alternatives", Glyph: Stack },
-  { title: "Assumptions, questions and improvements", type: "Missing context", text: "What the brief leaves open, what we assumed, what we would ask the hospital, and what I would improve.", href: "/assumptions", Glyph: UsersThree },
+  { title: "Assumptions and questions", type: "Missing context", text: "What the brief leaves open, what we assumed, what we would ask the hospital, and what I would improve.", href: "/assumptions", Glyph: UsersThree },
   { title: "Walkthrough", type: "Video · 3 to 5 minutes", text: "The reasoning, what we would do with more time and what we got wrong.", href: "/walkthrough", Glyph: Play, soon: true },
 ]
 

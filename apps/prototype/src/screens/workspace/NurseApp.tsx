@@ -51,7 +51,7 @@ export function NurseApp({ plan, status, clock, onAnswer, onReturn }: Props) {
     <IconStyle weight="fill">
       <div className="bw-shell bn-stage">
         <header className="bn-demo-bar">
-          <span>Prototype · Nurse app</span>
+          <span className="bn-tag">Prototype · Nurse app</span>
           <Button label="Back to manager" iconStart="arrow-left" size="lg" onPress={onReturn} />
         </header>
         <main className="bn-phone" aria-label="Ainhoa’s nurse app">

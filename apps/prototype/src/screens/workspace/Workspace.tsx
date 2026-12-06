@@ -254,15 +254,10 @@ export function Workspace() {
     setFlow({ ...initialFlow(), step: "overview", reported: false, outcome: undefined, declined: [], seen: false, asked: false, answer: undefined, source: "app", view: "roster" })
   }
 
-  if (flow.view === "nurse") return (
-    <NurseApp
-      plan={plan}
-      status={nurseRequestState(flow)}
-      clock={clockOf(flow.step, flow.outcome, flow)}
-      onAnswer={(answer) => setFlow((f) => answerNurseRequest(f, answer))}
-      onReturn={() => open("roster")}
-    />
-  )
+  // The nurse app opens over the page the manager was on, blurred behind it, so the handoff keeps its context.
+  const lastView = useRef<View>("roster")
+  if (flow.view !== "nurse") lastView.current = flow.view
+  const base = flow.view === "nurse" ? lastView.current : flow.view
 
   // Bloc draws every icon filled: easier to read at roster size than outlines.
   return (
@@ -306,13 +301,13 @@ export function Workspace() {
       }
     >
       <div className="bw-body">
-        {!WITH_PANEL.includes(flow.view) ? (
-          <div className="bw-embed" data-view={flow.view}>
+        {!WITH_PANEL.includes(base) ? (
+          <div className="bw-embed" data-view={base}>
             <Nurses />
           </div>
         ) : (
         <div className="bw-main">
-          {flow.view === "incidents" ? (
+          {base === "incidents" ? (
             <Incidents
               rows={incidents}
               selected={flow.profile}
@@ -361,7 +356,7 @@ export function Workspace() {
           )}
         </div>
         )}
-        {WITH_PANEL.includes(flow.view) && (
+        {WITH_PANEL.includes(base) && (
           <div className="bw-panel">
             {activeFollowUp && followUpGap ? (
               <FollowUpPanel decision={activeFollowUp} gap={followUpGap} plan={plan} nextVersion={version + 1} onAction={actOnFollowUp} onClose={() => setFlow(f => ({ ...f, activeFollowUp: undefined, step: "overview", view: "roster" }))} />
@@ -370,6 +365,15 @@ export function Workspace() {
         )}
       </div>
     </AppShell>
+    {flow.view === "nurse" && (
+      <NurseApp
+        plan={plan}
+        status={nurseRequestState(flow)}
+        clock={clockOf(flow.step, flow.outcome, flow)}
+        onAnswer={(answer) => setFlow((f) => answerNurseRequest(f, answer))}
+        onReturn={() => open(lastView.current)}
+      />
+    )}
     </div>
     </IconStyle>
   )
