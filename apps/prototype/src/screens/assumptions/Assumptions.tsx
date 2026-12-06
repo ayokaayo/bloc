@@ -11,7 +11,7 @@ const ASSUMPTIONS = [
     ask: [{ who: "Nursing management and IT", q: "How is this context stored and kept current, when staff, rules and demand change so often?" }],
   },
   {
-    claim: "Managers work on a desktop; nurses use their phone.",
+    claim: "Management work is done on a desktop; nurses use a mobile phone or direct messages.",
     detail: "Absences and time-off requests arrive entirely through an app, and nurses answer cover requests there too.",
     ifWrong: "The manager's side needs a phone-first flow, and absences still arrive by call or message and must be typed in.",
     ask: [{ who: "Ward managers", q: "Where are you normally when a sick-leave call comes in?" }, { who: "Nurses", q: "How do you receive cover requests today, and what would be the ideal channel?" }],
@@ -44,13 +44,13 @@ export function AssumptionsPage() {
         <header className="as-intro">
           <span className="as-eyebrow">Deliverable 4 · Five assumptions</span>
           <h1>Assumptions and questions</h1>
-          <p>These decisions rest mostly on desk research and informal conversations with registered nurses.<br />If one of these five assumptions is wrong, the design changes.</p>
+          <p>These decisions rest mostly on desk research and informal conversations with registered nurses.</p>
         </header>
         <ol className="as-list">
           {ASSUMPTIONS.map((a, i) => (
             <li key={a.claim} className="as-card">
               <div className="as-claim">
-                <span className="as-n">{String(i + 1).padStart(2, "0")}</span>
+                <span className="as-n">Assumption {i + 1}</span>
                 <h2>{a.claim}</h2>
                 <p>{a.detail}</p>
                 <div className="as-wrong">
