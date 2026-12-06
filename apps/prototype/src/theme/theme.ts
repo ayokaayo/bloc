@@ -9,23 +9,14 @@ export const MODES: { value: Mode; label: string }[] = [
   { value: "dark", label: "Dark" },
 ]
 
-const KEY = "bloc.theme"
-
 interface ThemeChoice {
   theme: ThemeName
   mode: Mode
 }
 
+// One look only (owner, 2026-12-06): the default DNA theme in light mode, whatever an earlier visit saved.
 function read(): ThemeChoice {
-  try {
-    const saved = JSON.parse(localStorage.getItem(KEY) ?? "{}") as Partial<ThemeChoice>
-    return {
-      theme: saved.theme && THEMES.includes(saved.theme) ? saved.theme : defaultTheme,
-      mode: saved.mode && MODES.some((m) => m.value === saved.mode) ? saved.mode : "light",
-    }
-  } catch {
-    return { theme: defaultTheme, mode: "light" }
-  }
+  return { theme: defaultTheme, mode: "light" }
 }
 
 /** Applies a choice the way DNA's CSS reads it: data-dna-theme for the theme, data-theme for light or dark (unset follows the OS). */
@@ -44,7 +35,6 @@ export function useTheme() {
   const [choice, setChoice] = useState(read)
   useEffect(() => {
     apply(choice)
-    localStorage.setItem(KEY, JSON.stringify(choice))
   }, [choice])
   return {
     ...choice,

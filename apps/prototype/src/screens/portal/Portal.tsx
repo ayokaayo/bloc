@@ -45,7 +45,7 @@ export function Portal() {
         </section>
         <footer className="bp-reference">
           <nav aria-label="Reference">
-            <Link label="Reference: documents, research and staff" href={REFERENCE} iconEnd="arrow-right" style="label.sm" />
+            <Link label="Reference: documents, research and staff" href={REFERENCE} external style="label.sm" />
             <Link label="AI tools used" href="/ai-tools" iconEnd="arrow-right" style="label.sm" />
           </nav>
           <span className="bp-author">Created by: <a href="https://www.miguelangelo.tech">Miguel Angelo</a></span>

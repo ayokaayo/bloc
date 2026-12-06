@@ -13,7 +13,6 @@ import { Portal } from "./screens/portal/Portal.tsx"
 import { Presentation } from "./screens/portal/Presentation.tsx"
 import { Walkthrough } from "./screens/portal/Walkthrough.tsx"
 import { OVERVIEW, setTitle } from "./routes.ts"
-import { ThemeSwitch } from "./theme/ThemeSwitch.tsx"
 import { useTheme } from "./theme/theme.ts"
 
 /**
@@ -27,12 +26,9 @@ export function App() {
     const id = decodeURIComponent(window.location.hash.slice(1))
     if (id) document.getElementById(id)?.scrollIntoView()
   }, [])
-  const path = currentPath()
   return (
     <IconStyle weight={theme.iconWeight}>
       <Page themeName={theme.theme} />
-      {/* An extra for reference reading only: on the deliverables it would cover their content and actions. */}
-      {window.self === window.top && (path === "/reference" || path.startsWith("/documents/")) && <ThemeSwitch {...theme} />}
     </IconStyle>
   )
 }
