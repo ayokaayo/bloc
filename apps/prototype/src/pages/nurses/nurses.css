@@ -1,0 +1,2 @@
+/* A hovered row uses bg-neutral, the same grey as a neutral badge, so the badge vanished. Lift it to the surface colour. */
+.table-row[data-hovered] [data-dna="Badge"].bg-bg-neutral, .table-row[data-selected] [data-dna="Badge"].bg-bg-neutral { background-color: var(--dna-color-bg-surface); }

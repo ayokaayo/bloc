@@ -24,7 +24,7 @@ flowchart TD
   K -- Yes --> A[5 · Apply change<br/>new version of the plan,<br/>nurse and team notified]
   A -- "Re-check affected shifts" --> G
   G -- No gap --> M
-  O -- "Shift starts or is under way,<br/>shortage or fit unresolved" --> SS([SHIFT RUNNING WITH AN UNRESOLVED GAP<br/>logged with what was tried;<br/>cover can still be found])
+  O -- "Shift starts or is under way,<br/>shortage or fit unresolved" --> SS([STARTED SHORT<br/>logged with what was tried;<br/>cover can still be found])
   SS -. "Continue seeking cover" .-> O
   M([Shift has what it needs<br/>other gaps remain visible])
   M -. "The next incident, or this one changes:<br/>a leave runs on, a nurse is back early" .-> R
@@ -55,11 +55,11 @@ Priority (Now, Soon, This week, Later) adds no branches: it sets how many nurses
 
 | State | Meaning | Ends when |
 | --- | --- | --- |
-| **Open** | The shift has a shortage, a new graduate without a senior, or a lost margin. Options are ranked and waiting for the manager. | A nurse is asked, the gap is left, or the need is removed. An unresolved shortage or fit gap at the start is recorded as running with a gap. |
+| **Open** | The shift has a shortage, a new graduate without a senior, or a lost margin. Options are ranked and waiting for the manager. | A nurse is asked, the gap is left, or the need is removed. An unresolved shortage or fit gap at the start is recorded as started short. |
 | **Waiting for an answer** | One or more nurses have requests with a deadline. Still open on the roster. | Cover is applied and the remaining need is reassessed; a decline or timeout returns to options. An incident update can remove the need and withdraw requests. |
 | **Covered** | The shift has what it needs after a change or an incident update; the roster is current and affected nurses and the team are told. | Final for this gap. Partial cover stays open; other shifts' gaps remain visible. |
-| **Gap left open** | The manager chose not to cover it. A margin gap is only logged; a shortage or fit gap needs a reason. | Its priority rises as the shift nears and it returns to open. If a shortage or fit gap remains at the start or arises during the shift, it is recorded as running with an unresolved gap; a margin gap simply passes when the shift ends. |
-| **Shift running with an unresolved gap** | A shortage or fit gap remains at the actual start or arises during the shift, whether nobody was found or the gap was left open. Logged with what was tried. Clinical responses are out of scope. | Cover is still sought and can be applied until the shift ends. The gap closes when its need is met or becomes a historical record when the shift ends. |
+| **Gap left open** | The manager chose not to cover it. A margin gap is only logged; a shortage or fit gap needs a reason. | Its priority rises as the shift nears and it returns to open. If a shortage or fit gap remains at the start or arises during the shift, it is recorded as started short; a margin gap simply passes when the shift ends. |
+| **Started short** | A shortage or fit gap remains at the actual start or arises during the shift, whether nobody was found or the gap was left open. Logged with what was tried. Clinical responses are out of scope. | Cover is still sought and can be applied until the shift ends. The gap closes when its need is met or becomes a historical record when the shift ends. |
 
 ## Incidents and their status
 
@@ -71,11 +71,11 @@ An incident's status follows its gaps; the manager never sets it:
 | --- | --- |
 | **Opened** | At least one gap is open with nobody asked, and no request is out. An unread incident carries a "new" mark, not a status of its own. |
 | **Waiting answer** | A request is out and not answered, even while later gaps of the same incident wait their turn. The nurse's answer updates the incident on its own: a yes raises an alert to check and apply, a no or a timeout returns to the options. |
-| **Settled** | Every gap is covered, left open, or its shift ran with an unresolved gap. |
+| **Settled** | Every gap is covered, left open, or its shift started short. |
 | **Withdrawn** | The nurse can work after all. Outstanding requests are cancelled and the affected shifts reassessed. |
 
 A gap waiting for an answer shows a clock on the roster, so no one asks a second nurse for the same shift.
 
 The published plan stays the frozen baseline. The current roster separately shows whether any gaps remain. “Shift has what it needs” applies only to the shift assessed: the month is fully covered only when no shift has an unresolved gap. Applying cover loops back through the same gap decision for every affected shift, so partial cover and gaps created by moving a nurse remain visible.
 
-New incidents and updates can enter at any time, including while another gap waits for an answer or remains open. At the actual shift start, any unresolved shortage or fit gap is recorded as running with an unresolved gap, regardless of which step it was in; this does not stop cover requests. A gap reported during the shift follows the same flow. If an update removes the need, withdraw its outstanding requests and reassess the affected shifts.
+New incidents and updates can enter at any time, including while another gap waits for an answer or remains open. At the actual shift start, any unresolved shortage or fit gap is recorded as started short, regardless of which step it was in; this does not stop cover requests. A gap reported during the shift follows the same flow. If an update removes the need, withdraw its outstanding requests and reassess the affected shifts.

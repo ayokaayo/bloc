@@ -22,7 +22,7 @@ export function Alternatives() {
       </header>
       <section className="ba-verdict" aria-label="Conclusion">
         <p><strong>The roster stays the main direction.</strong> It keeps a change's surroundings in view, so the manager sees the monthly impact before applying it, which is what the brief stresses. The two alternatives below test different bets: that tracking unfinished work is the hard part, or that finding willing cover is.</p>
-        <Link label="Full comparison and evidence" href="/documents/alternatives" iconEnd="arrow-right" style="label.md" />
+        <Link label="Full comparison and evidence" href="/documents/alternatives" external style="label.md" />
       </section>
       <Tabs label="Alternative" variant="line" tabs={[{ id: "a", label: "A · Coverage board" }, { id: "b", label: "B · Open-shift offers" }]}>
         <Direction alt={alternativeA}><CoverageBoard /></Direction>
@@ -39,12 +39,12 @@ function Direction({ alt, children }: { alt: Alternative; children: ReactNode })
         <h2>{alt.question}</h2>
         <p>{alt.premise}</p>
       </div>
-      {children}
       <dl className="ba-points" aria-label="Conclusions">
-        <div><dt><span className="ba-icon" data-tone="success"><Icon name="check-circle" size="md" color="success" /></span>Makes easier</dt><dd>{alt.strength}</dd></div>
+        <div><dt><span className="ba-icon" data-tone="success"><Icon name="check-circle" size="md" color="success" /></span>Improvement opportunity</dt><dd>{alt.strength}</dd></div>
         <div><dt><span className="ba-icon" data-tone="warning"><Icon name="alert-triangle" size="md" color="warning" /></span>Tradeoff</dt><dd>{alt.tradeoff}</dd></div>
         <div><dt><span className="ba-icon" data-tone="info"><Icon name="search" size="md" color="info" /></span>What we'd test</dt><dd>{alt.test}</dd></div>
       </dl>
+      {children}
     </section>
   )
 }

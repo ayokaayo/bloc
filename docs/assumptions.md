@@ -1,4 +1,4 @@
-# Assumptions and questions
+# Assumptions, questions and improvements
 
 These decisions rest mostly on desk research and informal conversations with registered nurses. The page at `/assumptions` shows the same five.
 
@@ -19,3 +19,11 @@ These decisions rest mostly on desk research and informal conversations with reg
    - Ask nursing management: who handles a sick call at 19:00 on a Sunday, and who must approve agency cost?
 
 The mock ward's data and rule notes, including the Sunday and short-notice rules, are in [data-notes.md](data-notes.md).
+
+## What I think I got wrong
+
+- **Bulk approvals don't scale.** Covering a few days works. A long absence means approving many people, one decision at a time, and that multiplies into a very time-consuming process.
+- **Too much rests on the roster.** The Incidents page helps, but the heavy lifting still happens in a crowded interface.
+- **Cognitive load is high.** Managers make important decisions in a rush, while other things compete for their attention. The design doesn't do enough to lighten that.
+- **No mobile experience.** It's a big limitation, and there wasn't time to design it.
+- **Few other directions explored.** Other starting points could have steered the project elsewhere, such as nurses picking up open shifts themselves, the system filling gaps on its own with the manager reviewing only exceptions, or planning ahead for likely absences.

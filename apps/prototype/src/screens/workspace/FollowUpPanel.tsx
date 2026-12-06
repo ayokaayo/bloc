@@ -1,6 +1,7 @@
 import { extraCoverOptions, history, type Gap, type Plan } from "@bloc/domain"
-import { Button, Text } from "@dna/web"
-import { useEffect, useMemo, useRef } from "react"
+import { Avatar, Button, Text } from "@dna/web"
+import { Info, Sparkle } from "@phosphor-icons/react"
+import { useEffect, useMemo, useRef, useState } from "react"
 import { Deltas, GapCard, Notice, PersonRow, Section } from "./cards.tsx"
 import { StepTrail } from "./parts.tsx"
 import { figuresOf, firstName, person, portrait, shiftHours } from "./model.ts"
@@ -19,6 +20,11 @@ interface Props {
 export function FollowUpPanel({ decision: d, gap, plan, onAction, onClose, nextVersion }: Props) {
   const options = useMemo(() => canOfferWholeShift(gap) ? extraCoverOptions(plan, gap, history).filter(o => !d.declined.includes(o.staffId)) : [], [plan, gap.date, gap.shift, d.declined])
   const selected = options.find(o => o.staffId === d.staffId)
+  // The ranked list mirrors the first gap's: the top option is open as "Best fit" until the manager picks another.
+  const [pick, setPick] = useState<string | undefined>()
+  useEffect(() => setPick(undefined), [gap.date, gap.shift, d.phase])
+  const picked = options.find(o => o.staffId === pick) ?? options[0]
+  const pickedEffect = picked ? figuresOf({ ...plan, assignments: [...plan.assignments, { staffId: picked.staffId, date: gap.date, shift: gap.shift, source: "cover" }] }) : undefined
   const nurse = d.staffId ? person(d.staffId) : undefined
   const title = { options: "Find cover", ask: "Ask for cover", waiting: "Waiting for an answer", review: "Review and apply", covered: "Change applied", left: "Gap left open" }[d.phase]
   const heading = useRef<HTMLHeadingElement>(null), body = useRef<HTMLDivElement>(null)
@@ -39,14 +45,38 @@ export function FollowUpPanel({ decision: d, gap, plan, onAction, onClose, nextV
         {d.phase === "options" && <>
           {!canOfferWholeShift(gap) && <Notice title="This shift has already started">Cover for the remaining hours is outside this demonstration. You can log the decision to leave this margin open.</Notice>}
           <Notice title="Extra-shift cover for this date">Available ward volunteers, checked against the current plan. Earlier covers stay in place. This prototype list excludes moves, agency and overtime.</Notice>
-          <Section label="Who can cover?" aside={options.length}>
+          <Section label="Which option to take?" aside={`${options.length} ${options.length === 1 ? "option" : "options"}`}>
             {options.length === 0 && <Text style="body.sm">No remaining volunteer fits this shift within the modelled checks. The gap stays visible; you can deliberately leave this margin open.</Text>}
-            {options.map(o => <div className="bw-followup-option" key={o.staffId}>
-              <PersonRow name={person(o.staffId).name} src={portrait(o.staffId)} line={`${o.hoursAfter} of ${o.hoursDue} h in February after cover · ${o.extraShifts} extra ${o.extraShifts === 1 ? "shift" : "shifts"} already planned or worked this year`} />
-              <Button label={`Choose ${firstName(person(o.staffId))}`} size="sm" onPress={() => onAction({ type: "select", staffId: o.staffId })} />
-            </div>)}
+            {options.length > 0 && <ol className="bw-options">
+              {options.map((o, i) => {
+                const on = o.staffId === picked?.staffId, best = i === 0, name = firstName(person(o.staffId))
+                return (
+                  <li key={o.staffId} className="bw-option" {...(on ? { "data-selected": "" } : {})} {...(best ? { "data-best": "" } : {})}>
+                    <button type="button" className="bw-option-head" aria-expanded={on} onClick={() => setPick(o.staffId)}>
+                      <span className="bw-rank" aria-label={`Rank ${i + 1}`}>{i + 1}</span>
+                      <Avatar name={person(o.staffId).name} src={portrait(o.staffId)} decorative />
+                      <span className="bw-grow" style={{ display: "flex", flexDirection: "column", gap: "var(--dna-space-3xs)" }}>
+                        <Text style="label.md" truncate="end">{person(o.staffId).name}</Text>
+                        <Text style="body.sm" color="muted" truncate="end">Extra shift · {o.hoursAfter} of {o.hoursDue} h after cover</Text>
+                      </span>
+                      {best && <span className="bw-row" style={{ flexShrink: 0 }}><span className="bw-tag" data-tone="brand"><Sparkle size={13} weight="fill" aria-hidden />Best fit</span></span>}
+                    </button>
+                    {on && <div className="bw-option-body">
+                      <Notice tone={best ? "brand" : "neutral"} Glyph={best ? Sparkle : Info} title={best ? "Why it ranks first" : `Why it ranks ${i + 1}`}>
+                        {o.extraShifts} extra {o.extraShifts === 1 ? "shift" : "shifts"} already planned or worked this year, {o.hoursDue - o.hoursAfter} h still due after this cover.{best ? " Fewest extra shifts among the available volunteers." : ""}
+                      </Notice>
+                      {pickedEffect && <Section label="What it changes" aside={`Now → with ${name}`}><Deltas rows={[
+                        { label: "Nurses on this shift", now: gap.staffed, after: gap.staffed + 1, better: "higher" },
+                        { label: "Shifts with no spare", now: current.noSpare, after: pickedEffect.noSpare, better: "lower" },
+                        { label: `${name}'s hours in February`, now: o.hoursAfter - 8, after: o.hoursAfter, better: "higher" },
+                      ]} /></Section>}
+                    </div>}
+                  </li>
+                )
+              })}
+            </ol>}
           </Section>
-          <Text style="body.sm" color="muted">Among these eligible volunteers: fewer extra shifts, then more hours still due, then fewer weekends. This is a bounded comparison, not the full sourcing engine.</Text>
+          <Text style="body.sm" color="muted">Ranked by fewer extra shifts, then more hours still due, then fewer weekends. A bounded comparison, not the full sourcing engine.</Text>
         </>}
         {nurse && d.phase !== "options" && <PersonRow name={nurse.name} src={portrait(nurse.id)} line={d.phase === "covered" ? `Confirmed · plan version ${d.version}` : "Extra shift · +8 h, paid as hours still due"} />}
         {d.phase === "ask" && <Notice title="Request terms">{firstName(nurse!)} is asked for {gapLabel(gap)}, {shiftHours(gap.shift)}, as an extra shift paid as hours still due. They can decline without a reason. The response window is {responseHours(gap)} hours from sending; no assignment changes until you apply a timely yes.</Notice>}
@@ -67,6 +97,7 @@ export function FollowUpPanel({ decision: d, gap, plan, onAction, onClose, nextV
       <footer className="bw-side-foot">
         <Button label="Back to gaps" onPress={onClose} />
         {d.phase === "options" && <Button label="Leave this gap open" isDisabled={gap.kind !== "margin"} onPress={() => send("leave")} />}
+        {d.phase === "options" && picked && <Button label={`Ask ${firstName(person(picked.staffId))}`} variant="primary" iconEnd="arrow-right" onPress={() => onAction({ type: "select", staffId: picked.staffId })} />}
         {d.phase === "ask" && <><Button label="Other options" onPress={() => send("back")} /><Button label="Send request" variant="primary" isDisabled={!selected} onPress={() => send("send")} /></>}
         {d.phase === "waiting" && <Button label="Withdraw request" onPress={() => send("withdraw")} />}
         {d.phase === "review" && <><Button label="Withdraw agreement" onPress={() => send("withdraw")} /><Button label={selected ? "Apply change" : "Review other options"} variant="primary" onPress={() => send("apply")} /></>}

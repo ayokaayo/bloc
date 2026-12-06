@@ -6,7 +6,7 @@ Bloc is a React prototype with mock data and no backend. The main canvas, Staff 
 
 | Location | Responsibility |
 | --- | --- |
-| `apps/prototype/src/canvas` | The workflow canvas (`/flow`) and the Reference page. `graph.ts` defines the flow and its links. |
+| `apps/prototype/src/canvas` | The workflow canvas (`/flow`) and the Reference page. `flowModel.ts` defines the diagram; `Flow.tsx` draws it. |
 | `apps/prototype/src/screens` | The prototype workspace, the two alternatives, the overview, the walkthrough page and presenter mode. |
 | `apps/prototype/src/pages` | Staff Sheet and supporting reference pages. |
 | `apps/prototype/src/theme` | Light, dark and system appearance; DNA theme selection. |
@@ -25,7 +25,7 @@ pnpm dna:build
 pnpm dev
 ```
 
-Open [the local overview](http://localhost:5173). It links to the five deliverables: workflow (`/flow`), prototype (`/prototype`), alternatives (`/alternatives`), assumptions (`/assumptions`) and the walkthrough video (`/walkthrough`), plus Reference (`/reference`), which holds the documents, the Staff Sheet, presenter mode (`/walkthrough/present`) and the source.
+Open [the local overview](http://localhost:5173). It links to the five deliverables: workflow (`/flow`), prototype (`/prototype`), alternatives (`/alternatives`), assumptions (`/assumptions`) and the walkthrough video (`/walkthrough`), plus Reference (`/reference`), which holds the documents, the Staff Sheet and presenter mode (`/walkthrough/present`).
 
 ## Quality checks
 
@@ -37,7 +37,7 @@ Open [the local overview](http://localhost:5173). It links to the five deliverab
 
 ## Delivery
 
-The public source is on [GitHub](https://github.com/ayokaayo/bloc). A push to `main` deploys the static application through the Cloudflare Worker configured in `wrangler.jsonc`. Feature work stays on a branch until the owner approves a production release.
+A push to `main` deploys the static application through the Cloudflare Worker configured in `wrangler.jsonc`. Feature work stays on a branch until the owner approves a production release.
 
 ## Design system
 

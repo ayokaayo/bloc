@@ -1,0 +1,48 @@
+/* Workflow variants: each node type has its own colour AND shape, so the type never rests on colour alone.
+   Step: teal card. Decision: yellow card with a diamond. State: blue pill. Event: dark pill. Sizes match SIZE in flowModel.ts. */
+.fl-node {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--dna-space-3xs);
+  padding: var(--dna-space-sm) var(--dna-space-md);
+  border: var(--dna-border-width-default) solid var(--dna-color-border-default);
+  border-radius: var(--dna-radius-md);
+  background: var(--dna-color-bg-surface);
+  color: var(--dna-color-fg-default);
+  font-family: var(--dna-font-family-text);
+}
+.fl-node strong { font-size: var(--dna-text-label-md-font-size); line-height: 1.25; }
+.fl-text { font-size: var(--dna-text-body-sm-font-size); line-height: 1.35; color: var(--dna-color-fg-muted); }
+.fl-kind { display: flex; align-items: center; gap: var(--dna-space-2xs); font-size: var(--dna-text-label-sm-font-size); font-weight: var(--dna-font-weight-semibold); text-transform: uppercase; letter-spacing: 0.05em; }
+
+.fl-node[data-kind="step"], .fl-node[data-kind="decision"] { width: 232px; height: 104px; }
+.fl-node[data-kind="step"] { background: var(--dna-color-teal-100); border-color: var(--dna-color-teal-500); }
+.fl-node[data-kind="step"] .fl-kind { color: var(--dna-color-teal-700); }
+.fl-node[data-kind="decision"] { background: var(--dna-color-yellow-100); border-color: var(--dna-color-yellow-500); }
+.fl-node[data-kind="decision"] .fl-kind { color: var(--dna-color-yellow-700); }
+.fl-diamond { width: 8px; height: 8px; transform: rotate(45deg); background: currentColor; margin-inline: 1px 3px; }
+
+.fl-node[data-kind="state"], .fl-node[data-kind="event"], .fl-node[data-kind="end"] { justify-content: center; align-items: center; text-align: center; border-radius: var(--dna-radius-full); padding: var(--dna-space-2xs) var(--dna-space-lg); gap: 0; }
+.fl-node[data-kind="state"] { width: 208px; height: 60px; background: var(--dna-color-blue-100); border-color: var(--dna-color-blue-500); }
+.fl-node[data-kind="state"] .fl-kind { display: none; }
+.fl-node[data-kind="event"] { width: 200px; height: 52px; background: var(--dna-color-fg-default); border-color: var(--dna-color-fg-default); color: var(--dna-color-bg-surface); }
+.fl-node[data-kind="event"] .fl-kind { display: none; }
+/* End: where the flow stops for the plan. White pill inside a dark double ring, so it never reads as an event or a gap state. */
+.fl-node[data-kind="end"] { width: 200px; height: 52px; background: var(--dna-color-bg-surface); border-color: var(--dna-color-fg-default); box-shadow: 0 0 0 3px var(--dna-color-bg-surface), 0 0 0 5px var(--dna-color-fg-default); }
+.fl-node[data-kind="end"] .fl-kind { display: none; }
+.fl-node[data-kind="event"] .fl-text { color: var(--dna-color-bg-neutral); }
+.fl-node[data-kind="state"] .fl-text, .fl-node[data-kind="event"] .fl-text, .fl-node[data-kind="end"] .fl-text { font-size: var(--dna-text-label-sm-font-size); white-space: nowrap; }
+
+.fl-node[data-kind="note"] { width: 248px; height: 104px; justify-content: center; padding: var(--dna-space-md) var(--dna-space-lg); border-style: dashed; border-color: var(--dna-color-border-strong, var(--dna-color-border-default)); background: var(--dna-color-bg-surface); }
+.fl-node[data-kind="note"] .fl-kind { color: var(--dna-color-fg-muted); }
+
+
+.fl-legend { display: flex; gap: var(--dna-space-md); margin: 0; padding: 0; list-style: none; font-size: var(--dna-text-label-sm-font-size); color: var(--dna-color-fg-muted); }
+.fl-legend li { display: inline-flex; align-items: center; gap: var(--dna-space-2xs); }
+.fl-legend li[data-kind] > span { display: inline-block; width: 18px; height: 12px; border: var(--dna-border-width-default) solid; }
+.fl-legend [data-kind="step"] span { background: var(--dna-color-teal-100); border-color: var(--dna-color-teal-500); border-radius: 3px; }
+.fl-legend [data-kind="decision"] span { width: 10px; height: 10px; transform: rotate(45deg); background: var(--dna-color-yellow-100); border-color: var(--dna-color-yellow-500); margin-inline: 3px; }
+.fl-legend [data-kind="state"] span { background: var(--dna-color-blue-100); border-color: var(--dna-color-blue-500); border-radius: var(--dna-radius-full); }
+.fl-legend [data-kind="event"] span { background: var(--dna-color-fg-default); border-color: var(--dna-color-fg-default); border-radius: var(--dna-radius-full); }
+.fl-legend [data-kind="end"] span { background: var(--dna-color-bg-surface); border-color: var(--dna-color-fg-default); border-radius: var(--dna-radius-full); box-shadow: 0 0 0 2px var(--dna-color-bg-surface), 0 0 0 3px var(--dna-color-fg-default); }

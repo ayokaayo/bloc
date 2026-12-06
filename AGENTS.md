@@ -10,7 +10,7 @@ Bloc is a prototype of a workforce re-planning tool for hospital nurse managers.
 
 - `apps/prototype`: Vite + React 19 + TypeScript. Mock data only, no backend.
   - `src/routes.ts`: the sitemap. `/` is an overview of the brief's five deliverables (`/flow`, `/prototype`, `/alternatives`, `/assumptions`, `/walkthrough`); everything else is under `/reference`. Older addresses redirect. Keep new pages inside this map rather than adding front doors.
-  - `src/canvas`: the workflow canvas at `/flow` (React Flow) and the `/reference` page. `graph.ts` configures the canvas nodes, edges and destination links.
+  - `src/canvas`: the workflow canvas at `/flow` (React Flow) and the `/reference` page. `flowModel.ts` defines the diagram (events, steps, decisions, gap states) and `Flow.tsx` draws it.
   - `src/screens`: the workspace (the only page with a rail), two low-fidelity alternatives, the overview, the walkthrough page and presenter mode (`/walkthrough/present`).
 - `packages/domain`: framework-free TS shared by the screens: types, the mock ward (`ward.ts`), the February 2027 plan as published (`data/plan-2027-02.json`) with January as worked history (`data/plan-2027-01.json`), a whole-plan rule check (`check.ts`), the plan's headline figures (`figures.ts`), open gaps and their priority (`gaps.ts`) and plain status counts (`status.ts`). The data is built by `scripts/generate.ts` (`pnpm --filter @bloc/domain generate`). No cover ranking yet. The rules for gaps, enforcement and ranking are in `docs/model.md`.
 - `apps/prototype/src/theme`: the light, dark or system switch and the DNA theme picker. Themes come from `@dna/tokens` (`themeTokens`): a new DNA theme shows up without Bloc changes.

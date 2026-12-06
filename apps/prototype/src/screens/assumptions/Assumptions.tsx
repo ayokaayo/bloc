@@ -1,4 +1,5 @@
 import { Icon, Link } from "@dna/web"
+import type { ComponentProps } from "react"
 import { OVERVIEW } from "../../routes.ts"
 import "./assumptions.css"
 
@@ -36,14 +37,23 @@ const ASSUMPTIONS = [
   },
 ]
 
+/** The owner's own view (2026-12-06); the walkthrough covers it too. */
+const GOT_WRONG: { icon: ComponentProps<typeof Icon>["name"]; title: string; text: string }[] = [
+  { icon: "list-checks", title: "Bulk approvals don't scale", text: "Covering a few days works. A long absence means approving many people, one decision at a time, and that multiplies into a very time-consuming process." },
+  { icon: "calendar", title: "Too much rests on the roster", text: "The Incidents page helps, but the heavy lifting still happens in a crowded interface." },
+  { icon: "brain", title: "Cognitive load is high", text: "Managers make important decisions in a rush, while other things compete for their attention. The design doesn't do enough to lighten that." },
+  { icon: "mobile", title: "No mobile experience", text: "It's a big limitation, and there wasn't time to design it." },
+  { icon: "lightbulb", title: "Few other directions explored", text: "Other starting points could have steered the project elsewhere, such as nurses picking up open shifts themselves, the system filling gaps on its own with the manager reviewing only exceptions, or planning ahead for likely absences." },
+]
+
 export function AssumptionsPage() {
   return (
     <>
       <nav className="as-back" aria-label="Back"><Link label="Overview" href={OVERVIEW} iconStart="arrow-left" style="label.md" /></nav>
       <main className="as-page">
         <header className="as-intro">
-          <span className="as-eyebrow">Deliverable 4 · Five assumptions</span>
-          <h1>Assumptions and questions</h1>
+          <span className="as-eyebrow">Deliverable 4 · Assumptions</span>
+          <h1>Assumptions, questions and improvements</h1>
           <p>These decisions rest mostly on desk research and informal conversations with registered nurses.</p>
         </header>
         <ol className="as-list">
@@ -65,6 +75,15 @@ export function AssumptionsPage() {
             </li>
           ))}
         </ol>
+        <section className="as-reflect" aria-labelledby="as-reflect-title">
+          <header>
+            <h2 id="as-reflect-title">What I think I got wrong <span aria-hidden>🥲</span></h2>
+            <p>Where this design falls short, and what I'd look at first with more time.</p>
+          </header>
+          <ul>
+            {GOT_WRONG.map((w) => <li key={w.title}><span className="as-icon" data-tone="warning"><Icon name={w.icon} size="lg" color="warning" /></span><strong>{w.title}</strong><p>{w.text}</p></li>)}
+          </ul>
+        </section>
         <footer className="as-foot">
           <Link label="Data and rules notes behind the mock ward" href="/documents/data-notes" iconEnd="arrow-right" style="label.md" />
         </footer>

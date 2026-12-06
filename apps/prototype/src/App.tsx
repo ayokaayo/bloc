@@ -5,7 +5,7 @@ import type { ThemeName } from "@dna/tokens"
 import { useEffect, type ReactNode } from "react"
 import { Documents } from "./pages/documents/Documents.tsx"
 import { documents } from "./pages/documents/catalog.ts"
-import { Canvas } from "./canvas/Canvas.tsx"
+import { FlowCanvas } from "./canvas/Flow.tsx"
 import { Index } from "./canvas/Index.tsx"
 import { AlternativesPage } from "./screens/alternatives/Alternatives.tsx"
 import { screens } from "./screens/index.ts"
@@ -43,7 +43,7 @@ function Page({ themeName }: { themeName: ThemeName }): ReactNode {
   const path = currentPath()
   if (path === "/") return <Titled><Portal /></Titled>
   // Themes change card dimensions. Fit the canvas again using the new measurements.
-  if (path === "/flow") return <Titled page="Workflow"><Canvas key={themeName} /></Titled>
+  if (path === "/flow") return <Titled page="Workflow"><FlowCanvas key={themeName} /></Titled>
   if (path === "/alternatives") return <Titled page="Alternatives"><AlternativesPage /></Titled>
   if (path === "/assumptions") return <Titled page="Assumptions"><AssumptionsPage /></Titled>
   if (path === "/ai-tools") return <Titled page="AI tools"><AiToolsPage /></Titled>

@@ -50,7 +50,7 @@ Priority (Now, Soon, This week, Later) controls request timing without adding br
 
 ## System states
 
-A gap can be **open**, **waiting for an answer**, **covered**, **left open**, or **running with an unresolved gap** during its shift. One incident can open several gaps, and one gap can need several nurses. A yes is not cover until applied; partial cover leaves the remaining need visible. The full state table is in [workflow.md](../workflow.md).
+A gap can be **open**, **waiting for an answer**, **covered**, **left open**, or **started short** (still open when its shift starts). One incident can open several gaps, and one gap can need several nurses. A yes is not cover until applied; partial cover leaves the remaining need visible. The full state table is in [workflow.md](../workflow.md).
 
 A request has three states: **sent**, **answered** and **applied**. Declines, timeouts and withdrawals are answer outcomes. Deadlines stay in the future for late and in-shift incidents; suitable acceptances are applied only while cover is still needed. See [model.md](../model.md), section 6.
 
