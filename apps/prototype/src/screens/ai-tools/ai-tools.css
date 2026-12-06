@@ -6,5 +6,10 @@
 .ai-icon svg { width: 60%; height: 60%; }
 .ai-icon[data-tone="claude"] { background: var(--dna-color-bg-warning-subtle); color: #d97757; }
 .ai-icon[data-tone="dna"] { background: var(--dna-color-bg-neutral); color: var(--dna-color-fg-default); }
-.ai-icon[data-tone="info"] { background: var(--dna-color-bg-info-subtle); }
+.ai-icon[data-tone="openai"] { background: var(--dna-color-bg-neutral); color: var(--dna-color-fg-default); }
 @media (max-width: 800px) { .ai-list { grid-template-columns: 1fr; } }
+.ai-facts { margin: var(--dna-space-xl) 0 0; display: flex; gap: var(--dna-space-2xl); }
+.ai-facts div { display: flex; flex-direction: column; gap: var(--dna-space-2xs); }
+.ai-facts dt { font-family: var(--dna-text-display-md-font-family); font-size: var(--dna-text-display-md-font-size); font-weight: var(--dna-text-display-md-font-weight); line-height: var(--dna-text-display-md-line-height); }
+.ai-facts dd { margin: 0; font-size: var(--dna-text-body-md-font-size); color: var(--dna-color-fg-muted); }
+.ai-note { margin: var(--dna-space-md) 0 0; font-size: var(--dna-text-body-md-font-size); color: var(--dna-color-fg-muted); }
