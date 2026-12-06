@@ -6,11 +6,12 @@
 .bp-brand { display: inline-flex; gap: var(--dna-space-xs); align-items: center; font-size: var(--dna-text-heading-md-font-size); font-weight: var(--dna-font-weight-bold); flex-shrink: 0; }
 .bp-brand > span { display: grid; place-items: center; width: var(--dna-size-control-md); height: var(--dna-size-control-md); border-radius: var(--dna-radius-md); color: var(--dna-color-teal-700); background: var(--dna-color-teal-100); font-family: var(--dna-font-family-heading); }
 .bp-main { max-width: calc(var(--dna-size-dialog-lg) * 2); margin: 0 auto; padding: var(--dna-space-xl) var(--dna-space-lg) var(--dna-space-3xl); display: flex; flex-direction: column; gap: var(--dna-space-2xl); }
-.bp-reference { display: flex; flex-wrap: wrap; gap: var(--dna-space-lg); padding-top: var(--dna-space-lg); border-top: var(--dna-border-width-default) solid var(--dna-color-border-default); }
-.bp-eyebrow { color: var(--dna-color-fg-muted); font-size: var(--dna-text-label-sm-font-size); font-weight: var(--dna-font-weight-semibold); }
+.bp-reference { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--dna-space-lg); padding-top: var(--dna-space-lg); border-top: var(--dna-border-width-default) solid var(--dna-color-border-default); }
+.bp-eyebrow { color: var(--dna-color-teal-700); font-size: var(--dna-text-label-sm-font-size); font-weight: var(--dna-font-weight-semibold); text-transform: uppercase; letter-spacing: 0.06em; }
 .bp-hero h1, .bp-slide h1 { font-family: var(--dna-text-display-md-font-family); font-size: var(--dna-text-display-md-font-size); line-height: var(--dna-text-display-md-line-height); font-weight: var(--dna-text-display-md-font-weight); letter-spacing: var(--dna-text-display-md-letter-spacing); margin: 0; text-wrap: balance; }
 .bp-site a:focus-visible, .bp-presentation a:focus-visible, .bp-stops button:focus-visible { outline: var(--dna-border-width-focus) solid var(--dna-color-border-focus); outline-offset: var(--dna-space-2xs); }
-.bp-card-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: var(--dna-space-lg); }
+.bp-card-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--dna-space-lg); }
+.bp-card-grid > article { flex: 0 0 calc((100% - 2 * var(--dna-space-lg)) / 3); }
 .bp-card-grid > article { padding: var(--dna-space-lg); border: var(--dna-border-width-default) solid var(--dna-color-border-default); border-radius: var(--dna-radius-xl); box-shadow: var(--dna-shadow-raised); transition: box-shadow var(--dna-duration-normal), transform var(--dna-duration-normal), border-color var(--dna-duration-normal); }
 .bp-card-grid > article > :last-child { margin-top: auto; }
 .bp-card-grid > article:hover { box-shadow: var(--dna-shadow-overlay); transform: translateY(calc(var(--dna-space-3xs) * -1)); border-color: var(--dna-color-teal-300); }
@@ -37,8 +38,8 @@
 .bp-slide-grid article > span { display: block; margin-bottom: var(--dna-space-lg); color: var(--dna-color-teal-700); font-size: var(--dna-text-heading-lg-font-size); }
 .bp-slide-grid p, .bp-ai-note p, .bp-slide-foot { font-size: var(--dna-text-body-md-font-size); line-height: var(--dna-text-body-md-line-height); color: var(--dna-color-fg-muted); margin: 0; }
 .bp-ai-note { max-width: var(--dna-size-content-md); display: flex; flex-direction: column; gap: var(--dna-space-sm); }
-@media (max-width: 800px) { .bp-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .bp-presenter { flex-wrap: wrap; gap: var(--dna-space-sm); } .bp-presenter-actions { width: 100%; justify-content: flex-end; } .bp-slide-grid { grid-template-columns: 1fr; } .bp-slide { padding: var(--dna-space-lg); } }
-@media (max-width: 480px) { .bp-nav { align-items: start; gap: var(--dna-space-sm); padding: var(--dna-space-md); } .bp-card-grid { grid-template-columns: 1fr; } .bp-main { padding-inline: var(--dna-space-md); gap: var(--dna-space-xl); } .bp-speaker-notes { flex-direction: column; align-items: start; } }
+@media (max-width: 800px) {  .bp-presenter { flex-wrap: wrap; gap: var(--dna-space-sm); } .bp-presenter-actions { width: 100%; justify-content: flex-end; } .bp-slide-grid { grid-template-columns: 1fr; } .bp-slide { padding: var(--dna-space-lg); } }
+@media (max-width: 480px) { .bp-nav { align-items: start; gap: var(--dna-space-sm); padding: var(--dna-space-md); }  .bp-main { padding-inline: var(--dna-space-md); gap: var(--dna-space-xl); } .bp-speaker-notes { flex-direction: column; align-items: start; } }
 
 /* Hero: copy beside a looping illustration of the core moment. */
 .bp-hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; gap: var(--dna-space-3xl); max-width: none; padding-block: var(--dna-space-xl); }
@@ -49,3 +50,17 @@
 /* The hero title runs larger than the page headings: the overview opens on it. */
 .bp-hero h1 { font-size: calc(var(--dna-text-display-md-font-size) * 1.7); line-height: 1.05; white-space: nowrap; }
 @media (max-width: 480px) { .bp-hero h1 { font-size: calc(var(--dna-text-display-md-font-size) * 1.1); white-space: normal; } }
+
+/* Overview polish (owner, 2026-12-06): card eyebrows match the hero eyebrow; footer links teal with an arrow nudge. */
+.bp-card-grid .text-label-sm.text-fg-muted { color: var(--dna-color-teal-700); text-transform: uppercase; letter-spacing: 0.06em; font-weight: var(--dna-font-weight-semibold); }
+.bp-reference nav { display: flex; flex-wrap: wrap; gap: var(--dna-space-lg); }
+.bp-reference a, .bp-reference a [data-link-label] { color: var(--dna-color-teal-700); }
+.bp-reference a { display: inline-flex; align-items: center; }
+.bp-reference a svg { transition: transform var(--dna-duration-normal); }
+.bp-reference a:hover svg { transform: translateX(var(--dna-space-3xs)); }
+.bp-author { font-size: var(--dna-text-label-sm-font-size); font-weight: var(--dna-font-weight-semibold); text-decoration: none; }
+.bp-author:hover { text-decoration: underline; }
+.bp-main { padding-top: var(--dna-space-2xl); }
+.bp-hero { padding-block-start: 0; }
+.bp-hero-copy > p { font-size: var(--dna-text-heading-md-font-size); line-height: var(--dna-text-heading-md-line-height); }
+@media (max-width: 800px) { .bp-card-grid > article { flex-basis: 100%; } }

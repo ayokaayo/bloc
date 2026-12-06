@@ -16,13 +16,12 @@ const deliverables = [
 export function Portal() {
   return (
     <div className="bp-site">
-      <header className="bp-nav"><a className="bp-brand" href="/" aria-label="Bloc overview"><span>B</span>Bloc</a></header>
       <main className="bp-main">
         <section className="bp-hero">
           <div className="bp-hero-copy">
             <span className="bp-eyebrow">A design exercise · December 2026</span>
-            <h1>Workforce planning tool<br />for hospitals</h1>
-            <p>Managers plan nurses' schedules a month in advance. Then daily incidents, from sick leave to changes in demand and training days, disrupt the plan and must be handled under time pressure.</p>
+            <h1>Workforce planning<br />for hospitals</h1>
+            <p>Study case for a scheduling tool for nurse managers.</p>
           </div>
           <HeroIllustration />
         </section>
@@ -40,10 +39,13 @@ export function Portal() {
             />
           ))}
         </section>
-        <nav className="bp-reference" aria-label="Reference">
-          <Link label="Reference: documents, research, staff and source" href={REFERENCE} iconEnd="arrow-right" style="label.sm" />
-          <Link label="AI tools used" href="/ai-tools" iconEnd="arrow-right" style="label.sm" />
-        </nav>
+        <footer className="bp-reference">
+          <nav aria-label="Reference">
+            <Link label="Reference: documents, research and staff" href={REFERENCE} iconEnd="arrow-right" style="label.sm" />
+            <Link label="AI tools used" href="/ai-tools" iconEnd="arrow-right" style="label.sm" />
+          </nav>
+          <a className="bp-author" href="https://www.miguelangelo.tech">Miguel Angelo</a>
+        </footer>
       </main>
     </div>
   )
