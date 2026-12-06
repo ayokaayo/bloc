@@ -15,8 +15,6 @@
 .fl-node strong { font-size: var(--dna-text-label-md-font-size); line-height: 1.25; }
 .fl-text { font-size: var(--dna-text-body-sm-font-size); line-height: 1.35; color: var(--dna-color-fg-muted); }
 .fl-kind { display: flex; align-items: center; gap: var(--dna-space-2xs); font-size: var(--dna-text-label-sm-font-size); font-weight: var(--dna-font-weight-semibold); text-transform: uppercase; letter-spacing: 0.05em; }
-.fl-actor { margin-left: auto; display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: var(--dna-radius-full); background: var(--dna-color-bg-surface); }
-.fl-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 .fl-node[data-kind="step"], .fl-node[data-kind="decision"] { width: 232px; height: 104px; }
 .fl-node[data-kind="step"] { background: var(--dna-color-teal-100); border-color: var(--dna-color-teal-500); }
@@ -48,4 +46,3 @@
 .fl-legend [data-kind="state"] span { background: var(--dna-color-blue-100); border-color: var(--dna-color-blue-500); border-radius: var(--dna-radius-full); }
 .fl-legend [data-kind="event"] span { background: var(--dna-color-fg-default); border-color: var(--dna-color-fg-default); border-radius: var(--dna-radius-full); }
 .fl-legend [data-kind="end"] span { background: var(--dna-color-bg-surface); border-color: var(--dna-color-fg-default); border-radius: var(--dna-radius-full); box-shadow: 0 0 0 2px var(--dna-color-bg-surface), 0 0 0 3px var(--dna-color-fg-default); }
-.fl-legend [data-actor="first"] { margin-left: var(--dna-space-sm); padding-left: var(--dna-space-md); border-left: var(--dna-border-width-default) solid var(--dna-color-border-default); }

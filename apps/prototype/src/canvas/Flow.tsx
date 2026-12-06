@@ -1,5 +1,5 @@
 import { OVERVIEW } from "../routes.ts"
-import { CanvasEdgeLabel, canvasClass, Icon, Link, Stack, Surface, Text } from "@dna/web"
+import { CanvasEdgeLabel, canvasClass, Link, Stack, Surface, Text } from "@dna/web"
 import {
   BaseEdge,
   Controls,
@@ -14,7 +14,7 @@ import {
   type Node,
   type NodeProps,
 } from "@xyflow/react"
-import { SIZE, variantA, type Actor, type FlowEdge, type FlowNode, type FlowVariant, type Side } from "./flowModel.ts"
+import { SIZE, variantA, type FlowEdge, type FlowNode, type FlowVariant, type Side } from "./flowModel.ts"
 import "./flow.css"
 
 type Port = { side: Side; offset: number }
@@ -28,8 +28,6 @@ const portId = (kind: "s" | "t", p: Port) => `${kind}-${p.side}-${p.offset}`
 const along = (p: Port) => (p.side === "left" || p.side === "right" ? { top: `${p.offset}%` } : { left: `${p.offset}%` })
 
 const KIND_LABEL = { step: "Step", decision: "Decision", state: "Gap state", event: "Event", end: "End", note: "Baseline" } as const
-/** Who acts or decides at a step or decision: one icon each, named in the legend and for screen readers. */
-const ACTOR_ICON = { Manager: "user", "Nurse app": "mobile", Bloc: "sparkle" } as const satisfies Record<Actor, string>
 
 function Card({ data }: NodeProps<CardNode>) {
   const { node } = data
@@ -40,7 +38,6 @@ function Card({ data }: NodeProps<CardNode>) {
         <span className="fl-kind">
           {node.kind === "decision" && <span className="fl-diamond" aria-hidden />}
           {KIND_LABEL[node.kind as keyof typeof KIND_LABEL]}
-          {node.actor && <span className="fl-actor" title={node.actor}><Icon name={ACTOR_ICON[node.actor]} size="md" /><span className="fl-sr">{node.actor}</span></span>}
         </span>
         <strong>{node.title}</strong>
         {node.text && <span className="fl-text">{node.text}</span>}
@@ -127,7 +124,6 @@ export function FlowCanvas() {
           </Stack>
           <ul className="fl-legend" aria-label="Legend">
             {(["step", "decision", "state", "event", "end"] as const).map((k) => <li key={k} data-kind={k}><span aria-hidden />{KIND_LABEL[k]}</li>)}
-            {(Object.keys(ACTOR_ICON) as Actor[]).map((a) => <li key={a} data-actor={a === "Manager" ? "first" : undefined}><Icon name={ACTOR_ICON[a]} size="sm" color="muted" />{a}</li>)}
           </ul>
         </Stack>
       </Surface>
