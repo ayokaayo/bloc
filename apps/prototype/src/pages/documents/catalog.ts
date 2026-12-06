@@ -12,7 +12,7 @@ import journey from "../../../../../docs/research/journey.md?raw"
 import walkthrough from "../../../../../docs/walkthrough.md?raw"
 import alternatives from "../../../../../docs/alternatives.md?raw"
 import repository from "../../../../../docs/repository.md?raw"
-import { edges, nodes } from "../../canvas/graph.ts"
+import { variantA } from "../../canvas/flowModel.ts"
 
 export interface Document {
   slug: string
@@ -24,19 +24,40 @@ export interface Document {
   text: string
 }
 
-const phaseIds = [
-  { title: "Report and assess", ids: ["plan", "incident", "impact", "gap"] },
-  { title: "Choose cover", ids: ["options", "pick", "left", "short"] },
-  { title: "Ask and apply", ids: ["request", "answer", "recheck", "applied", "whole"] },
-]
+const { nodes, edges } = variantA
 const titleOf = (id: string) => nodes.find(n => n.id === id)?.title ?? id
+const rowsOf = (kind: string, who = true) => nodes.filter(n => n.kind === kind).map(n => `| **${n.title}** |${who ? ` ${n.actor ?? ""} |` : ""} ${n.text ?? ""} |`).join("\n")
 const workflow = `# Workflow
 
-The existing main canvas, presented as a readable reference. Steps and branches below come directly from the same graph configuration. The approved workflow has five steps and four decisions. New incidents or updates can enter at any time. At shift start, an unresolved shortage or fit gap is recorded regardless of which request step it is in; cover can still be sought during the shift. See [the workflow details](workflow.md) and [the model](model.md) for the full definitions. The three prototype moments are implemented as states of the manager workspace; cover ranking and re-check explanations remain scenario samples.
+The diagram at [/flow](/flow), as a readable reference, built from the same configuration (\`canvas/flowModel.ts\`). A step is an action someone takes, a decision is the question being decided, a state is a condition a gap stays in until an event moves it on, and an event starts or ends the flow. Every change is compared with the February plan as published on 20 January. See [the workflow details](workflow.md) and [the model](model.md) for the full definitions.
 
-${phaseIds.map(phase => `## ${phase.title}\n\n| Step or state | What happens |\n| --- | --- |\n${phase.ids.map(id => { const n = nodes.find(n => n.id === id)!; return `| **${n.title}** | ${n.description ?? "Decision: follow the matching branch below."} |` }).join("\n")}`).join("\n\n")}
+## Events
 
-## Decision branches
+| Event | Meaning |
+| --- | --- |
+${rowsOf("event", false)}
+
+## Steps
+
+| Step | Who | What happens |
+| --- | --- | --- |
+${rowsOf("step")}
+
+## Decisions
+
+| Decision | Who | What is decided |
+| --- | --- | --- |
+${rowsOf("decision")}
+
+## States of a gap
+
+| State | Meaning |
+| --- | --- |
+${rowsOf("state", false)}
+
+Any shortage still open or waiting for an answer when its shift starts is recorded as running with a gap. Cover can still be applied during the shift.
+
+## Branches
 
 | From | Condition | Continue to |
 | --- | --- | --- |
@@ -46,11 +67,11 @@ ${edges.filter(e => e.label).map(e => `| ${titleOf(e.source)} | ${e.label} | ${t
 
 | Moment | Screen | Current state |
 | --- | --- | --- |
-| Report an incident | [Open screen](/prototype/incident) | Interactive scenario |
-| Choose cover | [Open screen](/prototype/cover) | Interactive scenario |
-| Review and apply | [Open screen](/prototype/review) | Interactive scenario |
+| Report an incident | [Open screen](/prototype?step=report) | Interactive scenario |
+| Choose cover | [Open screen](/prototype?step=options) | Interactive scenario |
+| Review and apply | [Open screen](/prototype?step=recheck) | Interactive scenario |
 
-[Open the canvas](/flow) · [Read the manager journey](/documents/journey)
+[Open the diagram](/flow) · [Read the manager journey](/documents/journey)
 `
 
 export const documents: Document[] = [
@@ -58,7 +79,7 @@ export const documents: Document[] = [
   { slug: "context", title: "Domain context", description: "The surgical ward, staffing patterns and constraints used by the prototype.", category: "Project", status: "Working assumptions", source: "CONTEXT.md", text: context },
   { slug: "model", title: "Re-planning model", description: "Gap definitions, rule enforcement, cover comparison and request behaviour.", category: "Project", status: "Working assumptions", source: "docs/model.md", text: model },
   { slug: "scenarios", title: "Scenarios", description: "The afternoon absence and Sunday-night shortage used to examine the design.", category: "Project", status: "Reference", source: "docs/scenarios.md", text: scenarios },
-  { slug: "workflow", title: "Workflow", description: "The current canvas as steps, states and decision tables.", category: "Project", status: "Reference", source: "apps/prototype/src/canvas/graph.ts", text: workflow },
+  { slug: "workflow", title: "Workflow", description: "The workflow diagram as events, steps, decisions and states.", category: "Project", status: "Reference", source: "apps/prototype/src/canvas/flowModel.ts", text: workflow },
   { slug: "assumptions", title: "Assumptions and questions", description: "What the mock data assumes, what the research supports and what still needs an answer.", category: "Project", status: "Working assumptions", source: "docs/assumptions.md", text: assumptions },
   { slug: "data-notes", title: "Data and rules notes", description: "How the mock ward and its February plan were set up, and what is verified or assumed.", category: "Project", status: "Working assumptions", source: "docs/data-notes.md", text: dataNotes },
   { slug: "alternatives", title: "Alternatives", description: "Two other directions at low fidelity, against the roster workspace.", category: "Project", status: "Reference", source: "docs/alternatives.md", text: alternatives },
