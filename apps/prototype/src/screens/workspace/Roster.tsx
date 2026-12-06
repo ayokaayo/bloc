@@ -403,14 +403,14 @@ export function Legend() {
   return (
     <ul className="bw-legend" aria-label="Legend">
       {LEGEND_ORDER.map((k) => (
-        <li key={k}>
+        <li key={k} {...(k === "V" ? { "data-sep": "" } : {})}>
           <span className="bw-cell" data-kind={k} aria-hidden>
             <CellGlyph kind={k} />
           </span>
           {SHORT[k]}
         </li>
       ))}
-      <li>
+      <li data-sep="">
         <span className="bw-cell" data-kind="A" data-gap aria-hidden>
           <CellGlyph kind="A" />
         </span>
@@ -421,7 +421,7 @@ export function Legend() {
           <CellGlyph kind="A" />
           <WaitMark />
         </span>
-        Waiting for an answer
+        Waiting
       </li>
       <li>
         <span className="bw-cell" data-kind="A" data-cover="from" aria-hidden>

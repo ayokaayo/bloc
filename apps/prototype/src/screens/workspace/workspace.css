@@ -718,10 +718,12 @@ button.bw-cell:focus-visible {
   border-color: var(--dna-color-fg-danger);
 }
 
+/* One quiet line (owner, 2026-12-06): small swatches, three groups (shifts, away, cover) split by a hairline. */
 .bw-legend {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--dna-space-xs) var(--dna-space-sm);
+  align-items: center;
+  gap: var(--dna-space-2xs) calc(var(--dna-space-xs) * 0.75);
   list-style: none;
   margin: 0;
   padding: 0;
@@ -733,11 +735,17 @@ button.bw-cell:focus-visible {
   font-size: var(--dna-text-label-sm-font-size);
   color: var(--dna-color-fg-muted);
 }
+.bw-legend li { gap: var(--dna-space-2xs); }
+.bw-legend li[data-sep] { padding-inline-start: var(--dna-space-xs); border-inline-start: var(--dna-border-width-default) solid var(--dna-color-border-default); }
 .bw-legend .bw-cell {
-  width: 22px;
-  height: 22px;
+  width: 16px;
+  height: 16px;
   cursor: default;
+  border-radius: var(--dna-radius-xs, 3px);
 }
+.bw-legend .bw-cell svg { width: 11px; height: 11px; }
+.bw-legend .bw-mark { transform: scale(0.75); transform-origin: top right; }
+.bw-legend .bw-mark svg { width: 8px; height: 8px; }
 
 /* A hint on hover or focus. */
 .bw-tip {
