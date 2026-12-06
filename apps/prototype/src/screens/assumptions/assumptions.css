@@ -26,7 +26,6 @@
 .as-reflect strong { font-family: var(--dna-text-heading-sm-font-family); font-size: var(--dna-text-heading-sm-font-size); font-weight: var(--dna-text-heading-sm-font-weight); line-height: var(--dna-text-heading-sm-line-height); }
 .as-reflect li p { margin: 0; font-size: var(--dna-text-body-md-font-size); line-height: var(--dna-text-body-md-line-height); color: var(--dna-color-fg-muted); }
 @media (max-width: 800px) { .as-reflect { padding: var(--dna-space-lg); } .as-reflect ul { grid-template-columns: 1fr; } .as-reflect li, .as-reflect li:nth-child(n + 4) { grid-column: auto; } }
-.as-foot { padding-top: var(--dna-space-md); border-top: var(--dna-border-width-default) solid var(--dna-color-border-default); }
 .as-label { font-size: var(--dna-text-label-sm-font-size); font-weight: var(--dna-font-weight-bold); text-transform: uppercase; letter-spacing: 0.06em; }
 .as-label[data-tone="warning"] { color: var(--dna-color-fg-warning); }
 .as-label[data-tone="info"] { color: var(--dna-color-fg-info); }

@@ -84,9 +84,6 @@ export function AssumptionsPage() {
             {GOT_WRONG.map((w) => <li key={w.title}><span className="as-icon" data-tone="warning"><Icon name={w.icon} size="lg" color="warning" /></span><strong>{w.title}</strong><p>{w.text}</p></li>)}
           </ul>
         </section>
-        <footer className="as-foot">
-          <Link label="Data and rules notes behind the mock ward" href="/documents/data-notes" iconEnd="arrow-right" style="label.md" />
-        </footer>
       </main>
     </>
   )
