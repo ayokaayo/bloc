@@ -11,7 +11,7 @@ const ASSUMPTIONS = [
     ask: [{ who: "Nursing management and IT", q: "How is this context stored and kept current, when staff, rules and demand change so often?" }],
   },
   {
-    claim: "Management work is done on a desktop; nurses use a mobile phone or direct messages.",
+    claim: "Management work is done on a desktop. Nurses use a mobile phone or direct messages.",
     detail: "Absences and time-off requests arrive entirely through an app, and nurses answer cover requests there too.",
     ifWrong: "The manager's side needs a phone-first flow, and absences still arrive by call or message and must be typed in.",
     ask: [{ who: "Ward managers", q: "Where are you normally when a sick-leave call comes in?" }, { who: "Nurses", q: "How do you receive cover requests today, and what would be the ideal channel?" }],
