@@ -35,12 +35,6 @@
 .fl-node[data-kind="note"] { width: 220px; height: 56px; justify-content: center; border-style: dashed; background: transparent; }
 .fl-node[data-kind="note"] .fl-kind { color: var(--dna-color-fg-muted); }
 
-.fl-lane { box-sizing: border-box; border-top: var(--dna-border-width-default) solid var(--dna-color-border-default); background: var(--dna-color-bg-surface); opacity: 0.7; pointer-events: none; }
-.fl-lane span { display: inline-block; margin: var(--dna-space-md); font-size: var(--dna-text-heading-sm-font-size); font-weight: var(--dna-font-weight-semibold); color: var(--dna-color-fg-muted); }
-.fl-lane[data-even] { background: var(--dna-color-bg-sunken); }
-.fl-heading { display: flex; flex-direction: column; gap: var(--dna-space-2xs); width: 900px; }
-.fl-heading strong { font-size: var(--dna-text-heading-md-font-size); }
-.fl-heading span { font-size: var(--dna-text-body-sm-font-size); color: var(--dna-color-fg-muted); }
 
 .fl-legend { display: flex; gap: var(--dna-space-md); margin: 0; padding: 0; list-style: none; font-size: var(--dna-text-label-sm-font-size); color: var(--dna-color-fg-muted); }
 .fl-legend li { display: inline-flex; align-items: center; gap: var(--dna-space-2xs); }

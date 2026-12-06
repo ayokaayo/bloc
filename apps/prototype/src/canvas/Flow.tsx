@@ -14,7 +14,7 @@ import {
   type Node,
   type NodeProps,
 } from "@xyflow/react"
-import { SIZE, variantA, variantB, type FlowEdge, type FlowNode, type FlowVariant, type Side } from "./flowModel.ts"
+import { SIZE, variantA, type FlowEdge, type FlowNode, type FlowVariant, type Side } from "./flowModel.ts"
 import "./flow.css"
 
 type Port = { side: Side; offset: number }
@@ -31,8 +31,6 @@ const KIND_LABEL = { step: "Step", decision: "Decision", state: "State", event: 
 
 function Card({ data }: NodeProps<CardNode>) {
   const { node } = data
-  if (node.kind === "lane") return <div className="fl-lane" {...(node.id === "lane-manager" ? { "data-even": "" } : {})} style={{ width: node.w, height: node.h }}><span>{node.title}</span></div>
-  if (node.kind === "heading") return <div className="fl-heading"><strong>{node.title}</strong>{node.text && <span>{node.text}</span>}</div>
   return (
     <>
       {data.targets.map((p) => <Handle key={portId("t", p)} id={portId("t", p)} type="target" position={POSITION[p.side]} className={canvasClass.handle} style={{ opacity: 0, ...along(p) }} />)}
@@ -98,28 +96,25 @@ function build(v: FlowVariant): { nodes: CardNode[]; edges: FlowEdgeT[] } {
     }
   })
   const nodes = v.nodes.map((n): CardNode => {
-    const size = n.kind === "lane" || n.kind === "heading" ? undefined : SIZE[n.kind]
+    const size = SIZE[n.kind]
     return {
       id: n.id,
       type: "card",
       className: "nopan",
       style: fixed,
-      position: size ? { x: n.x - size.w / 2, y: n.y - size.h / 2 } : { x: n.x, y: n.y },
-      ...(n.kind === "lane" ? { zIndex: -1 } : {}),
+      position: { x: n.x - size.w / 2, y: n.y - size.h / 2 },
       data: { node: n, sources: [...(ports.get(n.id)?.s.values() ?? [])], targets: [...(ports.get(n.id)?.t.values() ?? [])] },
     }
   })
   return { nodes, edges }
 }
 
-const GRAPHS = { a: build(variantA), b: build(variantB) }
+const graph = build(variantA)
 const nodeTypes = { card: Card }
 const edgeTypes = { routed: Routed }
 const fitViewOptions = { padding: 0.08 }
 
-export function FlowCanvas({ variant }: { variant: "a" | "b" }) {
-  const graph = GRAPHS[variant]
-  const other = variant === "a" ? "b" : "a"
+export function FlowCanvas() {
   return (
     <div style={{ height: "100dvh", display: "flex", flexDirection: "column" }}>
       <Surface border radius="none" padding="sm">
@@ -127,8 +122,6 @@ export function FlowCanvas({ variant }: { variant: "a" | "b" }) {
           <Stack direction="row" align="baseline" gap="lg" wrap>
             <Link label="Overview" href={OVERVIEW} iconStart="arrow-left" style="label.md" />
             <Text style="heading.md" level={1}>Workflow</Text>
-            <Text style="body.sm" color="muted">{(variant === "a" ? variantA : variantB).name}</Text>
-            <Link label={`See ${other.toUpperCase()}`} href={`/flow?v=${other}`} style="label.sm" />
           </Stack>
           <ul className="fl-legend" aria-label="Legend">
             {(["step", "decision", "state", "event"] as const).map((k) => <li key={k} data-kind={k}><span aria-hidden />{KIND_LABEL[k]}</li>)}
@@ -137,7 +130,6 @@ export function FlowCanvas({ variant }: { variant: "a" | "b" }) {
       </Surface>
       <div className={canvasClass.pane} style={{ flex: 1, minHeight: 0 }}>
         <ReactFlow
-          key={variant}
           defaultNodes={graph.nodes}
           defaultEdges={graph.edges}
           nodeTypes={nodeTypes}
