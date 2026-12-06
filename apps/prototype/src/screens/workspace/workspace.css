@@ -1035,7 +1035,7 @@ button.bw-stat:last-child {
 }
 /* One width for every panel, so moving between steps never makes the roster jump (owner, 2026-12-06). */
 .bw-side, .bw-side[data-wide] {
-  width: calc((var(--dna-size-dialog-md) + var(--dna-size-dialog-lg)) / 2);
+  width: calc((2 * var(--dna-size-dialog-md) + var(--dna-size-dialog-lg)) / 3);
 }
 .bw-side-head {
   display: flex;

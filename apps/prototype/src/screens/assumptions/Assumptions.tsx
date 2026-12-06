@@ -53,7 +53,7 @@ export function AssumptionsPage() {
       <main className="as-page">
         <header className="as-intro">
           <span className="as-eyebrow">Deliverable 4 · Assumptions</span>
-          <h1>Assumptions, questions and improvements</h1>
+          <h1>Assumptions and questions</h1>
           <p>These decisions rest mostly on desk research and informal conversations with registered nurses.</p>
         </header>
         <ol className="as-list">
@@ -84,9 +84,6 @@ export function AssumptionsPage() {
             {GOT_WRONG.map((w) => <li key={w.title}><span className="as-icon" data-tone="warning"><Icon name={w.icon} size="lg" color="warning" /></span><strong>{w.title}</strong><p>{w.text}</p></li>)}
           </ul>
         </section>
-        <footer className="as-foot">
-          <Link label="Data and rules notes behind the mock ward" href="/documents/data-notes" iconEnd="arrow-right" style="label.md" />
-        </footer>
       </main>
     </>
   )

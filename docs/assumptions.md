@@ -1,4 +1,4 @@
-# Assumptions, questions and improvements
+# Assumptions and questions
 
 These decisions rest mostly on desk research and informal conversations with registered nurses. The page at `/assumptions` shows the same five.
 
