@@ -32,6 +32,7 @@ export function AiToolsPage() {
         <header className="as-intro">
           <span className="as-eyebrow">Tools</span>
           <h1>AI tools used</h1>
+          <p>Every design decision, cut and review was mine. The tools researched, built and challenged.</p>
         </header>
         <ul className="ai-list">
           {TOOLS.map((t) => (
