@@ -6,6 +6,7 @@ import { useEffect, type ReactNode } from "react"
 import { Documents } from "./pages/documents/Documents.tsx"
 import { documents } from "./pages/documents/catalog.ts"
 import { Canvas } from "./canvas/Canvas.tsx"
+import { FlowCanvas } from "./canvas/FlowVariants.tsx"
 import { Index } from "./canvas/Index.tsx"
 import { AlternativesPage } from "./screens/alternatives/Alternatives.tsx"
 import { screens } from "./screens/index.ts"
@@ -43,7 +44,11 @@ function Page({ themeName }: { themeName: ThemeName }): ReactNode {
   const path = currentPath()
   if (path === "/") return <Titled><Portal /></Titled>
   // Themes change card dimensions. Fit the canvas again using the new measurements.
-  if (path === "/flow") return <Titled page="Workflow"><Canvas key={themeName} /></Titled>
+  if (path === "/flow") {
+    // Two redesigns side by side for the owner to pick from (2026-12-06): ?v=a (default), ?v=b, ?v=old for the current one.
+    const v = new URLSearchParams(window.location.search).get("v")
+    return <Titled page="Workflow">{v === "old" ? <Canvas key={themeName} /> : <FlowCanvas key={`${themeName}-${v}`} variant={v === "b" ? "b" : "a"} />}</Titled>
+  }
   if (path === "/alternatives") return <Titled page="Alternatives"><AlternativesPage /></Titled>
   if (path === "/assumptions") return <Titled page="Assumptions"><AssumptionsPage /></Titled>
   if (path === "/ai-tools") return <Titled page="AI tools"><AiToolsPage /></Titled>
