@@ -46,7 +46,6 @@ export function Walkthrough() {
         <header className="wt-intro">
           <span className="wt-eyebrow">Deliverable 5 · Walkthrough</span>
           <h1>Walkthrough</h1>
-          <p>A short video on the reasoning behind Bloc. Below it, an overview of what the video shows, for a quicker read.</p>
         </header>
 
         <div className="wt-video">
