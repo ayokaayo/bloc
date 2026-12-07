@@ -25,5 +25,4 @@ The mock ward's data and rule notes, including the Sunday and short-notice rules
 - **Bulk approvals don't scale.** Shift-by-shift cover works for a few days, while long absences multiply into tedious one-by-one approvals.
 - **Too much rests on the roster.** The Incidents view helps, but most decisions still happen inside a dense grid.
 - **Cognitive load is high.** Managers decide under time pressure, and the interface still asks them to parse a lot at once.
-- **No mobile experience.** A major gap for managers on the ward floor, left out due to time.
 - **Few other directions explored.** Self-pick shifts, exception-only auto-fill, or predictive staffing could have led somewhere stronger.

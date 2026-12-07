@@ -6,7 +6,7 @@ import { applyOption, GAP, OPTIONS, SCENARIO } from "./options.ts"
 import { attrsOf, ATTR_ORDER, type Attr, type FigureKey } from "./glyphs.tsx"
 import { figureShifts } from "./highlights.ts"
 import { Filters, MonthStrip } from "./parts.tsx"
-import { Panel, shiftsOf, type Flow, type Step, type View } from "./Panel.tsx"
+import { Panel, shiftsOf, type Draft, type Flow, type Step, type View } from "./Panel.tsx"
 import { OVERVIEW, setTitle } from "../../routes.ts"
 import { Nurses } from "../../pages/nurses/Nurses.tsx"
 import { Incidents } from "./Incidents.tsx"
@@ -43,6 +43,17 @@ function viewAt(path: string): View | undefined {
   return (Object.entries(VIEW_PATH) as [View, string][]).find(([, v]) => v === p)?.[0]
 }
 
+/** The published plan with every shift of the reported period taken off. */
+export function planWithIncident(draft: Draft): Plan {
+  let next = publishedPlan
+  for (const date of daysBetween(draft.start, draft.end)) {
+    const reason = draft.reason === "conflict" ? "absence" : draft.reason
+    const shift = shiftsOf(draft).find(a => a.date === date)?.shift ?? "M"
+    next = withAbsence(next, { staffId: draft.staffId, date, shift, reason })
+  }
+  return next
+}
+
 export const INCIDENT: IncidentInput = { staffId: SCENARIO.staffId, date: GAP.date, shift: GAP.shift, reason: SCENARIO.reason }
 
 function initialFlow(): Flow {
@@ -77,15 +88,7 @@ export function Workspace() {
   const [flow, setFlow] = useState<Flow>(initialFlow)
   const { draft } = flow
   // Every shift of the nurse in the reported period comes off the plan.
-  const incidentPlan = useMemo(() => {
-    let next = publishedPlan
-    for (const date of daysBetween(draft.start, draft.end)) {
-      const reason = draft.reason === "conflict" ? "absence" : draft.reason
-      const shift = shiftsOf(draft).find(a => a.date === date)?.shift ?? "M"
-      next = withAbsence(next, { staffId: draft.staffId, date, shift, reason })
-    }
-    return next
-  }, [draft])
+  const incidentPlan = useMemo(() => planWithIncident(draft), [draft])
   const chosen = OPTIONS.find((o) => o.id === flow.chosen) ?? OPTIONS[0]!
   const covered = flow.outcome === "covered"
   const basePlan: Plan = covered ? applyOption(incidentPlan, chosen) : flow.reported ? incidentPlan : publishedPlan
