@@ -37,7 +37,7 @@ const ASSUMPTIONS = [
   },
 ]
 
-const GOT_WRONG: { icon: ComponentProps<typeof Icon>["name"]; title: string; text: string }[] = [
+export const GOT_WRONG: { icon: ComponentProps<typeof Icon>["name"]; title: string; text: string }[] = [
   { icon: "list-checks", title: "Bulk approvals don't scale", text: "Shift-by-shift cover works for a few days, while long absences multiply into tedious one-by-one approvals." },
   { icon: "calendar", title: "Too much rests on the roster", text: "The Incidents view helps, but most decisions still happen inside a dense grid." },
   { icon: "brain", title: "Cognitive load is high", text: "Managers decide under time pressure, and the interface still asks them to parse a lot at once." },

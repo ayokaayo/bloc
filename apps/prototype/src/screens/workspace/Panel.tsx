@@ -775,7 +775,8 @@ const NEED: Record<string, { Glyph: PhosphorIcon; tone: "info" | "warning" }> = 
   cost: { Glyph: Coins, tone: "warning" },
 }
 
-function OptionItem(props: { option: CoverOption; rank: number; best: boolean; selected: boolean; onSelect: () => void; plan: Plan }) {
+/** One ranked cover option. The walkthrough page shows the top one as a still, without its details. */
+export function OptionItem(props: { option: CoverOption; rank: number; best: boolean; selected: boolean; onSelect: () => void; plan: Plan; details?: boolean }) {
   const { option: o, selected, best } = props
   const leave = o.kind === "leave"
   const label = leave ? "Left open" : o.staffId ? firstName(person(o.staffId)) : o.title
@@ -832,7 +833,7 @@ function OptionItem(props: { option: CoverOption; rank: number; best: boolean; s
               })}
             </ul>
           )}
-          {facts.length > 0 && (
+          {props.details !== false && facts.length > 0 && (
             <Section label={o.staffId ? `About ${label}` : "Details"}>
               <Stats items={facts} />
             </Section>
