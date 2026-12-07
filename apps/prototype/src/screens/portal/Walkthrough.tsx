@@ -4,7 +4,6 @@ import {
   ArrowRight,
   ArrowSquareOut,
   Clock,
-  Cube,
   DeviceMobile,
   Funnel,
   Hospital,
@@ -123,7 +122,7 @@ export function Walkthrough() {
 
         <Part title="What I think I got wrong" at={AT.gotWrong} onJump={jump} tone="warning">
           <ul className="wt-wrong">
-            {GOT_WRONG.map((w) => (
+            {WRONG_HERE.map((w) => (
               <li key={w.title}>
                 <span className="wt-ic" data-tone="warning"><Icon name={w.icon} size="md" color="warning" /></span>
                 <strong>{w.title}</strong>
@@ -138,12 +137,14 @@ export function Walkthrough() {
 }
 
 const MORE_TIME: { Glyph: PhosphorIcon; title: string; text: string }[] = [
-  { Glyph: Ranking, title: "A real ranking engine", text: "Options ranked from the live plan, instead of sample options." },
+  { Glyph: Ranking, title: "A real ranking engine", text: "Live ranking for any gap, on top of the rule checks and month figures already built." },
   { Glyph: Shuffle, title: "A sandbox mode", text: "Random incidents and adjustable staffing, to stress the design." },
-  { Glyph: DeviceMobile, title: "Mobile for managers", text: "A phone-first flow for the ward floor." },
-  { Glyph: Cube, title: "Agency and started short", text: "Design the cases the prototype only names." },
+  { Glyph: DeviceMobile, title: "Mobile for managers", text: "Deliberately kept desktop deep rather than shrinking a 30×28 roster onto a phone." },
   { Glyph: ChatsCircle, title: "Test with real managers", text: "Above all: put it in front of the people who would use it." },
 ]
+
+/** Mobile lives under With more time on this page, so it shows once. */
+const WRONG_HERE = GOT_WRONG.filter((w) => !/mobile/i.test(w.title))
 
 /* ---------- The intro slide, as a page section. Wording approved line by line: keep it exact. ---------- */
 
@@ -152,7 +153,7 @@ const CONTEXT: { Glyph: PhosphorIcon; title: string; text: ReactNode }[] = [
   { Glyph: Clock, title: "5 · 4 · 3", text: "Minimum nurses per 8-hour shift. The plan adds one spare to each" },
   { Glyph: UsersThree, title: "2–4 of 12", text: "Agency nurses free on a given day" },
   { Glyph: Scales, title: "Law + agreement", text: "Spanish labour law and the Catalan health agreement set who can work" },
-  { Glyph: IdentificationBadge, title: "1 manager", text: "One monthly plan, incidents arriving daily from the nurse app" },
+  { Glyph: IdentificationBadge, title: "1 manager", text: "One monthly plan, incidents reported daily (app or manual)" },
 ]
 
 const ENGINE: { Glyph: PhosphorIcon; title: string; line: string; sub: ReactNode }[] = [
