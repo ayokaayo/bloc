@@ -41,7 +41,6 @@ export const GOT_WRONG: { icon: ComponentProps<typeof Icon>["name"]; title: stri
   { icon: "list-checks", title: "Bulk approvals don't scale", text: "Shift-by-shift cover works for a few days, while long absences multiply into tedious one-by-one approvals." },
   { icon: "calendar", title: "Too much rests on the roster", text: "The Incidents view helps, but most decisions still happen inside a dense grid." },
   { icon: "brain", title: "Cognitive load is high", text: "Managers decide under time pressure, and the interface still asks them to parse a lot at once." },
-  { icon: "mobile", title: "No mobile experience", text: "A major gap for managers on the ward floor, left out due to time." },
   { icon: "lightbulb", title: "Few other directions explored", text: "Self-pick shifts, exception-only auto-fill, or predictive staffing could have led somewhere stronger." },
 ]
 

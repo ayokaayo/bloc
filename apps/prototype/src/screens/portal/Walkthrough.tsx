@@ -122,7 +122,7 @@ export function Walkthrough() {
 
         <Part title="What I think I got wrong" at={AT.gotWrong} onJump={jump} tone="warning">
           <ul className="wt-wrong">
-            {WRONG_HERE.map((w) => (
+            {GOT_WRONG.map((w) => (
               <li key={w.title}>
                 <span className="wt-ic" data-tone="warning"><Icon name={w.icon} size="md" color="warning" /></span>
                 <strong>{w.title}</strong>
@@ -142,9 +142,6 @@ const MORE_TIME: { Glyph: PhosphorIcon; title: string; text: string }[] = [
   { Glyph: DeviceMobile, title: "Mobile for managers", text: "Deliberately kept desktop deep rather than shrinking a 30×28 roster onto a phone." },
   { Glyph: ChatsCircle, title: "Test with real managers", text: "Above all: put it in front of the people who would use it." },
 ]
-
-/** Mobile lives under With more time on this page, so it shows once. */
-const WRONG_HERE = GOT_WRONG.filter((w) => !/mobile/i.test(w.title))
 
 /* ---------- The intro slide, as a page section. Wording approved line by line: keep it exact. ---------- */
 

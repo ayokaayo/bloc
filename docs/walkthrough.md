@@ -4,7 +4,7 @@ Review outline for the current prototype. Allow four to five minutes. The manage
 
 ## Starting the demo
 
-Presenter mode is at [/walkthrough/present](/walkthrough/present), linked from Reference; `/walkthrough` itself is the page for the recorded video. Use its chapter bar or Previous/Next to move between resources; **Speaker notes** reveals the script. Visited resources stay mounted, so moving away from the prototype and back preserves the demo. Refreshing resets the demo.
+Presenter mode is at [/walkthrough/present](/walkthrough/present), linked from Reference; `/walkthrough` itself holds the recorded video and, under it, an overview of what the video shows. Use its chapter bar or Previous/Next to move between resources; **Speaker notes** reveals the script. Visited resources stay mounted, so moving away from the prototype and back preserves the demo. Refreshing resets the demo.
 
 For the live demonstration, open [the manager workspace](/prototype) and click **Restart demo**. Start with the February roster and Sergi's incoming absence alert. Follow **See impact → Find cover → Ask Ainhoa → Send request → Open Ainhoa's phone → View request → Accept request → Back to manager → Check and apply → Apply change**. Presenter mode embeds the working resources; the opening context and closing reflection are short presentation screens.
 
