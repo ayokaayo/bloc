@@ -21,7 +21,7 @@ import {
   Star,
   type Icon as PhosphorIcon,
 } from "@phosphor-icons/react"
-import { useRef, useState, type ReactNode } from "react"
+import type { ReactNode } from "react"
 import { OVERVIEW } from "../../routes.ts"
 import { alternativeB } from "../alternatives/claude/AlternativeB.tsx"
 import { alternativeA } from "../alternatives/codex/CoverageBoard.tsx"
@@ -34,24 +34,11 @@ import "./walkthrough.css"
 /** The YouTube video id, the part after `v=` in its link. Empty until the video is uploaded: the page shows a placeholder. */
 const YOUTUBE_ID = ""
 
-/** Where each part starts in the video, in seconds. Placeholders from the script's timings: set them from the final cut. */
-const AT = {
-  impact: 75,
-  cover: 100,
-  apply: 135,
-  alternatives: 160,
-  moreTime: 215,
-  gotWrong: 235,
-} as const
+/** Parts kept in code but not shown (owner, 2026-12-07): set to true to bring back the three moments and the alternatives. */
+const SHOW_HIDDEN_PARTS = false
 
 /** Deliverable 5: the video, then an overview of what it shows for anyone who won't watch it all. */
 export function Walkthrough() {
-  const [start, setStart] = useState<number | undefined>(undefined)
-  const video = useRef<HTMLDivElement>(null)
-  const jump = (seconds: number) => {
-    if (YOUTUBE_ID) setStart(seconds)
-    video.current?.scrollIntoView({ behavior: "smooth", block: "start" })
-  }
   return (
     <>
       <nav className="wt-back" aria-label="Back"><Link label="Overview" href={OVERVIEW} iconStart="arrow-left" style="label.md" /></nav>
@@ -62,11 +49,10 @@ export function Walkthrough() {
           <p>A short video on the reasoning behind Bloc. Below it, an overview of what the video shows, for a quicker read.</p>
         </header>
 
-        <div ref={video} className="wt-video">
+        <div className="wt-video">
           {YOUTUBE_ID ? (
             <iframe
-              key={start}
-              src={`https://www.youtube-nocookie.com/embed/${YOUTUBE_ID}?rel=0${start !== undefined ? `&start=${start}&autoplay=1` : ""}`}
+              src={`https://www.youtube-nocookie.com/embed/${YOUTUBE_ID}?rel=0`}
               title="Bloc walkthrough"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               allowFullScreen
@@ -82,21 +68,22 @@ export function Walkthrough() {
 
         <Intro />
 
-        <Part title="The prototype: three moments" onJump={jump} lead="One story: Sergi is off sick for a week.">
+        {SHOW_HIDDEN_PARTS && <>
+        <Part title="The prototype: three moments" lead="One story: Sergi is off sick for a week.">
           <ol className="wt-moments">
-            <Moment n={1} title="See the impact" at={AT.impact} onJump={jump} href="/prototype?step=impact">
+            <Moment n={1} title="See the impact" href="/prototype?step=impact">
               An alert arrives from his app. One incident opens three gaps. This afternoon is the urgent one. The other two wait under Coming up, so nothing gets lost.
             </Moment>
-            <Moment n={2} title="Choose cover" at={AT.cover} onJump={jump} href="/prototype?step=options">
+            <Moment n={2} title="Choose cover" href="/prototype?step=options">
               Ward nurses and agency are ranked in one list. The Best fit comes with a reason, and every option shows what it changes in the month before anyone is asked.
             </Moment>
-            <Moment n={3} title="Ask and apply" at={AT.apply} onJump={jump} href="/prototype?step=recheck">
+            <Moment n={3} title="Ask and apply" href="/prototype?step=recheck">
               Ainhoa accepts on her phone. Bloc checks it still fits the plan, then the manager applies it. The two gaps coming up stay visible until they are settled.
             </Moment>
           </ol>
         </Part>
 
-        <Part title="Two alternative directions" at={AT.alternatives} onJump={jump} lead="Sketched at low fidelity, each around a different question.">
+        <Part title="Two alternative directions" lead="Sketched at low fidelity, each around a different question.">
           <div className="wt-alts">
             <Alt Glyph={Kanban} name="A · Coverage board" question={alternativeA.question} good="Good at follow-ups." cost="Each nurse's pattern gets lost." />
             <Alt Glyph={Megaphone} name="B · Open-shift offers" question={alternativeB.question} good="Nurses answer in parallel." cost="Only works for extra shifts, and a rushed manager may take the first yes." />
@@ -107,8 +94,20 @@ export function Walkthrough() {
           </p>
           <Link label="See both alternatives" href="/alternatives" iconEnd="arrow-right" style="label.md" />
         </Part>
+        </>}
 
-        <Part title="With more time" at={AT.moreTime} onJump={jump}>
+        <Part title="What I think I got wrong" tone="warning">
+          <ul className="wt-wrong">
+            {GOT_WRONG.map((w) => (
+              <li key={w.title}>
+                <span className="wt-ic" data-tone="warning"><Icon name={w.icon} size="md" color="warning" /></span>
+                <strong>{w.title}</strong>
+                <p>{w.text}</p>
+              </li>
+            ))}
+          </ul>
+        </Part>
+        <Part title="With more time">
           <ul className="wt-more">
             {MORE_TIME.map((m) => (
               <li key={m.title}>
@@ -120,17 +119,6 @@ export function Walkthrough() {
           </ul>
         </Part>
 
-        <Part title="What I think I got wrong" at={AT.gotWrong} onJump={jump} tone="warning">
-          <ul className="wt-wrong">
-            {GOT_WRONG.map((w) => (
-              <li key={w.title}>
-                <span className="wt-ic" data-tone="warning"><Icon name={w.icon} size="md" color="warning" /></span>
-                <strong>{w.title}</strong>
-                <p>{w.text}</p>
-              </li>
-            ))}
-          </ul>
-        </Part>
       </main>
     </>
   )
@@ -218,20 +206,11 @@ function Intro() {
 
 /* ---------- Parts of the video ---------- */
 
-function Stamp({ at, onJump }: { at: number; onJump: (s: number) => void }) {
-  const label = `${Math.floor(at / 60)}:${String(at % 60).padStart(2, "0")}`
-  return (
-    <button type="button" className="wt-stamp" onClick={() => onJump(at)} aria-label={`Watch from ${label}`}>
-      <PlayCircle size={16} weight="fill" aria-hidden />{label}
-    </button>
-  )
-}
-
-function Part(props: { title: string; at?: number; onJump: (s: number) => void; lead?: string; tone?: "warning"; children: ReactNode }) {
+function Part(props: { title: string; lead?: string; tone?: "warning"; children: ReactNode }) {
   return (
     <section className="wt-part" {...(props.tone ? { "data-tone": props.tone } : {})}>
       <header>
-        <div className="wt-part-title"><h2>{props.title}</h2>{props.at !== undefined && <Stamp at={props.at} onJump={props.onJump} />}</div>
+        <div className="wt-part-title"><h2>{props.title}</h2></div>
         {props.lead && <p>{props.lead}</p>}
       </header>
       {props.children}
@@ -239,13 +218,10 @@ function Part(props: { title: string; at?: number; onJump: (s: number) => void; 
   )
 }
 
-function Moment(props: { n: number; title: string; at: number; onJump: (s: number) => void; href: string; children: ReactNode }) {
+function Moment(props: { n: number; title: string; href: string; children: ReactNode }) {
   return (
     <li className="wt-moment">
-      <div className="wt-moment-head">
-        <span className="wt-n">Moment {props.n}</span>
-        <Stamp at={props.at} onJump={props.onJump} />
-      </div>
+      <span className="wt-n">Moment {props.n}</span>
       <h3>{props.title}</h3>
       <p>{props.children}</p>
       <a className="wt-try" href={props.href}>Try it in the prototype <ArrowSquareOut size={16} weight="fill" aria-hidden /></a>

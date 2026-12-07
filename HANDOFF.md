@@ -20,7 +20,7 @@ Workflow (version A, audited) at `/flow` and the site navigation are done and ow
 
 ## Next up
 
-**The only step left:** record the walkthrough video, following the script. Then set `YOUTUBE_ID` and the chapter times (`AT`) at the top of `screens/portal/Walkthrough.tsx`; until then `/walkthrough` shows a "Video coming soon" placeholder above the overview.
+**The only step left:** record the walkthrough video, following the script. Then set `YOUTUBE_ID` at the top of `screens/portal/Walkthrough.tsx`; until then `/walkthrough` shows a "Video coming soon" placeholder above the overview.
 
 The prototype is frozen: bug fixes only. New ideas go to the walkthrough's "with more time" list. Don't surface counts of PRs, threads or days on the site.
 
@@ -29,6 +29,8 @@ The context and supporting docs follow [docs/model.md](docs/model.md) and [docs/
 ## Last done
 
 Newest first. Entries record decisions at the time; the current model and workflow take precedence over older entries.
+
+- **2026-12-07** · `/walkthrough` trimmed, as the owner asked: timestamp chips removed; the three moments and the alternatives are hidden (kept in code behind `SHOW_HIDDEN_PARTS`); What I think I got wrong now comes before With more time.
 
 - **2026-12-07** · `/walkthrough` is now an overview of the video, as the owner asked: a YouTube embed (placeholder until `YOUTUBE_ID` is set), the intro slide as HTML (wording owner-approved; the card is the prototype's real `OptionItem`), then the three moments with links into the prototype, the two alternatives, With more time and What I think I got wrong, each with a chip that seeks the video (times are placeholders). Owner's tweaks: mobile appears once, framed as deliberate ("desktop deep"), and is removed from What I think I got wrong on `/assumptions` and docs/assumptions.md too; both bottom grids are 2×2; the ranking card doesn't claim the ranking exists; the manager line says incidents are reported by app or manually.
 
