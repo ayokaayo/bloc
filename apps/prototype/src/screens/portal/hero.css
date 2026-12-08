@@ -709,6 +709,7 @@
   .hs-notice { left: calc(var(--dna-space-xs) * -1); width: 86%; max-width: none; padding: var(--dna-space-sm) var(--dna-space-md); }
   .hs-notice .hs-meter { display: none; }
   .hs-notice-copy span { white-space: normal; }
+  .hs-stage { padding-top: calc(var(--dna-space-2xl) + var(--dna-space-lg)); }
   .hs-stage .hs-card { padding-top: calc(var(--dna-space-md) + var(--dna-space-xl)); }
 }
 
