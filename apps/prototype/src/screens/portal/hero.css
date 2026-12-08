@@ -178,36 +178,52 @@
 .hs-notice-copy strong { color: var(--dna-color-fg-default); font-size: var(--dna-text-label-md-font-size); font-weight: var(--dna-font-weight-bold); white-space: nowrap; }
 .hs-notice-copy span { color: var(--dna-color-fg-muted); text-wrap: balance; }
 
-/* A · Pinned: an oversized notice hanging over the roster's top corner, tilted with it like a sticker. */
-.hs-stage[data-notice="pinned"] { padding-top: var(--dna-space-2xl); }
-.hs-stage[data-notice="pinned"] .hs-card { padding-top: calc(var(--dna-space-lg) + var(--dna-space-2xl)); }
-.hs-stage[data-notice="pinned"] .hs-notice {
+/* Pinned over the roster's top corner like a prop: a touch larger than the UI, a slight tilt, layered depth and a slow float. */
+.hs-stage { padding-top: var(--dna-space-2xl); }
+.hs-stage .hs-card { padding-top: calc(var(--dna-space-lg) + var(--dna-space-2xl)); }
+.hs-notice {
   position: absolute;
   top: calc(var(--dna-space-2xl) * -1);
   left: calc(var(--dna-space-xl) * -1);
   width: max-content;
   max-width: 82%;
-  padding: var(--dna-space-md) var(--dna-space-lg);
+  padding: var(--dna-space-md) var(--dna-space-lg) var(--dna-space-md) var(--dna-space-md);
   border: var(--dna-border-width-default) solid var(--dna-color-border-default);
   border-radius: var(--dna-radius-xl);
   background: var(--dna-color-bg-surface);
-  box-shadow: var(--dna-shadow-overlay), var(--dna-shadow-raised);
-  transform: rotate(-2deg);
-  transform-origin: 20% 50%;
-  transition: border-color var(--hs-t) var(--hs-ease), transform 700ms var(--hs-ease);
+  box-shadow:
+    0 1px 2px color-mix(in srgb, var(--dna-color-neutral-900) 6%, transparent),
+    0 var(--dna-space-xs) var(--dna-space-lg) calc(var(--dna-space-2xs) * -1) color-mix(in srgb, var(--dna-color-neutral-900) 10%, transparent),
+    0 var(--dna-space-xl) var(--dna-space-2xl) calc(var(--dna-space-md) * -1) color-mix(in srgb, var(--dna-color-neutral-900) 14%, transparent);
+  transform-origin: 30% 50%;
+  animation: hs-notice-float 7s ease-in-out infinite;
+  transition: border-color var(--hs-t) var(--hs-ease), box-shadow var(--hs-t) var(--hs-ease);
 }
-.hs-stage[data-notice="pinned"] .hs-notice-icon { width: var(--dna-size-control-lg); height: var(--dna-size-control-lg); }
-.hs-stage[data-notice="pinned"] .hs-notice-copy strong { font-size: var(--dna-text-heading-sm-font-size); }
-.hs-stage[data-notice="pinned"] .hs-notice-copy span { font-size: var(--dna-text-label-md-font-size); white-space: nowrap; }
-.hs-stage[data-notice="pinned"] .hs-notice[data-tone="danger"] { border-color: var(--dna-color-red-300); }
-.hs-stage[data-notice="pinned"] .hs-notice[data-tone="warning"] { border-color: var(--dna-color-yellow-300); }
-.hs-stage[data-notice="pinned"] .hs-notice[data-tone="success"] { border-color: var(--dna-color-teal-400); }
-.hs-stage[data-notice="pinned"]:hover .hs-notice { transform: rotate(-1deg); }
+.hs-notice::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--dna-color-neutral-0) 70%, transparent), transparent 45%);
+  pointer-events: none;
+}
+.hs-notice-icon { width: var(--dna-size-control-lg); height: var(--dna-size-control-lg); }
+.hs-notice-beat[data-pos="active"] .hs-notice-icon { animation: hs-notice-pop 560ms var(--hs-ease) both; }
+.hs-notice-copy strong { font-size: var(--dna-text-heading-sm-font-size); }
+.hs-notice-copy span { font-size: var(--dna-text-label-md-font-size); white-space: nowrap; }
+.hs-notice[data-tone="danger"] { border-color: var(--dna-color-red-300); }
+.hs-notice[data-tone="warning"] { border-color: var(--dna-color-yellow-300); }
+.hs-notice[data-tone="success"] { border-color: var(--dna-color-teal-400); }
+.hs-stage:hover .hs-notice { animation-play-state: paused; }
 
-/* B · Header: the notice is the roster card's own title row, separated by a hairline. */
-.hs-stage[data-notice="header"] .hs-notice {
-  padding-bottom: var(--dna-space-md);
-  border-bottom: var(--dna-border-width-default) solid var(--dna-color-border-default);
+@keyframes hs-notice-float {
+  0%, 100% { transform: rotate(-1deg) translateY(0); }
+  50% { transform: rotate(-0.6deg) translateY(calc(var(--dna-space-2xs) * -1)); }
+}
+
+@keyframes hs-notice-pop {
+  from { transform: scale(0.82); }
+  to { transform: scale(1); }
 }
 
 /* Staffing meter with smooth vertical digit reel */
@@ -690,11 +706,13 @@
 }
 
 @media (max-width: 800px) {
-  .hs-stage[data-notice="pinned"] .hs-notice { left: calc(var(--dna-space-xs) * -1); width: 86%; max-width: none; padding: var(--dna-space-sm) var(--dna-space-md); }
-  .hs-stage[data-notice="pinned"] .hs-notice .hs-meter { display: none; }
-  .hs-stage[data-notice="pinned"] .hs-notice-copy span { white-space: normal; }
-  .hs-stage[data-notice="pinned"] .hs-card { padding-top: calc(var(--dna-space-md) + var(--dna-space-xl)); }
-  .hs-stage[data-notice-mobile="hidden"] .hs-notice { display: none; }
-  .hs-stage[data-notice-mobile="hidden"] { padding-top: var(--dna-space-sm); }
-  .hs-stage[data-notice-mobile="hidden"] .hs-card { padding-top: var(--dna-space-md); }
+  .hs-notice { left: calc(var(--dna-space-xs) * -1); width: 86%; max-width: none; padding: var(--dna-space-sm) var(--dna-space-md); }
+  .hs-notice .hs-meter { display: none; }
+  .hs-notice-copy span { white-space: normal; }
+  .hs-stage .hs-card { padding-top: calc(var(--dna-space-md) + var(--dna-space-xl)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hs-notice { animation: none; transform: rotate(-1deg); }
+  .hs-notice-beat .hs-notice-icon { animation: none !important; }
 }

@@ -64,15 +64,12 @@ const NOTICE_BEATS = [
   { Icon: CheckCircle, title: "Cover applied", detail: "The plan holds" },
 ] as const
 
-/** How the story notice sits on the roster: pinned over its corner like a prop, or as the card's own header. */
-export type NoticeVariant = "pinned" | "header"
-
 /**
  * Floating hero abstraction of Bloc's core re-planning loop.
  * Uses persistent layered DOM nodes so every shift tile, status line, counter and shadow
  * morphs smoothly without layout jumps or abrupt text cuts.
  */
-export function HeroIllustration({ notice = "pinned", hideNoticeOnMobile = false }: { notice?: NoticeVariant; hideNoticeOnMobile?: boolean }) {
+export function HeroIllustration() {
   const prefersReduced = typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches
   const [stage, setStage] = useState(prefersReduced ? 4 : 0)
   const [paused, setPaused] = useState(prefersReduced)
@@ -93,8 +90,6 @@ export function HeroIllustration({ notice = "pinned", hideNoticeOnMobile = false
     <div
       className="hs-stage"
       data-stage={stage}
-      data-notice={notice}
-      data-notice-mobile={hideNoticeOnMobile ? "hidden" : undefined}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
     >

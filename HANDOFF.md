@@ -30,7 +30,7 @@ The context and supporting docs follow [docs/model.md](docs/model.md) and [docs/
 
 Newest first. Entries record decisions at the time; the current model and workflow take precedence over older entries.
 
-- **2026-12-08** · Hero polish (in review, not merged): secondary CTA is "Watch the walkthrough" to `/walkthrough`; a small video chip above the hero text plays the walkthrough in a lightbox (poster `public/walkthrough-poster.jpg`); the floating status ribbon became a story notice attached to the roster card, either pinned over its corner like a prop (default) or as the card's header (`?hero=header`), with `?mobile=hide` to drop it on phones. The query switches are for review only and go once the owner picks. Sergi's note shortened so it no longer cuts off on phones.
+- **2026-12-08** · Hero polish (in review, not merged): secondary CTA is "Watch the walkthrough" with a play icon, to `/walkthrough`; the floating status ribbon became a story notice pinned over the roster card's top corner like a prop (owner picked this over a card header or hiding it on phones): a slight tilt, layered shadow and a slow float, two lines so nothing truncates on phones. Sergi's note shortened so it no longer cuts off.
 
 - **2026-12-08** · Walkthrough video live: uploaded unlisted to YouTube (comments off, embedding on, not made for kids) and embedded on `/walkthrough`. The "Video coming soon" placeholder and the overview card's "Coming soon" badge are gone. Thumbnail (1280×720, DNA teal, "Keep the month covered when incidents hit") and its HTML source in `docs/walkthrough/`.
 

@@ -124,6 +124,9 @@
 /* Hero CTAs are links drawn with DNA's button styles; plain anchors get no data-hovered, so hover and focus are mapped here. */
 .bp-hero-ctas { display: flex; flex-wrap: wrap; gap: var(--dna-space-sm); margin-top: var(--dna-space-xs); }
 .bp-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--dna-space-xs);
   text-decoration: none;
   cursor: pointer;
   transition:
@@ -142,49 +145,6 @@
 .bp-cta:not(.fill-accent):hover { background-color: var(--dna-color-bg-surface); border-color: var(--dna-color-teal-300); transform: translateY(-1px); }
 .bp-cta:focus-visible { outline: var(--dna-border-width-strong, 2px) solid var(--dna-color-border-focus); outline-offset: 2px; }
 
-/* Walkthrough chip above the hero text: a small poster that plays the video in a lightbox. */
-.bp-video-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--dna-space-sm);
-  padding: var(--dna-space-2xs) var(--dna-space-md) var(--dna-space-2xs) var(--dna-space-2xs);
-  border: var(--dna-border-width-default) solid var(--dna-color-border-default);
-  border-radius: var(--dna-radius-lg);
-  background: var(--dna-color-bg-surface);
-  box-shadow: var(--dna-shadow-raised);
-  font: inherit;
-  text-align: left;
-  color: var(--dna-color-fg-default);
-  cursor: pointer;
-  transition: border-color var(--dna-duration-fast), transform var(--dna-duration-fast) cubic-bezier(0.22, 1, 0.36, 1), box-shadow var(--dna-duration-fast);
-}
-.bp-video-chip:hover { border-color: var(--dna-color-teal-300); transform: translateY(-1px); box-shadow: var(--dna-shadow-overlay); }
-.bp-video-chip:focus-visible { outline: var(--dna-border-width-focus) solid var(--dna-color-border-focus); outline-offset: var(--dna-space-2xs); }
-.bp-video-poster { position: relative; display: block; width: calc(var(--dna-size-control-lg) * 2); aspect-ratio: 16 / 9; border-radius: var(--dna-radius-md); overflow: hidden; background: var(--dna-color-bg-neutral); }
-.bp-video-poster img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.bp-video-poster::after { content: ""; position: absolute; inset: 0; background: color-mix(in srgb, var(--dna-color-teal-700) 28%, transparent); }
-.bp-video-play {
-  position: absolute; z-index: 1; inset: 0; margin: auto;
-  display: grid; place-items: center;
-  width: var(--dna-size-control-sm); height: var(--dna-size-control-sm);
-  border-radius: var(--dna-radius-full);
-  background: var(--dna-color-neutral-0); color: var(--dna-color-teal-700);
-  box-shadow: var(--dna-shadow-raised);
-  transition: transform var(--dna-duration-fast) cubic-bezier(0.22, 1, 0.36, 1);
-}
-.bp-video-chip:hover .bp-video-play { transform: scale(1.1); }
-.bp-video-copy { display: flex; flex-direction: column; gap: var(--dna-space-3xs); }
-.bp-video-copy strong { font-size: var(--dna-text-label-md-font-size); }
-.bp-video-copy span { font-size: var(--dna-text-label-sm-font-size); color: var(--dna-color-fg-muted); }
-.bp-video-dialog { width: min(92vw, calc(var(--dna-size-dialog-lg) * 1.6)); max-width: none; padding: 0; border: 0; border-radius: var(--dna-radius-xl); background: var(--dna-color-neutral-900); box-shadow: var(--dna-shadow-overlay); overflow: visible; }
-.bp-video-dialog::backdrop { background: var(--dna-color-overlay-scrim); backdrop-filter: blur(6px); }
-.bp-video-frame { aspect-ratio: 16 / 9; border-radius: var(--dna-radius-xl); overflow: hidden; }
-.bp-video-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
-.bp-video-close {
-  position: absolute; top: calc(var(--dna-size-control-md) * -1 - var(--dna-space-xs)); right: 0;
-  display: grid; place-items: center;
-  width: var(--dna-size-control-md); height: var(--dna-size-control-md);
-  border: 0; border-radius: var(--dna-radius-full);
-  background: var(--dna-color-neutral-0); color: var(--dna-color-fg-default); cursor: pointer;
-}
-.bp-video-close:focus-visible { outline: var(--dna-border-width-focus) solid var(--dna-color-border-focus); outline-offset: var(--dna-space-2xs); }
+.bp-cta svg { flex-shrink: 0; color: var(--dna-color-teal-700); transition: transform var(--dna-duration-fast) cubic-bezier(0.22, 1, 0.36, 1); }
+.bp-cta:hover svg { transform: scale(1.12); }
+@media (max-width: 480px) { .bp-hero-ctas { width: 100%; flex-direction: column; } .bp-cta { justify-content: center; } }
