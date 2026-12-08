@@ -56,20 +56,23 @@ const INCIDENT_PLAN = publishedPlan.days
 const INCIDENT_NO_SPARE = figuresOf(INCIDENT_PLAN).noSpare
 const COVERED_NO_SPARE = figuresOf(applyOption(INCIDENT_PLAN, OPTIONS[0]!)).noSpare
 
-const RIBBON_BEATS = [
-  { Icon: ShieldCheck, text: "February plan · Surgical ward" },
-  { Icon: DeviceMobile, text: "Sergi off sick · Wed afternoon loses spare" },
-  { Icon: WarningCircle, text: "Meritxell creates a Thu morning knock-on" },
-  { Icon: Sparkle, text: "Ainhoa accepted · Best fit, clean month" },
-  { Icon: CheckCircle, text: "Cover applied · Plan holds" },
+const NOTICE_BEATS = [
+  { Icon: ShieldCheck, title: "February plan", detail: "Surgical ward, published" },
+  { Icon: DeviceMobile, title: "Sergi off sick", detail: "Wed afternoon loses its spare" },
+  { Icon: WarningCircle, title: "Meritxell could cover", detail: "But Thu morning loses its spare" },
+  { Icon: Sparkle, title: "Ainhoa accepted", detail: "Best fit, clean month" },
+  { Icon: CheckCircle, title: "Cover applied", detail: "The plan holds" },
 ] as const
+
+/** How the story notice sits on the roster: pinned over its corner like a prop, or as the card's own header. */
+export type NoticeVariant = "pinned" | "header"
 
 /**
  * Floating hero abstraction of Bloc's core re-planning loop.
  * Uses persistent layered DOM nodes so every shift tile, status line, counter and shadow
  * morphs smoothly without layout jumps or abrupt text cuts.
  */
-export function HeroIllustration() {
+export function HeroIllustration({ notice = "pinned", hideNoticeOnMobile = false }: { notice?: NoticeVariant; hideNoticeOnMobile?: boolean }) {
   const prefersReduced = typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches
   const [stage, setStage] = useState(prefersReduced ? 4 : 0)
   const [paused, setPaused] = useState(prefersReduced)
@@ -90,6 +93,8 @@ export function HeroIllustration() {
     <div
       className="hs-stage"
       data-stage={stage}
+      data-notice={notice}
+      data-notice-mobile={hideNoticeOnMobile ? "hidden" : undefined}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
     >
@@ -99,36 +104,38 @@ export function HeroIllustration() {
       <div className="hs-shadow hs-shadow-warn" data-on={comparingMeritxell ? "" : undefined} aria-hidden="true" />
       <div className="hs-shadow hs-shadow-teal" data-on={stage >= 3 ? "" : undefined} aria-hidden="true" />
 
-      {/* Top floating status ribbon with cross-sliding text beats */}
-      <div className="hs-ribbon" data-tone={covered ? "success" : comparingMeritxell ? "warning" : disrupted ? "danger" : "neutral"}>
-        <div className="hs-ribbon-track">
-          {RIBBON_BEATS.map((beat, i) => (
-            <span
-              key={beat.text}
-              className="hs-ribbon-beat"
-              data-pos={i === stage ? "active" : i < stage ? "past" : "next"}
-              aria-hidden={i !== stage}
-            >
-              <beat.Icon size={15} weight="fill" aria-hidden />
-              <span>{beat.text}</span>
-            </span>
-          ))}
-        </div>
-        <span className="hs-meter">
-          <span>Wed T</span>
-          <span className="hs-reel" aria-label={disrupted ? "4 of 5" : "5 of 5"}>
-            <span className="hs-reel-track" data-down={disrupted ? "" : undefined}>
-              <span>5</span>
-              <span>4</span>
-            </span>
-          </span>
-          <span>/5</span>
-        </span>
-      </div>
-
       {/* Gently tilted floating roster card */}
       <div className="hs-tilt">
         <div className="hs-card">
+          {/* The story so far, told as a notice from the nurse's app: part of the illustration, not the page */}
+          <div className="hs-notice" data-tone={covered ? "success" : comparingMeritxell ? "warning" : disrupted ? "danger" : "neutral"} aria-live="off">
+            <div className="hs-notice-track">
+              {NOTICE_BEATS.map((beat, i) => (
+                <span
+                  key={beat.title}
+                  className="hs-notice-beat"
+                  data-pos={i === stage ? "active" : i < stage ? "past" : "next"}
+                  aria-hidden={i !== stage}
+                >
+                  <span className="hs-notice-icon"><beat.Icon size={20} weight="fill" aria-hidden /></span>
+                  <span className="hs-notice-copy">
+                    <strong>{beat.title}</strong>
+                    <span>{beat.detail}</span>
+                  </span>
+                </span>
+              ))}
+            </div>
+            <span className="hs-meter">
+              <span>Wed T</span>
+              <span className="hs-reel" aria-label={disrupted ? "4 of 5" : "5 of 5"}>
+                <span className="hs-reel-track" data-down={disrupted ? "" : undefined}>
+                  <span>5</span>
+                  <span>4</span>
+                </span>
+              </span>
+              <span>/5</span>
+            </span>
+          </div>
           <div className="hs-grid">
             <div className="hs-head-row">
               <span className="hs-corner">Nurse</span>
@@ -161,11 +168,11 @@ export function HeroIllustration() {
               const showBest = isAinhoa && (pickingAinhoa || covered)
               const activeNote =
                 isSergi && stage >= 1
-                  ? covered ? "Covered by Ainhoa" : "Off sick · 10 to 16 Feb"
+                  ? covered ? "Covered by Ainhoa" : "Sick until 16 Feb"
                   : isMeritxell && comparingMeritxell
                     ? "Thu M loses spare"
                     : isAinhoa && (pickingAinhoa || covered)
-                      ? covered ? "Extra shift confirmed" : "112 of 132 h"
+                      ? covered ? "Shift confirmed" : "112 of 132 h"
                       : ""
 
               return (

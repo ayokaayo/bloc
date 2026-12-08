@@ -31,7 +31,7 @@ import { planWithIncident } from "../workspace/Workspace.tsx"
 import "./walkthrough.css"
 
 /** The YouTube video id (unlisted upload), the part after `youtu.be/` in its link. */
-const YOUTUBE_ID = "HSauWeVHgUM"
+export const YOUTUBE_ID = "HSauWeVHgUM"
 
 /** Parts kept in code but not shown (owner, 2026-12-07): set to true to bring back the three moments and the alternatives. */
 const SHOW_HIDDEN_PARTS = false
