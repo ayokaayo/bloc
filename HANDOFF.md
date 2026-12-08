@@ -14,13 +14,13 @@ Each phase maps to a deliverable in [docs/brief.md](docs/brief.md).
 | 4 | Prototype of three key moments: report an incident, choose cover, review and apply | `apps/prototype/src/screens`, [docs/prototype.md](docs/prototype.md) | Done and frozen; trimmed for delivery (5-metric strip, no fake clock or plan version, cleaner panels); live at `/prototype` |
 | 5 | Two alternative directions, low fidelity | [docs/alternatives.md](docs/alternatives.md) | Done, owner-approved: Coverage board and Open-shift offers, blueprint sketches above takeaways, live at `/alternatives` |
 | 6 | Assumptions and stakeholder questions, 3 to 5 | [docs/assumptions.md](docs/assumptions.md) | Done, owner-approved: "Assumptions and questions" at `/assumptions`; data notes in docs/data-notes.md |
-| 7 | Walkthrough, 3 to 5 minutes, and the AI tools used and why | [docs/walkthrough.md](docs/walkthrough.md) | AI tools page done (`/ai-tools`), presenter ready; script written ([Claude Doc](https://claude.ai/artifact/7SJV1xyXLQLftcFVrBcM6i), 592 words, about 4:45); video not recorded yet |
+| 7 | Walkthrough, 3 to 5 minutes, and the AI tools used and why | [docs/walkthrough.md](docs/walkthrough.md) | AI tools page done (`/ai-tools`), presenter ready; script written ([Claude Doc](https://claude.ai/artifact/7SJV1xyXLQLftcFVrBcM6i), 592 words, about 4:45); video recorded (4:57), unlisted on YouTube and embedded on `/walkthrough` |
 
 Workflow (version A, audited) at `/flow` and the site navigation are done and owner-approved. Everything is merged and live.
 
 ## Next up
 
-**The only step left:** record the walkthrough video, following the script. Then set `YOUTUBE_ID` at the top of `screens/portal/Walkthrough.tsx`; until then `/walkthrough` shows a "Video coming soon" placeholder above the overview.
+**All deliverables are done and live.** The walkthrough video is unlisted on YouTube ([youtu.be/HSauWeVHgUM](https://youtu.be/HSauWeVHgUM)) and embedded on `/walkthrough` (`YOUTUBE_ID` in `screens/portal/Walkthrough.tsx`). Its thumbnail and source are in `docs/walkthrough/`.
 
 The prototype is frozen: bug fixes only. New ideas go to the walkthrough's "with more time" list. Don't surface counts of PRs, threads or days on the site.
 
@@ -29,6 +29,8 @@ The context and supporting docs follow [docs/model.md](docs/model.md) and [docs/
 ## Last done
 
 Newest first. Entries record decisions at the time; the current model and workflow take precedence over older entries.
+
+- **2026-12-08** · Walkthrough video live: uploaded unlisted to YouTube (comments off, embedding on, not made for kids) and embedded on `/walkthrough`. The "Video coming soon" placeholder and the overview card's "Coming soon" badge are gone. Thumbnail (1280×720, DNA teal, "Keep the month covered when incidents hit") and its HTML source in `docs/walkthrough/`.
 
 - **2026-12-07** · `/walkthrough` trimmed, as the owner asked: timestamp chips removed; the three moments and the alternatives are hidden (kept in code behind `SHOW_HIDDEN_PARTS`); What I think I got wrong now comes before With more time.
 
