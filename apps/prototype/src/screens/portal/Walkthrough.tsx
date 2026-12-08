@@ -10,7 +10,6 @@ import {
   IdentificationBadge,
   Kanban,
   Megaphone,
-  PlayCircle,
   Ranking,
   Scales,
   Tag,
@@ -31,8 +30,8 @@ import { OptionItem } from "../workspace/Panel.tsx"
 import { planWithIncident } from "../workspace/Workspace.tsx"
 import "./walkthrough.css"
 
-/** The YouTube video id, the part after `v=` in its link. Empty until the video is uploaded: the page shows a placeholder. */
-const YOUTUBE_ID = ""
+/** The YouTube video id (unlisted upload), the part after `youtu.be/` in its link. */
+const YOUTUBE_ID = "HSauWeVHgUM"
 
 /** Parts kept in code but not shown (owner, 2026-12-07): set to true to bring back the three moments and the alternatives. */
 const SHOW_HIDDEN_PARTS = false
@@ -50,20 +49,12 @@ export function Walkthrough() {
         </header>
 
         <div className="wt-video">
-          {YOUTUBE_ID ? (
-            <iframe
-              src={`https://www.youtube-nocookie.com/embed/${YOUTUBE_ID}?rel=0`}
-              title="Bloc walkthrough"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowFullScreen
-            />
-          ) : (
-            <div className="wt-video-empty">
-              <PlayCircle size={64} weight="fill" aria-hidden />
-              <strong>Video coming soon</strong>
-              <span>The overview below covers what it will show.</span>
-            </div>
-          )}
+          <iframe
+            src={`https://www.youtube-nocookie.com/embed/${YOUTUBE_ID}?rel=0`}
+            title="Bloc walkthrough"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowFullScreen
+          />
         </div>
 
         <Intro />

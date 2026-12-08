@@ -1,4 +1,4 @@
-import { Badge, Card, Link, button } from "@dna/web"
+import { Card, Link, button } from "@dna/web"
 import { CalendarBlank, GitBranch, Play, Stack, UsersThree } from "@phosphor-icons/react"
 import { REFERENCE } from "../../routes.ts"
 import { BlocLogo } from "./BlocLogo.tsx"
@@ -11,7 +11,7 @@ const deliverables = [
   { title: "Clickable prototype", type: "Three key moments", text: "Sergi is off sick. See impact, rank cover, ask and apply.", href: "/prototype", Glyph: CalendarBlank },
   { title: "Two alternative directions", type: "Low fidelity", text: "Coverage board and open-shift offers, clickable at low fidelity.", href: "/alternatives", Glyph: Stack },
   { title: "Assumptions and questions", type: "Missing context", text: "Five key assumptions, stakeholder questions and what I got wrong.", href: "/assumptions", Glyph: UsersThree },
-  { title: "Walkthrough", type: "Video · 3 to 5 minutes", text: "Design reasoning, key tradeoffs and what comes next.", href: "/walkthrough", Glyph: Play, soon: true },
+  { title: "Walkthrough", type: "Video · 3 to 5 minutes", text: "Design reasoning, key tradeoffs and what comes next.", href: "/walkthrough", Glyph: Play },
 ]
 
 export function Portal() {
@@ -32,7 +32,7 @@ export function Portal() {
           <HeroIllustration />
         </section>
         <section aria-label="Deliverables" className="bp-card-grid">
-          {deliverables.map(({ title, type, text, href, Glyph, soon }, i) => (
+          {deliverables.map(({ title, type, text, href, Glyph }, i) => (
             <Card
               key={href}
               title={title}
@@ -40,7 +40,6 @@ export function Portal() {
               eyebrow={`${i + 1} · ${type}`}
               description={text}
               visual={<span className="bp-card-icon"><Glyph size={24} weight="fill" aria-hidden /></span>}
-              {...(soon ? { meta: <Badge label="Coming soon" tone="neutral" /> } : {})}
               actions={<Link label="Open" href={href} iconEnd="arrow-right" style="label.md" />}
             />
           ))}
