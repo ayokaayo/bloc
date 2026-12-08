@@ -12,10 +12,6 @@
 /* The video: 16:9, a quiet placeholder until the id is set. */
 .wt-video { aspect-ratio: 16 / 9; border-radius: var(--dna-radius-xl); overflow: hidden; background: var(--dna-color-bg-sunken); border: var(--dna-border-width-default) solid var(--dna-color-border-default); box-shadow: var(--dna-shadow-raised); scroll-margin-top: var(--dna-space-lg); }
 .wt-video iframe { width: 100%; height: 100%; border: 0; display: block; }
-.wt-video-empty { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--dna-space-xs); color: var(--dna-color-fg-muted); text-align: center; padding: var(--dna-space-lg); }
-.wt-video-empty svg { color: var(--dna-color-teal-600); }
-.wt-video-empty strong { font-family: var(--dna-text-heading-md-font-family); font-size: var(--dna-text-heading-md-font-size); font-weight: var(--dna-text-heading-md-font-weight); color: var(--dna-color-fg-default); }
-.wt-video-empty span { font-size: var(--dna-text-body-md-font-size); }
 
 /* Shared icon tile. */
 .wt-ic { position: relative; flex: none; display: inline-grid; place-items: center; width: var(--dna-size-control-md); height: var(--dna-size-control-md); border-radius: var(--dna-radius-md); background: var(--dna-color-teal-100); color: var(--dna-color-teal-700); }
