@@ -124,6 +124,9 @@
 /* Hero CTAs are links drawn with DNA's button styles; plain anchors get no data-hovered, so hover and focus are mapped here. */
 .bp-hero-ctas { display: flex; flex-wrap: wrap; gap: var(--dna-space-sm); margin-top: var(--dna-space-xs); }
 .bp-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--dna-space-xs);
   text-decoration: none;
   cursor: pointer;
   transition:
@@ -141,3 +144,7 @@
 .bp-cta.fill-accent:active { background-color: var(--dna-color-bg-accent-active); border-color: var(--dna-color-bg-accent-active); transform: translateY(0); }
 .bp-cta:not(.fill-accent):hover { background-color: var(--dna-color-bg-surface); border-color: var(--dna-color-teal-300); transform: translateY(-1px); }
 .bp-cta:focus-visible { outline: var(--dna-border-width-strong, 2px) solid var(--dna-color-border-focus); outline-offset: 2px; }
+
+.bp-cta svg { flex-shrink: 0; color: var(--dna-color-teal-700); transition: transform var(--dna-duration-fast) cubic-bezier(0.22, 1, 0.36, 1); }
+.bp-cta:hover svg { transform: scale(1.12); }
+@media (max-width: 480px) { .bp-hero-ctas { width: 100%; flex-direction: column; } .bp-cta { justify-content: center; } }

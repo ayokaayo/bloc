@@ -26,7 +26,7 @@ export function Portal() {
             <p>Scheduling case study for nurse managers handling daily incidents without breaking the monthly plan.</p>
             <div className="bp-hero-ctas">
               <a href="/prototype" className={`bp-cta ${button({ variant: "primary", size: "lg", iconOnly: false })}`}>Open the prototype</a>
-              <a href="/flow" className={`bp-cta ${button({ variant: "secondary", size: "lg", iconOnly: false })}`}>Explore the workflow</a>
+              <a href="/walkthrough" className={`bp-cta ${button({ variant: "secondary", size: "lg", iconOnly: false })}`}><Play size={16} weight="fill" aria-hidden />Watch the walkthrough</a>
             </div>
           </div>
           <HeroIllustration />
